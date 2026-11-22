@@ -1,0 +1,61 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'auth_provider.dart';
+import 'screens/admin_shell.dart';
+import 'screens/demand_screen.dart';
+import 'screens/fleet_screen.dart';
+import 'screens/lines_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/overview_screen.dart';
+import 'screens/performance_screen.dart';
+
+Page<void> _page(Widget child) => NoTransitionPage<void>(child: child);
+
+final adminRouterProvider = Provider<GoRouter>((ref) {
+  final signedIn = ref.watch(adminAuthProvider);
+  final router = GoRouter(
+    initialLocation: signedIn ? '/overview' : '/login',
+    redirect: (context, state) {
+      final atLogin = state.matchedLocation == '/login';
+      if (!signedIn && !atLogin) return '/login';
+      if (signedIn && atLogin) return '/overview';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      ShellRoute(
+        builder: (context, state, child) =>
+            AdminShell(location: state.matchedLocation, child: child),
+        routes: [
+          GoRoute(
+            path: '/overview',
+            pageBuilder: (context, state) => _page(const OverviewScreen()),
+          ),
+          GoRoute(
+            path: '/demand',
+            pageBuilder: (context, state) => _page(const DemandScreen()),
+          ),
+          GoRoute(
+            path: '/lines',
+            pageBuilder: (context, state) => _page(const LinesScreen()),
+          ),
+          GoRoute(
+            path: '/fleet',
+            pageBuilder: (context, state) => _page(const FleetScreen()),
+          ),
+          GoRoute(
+            path: '/performance',
+            pageBuilder: (context, state) => _page(const PerformanceScreen()),
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

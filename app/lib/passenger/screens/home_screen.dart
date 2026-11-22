@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/app_buttons.dart';
+import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/content_width.dart';
+import '../../core/widgets/logo_mark.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    return Scaffold(
+      body: SafeArea(
+        child: ContentWidth(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.lg,
+              children: [
+                const Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: LogoMark(),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                BorderedCard(
+                  color: colors.primary,
+                  hardShadow: true,
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.md,
+                    children: [
+                      Icon(Icons.route, size: 48, color: colors.onPrimary),
+                      Text(
+                        l10n.homeGreeting,
+                        style: context.text.headlineMedium
+                            ?.copyWith(color: colors.onPrimary),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                BigButton(
+                  label: l10n.whereTo,
+                  icon: Icons.near_me,
+                  onPressed: () => context.push('/search'),
+                ),
+                BigButton(
+                  label: l10n.settings,
+                  icon: Icons.settings,
+                  filled: false,
+                  onPressed: () => context.push('/settings'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

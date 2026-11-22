@@ -1,0 +1,675 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync'**
+  String get appName;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorTitle;
+
+  /// No description provided for @errorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection and try again.'**
+  String get errorBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going today?'**
+  String get homeGreeting;
+
+  /// No description provided for @whereTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip'**
+  String get whereTo;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @fromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fromLabel;
+
+  /// No description provided for @toLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get toLabel;
+
+  /// No description provided for @leaveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you leave?'**
+  String get leaveAt;
+
+  /// No description provided for @leaveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave now'**
+  String get leaveNow;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get chooseTime;
+
+  /// No description provided for @chooseStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get chooseStation;
+
+  /// No description provided for @chooseBothPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose where you start and where you are going.'**
+  String get chooseBothPlaces;
+
+  /// No description provided for @searchTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Find trips'**
+  String get searchTrips;
+
+  /// No description provided for @swapPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap places'**
+  String get swapPlaces;
+
+  /// No description provided for @resultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trips'**
+  String get resultsTitle;
+
+  /// No description provided for @fastestTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get fastestTag;
+
+  /// No description provided for @noTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips found. Try another time.'**
+  String get noTrips;
+
+  /// No description provided for @minUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minUnit;
+
+  /// No description provided for @durationShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationShort(int minutes);
+
+  /// No description provided for @waitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{You wait 1 minute} other{You wait {minutes} minutes}}'**
+  String waitMinutes(int minutes);
+
+  /// No description provided for @transfersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes} =1{1 change} other{{count} changes}}'**
+  String transfersCount(int count);
+
+  /// No description provided for @departsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves at {time}'**
+  String departsAt(String time);
+
+  /// No description provided for @arriveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive at {time}'**
+  String arriveAt(String time);
+
+  /// No description provided for @statusLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get statusLive;
+
+  /// No description provided for @statusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'By timetable'**
+  String get statusScheduled;
+
+  /// No description provided for @sourceLive.
+  ///
+  /// In en, this message translates to:
+  /// **'live'**
+  String get sourceLive;
+
+  /// No description provided for @sourcePredicted.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated'**
+  String get sourcePredicted;
+
+  /// No description provided for @crowdLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Plenty of room'**
+  String get crowdLow;
+
+  /// No description provided for @crowdMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Some standing'**
+  String get crowdMedium;
+
+  /// No description provided for @crowdHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very crowded'**
+  String get crowdHigh;
+
+  /// No description provided for @tripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip'**
+  String get tripTitle;
+
+  /// No description provided for @stepNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String stepNumber(int n);
+
+  /// No description provided for @modeMetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro'**
+  String get modeMetro;
+
+  /// No description provided for @modeBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus'**
+  String get modeBus;
+
+  /// No description provided for @modeMicrobus.
+  ///
+  /// In en, this message translates to:
+  /// **'Microbus'**
+  String get modeMicrobus;
+
+  /// No description provided for @modeWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get modeWalk;
+
+  /// No description provided for @legInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the {mode} {line} from {origin} to {destination}'**
+  String legInstruction(
+    String mode,
+    String line,
+    String origin,
+    String destination,
+  );
+
+  /// No description provided for @walkInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to {destination}'**
+  String walkInstruction(String destination);
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the ride?'**
+  String get rateTitle;
+
+  /// No description provided for @rateThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! This helps other riders.'**
+  String get rateThanks;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get themeDark;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languageSystem;
+
+  /// No description provided for @largeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text'**
+  String get largeText;
+
+  /// No description provided for @largeTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes text bigger everywhere'**
+  String get largeTextHint;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync Admin'**
+  String get adminTitle;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get fieldRequired;
+
+  /// No description provided for @demoLoginNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: any email and password will work. Real sign-in is handled by the backend.'**
+  String get demoLoginNote;
+
+  /// No description provided for @navOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get navOverview;
+
+  /// No description provided for @navDemand.
+  ///
+  /// In en, this message translates to:
+  /// **'Demand'**
+  String get navDemand;
+
+  /// No description provided for @navLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get navLines;
+
+  /// No description provided for @navFleet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fleet'**
+  String get navFleet;
+
+  /// No description provided for @navPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get navPerformance;
+
+  /// No description provided for @kpiPassengers.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers today'**
+  String get kpiPassengers;
+
+  /// No description provided for @kpiAvgWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Average wait'**
+  String get kpiAvgWait;
+
+  /// No description provided for @kpiBusyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy lines'**
+  String get kpiBusyLines;
+
+  /// No description provided for @kpiFleetUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Fleet use'**
+  String get kpiFleetUse;
+
+  /// No description provided for @busiestLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest lines right now'**
+  String get busiestLines;
+
+  /// No description provided for @demandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected passengers by hour'**
+  String get demandTitle;
+
+  /// No description provided for @legendPredicted.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get legendPredicted;
+
+  /// No description provided for @legendActual.
+  ///
+  /// In en, this message translates to:
+  /// **'So far today'**
+  String get legendActual;
+
+  /// No description provided for @peakHourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest hour: {time}'**
+  String peakHourLabel(String time);
+
+  /// No description provided for @loadPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% full'**
+  String loadPercent(int percent);
+
+  /// No description provided for @vehiclesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vehicle} other{{count} vehicles}}'**
+  String vehiclesCount(int count);
+
+  /// No description provided for @healthNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Running normally'**
+  String get healthNormal;
+
+  /// No description provided for @healthDelayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delays'**
+  String get healthDelayed;
+
+  /// No description provided for @fleetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles per line'**
+  String get fleetTitle;
+
+  /// No description provided for @fleetNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get fleetNow;
+
+  /// No description provided for @fleetSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync suggests'**
+  String get fleetSuggested;
+
+  /// No description provided for @fleetSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync suggests moving {count, plural, =1{1 vehicle} other{{count} vehicles}} between lines.'**
+  String fleetSummary(int count);
+
+  /// No description provided for @perfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync vs. the traditional way'**
+  String get perfTitle;
+
+  /// No description provided for @perfTraditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional'**
+  String get perfTraditional;
+
+  /// No description provided for @perfTransitSync.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync'**
+  String get perfTransitSync;
+
+  /// No description provided for @metricAvgWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Average wait (min)'**
+  String get metricAvgWait;
+
+  /// No description provided for @metricUtilization.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle use (%)'**
+  String get metricUtilization;
+
+  /// No description provided for @metricCrowded.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowded line-hours'**
+  String get metricCrowded;
+
+  /// No description provided for @improvedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% better'**
+  String improvedBy(int percent);
+
+  /// No description provided for @simulatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Results come from a simulated network, not live data.'**
+  String get simulatedNote;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en', 'es', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

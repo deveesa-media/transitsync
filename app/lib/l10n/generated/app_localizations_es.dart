@@ -1,0 +1,333 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appName => 'TransitSync';
+
+  @override
+  String get loading => 'Cargando…';
+
+  @override
+  String get errorTitle => 'Algo salió mal';
+
+  @override
+  String get errorBody => 'Revisa tu conexión a internet e inténtalo de nuevo.';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get homeGreeting => '¿A dónde vas hoy?';
+
+  @override
+  String get whereTo => 'Planificar un viaje';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get fromLabel => 'Desde';
+
+  @override
+  String get toLabel => 'Hasta';
+
+  @override
+  String get leaveAt => '¿Cuándo sales?';
+
+  @override
+  String get leaveNow => 'Ahora';
+
+  @override
+  String get chooseTime => 'Elegir una hora';
+
+  @override
+  String get chooseStation => 'Elegir un lugar';
+
+  @override
+  String get chooseBothPlaces => 'Elige dónde empiezas y a dónde vas.';
+
+  @override
+  String get searchTrips => 'Buscar viajes';
+
+  @override
+  String get swapPlaces => 'Invertir';
+
+  @override
+  String get resultsTitle => 'Tus viajes';
+
+  @override
+  String get fastestTag => 'Más rápido';
+
+  @override
+  String get noTrips => 'No encontramos viajes. Prueba otra hora.';
+
+  @override
+  String get minUnit => 'min';
+
+  @override
+  String durationShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String waitMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Esperas $minutes minutos',
+      one: 'Esperas 1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transfersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios',
+      one: '1 cambio',
+      zero: 'Sin cambios',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departsAt(String time) {
+    return 'Sale a las $time';
+  }
+
+  @override
+  String arriveAt(String time) {
+    return 'Llegas a las $time';
+  }
+
+  @override
+  String get statusLive => 'En vivo';
+
+  @override
+  String get statusScheduled => 'Según el horario';
+
+  @override
+  String get sourceLive => 'en vivo';
+
+  @override
+  String get sourcePredicted => 'estimado';
+
+  @override
+  String get crowdLow => 'Hay mucho espacio';
+
+  @override
+  String get crowdMedium => 'Algunos de pie';
+
+  @override
+  String get crowdHigh => 'Muy lleno';
+
+  @override
+  String get tripTitle => 'Tu viaje';
+
+  @override
+  String stepNumber(int n) {
+    return 'Paso $n';
+  }
+
+  @override
+  String get modeMetro => 'Metro';
+
+  @override
+  String get modeBus => 'Autobús';
+
+  @override
+  String get modeMicrobus => 'Microbús';
+
+  @override
+  String get modeWalk => 'Caminar';
+
+  @override
+  String legInstruction(
+    String mode,
+    String line,
+    String origin,
+    String destination,
+  ) {
+    return 'Toma el $mode $line de $origin a $destination';
+  }
+
+  @override
+  String walkInstruction(String destination) {
+    return 'Camina hasta $destination';
+  }
+
+  @override
+  String get rateTitle => '¿Cómo fue el viaje?';
+
+  @override
+  String get rateThanks => '¡Gracias! Esto ayuda a otros pasajeros.';
+
+  @override
+  String get appearance => 'Apariencia';
+
+  @override
+  String get themeSystem => 'Automático';
+
+  @override
+  String get themeLight => 'Día';
+
+  @override
+  String get themeDark => 'Noche';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get languageSystem => 'Idioma del dispositivo';
+
+  @override
+  String get largeText => 'Texto grande';
+
+  @override
+  String get largeTextHint => 'Agranda el texto en todas partes';
+
+  @override
+  String get adminTitle => 'Administración de TransitSync';
+
+  @override
+  String get signIn => 'Iniciar sesión';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get email => 'Correo electrónico';
+
+  @override
+  String get password => 'Contraseña';
+
+  @override
+  String get fieldRequired => 'Este campo es obligatorio';
+
+  @override
+  String get demoLoginNote =>
+      'Modo demo: cualquier correo y contraseña funcionan. El inicio de sesión real lo gestiona el servidor.';
+
+  @override
+  String get navOverview => 'Resumen';
+
+  @override
+  String get navDemand => 'Demanda';
+
+  @override
+  String get navLines => 'Líneas';
+
+  @override
+  String get navFleet => 'Flota';
+
+  @override
+  String get navPerformance => 'Resultados';
+
+  @override
+  String get kpiPassengers => 'Pasajeros hoy';
+
+  @override
+  String get kpiAvgWait => 'Espera media';
+
+  @override
+  String get kpiBusyLines => 'Líneas llenas';
+
+  @override
+  String get kpiFleetUse => 'Uso de la flota';
+
+  @override
+  String get busiestLines => 'Líneas más llenas ahora';
+
+  @override
+  String get demandTitle => 'Pasajeros esperados por hora';
+
+  @override
+  String get legendPredicted => 'Previsión';
+
+  @override
+  String get legendActual => 'Hasta ahora hoy';
+
+  @override
+  String peakHourLabel(String time) {
+    return 'Hora punta: $time';
+  }
+
+  @override
+  String loadPercent(int percent) {
+    return 'Lleno al $percent %';
+  }
+
+  @override
+  String vehiclesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vehículos',
+      one: '1 vehículo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthNormal => 'Funciona con normalidad';
+
+  @override
+  String get healthDelayed => 'Retrasos';
+
+  @override
+  String get fleetTitle => 'Vehículos por línea';
+
+  @override
+  String get fleetNow => 'Ahora';
+
+  @override
+  String get fleetSuggested => 'Sugerencia de TransitSync';
+
+  @override
+  String fleetSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vehículos',
+      one: '1 vehículo',
+    );
+    return 'TransitSync sugiere mover $_temp0 entre líneas.';
+  }
+
+  @override
+  String get perfTitle => 'TransitSync frente al método tradicional';
+
+  @override
+  String get perfTraditional => 'Tradicional';
+
+  @override
+  String get perfTransitSync => 'TransitSync';
+
+  @override
+  String get metricAvgWait => 'Espera media (min)';
+
+  @override
+  String get metricUtilization => 'Uso de vehículos (%)';
+
+  @override
+  String get metricCrowded => 'Horas de líneas llenas';
+
+  @override
+  String improvedBy(int percent) {
+    return '$percent % mejor';
+  }
+
+  @override
+  String get simulatedNote =>
+      'Los resultados vienen de una red simulada, no de datos reales.';
+}

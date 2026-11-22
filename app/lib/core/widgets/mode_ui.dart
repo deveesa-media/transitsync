@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import '../models/enums.dart';
+import '../theme/app_colors.dart';
+import '../utils/context_extensions.dart';
+
+extension TransitModeUi on TransitMode {
+  IconData get icon => switch (this) {
+        TransitMode.metro => Icons.directions_subway,
+        TransitMode.bus => Icons.directions_bus,
+        TransitMode.microbus => Icons.airport_shuttle,
+        TransitMode.walk => Icons.directions_walk,
+      };
+
+  Color color(TransitColors t) => switch (this) {
+        TransitMode.metro => t.metro,
+        TransitMode.bus => t.bus,
+        TransitMode.microbus => t.microbus,
+        TransitMode.walk => t.walk,
+      };
+
+  String label(AppLocalizations l10n) => switch (this) {
+        TransitMode.metro => l10n.modeMetro,
+        TransitMode.bus => l10n.modeBus,
+        TransitMode.microbus => l10n.modeMicrobus,
+        TransitMode.walk => l10n.modeWalk,
+      };
+}
+
+/// Round badge with the vehicle icon (icon first, color second).
+class ModeIcon extends StatelessWidget {
+  const ModeIcon({super.key, required this.mode, this.size = 40});
+
+  final TransitMode mode;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final background = mode.color(context.transit);
+    final onBackground =
+        ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+            ? Colors.white
+            : const Color(0xFF1C1B1F);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+      child: Icon(mode.icon, size: size * 0.55, color: onBackground),
+    );
+  }
+}
