@@ -1,0 +1,191 @@
+{
+  "@@locale": "en",
+  "appName": "TransitSync",
+  "loading": "Loading…",
+  "errorTitle": "Something went wrong",
+  "errorBody": "Please check your internet connection and try again.",
+  "retry": "Try again",
+  "homeGreeting": "Where are you going today?",
+  "whereTo": "Plan a trip",
+  "settings": "Settings",
+  "fromLabel": "From",
+  "toLabel": "To",
+  "leaveAt": "When do you leave?",
+  "leaveNow": "Leave now",
+  "chooseTime": "Choose a time",
+  "chooseStation": "Choose a place",
+  "chooseBothPlaces": "Please choose where you start and where you are going.",
+  "searchTrips": "Find trips",
+  "swapPlaces": "Swap places",
+  "resultsTitle": "Your trips",
+  "fastestTag": "Fastest",
+  "noTrips": "No trips found. Try another time.",
+  "minUnit": "min",
+  "durationShort": "{minutes} min",
+  "@durationShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutes": "{minutes, plural, =1{You wait 1 minute} other{You wait {minutes} minutes}}",
+  "@waitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersCount": "{count, plural, =0{No changes} =1{1 change} other{{count} changes}}",
+  "@transfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departsAt": "Leaves at {time}",
+  "@departsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arriveAt": "Arrive at {time}",
+  "@arriveAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLive": "Live",
+  "statusScheduled": "By timetable",
+  "sourceLive": "live",
+  "sourcePredicted": "estimated",
+  "crowdLow": "Plenty of room",
+  "crowdMedium": "Some standing",
+  "crowdHigh": "Very crowded",
+  "tripTitle": "Your trip",
+  "stepNumber": "Step {n}",
+  "@stepNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "modeMetro": "Metro",
+  "modeBus": "Bus",
+  "modeMicrobus": "Microbus",
+  "modeWalk": "Walk",
+  "legInstruction": "Take the {mode} {line} from {origin} to {destination}",
+  "@legInstruction": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "walkInstruction": "Walk to {destination}",
+  "@walkInstruction": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "rateTitle": "How was the ride?",
+  "rateThanks": "Thank you! This helps other riders.",
+  "appearance": "Appearance",
+  "themeSystem": "Automatic",
+  "themeLight": "Day",
+  "themeDark": "Night",
+  "language": "Language",
+  "languageSystem": "Phone language",
+  "largeText": "Large text",
+  "largeTextHint": "Makes text bigger everywhere",
+  "adminTitle": "TransitSync Admin",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "email": "Email",
+  "password": "Password",
+  "fieldRequired": "This field is required",
+  "demoLoginNote": "Demo mode: any email and password will work. Real sign-in is handled by the backend.",
+  "navOverview": "Overview",
+  "navDemand": "Demand",
+  "navLines": "Lines",
+  "navFleet": "Fleet",
+  "navPerformance": "Results",
+  "kpiPassengers": "Passengers today",
+  "kpiAvgWait": "Average wait",
+  "kpiBusyLines": "Busy lines",
+  "kpiFleetUse": "Fleet use",
+  "busiestLines": "Busiest lines right now",
+  "demandTitle": "Expected passengers by hour",
+  "legendPredicted": "Forecast",
+  "legendActual": "So far today",
+  "peakHourLabel": "Busiest hour: {time}",
+  "@peakHourLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loadPercent": "{percent}% full",
+  "@loadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "vehiclesCount": "{count, plural, =1{1 vehicle} other{{count} vehicles}}",
+  "@vehiclesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthNormal": "Running normally",
+  "healthDelayed": "Delays",
+  "fleetTitle": "Vehicles per line",
+  "fleetNow": "Now",
+  "fleetSuggested": "TransitSync suggests",
+  "fleetSummary": "TransitSync suggests moving {count, plural, =1{1 vehicle} other{{count} vehicles}} between lines.",
+  "@fleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfTitle": "TransitSync vs. the traditional way",
+  "perfTraditional": "Traditional",
+  "perfTransitSync": "TransitSync",
+  "metricAvgWait": "Average wait (min)",
+  "metricUtilization": "Vehicle use (%)",
+  "metricCrowded": "Crowded line-hours",
+  "improvedBy": "{percent}% better",
+  "@improvedBy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "simulatedNote": "Results come from a simulated network, not live data."
+}
