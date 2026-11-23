@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/models/trip.dart';
+import '../core/motion/app_page.dart';
 import 'screens/home_screen.dart';
 import 'screens/results_screen.dart';
 import 'screens/search_screen.dart';
@@ -12,32 +13,43 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+      GoRoute(
+        path: '/',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const HomeScreen()),
+      ),
       GoRoute(
         path: '/search',
-        builder: (context, state) => const SearchScreen(),
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const SearchScreen()),
       ),
       GoRoute(
         path: '/results',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final params = state.uri.queryParameters;
-          return ResultsScreen(
-            query: TripQuery(
-              fromId: params['from'] ?? '',
-              toId: params['to'] ?? '',
-              departMinuteOfDay: int.tryParse(params['at'] ?? ''),
+          return appPage(
+            state: state,
+            child: ResultsScreen(
+              query: TripQuery(
+                fromId: params['from'] ?? '',
+                toId: params['to'] ?? '',
+                departMinuteOfDay: int.tryParse(params['at'] ?? ''),
+              ),
             ),
           );
         },
       ),
       GoRoute(
         path: '/trip/:id',
-        builder: (context, state) =>
-            TripDetailScreen(tripId: state.pathParameters['id']!),
+        pageBuilder: (context, state) => appPage(
+          state: state,
+          child: TripDetailScreen(tripId: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: '/settings',
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const SettingsScreen()),
       ),
     ],
   );

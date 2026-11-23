@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/motion/app_page.dart';
 import 'auth_provider.dart';
 import 'screens/admin_shell.dart';
 import 'screens/demand_screen.dart';
@@ -26,7 +27,8 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/login',
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const LoginScreen()),
       ),
       ShellRoute(
         builder: (context, state, child) =>

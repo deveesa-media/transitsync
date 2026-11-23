@@ -187,5 +187,19 @@
       }
     }
   },
-  "simulatedNote": "Results come from a simulated network, not live data."
+  "simulatedNote": "Results come from a simulated network, not live data.",
+  "modeTrain": "Train",
+  "reduceMotion": "Reduce motion",
+  "reduceMotionHint": "Turns off animations",
+  "demoDataNote": "Demo data: times and crowding are simulated.",
+  "chooseGovernorate": "Choose a governorate",
+  "searchHint": "Search",
+  "placesIn": "Places in {governorate}",
+  "@placesIn": {
+    "placeholders": {
+      "governorate": {
+        "type": "String"
+      }
+    }
+  }
 }

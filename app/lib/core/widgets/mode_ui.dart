@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/generated/app_localizations.dart';
 import '../models/enums.dart';
 import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';
@@ -8,6 +7,7 @@ import '../utils/context_extensions.dart';
 extension TransitModeUi on TransitMode {
   IconData get icon => switch (this) {
         TransitMode.metro => Icons.directions_subway,
+        TransitMode.train => Icons.train,
         TransitMode.bus => Icons.directions_bus,
         TransitMode.microbus => Icons.airport_shuttle,
         TransitMode.walk => Icons.directions_walk,
@@ -15,6 +15,7 @@ extension TransitModeUi on TransitMode {
 
   Color color(TransitColors t) => switch (this) {
         TransitMode.metro => t.metro,
+        TransitMode.train => t.train,
         TransitMode.bus => t.bus,
         TransitMode.microbus => t.microbus,
         TransitMode.walk => t.walk,
@@ -22,6 +23,7 @@ extension TransitModeUi on TransitMode {
 
   String label(AppLocalizations l10n) => switch (this) {
         TransitMode.metro => l10n.modeMetro,
+        TransitMode.train => l10n.modeTrain,
         TransitMode.bus => l10n.modeBus,
         TransitMode.microbus => l10n.modeMicrobus,
         TransitMode.walk => l10n.modeWalk,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/mock_transit_repository.dart';
 import '../data/transit_repository.dart';
 import '../models/analytics.dart';
+import '../models/governorate.dart';
 import '../models/network.dart';
 import '../models/trip.dart';
 
@@ -11,6 +12,10 @@ import '../models/trip.dart';
 /// here if `AppConfig.useMock` is false.
 final transitRepositoryProvider = Provider<TransitRepository>(
   (ref) => MockTransitRepository(),
+);
+
+final governoratesProvider = FutureProvider<List<Governorate>>(
+  (ref) => ref.watch(transitRepositoryProvider).getGovernorates(),
 );
 
 final stationsProvider = FutureProvider<List<Station>>(

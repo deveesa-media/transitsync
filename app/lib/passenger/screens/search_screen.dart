@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/models/network.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
@@ -10,7 +10,7 @@ import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/transit_app_bar.dart';
-import '../widgets/station_picker_sheet.dart';
+import '../widgets/place_picker_sheet.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -20,23 +20,23 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  Station? _from;
-  Station? _to;
+  PlaceSelection? _from;
+  PlaceSelection? _to;
   int? _minuteOfDay; // null = leave now
 
   Future<void> _pick({required bool isFrom}) async {
-    final station = await showModalBottomSheet<Station>(
+    final selection = await showModalBottomSheet<PlaceSelection>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (context) => const StationPickerSheet(),
+      builder: (context) => const PlacePickerSheet(),
     );
-    if (station == null || !mounted) return;
+    if (selection == null || !mounted) return;
     setState(() {
       if (isFrom) {
-        _from = station;
+        _from = selection;
       } else {
-        _to = station;
+        _to = selection;
       }
     });
   }
@@ -59,7 +59,7 @@ class _SearchScreenState extends State<SearchScreen> {
   void _search() {
     final from = _from;
     final to = _to;
-    if (from == null || to == null || from.id == to.id) {
+    if (from == null || to == null || from.station.id == to.station.id) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.chooseBothPlaces)),
       );
@@ -68,8 +68,8 @@ class _SearchScreenState extends State<SearchScreen> {
     final uri = Uri(
       path: '/results',
       queryParameters: {
-        'from': from.id,
-        'to': to.id,
+        'from': from.station.id,
+        'to': to.station.id,
         if (_minuteOfDay != null) 'at': '$_minuteOfDay',
       },
     );
@@ -88,12 +88,15 @@ class _SearchScreenState extends State<SearchScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.lg),
             children: [
-              _PlaceField(
-                label: l10n.fromLabel,
-                icon: Icons.trip_origin,
-                value: _from?.name.of(lang),
-                hint: l10n.chooseStation,
-                onTap: () => _pick(isFrom: true),
+              Reveal(
+                child: _PlaceField(
+                  label: l10n.fromLabel,
+                  icon: Icons.trip_origin,
+                  value: _from?.station.name.of(lang),
+                  subtitle: _from?.governorate.name.of(lang),
+                  hint: l10n.chooseStation,
+                  onTap: () => _pick(isFrom: true),
+                ),
               ),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -104,36 +107,50 @@ class _SearchScreenState extends State<SearchScreen> {
                   icon: const Icon(Icons.swap_vert),
                 ),
               ),
-              _PlaceField(
-                label: l10n.toLabel,
-                icon: Icons.flag,
-                value: _to?.name.of(lang),
-                hint: l10n.chooseStation,
-                onTap: () => _pick(isFrom: false),
+              Reveal(
+                delay: const Duration(milliseconds: 100),
+                child: _PlaceField(
+                  label: l10n.toLabel,
+                  icon: Icons.flag,
+                  value: _to?.station.name.of(lang),
+                  subtitle: _to?.governorate.name.of(lang),
+                  hint: l10n.chooseStation,
+                  onTap: () => _pick(isFrom: false),
+                ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(l10n.leaveAt, style: context.text.headlineSmall),
-              const SizedBox(height: AppSpacing.sm),
-              OptionTile(
-                label: l10n.leaveNow,
-                icon: Icons.bolt,
-                selected: minute == null,
-                onTap: () => setState(() => _minuteOfDay = null),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              OptionTile(
-                label: minute == null
-                    ? l10n.chooseTime
-                    : '${l10n.chooseTime}: ${formatClock(minute)}',
-                icon: Icons.schedule,
-                selected: minute != null,
-                onTap: _pickTime,
+              Reveal(
+                delay: const Duration(milliseconds: 200),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.sm,
+                  children: [
+                    Text(l10n.leaveAt, style: context.text.headlineSmall),
+                    OptionTile(
+                      label: l10n.leaveNow,
+                      icon: Icons.bolt,
+                      selected: minute == null,
+                      onTap: () => setState(() => _minuteOfDay = null),
+                    ),
+                    OptionTile(
+                      label: minute == null
+                          ? l10n.chooseTime
+                          : '${l10n.chooseTime}: ${formatClock(minute)}',
+                      icon: Icons.schedule,
+                      selected: minute != null,
+                      onTap: _pickTime,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: AppSpacing.xl),
-              BigButton(
-                label: l10n.searchTrips,
-                icon: Icons.search,
-                onPressed: _search,
+              Reveal(
+                delay: const Duration(milliseconds: 300),
+                child: BigButton(
+                  label: l10n.searchTrips,
+                  icon: Icons.search,
+                  onPressed: _search,
+                ),
               ),
             ],
           ),
@@ -150,17 +167,20 @@ class _PlaceField extends StatelessWidget {
     required this.hint,
     required this.onTap,
     this.value,
+    this.subtitle,
   });
 
   final String label;
   final IconData icon;
   final String hint;
   final String? value;
+  final String? subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final hasValue = value != null;
+    final muted = context.colors.onSurfaceVariant;
     return Semantics(
       button: true,
       label: label,
@@ -177,15 +197,18 @@ class _PlaceField extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: context.text.bodyMedium
-                        ?.copyWith(color: context.colors.onSurfaceVariant),
+                    style: context.text.bodyMedium?.copyWith(color: muted),
                   ),
                   Text(
                     value ?? hint,
-                    style: context.text.titleMedium?.copyWith(
-                      color: hasValue ? null : context.colors.onSurfaceVariant,
-                    ),
+                    style: context.text.titleMedium
+                        ?.copyWith(color: hasValue ? null : muted),
                   ),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: context.text.bodyMedium?.copyWith(color: muted),
+                    ),
                 ],
               ),
             ),

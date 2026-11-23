@@ -337,4 +337,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get simulatedNote => 'النتائج من شبكة محاكاة وليست بيانات حية.';
+
+  @override
+  String get modeTrain => 'القطار';
+
+  @override
+  String get reduceMotion => 'تقليل الحركة';
+
+  @override
+  String get reduceMotionHint => 'يوقف الحركات والأنيميشن';
+
+  @override
+  String get demoDataNote => 'بيانات تجريبية: المواعيد والزحام محاكاة.';
+
+  @override
+  String get chooseGovernorate => 'اختر المحافظة';
+
+  @override
+  String get searchHint => 'ابحث';
+
+  @override
+  String placesIn(String governorate) {
+    return 'الأماكن في $governorate';
+  }
 }

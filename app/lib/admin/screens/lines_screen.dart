@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/network.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -30,8 +31,14 @@ class LinesScreen extends ConsumerWidget {
                 spacing: AppSpacing.lg,
                 runSpacing: AppSpacing.lg,
                 children: [
-                  for (final line in lines)
-                    SizedBox(width: cardWidth, child: LineLoadCard(line: line)),
+                  for (var i = 0; i < lines.length; i++)
+                    SizedBox(
+                      width: cardWidth,
+                      child: Reveal(
+                        delay: Duration(milliseconds: i * 90),
+                        child: LineLoadCard(line: lines[i]),
+                      ),
+                    ),
                 ],
               );
             },

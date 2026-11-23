@@ -634,6 +634,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Results come from a simulated network, not live data.'**
   String get simulatedNote;
+
+  /// No description provided for @modeTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get modeTrain;
+
+  /// No description provided for @reduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get reduceMotion;
+
+  /// No description provided for @reduceMotionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns off animations'**
+  String get reduceMotionHint;
+
+  /// No description provided for @demoDataNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data: times and crowding are simulated.'**
+  String get demoDataNote;
+
+  /// No description provided for @chooseGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a governorate'**
+  String get chooseGovernorate;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchHint;
+
+  /// No description provided for @placesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Places in {governorate}'**
+  String placesIn(String governorate);
 }
 
 class _AppLocalizationsDelegate

@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/network.dart';
 import '../../core/models/trip.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/content_width.dart';
+import '../../core/widgets/demo_data_note.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/trip_result_card.dart';
 
@@ -65,11 +67,7 @@ class ResultsScreen extends ConsumerWidget {
                         nameOf(query.fromId),
                         style: context.text.titleLarge,
                       ),
-Icon(
-  Directionality.of(context) == TextDirection.rtl
-      ? Icons.arrow_back
-      : Icons.arrow_forward,
-),
+                      const Icon(Icons.arrow_forward),
                       Text(
                         nameOf(query.toId),
                         style: context.text.titleLarge,
@@ -78,9 +76,14 @@ Icon(
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   for (var i = 0; i < sorted.length; i++) ...[
-                    TripResultCard(trip: sorted[i], isFastest: i == 0),
+                    Reveal(
+                      delay: Duration(milliseconds: 150 + i * 140),
+                      offset: 0.18,
+                      child: TripResultCard(trip: sorted[i], isFastest: i == 0),
+                    ),
                     const SizedBox(height: AppSpacing.lg),
                   ],
+                  const DemoDataNote(),
                 ],
               );
             },

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/motion/appear_builder.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/app_buttons.dart';
@@ -24,39 +25,50 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpacing.lg,
               children: [
-                const Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: LogoMark(),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                BorderedCard(
-                  color: colors.primary,
-                  hardShadow: true,
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSpacing.md,
-                    children: [
-                      Icon(Icons.route, size: 48, color: colors.onPrimary),
-                      Text(
-                        l10n.homeGreeting,
-                        style: context.text.headlineMedium
-                            ?.copyWith(color: colors.onPrimary),
-                      ),
-                    ],
+                const Reveal(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: LogoMark(),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                BigButton(
-                  label: l10n.whereTo,
-                  icon: Icons.near_me,
-                  onPressed: () => context.push('/search'),
+                Reveal(
+                  delay: const Duration(milliseconds: 120),
+                  child: BorderedCard(
+                    color: colors.primary,
+                    hardShadow: true,
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: AppSpacing.md,
+                      children: [
+                        Icon(Icons.route, size: 48, color: colors.onPrimary),
+                        Text(
+                          l10n.homeGreeting,
+                          style: context.text.headlineMedium
+                              ?.copyWith(color: colors.onPrimary),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                BigButton(
-                  label: l10n.settings,
-                  icon: Icons.settings,
-                  filled: false,
-                  onPressed: () => context.push('/settings'),
+                const SizedBox(height: AppSpacing.sm),
+                Reveal(
+                  delay: const Duration(milliseconds: 260),
+                  child: BigButton(
+                    label: l10n.whereTo,
+                    icon: Icons.near_me,
+                    onPressed: () => context.push('/search'),
+                  ),
+                ),
+                Reveal(
+                  delay: const Duration(milliseconds: 360),
+                  child: BigButton(
+                    label: l10n.settings,
+                    icon: Icons.settings,
+                    filled: false,
+                    onPressed: () => context.push('/settings'),
+                  ),
                 ),
               ],
             ),

@@ -5,10 +5,19 @@ import 'localized_text.dart';
 
 @immutable
 class Station {
-  const Station({required this.id, required this.name});
+  const Station({
+    required this.id,
+    required this.name,
+    required this.governorateId,
+    this.metroLines = const <String>[],
+  });
 
   final String id;
   final LocalizedText name;
+  final String governorateId;
+
+  /// Metro lines that stop here (for example `['M1', 'M2']`). Empty if none.
+  final List<String> metroLines;
 }
 
 @immutable

@@ -26,6 +26,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
     required this.crowdMedium,
     required this.crowdHigh,
     required this.metro,
+    required this.train,
     required this.bus,
     required this.microbus,
     required this.walk,
@@ -37,6 +38,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
   final Color crowdMedium;
   final Color crowdHigh;
   final Color metro;
+  final Color train;
   final Color bus;
   final Color microbus;
   final Color walk;
@@ -48,6 +50,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
     crowdMedium: Color(0xFFB45309),
     crowdHigh: Color(0xFFC62828),
     metro: Color(0xFF3B3A8F),
+    train: Color(0xFF8C3B12),
     bus: Color(0xFF0B6E4F),
     microbus: Color(0xFF8A5A00),
     walk: Color(0xFF55514A),
@@ -60,6 +63,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
     crowdMedium: Color(0xFFF5A524),
     crowdHigh: Color(0xFFFF6B6B),
     metro: Color(0xFF9C9AF5),
+    train: Color(0xFFF29B6B),
     bus: Color(0xFF4CC38A),
     microbus: Color(0xFFE0A94A),
     walk: Color(0xFFC9C4B6),
@@ -73,6 +77,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
     Color? crowdMedium,
     Color? crowdHigh,
     Color? metro,
+    Color? train,
     Color? bus,
     Color? microbus,
     Color? walk,
@@ -84,6 +89,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
       crowdMedium: crowdMedium ?? this.crowdMedium,
       crowdHigh: crowdHigh ?? this.crowdHigh,
       metro: metro ?? this.metro,
+      train: train ?? this.train,
       bus: bus ?? this.bus,
       microbus: microbus ?? this.microbus,
       walk: walk ?? this.walk,
@@ -100,6 +106,7 @@ class TransitColors extends ThemeExtension<TransitColors> {
       crowdMedium: Color.lerp(crowdMedium, other.crowdMedium, t)!,
       crowdHigh: Color.lerp(crowdHigh, other.crowdHigh, t)!,
       metro: Color.lerp(metro, other.metro, t)!,
+      train: Color.lerp(train, other.train, t)!,
       bus: Color.lerp(bus, other.bus, t)!,
       microbus: Color.lerp(microbus, other.microbus, t)!,
       walk: Color.lerp(walk, other.walk, t)!,

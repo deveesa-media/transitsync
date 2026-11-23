@@ -14,6 +14,7 @@ class AppSettings {
     this.themeMode = ThemeMode.system,
     this.locale,
     this.largeText = false,
+    this.reduceMotion = false,
   });
 
   final ThemeMode themeMode;
@@ -21,17 +22,20 @@ class AppSettings {
   /// `null` means "follow the phone's language".
   final Locale? locale;
   final bool largeText;
+  final bool reduceMotion;
 
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? locale,
     bool clearLocale = false,
     bool? largeText,
+    bool? reduceMotion,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
       locale: clearLocale ? null : (locale ?? this.locale),
       largeText: largeText ?? this.largeText,
+      reduceMotion: reduceMotion ?? this.reduceMotion,
     );
   }
 }
@@ -40,6 +44,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   static const _themeKey = 'settings.themeMode';
   static const _localeKey = 'settings.locale';
   static const _largeTextKey = 'settings.largeText';
+  static const _reduceMotionKey = 'settings.reduceMotion';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -51,6 +56,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
       themeMode: ThemeMode.values.asNameMap()[themeName] ?? ThemeMode.system,
       locale: language == null ? null : Locale(language),
       largeText: _prefs.getBool(_largeTextKey) ?? false,
+      reduceMotion: _prefs.getBool(_reduceMotionKey) ?? false,
     );
   }
 
@@ -72,6 +78,11 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setLargeText(bool value) async {
     state = state.copyWith(largeText: value);
     await _prefs.setBool(_largeTextKey, value);
+  }
+
+  Future<void> setReduceMotion(bool value) async {
+    state = state.copyWith(reduceMotion: value);
+    await _prefs.setBool(_reduceMotionKey, value);
   }
 }
 

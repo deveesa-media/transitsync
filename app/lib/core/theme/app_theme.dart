@@ -75,6 +75,7 @@ abstract final class AppTheme {
       labelMedium: cairo(base.labelMedium),
       labelSmall: cairo(base.labelSmall),
     );
+
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSizes.radius),
       side: BorderSide(color: outline, width: AppSizes.border),

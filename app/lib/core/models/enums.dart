@@ -2,7 +2,7 @@ enum CrowdLevel { low, medium, high }
 
 enum CrowdSource { live, predicted }
 
-enum TransitMode { metro, bus, microbus, walk }
+enum TransitMode { metro, train, bus, microbus, walk }
 
 enum LineHealth { normal, delayed }
 
