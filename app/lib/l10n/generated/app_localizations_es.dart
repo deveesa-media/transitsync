@@ -330,4 +330,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get simulatedNote =>
       'Los resultados vienen de una red simulada, no de datos reales.';
+
+  @override
+  String get modeTrain => 'Tren';
+
+  @override
+  String get reduceMotion => 'Reducir movimiento';
+
+  @override
+  String get reduceMotionHint => 'Desactiva las animaciones';
+
+  @override
+  String get demoDataNote =>
+      'Datos de demostración: horarios y afluencia simulados.';
+
+  @override
+  String get chooseGovernorate => 'Elegir una gobernación';
+
+  @override
+  String get searchHint => 'Buscar';
+
+  @override
+  String placesIn(String governorate) {
+    return 'Lugares en $governorate';
+  }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/models/analytics.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -75,7 +76,18 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                         style: context.text.titleLarge,
                       ),
                       const _Legend(),
-                      SizedBox(height: 340, child: _DemandChart(line: selected)),
+                      SizedBox(
+                        height: 340,
+                        child: AppearBuilder(
+                          key: ValueKey(selected.code),
+                          duration: const Duration(milliseconds: 1300),
+                          curve: Curves.easeInOutCubic,
+                          builder: (context, t) => ClipRect(
+                            clipper: _RevealClipper(t),
+                            child: _DemandChart(line: selected),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -86,6 +98,21 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
       ],
     );
   }
+}
+
+/// Shows only the left part of the chart: the line seems to draw itself.
+class _RevealClipper extends CustomClipper<Rect> {
+  const _RevealClipper(this.fraction);
+
+  final double fraction;
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTWH(0, 0, size.width * fraction.clamp(0.0, 1.0), size.height);
+
+  @override
+  bool shouldReclip(_RevealClipper oldClipper) =>
+      oldClipper.fraction != fraction;
 }
 
 class _Legend extends StatelessWidget {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/analytics.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -54,8 +55,14 @@ class FleetScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                for (final item in items)
-                  _FleetRow(item: item, maxValue: maxValue.toDouble()),
+                for (var i = 0; i < items.length; i++)
+                  Reveal(
+                    delay: Duration(milliseconds: 150 + i * 90),
+                    child: _FleetRow(
+                      item: items[i],
+                      maxValue: maxValue.toDouble(),
+                    ),
+                  ),
               ],
             );
           },

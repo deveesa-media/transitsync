@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
 
+import '../../core/motion/count_up.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
 
 /// One big number with a plain label, like a departure board.
+/// The number counts up when the card appears.
 class KpiCard extends StatelessWidget {
   const KpiCard({
     super.key,
     required this.label,
-    required this.value,
+    required this.number,
     required this.icon,
+    this.decimals = 0,
+    this.grouping = false,
     this.unit,
   });
 
   final String label;
-  final String value;
+  final double number;
+  final int decimals;
+  final bool grouping;
   final String? unit;
   final IconData icon;
 
@@ -49,7 +55,12 @@ class KpiCard extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               spacing: 6,
               children: [
-                Text(value, style: AppNumbers.display(context, size: 48)),
+                CountUp(
+                  value: number,
+                  decimals: decimals,
+                  grouping: grouping,
+                  style: AppNumbers.display(context, size: 48),
+                ),
                 if (unit != null) Text(unit!, style: context.text.titleMedium),
               ],
             ),

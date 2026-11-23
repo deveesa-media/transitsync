@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/generated/app_localizations.dart';
 import '../models/enums.dart';
 import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';

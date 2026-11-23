@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/models/trip.dart';
+import '../../core/motion/count_up.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
@@ -33,8 +34,8 @@ class TripResultCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 4,
         children: [
-          Text(
-            '${trip.totalMinutes}',
+          CountUp(
+            value: trip.totalMinutes.toDouble(),
             style: AppNumbers.display(context, size: 44, color: colors.onPrimary),
           ),
           Text(

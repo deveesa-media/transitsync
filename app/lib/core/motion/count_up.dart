@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show NumberFormat;
+
+import 'motion.dart';
+
+/// Animates a number from 0 to [value] and lets you draw it any way you want.
+class CountUpBuilder extends StatelessWidget {
+  const CountUpBuilder({
+    super.key,
+    required this.value,
+    required this.builder,
+    this.duration = const Duration(milliseconds: 1000),
+  });
+
+  final double value;
+  final Widget Function(BuildContext context, double current) builder;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: value),
+      duration: motion(context, duration),
+      curve: Curves.easeOutCubic,
+      builder: (context, current, _) => builder(context, current),
+    );
+  }
+}
+
+/// A number that counts up when it appears.
+class CountUp extends StatelessWidget {
+  const CountUp({
+    super.key,
+    required this.value,
+    required this.style,
+    this.decimals = 0,
+    this.grouping = false,
+    this.duration = const Duration(milliseconds: 1000),
+  });
+
+  final double value;
+  final TextStyle style;
+  final int decimals;
+
+  /// Thousands separators (14,210). Always Latin digits.
+  final bool grouping;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    final formatter =
+        NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: decimals);
+    return CountUpBuilder(
+      value: value,
+      duration: duration,
+      builder: (context, current) => Text(
+        grouping ? formatter.format(current) : current.toStringAsFixed(decimals),
+        style: style,
+      ),
+    );
+  }
+}

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/analytics.dart';
+import '../../core/motion/appear_builder.dart';
+import '../../core/motion/count_up.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -41,12 +43,16 @@ class PerformanceScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: AppSpacing.sm,
                     children: [
-                      Text(
-                        l10n.improvedBy(hero.improvementPercent),
-                        style: AppNumbers.display(
-                          context,
-                          size: 56,
-                          color: context.colors.onPrimary,
+                      CountUpBuilder(
+                        value: hero.improvementPercent.toDouble(),
+                        duration: const Duration(milliseconds: 1400),
+                        builder: (context, current) => Text(
+                          l10n.improvedBy(current.round()),
+                          style: AppNumbers.display(
+                            context,
+                            size: 56,
+                            color: context.colors.onPrimary,
+                          ),
                         ),
                       ),
                       Text(
@@ -57,7 +63,11 @@ class PerformanceScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                for (final metric in metrics) _MetricCard(metric: metric),
+                for (var i = 0; i < metrics.length; i++)
+                  Reveal(
+                    delay: Duration(milliseconds: 250 + i * 150),
+                    child: _MetricCard(metric: metrics[i]),
+                  ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.sm,

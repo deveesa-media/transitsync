@@ -87,5 +87,12 @@
   "metricUtilization": "Utilisation des véhicules (%)",
   "metricCrowded": "Heures de lignes bondées",
   "improvedBy": "{percent} % mieux",
-  "simulatedNote": "Les résultats viennent d’un réseau simulé, pas de données réelles."
+  "simulatedNote": "Les résultats viennent d’un réseau simulé, pas de données réelles.",
+  "modeTrain": "Train",
+  "reduceMotion": "Réduire les animations",
+  "reduceMotionHint": "Désactive les animations",
+  "demoDataNote": "Données de démonstration : horaires et affluence simulés.",
+  "chooseGovernorate": "Choisir un gouvernorat",
+  "searchHint": "Rechercher",
+  "placesIn": "Lieux : {governorate}"
 }

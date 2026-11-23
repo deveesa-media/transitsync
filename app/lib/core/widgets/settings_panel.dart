@@ -81,6 +81,15 @@ class SettingsPanel extends ConsumerWidget {
             onChanged: notifier.setLargeText,
           ),
         ),
+        BorderedCard(
+          child: SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.reduceMotion, style: context.text.titleMedium),
+            subtitle: Text(l10n.reduceMotionHint),
+            value: settings.reduceMotion,
+            onChanged: notifier.setReduceMotion,
+          ),
+        ),
       ],
     );
   }

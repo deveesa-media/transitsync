@@ -87,5 +87,12 @@
   "metricUtilization": "استغلال المركبات (%)",
   "metricCrowded": "ساعات الازدحام على الخطوط",
   "improvedBy": "أفضل بنسبة {percent}%",
-  "simulatedNote": "النتائج من شبكة محاكاة وليست بيانات حية."
+  "simulatedNote": "النتائج من شبكة محاكاة وليست بيانات حية.",
+  "modeTrain": "القطار",
+  "reduceMotion": "تقليل الحركة",
+  "reduceMotionHint": "يوقف الحركات والأنيميشن",
+  "demoDataNote": "بيانات تجريبية: المواعيد والزحام محاكاة.",
+  "chooseGovernorate": "اختر المحافظة",
+  "searchHint": "ابحث",
+  "placesIn": "الأماكن في {governorate}"
 }

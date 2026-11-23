@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../core/models/enums.dart';
 import '../../core/models/trip.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/mode_ui.dart';
 
-/// The trip as a metro-style line: one dot per step, joined by a line.
+/// The trip as a metro-style line: one dot per step, joined by a line that
+/// draws itself from step to step.
 class TripTimeline extends StatelessWidget {
   const TripTimeline({super.key, required this.legs});
 
@@ -33,7 +35,7 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lang = context.langCode;
-    final instruction = leg.mode == TransitMode.walk
+    final raw = leg.mode == TransitMode.walk
         ? l10n.walkInstruction(leg.to.of(lang))
         : l10n.legInstruction(
             leg.mode.label(l10n),
@@ -41,6 +43,11 @@ class _Step extends StatelessWidget {
             leg.from.of(lang),
             leg.to.of(lang),
           );
+    // Some legs have no line code (a train): avoid a double space.
+    final instruction = raw.replaceAll(RegExp(r'\s{2,}'), ' ');
+
+    final stepDelay = Duration(milliseconds: 250 + (index - 1) * 380);
+    final lineDelay = stepDelay + const Duration(milliseconds: 200);
 
     return IntrinsicHeight(
       child: Row(
@@ -51,14 +58,26 @@ class _Step extends StatelessWidget {
             width: 48,
             child: Column(
               children: [
-                ModeIcon(mode: leg.mode, size: 48),
+                Reveal(
+                  delay: stepDelay,
+                  offset: 0,
+                  child: ModeIcon(mode: leg.mode, size: 48),
+                ),
                 if (!isLast)
                   Expanded(
-                    child: Center(
-                      child: Container(
-                        width: 4,
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        color: context.transit.outline,
+                    child: AppearBuilder(
+                      delay: lineDelay,
+                      duration: const Duration(milliseconds: 380),
+                      builder: (context, t) => Align(
+                        alignment: Alignment.topCenter,
+                        child: FractionallySizedBox(
+                          heightFactor: t.clamp(0.0, 1.0).toDouble(),
+                          child: Container(
+                            width: 4,
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            color: context.transit.outline,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -66,22 +85,25 @@ class _Step extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.stepNumber(index),
-                    style: context.text.bodyMedium
-                        ?.copyWith(color: context.colors.onSurfaceVariant),
-                  ),
-                  Text(instruction, style: context.text.titleMedium),
-                  Text(
-                    l10n.durationShort(leg.minutes),
-                    style: context.text.bodyLarge,
-                  ),
-                ],
+            child: Reveal(
+              delay: stepDelay,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.stepNumber(index),
+                      style: context.text.bodyMedium
+                          ?.copyWith(color: context.colors.onSurfaceVariant),
+                    ),
+                    Text(instruction, style: context.text.titleMedium),
+                    Text(
+                      l10n.durationShort(leg.minutes),
+                      style: context.text.bodyLarge,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

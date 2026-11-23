@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/trip.dart';
+import '../../core/motion/appear_builder.dart';
+import '../../core/motion/count_up.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -11,6 +13,7 @@ import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/crowd_badge.dart';
+import '../../core/widgets/demo_data_note.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/ride_feedback.dart';
 import '../widgets/trip_timeline.dart';
@@ -60,7 +63,8 @@ class _TripBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        BorderedCard(
+        Reveal(
+          child: BorderedCard(
           color: colors.primary,
           hardShadow: true,
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -70,8 +74,8 @@ class _TripBody extends StatelessWidget {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    '${trip.totalMinutes}',
+                  CountUp(
+                    value: trip.totalMinutes.toDouble(),
                     style: AppNumbers.display(
                       context,
                       size: 64,
@@ -106,6 +110,7 @@ class _TripBody extends StatelessWidget {
             ],
           ),
         ),
+        ),
         const SizedBox(height: AppSpacing.lg),
         Wrap(
           spacing: AppSpacing.sm,
@@ -117,7 +122,12 @@ class _TripBody extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         TripTimeline(legs: trip.legs),
         const SizedBox(height: AppSpacing.xl),
-        const RideFeedback(),
+        Reveal(
+          delay: Duration(milliseconds: 400 + trip.legs.length * 380),
+          child: const RideFeedback(),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        const DemoDataNote(),
       ],
     );
   }

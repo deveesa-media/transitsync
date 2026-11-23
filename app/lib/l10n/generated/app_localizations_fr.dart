@@ -332,4 +332,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get simulatedNote =>
       'Les résultats viennent d’un réseau simulé, pas de données réelles.';
+
+  @override
+  String get modeTrain => 'Train';
+
+  @override
+  String get reduceMotion => 'Réduire les animations';
+
+  @override
+  String get reduceMotionHint => 'Désactive les animations';
+
+  @override
+  String get demoDataNote =>
+      'Données de démonstration : horaires et affluence simulés.';
+
+  @override
+  String get chooseGovernorate => 'Choisir un gouvernorat';
+
+  @override
+  String get searchHint => 'Rechercher';
+
+  @override
+  String placesIn(String governorate) {
+    return 'Lieux : $governorate';
+  }
 }

@@ -1,4 +1,5 @@
 import '../models/analytics.dart';
+import '../models/governorate.dart';
 import '../models/network.dart';
 import '../models/trip.dart';
 
@@ -9,6 +10,7 @@ import '../models/trip.dart';
 /// No screen needs to change.
 abstract interface class TransitRepository {
   // Passenger
+  Future<List<Governorate>> getGovernorates();
   Future<List<Station>> getStations();
   Future<List<Trip>> searchTrips(TripQuery query);
   Future<Trip?> getTrip(String id);

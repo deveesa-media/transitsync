@@ -70,6 +70,20 @@ lib/
 - **Big touch targets** (56 to 64dp), real text scaling (phone setting + "Large text").
 - **Day and night** for every screen; **RTL and LTR** come from the language.
 
+## Governorates
+
+All 27 governorates are in the app (names in 4 languages). The passenger picks the governorate first,
+then a place. Cairo and Giza have the **whole Cairo Metro network** (3 lines, 84 stations, route finder with
+line changes). Alexandria has hand-picked places; every other governorate has two sample places. Trips are simulated, and the app says so ("Demo data"). See `docs/data-sources.md`.
+
+## Motion
+
+- Opening animation: `core/motion/splash_overlay.dart` (an overlay, so it never touches navigation).
+- Screen transitions: `appPage()`. Lists enter one by one: `Reveal`. Numbers count up: `CountUp`.
+- Everything checks one flag, `MediaQuery.disableAnimationsOf(context)`. It is true when the phone's
+  "remove animations" setting is on, or when the user turns on **Reduce motion** in Settings.
+- No extra package is needed for animation.
+
 ## Add a language
 
 1. Copy `lib/l10n/app_en.arb` to `app_xx.arb`, set `"@@locale": "xx"`, translate the values.
@@ -89,5 +103,6 @@ lib/
 ## Known gaps (next steps)
 
 - Map on the trip screen (`flutter_map`).
+- Real GTFS import for Cairo, Giza and Alexandria (backend), see `docs/data-sources.md`.
 - "My places" (save Home and Work) for one-tap trips.
 - `ApiTransitRepository` once the backend and `docs/api-contract.md` are agreed.

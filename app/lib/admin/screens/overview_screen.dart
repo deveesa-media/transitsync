@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../core/models/analytics.dart';
 import '../../core/models/network.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -18,7 +18,6 @@ class OverviewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final number = NumberFormat.decimalPattern('en');
 
     return AdminPage(
       title: l10n.navOverview,
@@ -30,27 +29,40 @@ class OverviewScreen extends ConsumerWidget {
             spacing: AppSpacing.lg,
             runSpacing: AppSpacing.lg,
             children: [
-              KpiCard(
-                label: l10n.kpiPassengers,
-                value: number.format(stats.passengersToday),
-                icon: Icons.groups,
+              Reveal(
+                child: KpiCard(
+                  label: l10n.kpiPassengers,
+                  number: stats.passengersToday.toDouble(),
+                  grouping: true,
+                  icon: Icons.groups,
+                ),
               ),
-              KpiCard(
-                label: l10n.kpiAvgWait,
-                value: stats.avgWaitMinutes.toStringAsFixed(1),
-                unit: l10n.minUnit,
-                icon: Icons.timer_outlined,
+              Reveal(
+                delay: const Duration(milliseconds: 120),
+                child: KpiCard(
+                  label: l10n.kpiAvgWait,
+                  number: stats.avgWaitMinutes,
+                  decimals: 1,
+                  unit: l10n.minUnit,
+                  icon: Icons.timer_outlined,
+                ),
               ),
-              KpiCard(
-                label: l10n.kpiBusyLines,
-                value: '${stats.busyLines}',
-                icon: Icons.warning_amber_rounded,
+              Reveal(
+                delay: const Duration(milliseconds: 240),
+                child: KpiCard(
+                  label: l10n.kpiBusyLines,
+                  number: stats.busyLines.toDouble(),
+                  icon: Icons.warning_amber_rounded,
+                ),
               ),
-              KpiCard(
-                label: l10n.kpiFleetUse,
-                value: '${stats.fleetUsePercent}',
-                unit: '%',
-                icon: Icons.directions_bus_outlined,
+              Reveal(
+                delay: const Duration(milliseconds: 360),
+                child: KpiCard(
+                  label: l10n.kpiFleetUse,
+                  number: stats.fleetUsePercent.toDouble(),
+                  unit: '%',
+                  icon: Icons.directions_bus_outlined,
+                ),
               ),
             ],
           ),
@@ -65,7 +77,11 @@ class OverviewScreen extends ConsumerWidget {
             return Column(
               spacing: AppSpacing.md,
               children: [
-                for (final line in busiest.take(3)) LineLoadCard(line: line),
+                for (var i = 0; i < busiest.take(3).length; i++)
+                  Reveal(
+                    delay: Duration(milliseconds: 400 + i * 120),
+                    child: LineLoadCard(line: busiest[i]),
+                  ),
               ],
             );
           },
