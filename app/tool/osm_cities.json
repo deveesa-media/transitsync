@@ -1,0 +1,601 @@
+[
+  {
+    "id": "eg-cairo",
+    "city": "Cairo",
+    "country": "EG",
+    "lat": 30.04,
+    "lng": 31.24,
+    "radius_km": 25,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-giza",
+    "city": "Giza",
+    "country": "EG",
+    "lat": 30.01,
+    "lng": 31.21,
+    "radius_km": 15,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-alexandria",
+    "city": "Alexandria",
+    "country": "EG",
+    "lat": 31.2,
+    "lng": 29.92,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-banha",
+    "city": "Banha",
+    "country": "EG",
+    "lat": 30.46,
+    "lng": 31.18,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-zagazig",
+    "city": "Zagazig",
+    "country": "EG",
+    "lat": 30.58,
+    "lng": 31.5,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-mansoura",
+    "city": "Mansoura",
+    "country": "EG",
+    "lat": 31.04,
+    "lng": 31.38,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-tanta",
+    "city": "Tanta",
+    "country": "EG",
+    "lat": 30.79,
+    "lng": 31.0,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-shebin-el-kom",
+    "city": "Shebin El-Kom",
+    "country": "EG",
+    "lat": 30.56,
+    "lng": 31.01,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-damanhour",
+    "city": "Damanhour",
+    "country": "EG",
+    "lat": 31.03,
+    "lng": 30.47,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-kafr-el-sheikh",
+    "city": "Kafr El-Sheikh",
+    "country": "EG",
+    "lat": 31.11,
+    "lng": 30.94,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-damietta",
+    "city": "Damietta",
+    "country": "EG",
+    "lat": 31.42,
+    "lng": 31.81,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-port-said",
+    "city": "Port Said",
+    "country": "EG",
+    "lat": 31.26,
+    "lng": 32.3,
+    "radius_km": 10,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-ismailia",
+    "city": "Ismailia",
+    "country": "EG",
+    "lat": 30.6,
+    "lng": 32.27,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-suez",
+    "city": "Suez",
+    "country": "EG",
+    "lat": 29.97,
+    "lng": 32.55,
+    "radius_km": 10,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-arish",
+    "city": "Arish",
+    "country": "EG",
+    "lat": 31.13,
+    "lng": 33.8,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-el-tor",
+    "city": "El-Tor",
+    "country": "EG",
+    "lat": 28.24,
+    "lng": 33.62,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-marsa-matruh",
+    "city": "Marsa Matruh",
+    "country": "EG",
+    "lat": 31.35,
+    "lng": 27.24,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-fayoum",
+    "city": "Fayoum",
+    "country": "EG",
+    "lat": 29.31,
+    "lng": 30.84,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-beni-suef",
+    "city": "Beni Suef",
+    "country": "EG",
+    "lat": 29.07,
+    "lng": 31.1,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-minya",
+    "city": "Minya",
+    "country": "EG",
+    "lat": 28.11,
+    "lng": 30.75,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-assiut",
+    "city": "Assiut",
+    "country": "EG",
+    "lat": 27.18,
+    "lng": 31.18,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-sohag",
+    "city": "Sohag",
+    "country": "EG",
+    "lat": 26.56,
+    "lng": 31.7,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-qena",
+    "city": "Qena",
+    "country": "EG",
+    "lat": 26.16,
+    "lng": 32.72,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-luxor",
+    "city": "Luxor",
+    "country": "EG",
+    "lat": 25.69,
+    "lng": 32.64,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-aswan",
+    "city": "Aswan",
+    "country": "EG",
+    "lat": 24.09,
+    "lng": 32.9,
+    "radius_km": 9,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-hurghada",
+    "city": "Hurghada",
+    "country": "EG",
+    "lat": 27.26,
+    "lng": 33.81,
+    "radius_km": 12,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "eg-kharga",
+    "city": "Kharga",
+    "country": "EG",
+    "lat": 25.45,
+    "lng": 30.55,
+    "radius_km": 8,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train",
+      "bus",
+      "minibus",
+      "share_taxi"
+    ]
+  },
+  {
+    "id": "gb-london",
+    "city": "London",
+    "country": "GB",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "radius_km": 15,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "fr-paris",
+    "city": "Paris",
+    "country": "FR",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "radius_km": 15,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "us-new-york",
+    "city": "New York",
+    "country": "US",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "radius_km": 18,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "jp-tokyo",
+    "city": "Tokyo",
+    "country": "JP",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "sg-singapore",
+    "city": "Singapore",
+    "country": "SG",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "radius_km": 15,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "tr-istanbul",
+    "city": "Istanbul",
+    "country": "TR",
+    "lat": 41.0082,
+    "lng": 28.9784,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "ae-dubai",
+    "city": "Dubai",
+    "country": "AE",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "ke-nairobi",
+    "city": "Nairobi",
+    "country": "KE",
+    "lat": -1.2921,
+    "lng": 36.8219,
+    "radius_km": 15,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "mx-mexico-city",
+    "city": "Mexico City",
+    "country": "MX",
+    "lat": 19.4326,
+    "lng": -99.1332,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  },
+  {
+    "id": "br-sao-paulo",
+    "city": "São Paulo",
+    "country": "BR",
+    "lat": -23.5505,
+    "lng": -46.6333,
+    "radius_km": 20,
+    "types": [
+      "subway",
+      "light_rail",
+      "tram",
+      "train"
+    ]
+  }
+]

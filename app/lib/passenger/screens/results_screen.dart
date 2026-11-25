@@ -9,7 +9,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/content_width.dart';
-import '../../core/widgets/demo_data_note.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/trip_result_card.dart';
 
@@ -47,7 +46,7 @@ class ResultsScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(AppSpacing.xl),
                   child: Center(
                     child: Text(
-                      l10n.noTrips,
+                      l10n.noSchedulesAvailable,
                       style: context.text.titleMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -68,10 +67,7 @@ class ResultsScreen extends ConsumerWidget {
                         style: context.text.titleLarge,
                       ),
                       const Icon(Icons.arrow_forward),
-                      Text(
-                        nameOf(query.toId),
-                        style: context.text.titleLarge,
-                      ),
+                      Text(nameOf(query.toId), style: context.text.titleLarge),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -83,7 +79,6 @@ class ResultsScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.lg),
                   ],
-                  const DemoDataNote(),
                 ],
               );
             },

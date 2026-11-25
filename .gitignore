@@ -126,3 +126,8 @@ app.*.symbols
 __pycache__/
 *.pyc
 node_modules/
+*.zip
+*.pbf
+*.zip
+*.pbf
+ai/models/*.pkl

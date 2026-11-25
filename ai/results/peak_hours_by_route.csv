@@ -1,0 +1,4 @@
+route_id,peak_hour_1,avg_passengers_1,peak_hour_2,avg_passengers_2,peak_hour_3,avg_passengers_3
+M1,7,255401,15,226148,16,217931
+M2,16,161697,7,161556,15,147228
+M3,7,161522,6,108831,15,105262

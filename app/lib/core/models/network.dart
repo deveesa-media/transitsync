@@ -10,6 +10,9 @@ class Station {
     required this.name,
     required this.governorateId,
     this.metroLines = const <String>[],
+    this.latitude = 0,
+    this.longitude = 0,
+    this.modes = const <TransitMode>[],
   });
 
   final String id;
@@ -18,8 +21,15 @@ class Station {
 
   /// Metro lines that stop here (for example `['M1', 'M2']`). Empty if none.
   final List<String> metroLines;
-}
 
+  // Real data from transit_data.json - no mock.
+  final double latitude;
+  final double longitude;
+  final List<TransitMode> modes;
+
+  bool get isMetro => modes.contains(TransitMode.metro);
+  bool get isTrain => modes.contains(TransitMode.train);
+}
 @immutable
 class LineStatus {
   const LineStatus({

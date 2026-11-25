@@ -1,0 +1,381 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
+
+import '../../core/models/transit_data.dart';
+import '../../core/providers/transit_data_provider.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/async_view.dart';
+import '../../core/widgets/transit_app_bar.dart';
+
+class MapScreen extends ConsumerStatefulWidget {
+  const MapScreen({super.key});
+
+  @override
+  ConsumerState<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends ConsumerState<MapScreen> {
+  String? _region;
+  final Set<TransportType> _selectedTypes = {
+    TransportType.metro,
+    TransportType.train,
+    TransportType.tram,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: TransitAppBar(title: Text(l10n.mapTitle)),
+      body: SafeArea(
+        child: AsyncView<TransitDataset>(
+          value: ref.watch(transitDatasetProvider),
+          onRetry: () => ref.invalidate(transitDatasetProvider),
+          builder: (dataset) => _buildMap(context, dataset),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMap(BuildContext context, TransitDataset dataset) {
+    final l10n = context.l10n;
+    final regions =
+        dataset.stations
+            .map((station) => '${station.country}|${station.city}')
+            .toSet()
+            .toList()
+          ..sort();
+    if (regions.isEmpty) {
+      return Center(child: Text(l10n.mapNoStations));
+    }
+    final defaultRegion = regions.firstWhere(
+      (region) => region.startsWith('EG|'),
+      orElse: () => regions.first,
+    );
+    final region = regions.contains(_region) ? _region! : defaultRegion;
+    final parts = region.split('|');
+    final country = parts.first;
+    final city = parts.skip(1).join('|');
+    final regionStations = dataset.stations
+        .where((station) => station.country == country && station.city == city)
+        .toList();
+    final visibleStations = regionStations
+        .where((station) => station.types.any(_selectedTypes.contains))
+        .toList();
+    final visibleLines = dataset.lines
+        .where(
+          (line) =>
+              line.country == country &&
+              line.city == city &&
+              line.shape != null &&
+              _selectedTypes.contains(line.transportType),
+        )
+        .toList();
+    final centerStation = regionStations.first;
+    final center = LatLng(centerStation.lat, centerStation.lng);
+    final cameraStations = visibleStations.isEmpty
+        ? regionStations
+        : visibleStations;
+    final modeTypes = <TransportType>{
+      for (final station in regionStations) ...station.types,
+    }.toList()..sort((a, b) => a.index.compareTo(b.index));
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: DropdownButtonFormField<String>(
+            initialValue: region,
+            decoration: InputDecoration(
+              labelText: l10n.mapRegion,
+              border: const OutlineInputBorder(),
+              isDense: true,
+            ),
+            items: regions
+                .map(
+                  (item) => DropdownMenuItem(
+                    value: item,
+                    child: Text(item.replaceFirst('|', ', ')),
+                  ),
+                )
+                .toList(),
+            onChanged: (value) => setState(() {
+              _region = value;
+              if (value == null) return;
+              final selectedRegion = value.split('|');
+              final availableTypes = dataset.stations
+                  .where(
+                    (station) =>
+                        station.country == selectedRegion.first &&
+                        station.city == selectedRegion.skip(1).join('|'),
+                  )
+                  .expand((station) => station.types)
+                  .toSet();
+              if (!_selectedTypes.any(availableTypes.contains)) {
+                _selectedTypes
+                  ..clear()
+                  ..addAll(availableTypes);
+              }
+            }),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(l10n.mapModes, style: context.text.titleSmall),
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              for (final type in modeTypes)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: FilterChip(
+                    label: Text(_modeLabel(l10n, type)),
+                    selected: _selectedTypes.contains(type),
+                    onSelected: (selected) => setState(() {
+                      if (selected) {
+                        _selectedTypes.add(type);
+                      } else {
+                        _selectedTypes.remove(type);
+                      }
+                    }),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${l10n.mapStationCount(visibleStations.length)} · '
+                  '${l10n.mapLineCount(visibleLines.length)}',
+                  style: context.text.bodySmall,
+                ),
+              ),
+              Text(
+                l10n.mapOsmAttribution,
+                style: context.text.bodySmall,
+                textAlign: TextAlign.end,
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: Stack(
+            children: [
+              FlutterMap(
+                key: ValueKey(region),
+                options: MapOptions(
+                  initialCenter: center,
+                  initialZoom: 12,
+                  initialCameraFit: CameraFit.coordinates(
+                    coordinates: [
+                      for (final station in cameraStations)
+                        LatLng(station.lat, station.lng),
+                    ],
+                    padding: const EdgeInsets.all(32),
+                    maxZoom: 15,
+                  ),
+                  minZoom: 3,
+                  maxZoom: 19,
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate:
+                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    userAgentPackageName: 'com.transitsync.app',
+                    tileBuilder: Theme.of(context).brightness == Brightness.dark
+                        ? darkModeTileBuilder
+                        : null,
+                  ),
+                  PolylineLayer(
+                    polylines: [
+                      for (final line in visibleLines)
+                        Polyline(
+                          points: [
+                            for (final point in line.shape!)
+                              LatLng(point[0], point[1]),
+                          ],
+                          color: _lineColor(context, line.transportType),
+                          strokeWidth: 4,
+                        ),
+                    ],
+                  ),
+                  MarkerLayer(
+                    markers: [
+                      for (final station in visibleStations)
+                        Marker(
+                          point: LatLng(station.lat, station.lng),
+                          width: 30,
+                          height: 36,
+                          child: Tooltip(
+                            message: station.name(context.langCode),
+                            child: GestureDetector(
+                              onTap: () => _showStation(context, station),
+                              child: Icon(
+                                Icons.location_on,
+                                color: _sourceColor(station.source),
+                                size: 30,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const RichAttributionWidget(
+                    attributions: [
+                      TextSourceAttribution('© OpenStreetMap contributors'),
+                    ],
+                  ),
+                ],
+              ),
+              if (visibleStations.isEmpty)
+                PositionedDirectional(
+                  top: 12,
+                  start: 12,
+                  end: 12,
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        l10n.mapNoStations,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+              const PositionedDirectional(
+                bottom: 12,
+                start: 12,
+                child: _SourceLegend(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showStation(BuildContext context, TransitStation station) {
+    final l10n = context.l10n;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                station.name(context.langCode),
+                style: context.text.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text('${station.city}, ${station.country}'),
+              const SizedBox(height: 8),
+              Text(
+                station.types.map((type) => _modeLabel(l10n, type)).join(' · '),
+              ),
+              const SizedBox(height: 8),
+              Chip(
+                label: Text(_sourceLabel(l10n, station.source)),
+                avatar: Icon(
+                  Icons.circle,
+                  size: 12,
+                  color: _sourceColor(station.source),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SourceLegend extends StatelessWidget {
+  const _SourceLegend();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _legendItem(
+              context,
+              _sourceColor(DataSource.official),
+              _sourceLabel(l10n, DataSource.official),
+            ),
+            _legendItem(
+              context,
+              _sourceColor(DataSource.osm),
+              _sourceLabel(l10n, DataSource.osm),
+            ),
+            _legendItem(
+              context,
+              _sourceColor(DataSource.openData),
+              _sourceLabel(l10n, DataSource.openData),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _legendItem(BuildContext context, Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(Icons.circle, size: 10, color: color),
+      const SizedBox(width: 6),
+      Text(label, style: context.text.bodySmall),
+    ],
+  );
+}
+
+String _modeLabel(AppLocalizations l10n, TransportType type) => switch (type) {
+  TransportType.metro => l10n.modeMetro,
+  TransportType.train => l10n.modeTrain,
+  TransportType.tram => l10n.modeTram,
+  TransportType.bus => l10n.modeBus,
+  TransportType.microbus => l10n.modeMicrobus,
+  TransportType.ferry => l10n.modeFerry,
+};
+
+String _sourceLabel(AppLocalizations l10n, DataSource source) =>
+    switch (source) {
+      DataSource.official => l10n.mapSourceOfficial,
+      DataSource.openData => l10n.mapSourceOpenData,
+      DataSource.osm => l10n.mapSourceOsm,
+    };
+
+Color _sourceColor(DataSource source) => switch (source) {
+  DataSource.official => Colors.green,
+  DataSource.openData => Colors.blue,
+  DataSource.osm => Colors.deepOrange,
+};
+
+Color _lineColor(BuildContext context, TransportType type) => switch (type) {
+  TransportType.metro => context.colors.primary,
+  TransportType.train => context.colors.secondary,
+  TransportType.tram => Colors.teal,
+  TransportType.bus => Colors.orange,
+  TransportType.microbus => Colors.deepPurple,
+  TransportType.ferry => Colors.blue,
+};

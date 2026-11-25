@@ -5,9 +5,9 @@ import '../models/trip.dart';
 
 /// The only door between the UI and the data.
 ///
-/// Today the app talks to [MockTransitRepository]. When the backend is ready,
-/// add an `ApiTransitRepository` and switch it in `transit_providers.dart`.
-/// No screen needs to change.
+/// Screens use this interface and never depend on an HTTP or JSON implementation.
+/// `JsonTransitRepository` gets its typed dataset through `ApiService`, which
+/// selects the bundled file or backend without changing the screen providers.
 abstract interface class TransitRepository {
   // Passenger
   Future<List<Governorate>> getGovernorates();

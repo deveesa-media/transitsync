@@ -1,0 +1,69 @@
+{
+  "model_name": "Random Forest (legacy features)",
+  "feature_columns": [
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday",
+    "is_ramadan",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_mean_24h",
+    "route_id_M1",
+    "route_id_M2",
+    "route_id_M3"
+  ],
+  "calendar_model_name": "Random Forest",
+  "calendar_feature_columns": [
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday",
+    "is_ramadan",
+    "month_sin",
+    "month_cos",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "year_index",
+    "route_id_M1",
+    "route_id_M2",
+    "route_id_M3"
+  ],
+  "calendar_test_metrics": {
+    "MAE": 6792.0633,
+    "RMSE": 11150.1612,
+    "R2": 0.9678,
+    "WAPE_%": 9.1825
+  },
+  "data_source": "synthetic",
+  "train_period": [
+    "2024-01-08",
+    "2025-05-27"
+  ],
+  "test_metrics": {
+    "MAE": 5780.8996,
+    "RMSE": 9499.862,
+    "R2": 0.9767,
+    "WAPE_%": 7.8084
+  },
+  "sklearn_version": "1.9.1",
+  "crowding_percentiles": [
+    50,
+    85
+  ],
+  "crowding_thresholds": {
+    "M1": [
+      85666.0,
+      180472.1
+    ],
+    "M2": [
+      57990.0,
+      125786.6
+    ],
+    "M3": [
+      35297.5,
+      89649.3
+    ]
+  }
+}

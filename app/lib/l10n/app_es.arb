@@ -94,5 +94,34 @@
   "demoDataNote": "Datos de demostración: horarios y afluencia simulados.",
   "chooseGovernorate": "Elegir una gobernación",
   "searchHint": "Buscar",
-  "placesIn": "Lugares en {governorate}"
+  "placesIn": "Lugares en {governorate}",
+  "noDataForGovernorate": "Aún no hay datos de transporte para esta gobernación.",
+  "exploreMap": "Explorar el mapa",
+  "mapTitle": "Mapa de transporte",
+  "mapRegion": "Ciudad y país",
+  "mapModes": "Tipos de transporte",
+  "mapStationCount": "{count} estaciones",
+  "@mapStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLineCount": "{count} líneas cartografiadas",
+  "@mapLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNoStations": "No hay estaciones de estos tipos de transporte disponibles en esta zona.",
+  "mapOsmAttribution": "Datos comunitarios de OpenStreetMap; no oficiales",
+  "mapSourceOfficial": "Fuente oficial",
+  "mapSourceOpenData": "Datos abiertos",
+  "mapSourceOsm": "OpenStreetMap · comunidad",
+  "noSchedulesAvailable": "Aún no hay horarios verificados, por lo que no se pueden mostrar resultados de viaje.",
+  "modeTram": "Tranvía",
+  "modeFerry": "Ferri"
 }

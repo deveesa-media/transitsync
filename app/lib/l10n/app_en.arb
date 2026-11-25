@@ -201,5 +201,34 @@
         "type": "String"
       }
     }
-  }
+  },
+  "noDataForGovernorate": "No transit data for this governorate yet.",
+  "exploreMap": "Explore map",
+  "mapTitle": "Transit map",
+  "mapRegion": "City and country",
+  "mapModes": "Transport types",
+  "mapStationCount": "{count} stations",
+  "@mapStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLineCount": "{count} mapped lines",
+  "@mapLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNoStations": "No stations of these transport types are available in this region.",
+  "mapOsmAttribution": "Community-mapped OpenStreetMap data; not official",
+  "mapSourceOfficial": "Official source",
+  "mapSourceOpenData": "Open data",
+  "mapSourceOsm": "OpenStreetMap · community",
+  "noSchedulesAvailable": "No verified timetable data is available yet, so trip results cannot be displayed.",
+  "modeTram": "Tram",
+  "modeFerry": "Ferry"
 }

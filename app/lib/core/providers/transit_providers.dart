@@ -1,17 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/mock_transit_repository.dart';
+import '../data/json_transit_repository.dart';
 import '../data/transit_repository.dart';
 import '../models/analytics.dart';
 import '../models/governorate.dart';
 import '../models/network.dart';
 import '../models/trip.dart';
+import 'transit_data_provider.dart';
 
-/// Single switch point between mock data and the real backend.
-/// TODO(api): when the backend is ready, return an `ApiTransitRepository`
-/// here if `AppConfig.useMock` is false.
+/// Screen-facing repository provider; [ApiService] selects bundled JSON or API.
 final transitRepositoryProvider = Provider<TransitRepository>(
-  (ref) => MockTransitRepository(),
+  (ref) => JsonTransitRepository(apiService: ref.watch(apiServiceProvider)),
 );
 
 final governoratesProvider = FutureProvider<List<Governorate>>(
@@ -22,10 +21,10 @@ final stationsProvider = FutureProvider<List<Station>>(
   (ref) => ref.watch(transitRepositoryProvider).getStations(),
 );
 
-final tripSearchProvider =
-    FutureProvider.autoDispose.family<List<Trip>, TripQuery>(
-  (ref, query) => ref.watch(transitRepositoryProvider).searchTrips(query),
-);
+final tripSearchProvider = FutureProvider.autoDispose
+    .family<List<Trip>, TripQuery>(
+      (ref, query) => ref.watch(transitRepositoryProvider).searchTrips(query),
+    );
 
 final tripDetailProvider = FutureProvider.autoDispose.family<Trip?, String>(
   (ref, id) => ref.watch(transitRepositoryProvider).getTrip(id),
@@ -47,7 +46,6 @@ final fleetProvider = FutureProvider.autoDispose<List<FleetAllocation>>(
   (ref) => ref.watch(transitRepositoryProvider).getFleetAllocation(),
 );
 
-final performanceProvider =
-    FutureProvider.autoDispose<List<PerformanceMetric>>(
+final performanceProvider = FutureProvider.autoDispose<List<PerformanceMetric>>(
   (ref) => ref.watch(transitRepositoryProvider).getPerformance(),
 );

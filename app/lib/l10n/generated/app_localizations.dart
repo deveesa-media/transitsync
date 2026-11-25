@@ -676,6 +676,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places in {governorate}'**
   String placesIn(String governorate);
+
+  /// No description provided for @noDataForGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'No transit data for this governorate yet.'**
+  String get noDataForGovernorate;
+
+  /// No description provided for @exploreMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore map'**
+  String get exploreMap;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit map'**
+  String get mapTitle;
+
+  /// No description provided for @mapRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'City and country'**
+  String get mapRegion;
+
+  /// No description provided for @mapModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport types'**
+  String get mapModes;
+
+  /// No description provided for @mapStationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stations'**
+  String mapStationCount(int count);
+
+  /// No description provided for @mapLineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} mapped lines'**
+  String mapLineCount(int count);
+
+  /// No description provided for @mapNoStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No stations of these transport types are available in this region.'**
+  String get mapNoStations;
+
+  /// No description provided for @mapOsmAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Community-mapped OpenStreetMap data; not official'**
+  String get mapOsmAttribution;
+
+  /// No description provided for @mapSourceOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official source'**
+  String get mapSourceOfficial;
+
+  /// No description provided for @mapSourceOpenData.
+  ///
+  /// In en, this message translates to:
+  /// **'Open data'**
+  String get mapSourceOpenData;
+
+  /// No description provided for @mapSourceOsm.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap · community'**
+  String get mapSourceOsm;
+
+  /// No description provided for @noSchedulesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified timetable data is available yet, so trip results cannot be displayed.'**
+  String get noSchedulesAvailable;
+
+  /// No description provided for @modeTram.
+  ///
+  /// In en, this message translates to:
+  /// **'Tram'**
+  String get modeTram;
+
+  /// No description provided for @modeFerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ferry'**
+  String get modeFerry;
 }
 
 class _AppLocalizationsDelegate
