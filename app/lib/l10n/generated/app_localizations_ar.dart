@@ -658,4 +658,142 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mapTilesUnavailable =>
       'الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة.';
+
+  @override
+  String get aiModelComparisonTitle => 'مقارنة WAPE بين النماذج';
+
+  @override
+  String get aiDashboardTitle => 'تحليلات الذكاء الاصطناعي';
+
+  @override
+  String get aiSyntheticNotice =>
+      'نتائج الذكاء الاصطناعي من بيانات اصطناعية وليست أعداد ركاب حقيقية.';
+
+  @override
+  String aiBestModel(String model) {
+    return 'أقل WAPE لهذه الفترة: $model';
+  }
+
+  @override
+  String get aiTestPeriod => 'الاختبار';
+
+  @override
+  String get aiValidationPeriod => 'التحقق';
+
+  @override
+  String get aiForecastCapacityTitle => 'الطلب المتوقع مقابل السعة';
+
+  @override
+  String get aiForecastUnavailable => 'لم يُقدَّم ملف توقعات بالساعة أو السعة.';
+
+  @override
+  String get aiHeatmapTitle => 'خريطة حرارية للطلب بالساعة';
+
+  @override
+  String get aiHourlyUnavailable =>
+      'لا تتوفر بعد صفوف توقعات لكل خط ولكل ساعة.';
+
+  @override
+  String get aiPeakHoursTitle => 'ساعات الذروة الاصطناعية حسب الخط';
+
+  @override
+  String get aiRouteRankingTitle => 'إجمالي الركاب الاصطناعي حسب الخط';
+
+  @override
+  String get aiRouteFilter => 'الخط';
+
+  @override
+  String get aiPeriodFilter => 'فترة التقييم';
+
+  @override
+  String aiTrainPeriod(String start, String end) {
+    return 'فترة التدريب: $start – $end';
+  }
+
+  @override
+  String aiPeakHour(String hour, String passengers) {
+    return '$hour · $passengers راكب';
+  }
+
+  @override
+  String aiAveragePerHour(String value) {
+    return 'المتوسط في الساعة: $value';
+  }
+
+  @override
+  String aiMaxHour(String value) {
+    return 'أعلى قيمة في ساعة: $value';
+  }
+
+  @override
+  String get comparisonTitle => 'التقليدي مقابل TransitSync';
+
+  @override
+  String get comparisonUnavailable =>
+      'لم تُقدَّم نتائج مقارنة للمحاكاة؛ لذلك لا يمكن عرض نسب تحسن.';
+
+  @override
+  String get transparencyTitle => 'شفافية البيانات';
+
+  @override
+  String get sourceBreakdownTitle => 'سجلات المواصلات حسب المصدر';
+
+  @override
+  String sourceCountPercent(String count, String percent) {
+    return '$count سجل · $percent٪';
+  }
+
+  @override
+  String get sourceBreakdownNote =>
+      'النسب تعدّ حقل المصدر في سجلات المحطات والخطوط والطرق، ولا تمثل بيانات الركاب.';
+
+  @override
+  String get sourceLicenseTitle => 'المصادر والتراخيص';
+
+  @override
+  String get sourceAttribution => 'الإسناد';
+
+  @override
+  String get aiSourceNote =>
+      'ملفات نتائج الذكاء الاصطناعي تصرّح بأن مصدر بياناتها اصطناعي، ولا تتضمن مشاهدات ركاب حقيقية.';
+
+  @override
+  String get shareTrip => 'مشاركة الرحلة';
+
+  @override
+  String shareOrigin(String place) {
+    return 'من: $place';
+  }
+
+  @override
+  String shareDestination(String place) {
+    return 'إلى: $place';
+  }
+
+  @override
+  String shareModes(String modes) {
+    return 'الوسائل: $modes';
+  }
+
+  @override
+  String shareDuration(int minutes) {
+    return 'المدة: $minutes دقيقة';
+  }
+
+  @override
+  String shareImportCode(String code) {
+    return 'رمز الاستيراد: $code';
+  }
+
+  @override
+  String get importRoute => 'استيراد رمز طريق';
+
+  @override
+  String get routeCodeHint => 'الصق رمز طريق TransitSync.';
+
+  @override
+  String get invalidRouteCode => 'رمز الطريق غير صالح أو غير مدعوم.';
+
+  @override
+  String get routeImported => 'تم استيراد الطريق وحفظه للاستخدام دون اتصال.';
 }

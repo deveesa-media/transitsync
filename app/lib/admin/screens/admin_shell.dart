@@ -21,6 +21,7 @@ class AdminShell extends ConsumerWidget {
     '/lines',
     '/fleet',
     '/performance',
+    '/ai',
   ];
   static const _icons = [
     Icons.dashboard_outlined,
@@ -28,6 +29,7 @@ class AdminShell extends ConsumerWidget {
     Icons.alt_route,
     Icons.directions_bus_outlined,
     Icons.compare_arrows,
+    Icons.auto_awesome_outlined,
   ];
 
   void _openSettings(BuildContext context) {
@@ -54,8 +56,18 @@ class AdminShell extends ConsumerWidget {
       l10n.navLines,
       l10n.navFleet,
       l10n.navPerformance,
+      l10n.aiDashboardTitle,
     ];
     var index = _paths.indexWhere((path) => location.startsWith(path));
+    if (index < 0 &&
+        const [
+          '/transparency',
+          '/comparison',
+          '/nearby',
+          '/map',
+        ].any(location.startsWith)) {
+      index = _paths.indexOf('/ai');
+    }
     if (index < 0) index = 0;
 
     final width = MediaQuery.sizeOf(context).width;
@@ -124,7 +136,10 @@ class AdminShell extends ConsumerWidget {
               onDestinationSelected: goTo,
               destinations: [
                 for (var i = 0; i < _paths.length; i++)
-                  NavigationDestination(icon: Icon(_icons[i]), label: labels[i]),
+                  NavigationDestination(
+                    icon: Icon(_icons[i]),
+                    label: labels[i],
+                  ),
               ],
             ),
     );

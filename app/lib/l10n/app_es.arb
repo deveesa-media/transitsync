@@ -225,5 +225,128 @@
   "startTripFromStation": "Iniciar un viaje desde aquí",
   "showStationOnMap": "Ver en el mapa",
   "stationRegionUnavailable": "No se conoce la zona de la estación; elige el inicio manualmente.",
-  "mapTilesUnavailable": "El mapa no está disponible sin conexión, pero se muestran estaciones y líneas."
+  "mapTilesUnavailable": "El mapa no está disponible sin conexión, pero se muestran estaciones y líneas.",
+  "aiModelComparisonTitle": "Comparación WAPE de modelos",
+  "aiDashboardTitle": "Análisis de IA",
+  "aiSyntheticNotice": "Los resultados de IA usan datos sintéticos, no recuentos reales de pasajeros.",
+  "aiBestModel": "Menor WAPE para este periodo: {model}",
+  "@aiBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTestPeriod": "Prueba",
+  "aiValidationPeriod": "Validación",
+  "aiForecastCapacityTitle": "Demanda prevista frente a capacidad",
+  "aiForecastUnavailable": "No se proporcionó un archivo de previsión horaria o capacidad.",
+  "aiHeatmapTitle": "Mapa de calor horario de demanda",
+  "aiHourlyUnavailable": "Aún no hay previsiones por línea y por hora.",
+  "aiPeakHoursTitle": "Horas punta sintéticas por línea",
+  "aiRouteRankingTitle": "Totales sintéticos de pasajeros por línea",
+  "aiRouteFilter": "Línea",
+  "aiPeriodFilter": "Periodo de evaluación",
+  "aiTrainPeriod": "Periodo de entrenamiento: {start} – {end}",
+  "@aiTrainPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPeakHour": "{hour} · {passengers} pasajeros",
+  "@aiPeakHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "passengers": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAveragePerHour": "Promedio por hora: {value}",
+  "@aiAveragePerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaxHour": "Máximo en una hora: {value}",
+  "@aiMaxHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonTitle": "Tradicional vs TransitSync",
+  "comparisonUnavailable": "No se proporcionaron resultados de simulación comparativa. No se mostrarán mejoras.",
+  "transparencyTitle": "Transparencia de datos",
+  "sourceBreakdownTitle": "Registros de transporte por fuente",
+  "sourceCountPercent": "{count} registros · {percent} %",
+  "@sourceCountPercent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBreakdownNote": "Los porcentajes cuentan el campo source de estaciones, líneas y rutas; no representan datos de pasajeros.",
+  "sourceLicenseTitle": "Fuentes y licencias",
+  "sourceAttribution": "Atribución",
+  "aiSourceNote": "Los archivos de resultados de IA identifican sus datos como sintéticos; no contienen observaciones reales de pasajeros.",
+  "shareTrip": "Compartir viaje",
+  "shareOrigin": "Desde: {place}",
+  "@shareOrigin": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDestination": "Hasta: {place}",
+  "@shareDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareModes": "Medios: {modes}",
+  "@shareModes": {
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDuration": "Duración: {minutes} min",
+  "@shareDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImportCode": "Código de importación: {code}",
+  "@shareImportCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "importRoute": "Importar código de ruta",
+  "routeCodeHint": "Pega un código de ruta de TransitSync.",
+  "invalidRouteCode": "El código de ruta no es válido o no es compatible.",
+  "routeImported": "Ruta importada y guardada para usar sin conexión."
 }

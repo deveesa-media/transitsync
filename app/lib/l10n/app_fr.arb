@@ -225,5 +225,128 @@
   "startTripFromStation": "Commencer un trajet ici",
   "showStationOnMap": "Afficher sur la carte",
   "stationRegionUnavailable": "La zone de la station est inconnue ; choisissez un départ manuellement.",
-  "mapTilesUnavailable": "Le fond de carte est indisponible hors ligne. Les stations et lignes restent visibles."
+  "mapTilesUnavailable": "Le fond de carte est indisponible hors ligne. Les stations et lignes restent visibles.",
+  "aiModelComparisonTitle": "Comparaison WAPE des modèles",
+  "aiDashboardTitle": "Analyses IA",
+  "aiSyntheticNotice": "Les résultats IA utilisent des données synthétiques, pas des comptages réels.",
+  "aiBestModel": "WAPE le plus faible pour cette période : {model}",
+  "@aiBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTestPeriod": "Test",
+  "aiValidationPeriod": "Validation",
+  "aiForecastCapacityTitle": "Demande prévue vs capacité",
+  "aiForecastUnavailable": "Aucun fichier de prévision horaire ou de capacité n’a été fourni.",
+  "aiHeatmapTitle": "Carte thermique horaire de la demande",
+  "aiHourlyUnavailable": "Les prévisions par ligne et par heure ne sont pas encore disponibles.",
+  "aiPeakHoursTitle": "Heures de pointe synthétiques par ligne",
+  "aiRouteRankingTitle": "Totaux synthétiques de passagers par ligne",
+  "aiRouteFilter": "Ligne",
+  "aiPeriodFilter": "Période d’évaluation",
+  "aiTrainPeriod": "Période d’entraînement : {start} – {end}",
+  "@aiTrainPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPeakHour": "{hour} · {passengers} passagers",
+  "@aiPeakHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "passengers": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAveragePerHour": "Moyenne horaire : {value}",
+  "@aiAveragePerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaxHour": "Maximum en une heure : {value}",
+  "@aiMaxHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonTitle": "Traditionnel vs TransitSync",
+  "comparisonUnavailable": "Aucun résultat de simulation comparative n’a été fourni. Aucun gain ne peut être affiché.",
+  "transparencyTitle": "Transparence des données",
+  "sourceBreakdownTitle": "Enregistrements de transport par source",
+  "sourceCountPercent": "{count} enregistrements · {percent} %",
+  "@sourceCountPercent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBreakdownNote": "Les pourcentages comptent le champ source des stations, lignes et itinéraires ; ils ne représentent pas les passagers.",
+  "sourceLicenseTitle": "Sources et licences",
+  "sourceAttribution": "Attribution",
+  "aiSourceNote": "Les fichiers de résultats IA indiquent des données synthétiques, sans observations réelles de passagers.",
+  "shareTrip": "Partager le trajet",
+  "shareOrigin": "Départ : {place}",
+  "@shareOrigin": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDestination": "Arrivée : {place}",
+  "@shareDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareModes": "Modes : {modes}",
+  "@shareModes": {
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDuration": "Durée : {minutes} min",
+  "@shareDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImportCode": "Code d’importation : {code}",
+  "@shareImportCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "importRoute": "Importer un code d’itinéraire",
+  "routeCodeHint": "Collez un code d’itinéraire TransitSync.",
+  "invalidRouteCode": "Ce code d’itinéraire est invalide ou non pris en charge.",
+  "routeImported": "Itinéraire importé et enregistré hors ligne."
 }

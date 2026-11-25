@@ -3,9 +3,12 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:app/core/data/json_transit_repository.dart';
+import 'package:app/core/data/ai_results_repository.dart';
+import 'package:app/core/models/ai_results.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/api_service.dart';
+import 'package:app/core/services/transparency_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -35,6 +38,66 @@ void main() {
   group('contract: field names', () {
     test('top level has exactly meta, stations, lines, routes', () {
       expect(raw.keys.toSet(), {'meta', 'stations', 'lines', 'routes'});
+    });
+
+    group('AI result assets contract', () {
+      test('metrics and CSV summaries retain their documented fields', () {
+        final metrics = AiMetrics.fromJson(
+          jsonDecode(File('assets/data/ai_metrics.json').readAsStringSync())
+              as Map<String, dynamic>,
+        );
+        final modelRows = parseCsvRecords(
+          File('assets/data/model_comparison.csv').readAsStringSync(),
+        ).map(ModelComparisonRow.fromCsv).toList();
+        final peakRows = parseCsvRecords(
+          File('assets/data/peak_hours_by_route.csv').readAsStringSync(),
+        ).map(PeakHourRow.fromCsv).toList();
+        final rankingRows = parseCsvRecords(
+          File('assets/data/route_ranking.csv').readAsStringSync(),
+        ).map(RouteRankingRow.fromCsv).toList();
+
+        expect(metrics.dataSource, 'synthetic');
+        expect(
+          metrics.testMetrics.keys,
+          containsAll(['MAE', 'RMSE', 'R2', 'WAPE_%']),
+        );
+        expect(modelRows, isNotEmpty);
+        expect(modelRows.every((row) => row.wapePercent.isFinite), isTrue);
+        expect(peakRows, isNotEmpty);
+        expect(peakRows.every((row) => row.peakHours.length == 3), isTrue);
+        expect(rankingRows, isNotEmpty);
+      });
+
+      test('source config and source counts preserve provenance', () {
+        final config = SourceConfiguration.fromJson(
+          jsonDecode(File('assets/data/source_config.json').readAsStringSync())
+              as Map<String, dynamic>,
+        );
+        final counts = TransparencyService().countTransitRecords(dataset);
+
+        expect(config.aiDataSource, 'synthetic');
+        expect(config.transitSources, isNotEmpty);
+        expect(
+          counts.fold<int>(0, (total, item) => total + item.count),
+          dataset.stations.length +
+              dataset.lines.length +
+              dataset.routes.length,
+        );
+        expect(
+          counts.fold<double>(
+            0,
+            (total, item) =>
+                total +
+                TransparencyService().percentage(
+                  item.count,
+                  dataset.stations.length +
+                      dataset.lines.length +
+                      dataset.routes.length,
+                ),
+          ),
+          closeTo(100, 1e-8),
+        );
+      });
     });
 
     test('stations use only contract fields', () {
@@ -335,15 +398,12 @@ void main() {
       final shapedLines = dataset.lines
           .where((line) => line.shape != null)
           .toList();
-      expect(
-        shapedLines.map((line) => line.id).toSet(),
-        {
-          'osm-r14350102',
-          'osm-r2063304',
-          'osm-r421705',
-          'osm-r421706',
-        },
-      );
+      expect(shapedLines.map((line) => line.id).toSet(), {
+        'osm-r14350102',
+        'osm-r2063304',
+        'osm-r421705',
+        'osm-r421706',
+      });
       for (final line in shapedLines) {
         expect(line.source, DataSource.osm, reason: line.id);
         expect(line.shape, isNotEmpty, reason: line.id);

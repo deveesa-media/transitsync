@@ -78,7 +78,30 @@
   tests, a 10,000-station performance check (<1 second), the transit data
   contract tests, and `flutter analyze` all passed. GPS/arrival behavior still
   requires the Android device checks below.
-- [ ] Phase 4 — AI dashboard, model comparison, simulation empty states, and transparency.
+- [x] Phase 4 — added the operator AI dashboard using only copied, synthetic AI
+  outputs: test/validation WAPE comparison, stored metrics, route filters, and
+  synthetic peak-hour/ranking summaries. Hourly forecast/capacity, heatmap, and
+  traditional-versus-TransitSync comparison show explicit unavailable states
+  because those files/results do not exist. Added a transparency view that
+  calculates transit-record source shares separately from the synthetic AI
+  notice, and share/import codes that preserve full saved-trip snapshots.
+  Admin navigation now includes AI insights and routes to transparency,
+  comparison, map, and nearest stations; trip search is hidden on admin nearby
+  results. Files: `assets/data/ai_metrics.json`,
+  `assets/data/model_comparison.csv`, `assets/data/peak_hours_by_route.csv`,
+  `assets/data/route_ranking.csv`, `assets/data/source_config.json`,
+  `assets/data/DATA_CONTRACT.md`, `pubspec.yaml`,
+  `lib/admin/screens/ai_dashboard_screen.dart`,
+  `lib/admin/screens/comparison_screen.dart`,
+  `lib/admin/screens/transparency_screen.dart`, `lib/admin/router.dart`,
+  `lib/admin/screens/admin_shell.dart`,
+  `lib/core/{data/ai_results_repository.dart,models/ai_results.dart,providers/ai_results_provider.dart,services/transparency_service.dart,services/saved_route_codec.dart}`,
+  `lib/core/widgets/data_source_badge.dart`,
+  `lib/passenger/screens/{nearby_stations_screen.dart,saved_items_screen.dart,trip_detail_screen.dart}`,
+  `lib/l10n/app_*.arb`, generated localizations, and
+  `test/{transit_data_contract_test.dart,local_transit_services_test.dart}`.
+  Validation: AI data-contract tests and saved-route codec tests passed;
+  `flutter analyze` reported no issues.
 - [ ] Phase 5 — home/splash/pitch polish, full tests/analyze, and remaining limitations.
 
 ## AI data contract required from the AI team

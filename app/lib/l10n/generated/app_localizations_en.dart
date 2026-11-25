@@ -655,4 +655,143 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapTilesUnavailable =>
       'Map tiles are unavailable offline. Stations and routes remain visible.';
+
+  @override
+  String get aiModelComparisonTitle => 'Model WAPE comparison';
+
+  @override
+  String get aiDashboardTitle => 'AI insights';
+
+  @override
+  String get aiSyntheticNotice =>
+      'AI results are from synthetic data, not real passenger counts.';
+
+  @override
+  String aiBestModel(String model) {
+    return 'Lowest WAPE for this period: $model';
+  }
+
+  @override
+  String get aiTestPeriod => 'Test';
+
+  @override
+  String get aiValidationPeriod => 'Validation';
+
+  @override
+  String get aiForecastCapacityTitle => 'Predicted demand vs. capacity';
+
+  @override
+  String get aiForecastUnavailable =>
+      'No hourly forecast or capacity file was provided.';
+
+  @override
+  String get aiHeatmapTitle => 'Hourly demand heatmap';
+
+  @override
+  String get aiHourlyUnavailable =>
+      'Hourly, line-level forecast rows are not available yet.';
+
+  @override
+  String get aiPeakHoursTitle => 'Synthetic peak hours by line';
+
+  @override
+  String get aiRouteRankingTitle => 'Synthetic passenger totals by line';
+
+  @override
+  String get aiRouteFilter => 'Line';
+
+  @override
+  String get aiPeriodFilter => 'Evaluation period';
+
+  @override
+  String aiTrainPeriod(String start, String end) {
+    return 'Training period: $start – $end';
+  }
+
+  @override
+  String aiPeakHour(String hour, String passengers) {
+    return '$hour · $passengers passengers';
+  }
+
+  @override
+  String aiAveragePerHour(String value) {
+    return 'Average per hour: $value';
+  }
+
+  @override
+  String aiMaxHour(String value) {
+    return 'Maximum in one hour: $value';
+  }
+
+  @override
+  String get comparisonTitle => 'Traditional vs. TransitSync';
+
+  @override
+  String get comparisonUnavailable =>
+      'No simulation comparison results were provided. No improvement figures can be shown.';
+
+  @override
+  String get transparencyTitle => 'Data transparency';
+
+  @override
+  String get sourceBreakdownTitle => 'Transit records by source';
+
+  @override
+  String sourceCountPercent(String count, String percent) {
+    return '$count records · $percent%';
+  }
+
+  @override
+  String get sourceBreakdownNote =>
+      'Percentages count the source field on station, line, and route records; they do not represent passenger data.';
+
+  @override
+  String get sourceLicenseTitle => 'Sources and licenses';
+
+  @override
+  String get sourceAttribution => 'Attribution';
+
+  @override
+  String get aiSourceNote =>
+      'The AI result files identify their data source as synthetic. They do not contain real passenger observations.';
+
+  @override
+  String get shareTrip => 'Share trip';
+
+  @override
+  String shareOrigin(String place) {
+    return 'From: $place';
+  }
+
+  @override
+  String shareDestination(String place) {
+    return 'To: $place';
+  }
+
+  @override
+  String shareModes(String modes) {
+    return 'Modes: $modes';
+  }
+
+  @override
+  String shareDuration(int minutes) {
+    return 'Duration: $minutes min';
+  }
+
+  @override
+  String shareImportCode(String code) {
+    return 'Import code: $code';
+  }
+
+  @override
+  String get importRoute => 'Import route code';
+
+  @override
+  String get routeCodeHint => 'Paste a TransitSync route code.';
+
+  @override
+  String get invalidRouteCode => 'This route code is invalid or unsupported.';
+
+  @override
+  String get routeImported => 'Route imported and saved for offline access.';
 }

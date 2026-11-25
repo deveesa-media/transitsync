@@ -1210,6 +1210,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map tiles are unavailable offline. Stations and routes remain visible.'**
   String get mapTilesUnavailable;
+
+  /// No description provided for @aiModelComparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Model WAPE comparison'**
+  String get aiModelComparisonTitle;
+
+  /// No description provided for @aiDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI insights'**
+  String get aiDashboardTitle;
+
+  /// No description provided for @aiSyntheticNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'AI results are from synthetic data, not real passenger counts.'**
+  String get aiSyntheticNotice;
+
+  /// No description provided for @aiBestModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest WAPE for this period: {model}'**
+  String aiBestModel(String model);
+
+  /// No description provided for @aiTestPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get aiTestPeriod;
+
+  /// No description provided for @aiValidationPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation'**
+  String get aiValidationPeriod;
+
+  /// No description provided for @aiForecastCapacityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted demand vs. capacity'**
+  String get aiForecastCapacityTitle;
+
+  /// No description provided for @aiForecastUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No hourly forecast or capacity file was provided.'**
+  String get aiForecastUnavailable;
+
+  /// No description provided for @aiHeatmapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly demand heatmap'**
+  String get aiHeatmapTitle;
+
+  /// No description provided for @aiHourlyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly, line-level forecast rows are not available yet.'**
+  String get aiHourlyUnavailable;
+
+  /// No description provided for @aiPeakHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Synthetic peak hours by line'**
+  String get aiPeakHoursTitle;
+
+  /// No description provided for @aiRouteRankingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Synthetic passenger totals by line'**
+  String get aiRouteRankingTitle;
+
+  /// No description provided for @aiRouteFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get aiRouteFilter;
+
+  /// No description provided for @aiPeriodFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation period'**
+  String get aiPeriodFilter;
+
+  /// No description provided for @aiTrainPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Training period: {start} – {end}'**
+  String aiTrainPeriod(String start, String end);
+
+  /// No description provided for @aiPeakHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour} · {passengers} passengers'**
+  String aiPeakHour(String hour, String passengers);
+
+  /// No description provided for @aiAveragePerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per hour: {value}'**
+  String aiAveragePerHour(String value);
+
+  /// No description provided for @aiMaxHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum in one hour: {value}'**
+  String aiMaxHour(String value);
+
+  /// No description provided for @comparisonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional vs. TransitSync'**
+  String get comparisonTitle;
+
+  /// No description provided for @comparisonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No simulation comparison results were provided. No improvement figures can be shown.'**
+  String get comparisonUnavailable;
+
+  /// No description provided for @transparencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data transparency'**
+  String get transparencyTitle;
+
+  /// No description provided for @sourceBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit records by source'**
+  String get sourceBreakdownTitle;
+
+  /// No description provided for @sourceCountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} records · {percent}%'**
+  String sourceCountPercent(String count, String percent);
+
+  /// No description provided for @sourceBreakdownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentages count the source field on station, line, and route records; they do not represent passenger data.'**
+  String get sourceBreakdownNote;
+
+  /// No description provided for @sourceLicenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources and licenses'**
+  String get sourceLicenseTitle;
+
+  /// No description provided for @sourceAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution'**
+  String get sourceAttribution;
+
+  /// No description provided for @aiSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI result files identify their data source as synthetic. They do not contain real passenger observations.'**
+  String get aiSourceNote;
+
+  /// No description provided for @shareTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trip'**
+  String get shareTrip;
+
+  /// No description provided for @shareOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'From: {place}'**
+  String shareOrigin(String place);
+
+  /// No description provided for @shareDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'To: {place}'**
+  String shareDestination(String place);
+
+  /// No description provided for @shareModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Modes: {modes}'**
+  String shareModes(String modes);
+
+  /// No description provided for @shareDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration: {minutes} min'**
+  String shareDuration(int minutes);
+
+  /// No description provided for @shareImportCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Import code: {code}'**
+  String shareImportCode(String code);
+
+  /// No description provided for @importRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Import route code'**
+  String get importRoute;
+
+  /// No description provided for @routeCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a TransitSync route code.'**
+  String get routeCodeHint;
+
+  /// No description provided for @invalidRouteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This route code is invalid or unsupported.'**
+  String get invalidRouteCode;
+
+  /// No description provided for @routeImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Route imported and saved for offline access.'**
+  String get routeImported;
 }
 
 class _AppLocalizationsDelegate

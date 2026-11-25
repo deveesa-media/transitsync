@@ -1,0 +1,25 @@
+model,split,MAE,RMSE,R2,WAPE_%
+Baseline: seasonal naive (lag_168h),validation,12984.3755,26105.3194,0.8039,18.2293
+Baseline: historical mean,validation,10628.0102,18843.5256,0.8978,14.9211
+Baseline: seasonal naive (lag_168h),test,9528.8502,17150.5475,0.9241,12.8708
+Baseline: historical mean,test,9914.9051,16086.132,0.9332,13.3922
+Random Forest (legacy features),validation,5640.154,9031.0881,0.9765,7.9185
+Random Forest (legacy features),test,5780.8996,9499.862,0.9767,7.8084
+Random Forest,validation,5700.2437,9156.0156,0.9759,8.0028
+Random Forest,test,5823.2981,9535.1298,0.9765,7.8656
+Random Forest (calendar-only),validation,6489.1371,10328.8228,0.9695,9.0928
+Random Forest (calendar-only),test,6792.0633,11150.1612,0.9678,9.1825
+HistGradientBoosting (legacy features),validation,5834.0448,8924.4388,0.9771,8.1907
+HistGradientBoosting (legacy features),test,5907.1713,9384.4012,0.9773,7.9789
+HistGradientBoosting,validation,5946.5355,9043.7888,0.9765,8.3486
+HistGradientBoosting,test,6004.0755,9513.0636,0.9766,8.1098
+HistGradientBoosting (calendar-only),validation,6835.6757,10204.4382,0.9703,9.5783
+HistGradientBoosting (calendar-only),test,7708.9865,11357.5504,0.9666,10.4221
+XGBoost,validation,5911.8033,9168.5194,0.9758,8.2998
+XGBoost,test,6046.4861,9628.9213,0.9761,8.1671
+XGBoost (calendar-only),validation,7140.2992,10669.1719,0.9675,10.0052
+XGBoost (calendar-only),test,8804.4,12924.4482,0.9567,11.9031
+XGBoost (absolute error),validation,6582.2285,10185.1831,0.9702,9.2411
+XGBoost (absolute error),test,6403.1886,10171.776,0.9733,8.6489
+XGBoost (absolute error) (calendar-only),validation,7194.776,11303.742,0.9635,10.0815
+XGBoost (absolute error) (calendar-only),test,7752.571,12897.4149,0.9569,10.4811

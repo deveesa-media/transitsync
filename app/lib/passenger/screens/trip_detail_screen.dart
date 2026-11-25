@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/models/trip.dart';
 import '../../core/models/local_transit_data.dart';
+import '../../core/models/enums.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/motion/count_up.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/services/saved_route_codec.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
@@ -16,6 +19,7 @@ import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/crowd_badge.dart';
 import '../../core/widgets/demo_data_note.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/ride_feedback.dart';
 import '../widgets/trip_timeline.dart';
@@ -90,6 +94,29 @@ class _TripBody extends ConsumerWidget {
   final String? queryToId;
   final String? fromName;
   final String? toName;
+
+  SavedRoute _routeSnapshot(BuildContext context) {
+    final startId = queryFromId!;
+    final endId = queryToId!;
+    return SavedRoute(
+      id: '$startId|$endId|${trip.id}',
+      fromId: startId,
+      toId: endId,
+      fromName:
+          fromName ??
+          (trip.legs.isEmpty
+              ? startId
+              : trip.legs.first.from.of(context.langCode)),
+      toName:
+          toName ??
+          (trip.legs.isEmpty ? endId : trip.legs.last.to.of(context.langCode)),
+      trip: trip,
+      source: trip.crowdSource == CrowdSource.predicted
+          ? 'simulation'
+          : 'official',
+      savedAt: DateTime.now(),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -167,31 +194,9 @@ class _TripBody extends ConsumerWidget {
           onPressed: queryFromId == null || queryToId == null
               ? null
               : () async {
-                  final routeId = '$queryFromId|$queryToId|${trip.id}';
                   await ref
                       .read(savedRoutesProvider.notifier)
-                      .save(
-                        SavedRoute(
-                          id: routeId,
-                          fromId: queryFromId!,
-                          toId: queryToId!,
-                          fromName:
-                              fromName ??
-                              (trip.legs.isEmpty
-                                  ? queryFromId!
-                                  : trip.legs.first.from.of(context.langCode)),
-                          toName:
-                              toName ??
-                              (trip.legs.isEmpty
-                                  ? queryToId!
-                                  : trip.legs.last.to.of(context.langCode)),
-                          trip: trip,
-                          source: trip.crowdSource.name == 'predicted'
-                              ? 'simulation'
-                              : 'official',
-                          savedAt: DateTime.now(),
-                        ),
-                      );
+                      .save(_routeSnapshot(context));
                   if (context.mounted) {
                     ScaffoldMessenger.of(context)
                         .showSnackBar(SnackBar(content: Text(l10n.routeSaved)));
@@ -199,6 +204,32 @@ class _TripBody extends ConsumerWidget {
                 },
           icon: const Icon(Icons.bookmark_add_outlined),
           label: Text(l10n.saveRoute),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        OutlinedButton.icon(
+          onPressed: queryFromId == null || queryToId == null
+              ? null
+              : () async {
+                  final route = _routeSnapshot(context);
+                  final code = SavedRouteCodec().encode(route);
+                  final modes = trip.modes
+                      .map((mode) => mode.label(l10n))
+                      .join(', ');
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      title: l10n.shareTrip,
+                      text: [
+                        l10n.shareOrigin(route.fromName),
+                        l10n.shareDestination(route.toName),
+                        l10n.shareModes(modes),
+                        l10n.shareDuration(trip.totalMinutes),
+                        l10n.shareImportCode(code),
+                      ].join('\n'),
+                    ),
+                  );
+                },
+          icon: const Icon(Icons.share_outlined),
+          label: Text(l10n.shareTrip),
         ),
         const SizedBox(height: AppSpacing.lg),
         Reveal(

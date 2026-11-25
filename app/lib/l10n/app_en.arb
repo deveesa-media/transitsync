@@ -332,5 +332,128 @@
   "startTripFromStation": "Start a trip from here",
   "showStationOnMap": "Show on map",
   "stationRegionUnavailable": "Station area information is unavailable; choose a start station manually.",
-  "mapTilesUnavailable": "Map tiles are unavailable offline. Stations and routes remain visible."
+  "mapTilesUnavailable": "Map tiles are unavailable offline. Stations and routes remain visible.",
+  "aiModelComparisonTitle": "Model WAPE comparison",
+  "aiDashboardTitle": "AI insights",
+  "aiSyntheticNotice": "AI results are from synthetic data, not real passenger counts.",
+  "aiBestModel": "Lowest WAPE for this period: {model}",
+  "@aiBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTestPeriod": "Test",
+  "aiValidationPeriod": "Validation",
+  "aiForecastCapacityTitle": "Predicted demand vs. capacity",
+  "aiForecastUnavailable": "No hourly forecast or capacity file was provided.",
+  "aiHeatmapTitle": "Hourly demand heatmap",
+  "aiHourlyUnavailable": "Hourly, line-level forecast rows are not available yet.",
+  "aiPeakHoursTitle": "Synthetic peak hours by line",
+  "aiRouteRankingTitle": "Synthetic passenger totals by line",
+  "aiRouteFilter": "Line",
+  "aiPeriodFilter": "Evaluation period",
+  "aiTrainPeriod": "Training period: {start} – {end}",
+  "@aiTrainPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPeakHour": "{hour} · {passengers} passengers",
+  "@aiPeakHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "passengers": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAveragePerHour": "Average per hour: {value}",
+  "@aiAveragePerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaxHour": "Maximum in one hour: {value}",
+  "@aiMaxHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonTitle": "Traditional vs. TransitSync",
+  "comparisonUnavailable": "No simulation comparison results were provided. No improvement figures can be shown.",
+  "transparencyTitle": "Data transparency",
+  "sourceBreakdownTitle": "Transit records by source",
+  "sourceCountPercent": "{count} records · {percent}%",
+  "@sourceCountPercent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBreakdownNote": "Percentages count the source field on station, line, and route records; they do not represent passenger data.",
+  "sourceLicenseTitle": "Sources and licenses",
+  "sourceAttribution": "Attribution",
+  "aiSourceNote": "The AI result files identify their data source as synthetic. They do not contain real passenger observations.",
+  "shareTrip": "Share trip",
+  "shareOrigin": "From: {place}",
+  "@shareOrigin": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDestination": "To: {place}",
+  "@shareDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareModes": "Modes: {modes}",
+  "@shareModes": {
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDuration": "Duration: {minutes} min",
+  "@shareDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImportCode": "Import code: {code}",
+  "@shareImportCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "importRoute": "Import route code",
+  "routeCodeHint": "Paste a TransitSync route code.",
+  "invalidRouteCode": "This route code is invalid or unsupported.",
+  "routeImported": "Route imported and saved for offline access."
 }
