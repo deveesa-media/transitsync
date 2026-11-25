@@ -3,6 +3,7 @@ import '../models/enums.dart';
 import '../models/governorate.dart';
 import '../models/localized_text.dart';
 import '../models/network.dart';
+import '../models/transit_data.dart';
 import '../models/trip.dart';
 import '../services/api_service.dart';
 import 'transit_repository.dart';
@@ -71,6 +72,7 @@ class JsonTransitRepository implements TransitRepository {
           latitude: existing.latitude,
           longitude: existing.longitude,
           modes: merged,
+          source: _preferredSource(existing.source, m.source),
         );
         continue;
       }
@@ -92,6 +94,7 @@ class JsonTransitRepository implements TransitRepository {
         latitude: m.lat,
         longitude: m.lng,
         modes: modes,
+        source: m.source,
       );
     }
 
@@ -118,6 +121,15 @@ class JsonTransitRepository implements TransitRepository {
       default:
         return null;
     }
+  }
+
+  DataSource _preferredSource(DataSource first, DataSource second) {
+    const priority = {
+      DataSource.official: 0,
+      DataSource.openData: 1,
+      DataSource.osm: 2,
+    };
+    return priority[first]! <= priority[second]! ? first : second;
   }
 
   String _cityToGovId(String city) {

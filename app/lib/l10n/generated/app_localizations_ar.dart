@@ -533,4 +533,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'إعادة التجهيز';
+
+  @override
+  String get offlineBannerText =>
+      'أنت أوفلاين. نستخدم بيانات المواصلات المحفوظة.';
+
+  @override
+  String get connectionStatusUnavailable => 'تعذّر معرفة حالة الاتصال.';
+
+  @override
+  String get simulationBadge => 'محاكاة · بيانات اصطناعية';
+
+  @override
+  String get savedItemsTitle => 'المحفوظات';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get savedPlacesTitle => 'الأماكن المحفوظة';
+
+  @override
+  String get savedRoutesTitle => 'الطرق المحفوظة';
+
+  @override
+  String get recentTripsTitle => 'الرحلات الأخيرة';
+
+  @override
+  String get favoritesTitle => 'المحطات والخطوط المفضلة';
+
+  @override
+  String get addPlace => 'إضافة مكان';
+
+  @override
+  String get placeName => 'اسم المكان';
+
+  @override
+  String get emptySavedPlaces => 'لا توجد أماكن محفوظة بعد.';
+
+  @override
+  String get emptySavedRoutes => 'لا توجد طرق محفوظة بعد.';
+
+  @override
+  String get emptyRecentTrips => 'ستظهر عمليات البحث الأخيرة هنا.';
+
+  @override
+  String get emptyFavorites => 'لا توجد محطات أو خطوط مفضلة بعد.';
+
+  @override
+  String get saveRoute => 'حفظ الطريق';
+
+  @override
+  String get routeSaved => 'تم حفظ الطريق للاستخدام دون اتصال.';
+
+  @override
+  String get clearRecentTrips => 'مسح الرحلات الأخيرة';
+
+  @override
+  String get deleteItem => 'حذف';
+
+  @override
+  String get savePlace => 'حفظ المكان';
 }

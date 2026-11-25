@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/models/transit_data.dart';
+import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
@@ -170,6 +171,37 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             ],
           ),
         ),
+        if (visibleLines.isNotEmpty)
+          SizedBox(
+            height: 48,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: [
+                for (final line in visibleLines)
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final isFavorite = ref
+                          .watch(favoritesProvider)
+                          .lineIds
+                          .contains(line.id);
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: ActionChip(
+                          avatar: Icon(
+                            isFavorite ? Icons.star : Icons.star_border,
+                          ),
+                          label: Text(line.name(context.langCode)),
+                          onPressed: () => ref
+                              .read(favoritesProvider.notifier)
+                              .toggleLine(line.id),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+          ),
         Expanded(
           child: Stack(
             children: [
@@ -224,7 +256,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                               onTap: () => _showStation(context, station),
                               child: Icon(
                                 Icons.location_on,
-                                color: _sourceColor(station.source),
+                                color: _sourceColor(context, station.source),
                                 size: 30,
                               ),
                             ),
@@ -289,13 +321,34 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 station.types.map((type) => _modeLabel(l10n, type)).join(' · '),
               ),
               const SizedBox(height: 8),
-              Chip(
-                label: Text(_sourceLabel(l10n, station.source)),
-                avatar: Icon(
-                  Icons.circle,
-                  size: 12,
-                  color: _sourceColor(station.source),
-                ),
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Chip(
+                    label: Text(_sourceLabel(l10n, station.source)),
+                    avatar: Icon(
+                      Icons.circle,
+                      size: 12,
+                      color: _sourceColor(context, station.source),
+                    ),
+                  ),
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final isFavorite = ref
+                          .watch(favoritesProvider)
+                          .stationIds
+                          .contains(station.id);
+                      return IconButton.filledTonal(
+                        tooltip: context.l10n.favoritesTitle,
+                        onPressed: () => ref
+                            .read(favoritesProvider.notifier)
+                            .toggleStation(station.id),
+                        icon: Icon(isFavorite ? Icons.star : Icons.star_border),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),
@@ -320,17 +373,17 @@ class _SourceLegend extends StatelessWidget {
           children: [
             _legendItem(
               context,
-              _sourceColor(DataSource.official),
+              _sourceColor(context, DataSource.official),
               _sourceLabel(l10n, DataSource.official),
             ),
             _legendItem(
               context,
-              _sourceColor(DataSource.osm),
+              _sourceColor(context, DataSource.osm),
               _sourceLabel(l10n, DataSource.osm),
             ),
             _legendItem(
               context,
-              _sourceColor(DataSource.openData),
+              _sourceColor(context, DataSource.openData),
               _sourceLabel(l10n, DataSource.openData),
             ),
           ],
@@ -365,17 +418,17 @@ String _sourceLabel(AppLocalizations l10n, DataSource source) =>
       DataSource.osm => l10n.mapSourceOsm,
     };
 
-Color _sourceColor(DataSource source) => switch (source) {
-  DataSource.official => Colors.green,
-  DataSource.openData => Colors.blue,
-  DataSource.osm => Colors.deepOrange,
+Color _sourceColor(BuildContext context, DataSource source) => switch (source) {
+  DataSource.official => context.colors.primary,
+  DataSource.openData => context.colors.secondary,
+  DataSource.osm => context.colors.tertiary,
 };
 
 Color _lineColor(BuildContext context, TransportType type) => switch (type) {
   TransportType.metro => context.colors.primary,
   TransportType.train => context.colors.secondary,
-  TransportType.tram => Colors.teal,
-  TransportType.bus => Colors.orange,
-  TransportType.microbus => Colors.deepPurple,
-  TransportType.ferry => Colors.blue,
+  TransportType.tram => context.colors.tertiary,
+  TransportType.bus => context.colors.secondary,
+  TransportType.microbus => context.colors.primary,
+  TransportType.ferry => context.colors.onSurfaceVariant,
 };

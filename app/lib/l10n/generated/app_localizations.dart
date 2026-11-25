@@ -982,6 +982,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run setup again'**
   String get resetOnboarding;
+
+  /// No description provided for @offlineBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Using saved transit data.'**
+  String get offlineBannerText;
+
+  /// No description provided for @connectionStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Network status is unavailable.'**
+  String get connectionStatusUnavailable;
+
+  /// No description provided for @simulationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation · synthetic data'**
+  String get simulationBadge;
+
+  /// No description provided for @savedItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedItemsTitle;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @savedPlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved places'**
+  String get savedPlacesTitle;
+
+  /// No description provided for @savedRoutesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved routes'**
+  String get savedRoutesTitle;
+
+  /// No description provided for @recentTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent trips'**
+  String get recentTripsTitle;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite stations and lines'**
+  String get favoritesTitle;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get addPlace;
+
+  /// No description provided for @placeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get placeName;
+
+  /// No description provided for @emptySavedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved places yet.'**
+  String get emptySavedPlaces;
+
+  /// No description provided for @emptySavedRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved routes yet.'**
+  String get emptySavedRoutes;
+
+  /// No description provided for @emptyRecentTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent searches will appear here.'**
+  String get emptyRecentTrips;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite stations or lines yet.'**
+  String get emptyFavorites;
+
+  /// No description provided for @saveRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Save route'**
+  String get saveRoute;
+
+  /// No description provided for @routeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Route saved for offline access.'**
+  String get routeSaved;
+
+  /// No description provided for @clearRecentTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent trips'**
+  String get clearRecentTrips;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteItem;
+
+  /// No description provided for @savePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Save place'**
+  String get savePlace;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../motion/splash_overlay.dart';
 import '../providers/settings_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/offline_banner.dart';
 
 /// MaterialApp shared by both apps: theme, language, RTL/LTR, text scale,
 /// motion setting and the opening animation.
@@ -32,7 +33,9 @@ class TransitMaterialApp extends ConsumerWidget {
 
         // The chosen scale is applied on top of the phone's text scale.
         final system = media.textScaler.scale(1.0);
-        final factor = (system * settings.textScale).clamp(0.75, 2.2).toDouble();
+        final factor = (system * settings.textScale)
+            .clamp(0.75, 2.2)
+            .toDouble();
 
         return MediaQuery(
           data: media.copyWith(
@@ -40,7 +43,14 @@ class TransitMaterialApp extends ConsumerWidget {
             // Every animation in the app checks this one flag.
             disableAnimations: media.disableAnimations || settings.reduceMotion,
           ),
-          child: SplashOverlay(child: child ?? const SizedBox.shrink()),
+          child: Column(
+            children: [
+              const OfflineBanner(),
+              Expanded(
+                child: SplashOverlay(child: child ?? const SizedBox.shrink()),
+              ),
+            ],
+          ),
         );
       },
     );

@@ -45,8 +45,9 @@ class HomeScreen extends StatelessWidget {
                         Icon(Icons.route, size: 48, color: colors.onPrimary),
                         Text(
                           l10n.homeGreeting,
-                          style: context.text.headlineMedium
-                              ?.copyWith(color: colors.onPrimary),
+                          style: context.text.headlineMedium?.copyWith(
+                            color: colors.onPrimary,
+                          ),
                         ),
                       ],
                     ),
@@ -68,6 +69,15 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.map_outlined,
                     filled: false,
                     onPressed: () => context.push('/map'),
+                  ),
+                ),
+                Reveal(
+                  delay: const Duration(milliseconds: 370),
+                  child: BigButton(
+                    label: l10n.savedItemsTitle,
+                    icon: Icons.bookmarks_outlined,
+                    filled: false,
+                    onPressed: () => context.push('/saved'),
                   ),
                 ),
                 Reveal(

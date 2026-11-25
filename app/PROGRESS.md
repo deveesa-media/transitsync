@@ -6,8 +6,8 @@
   `lib/main_admin.dart`, bootstrapped by `lib/core/app/bootstrap.dart` (there is
   no `lib/main.dart`).
 - Riverpod, `shared_preferences`, `flutter_map`, `latlong2`, and `fl_chart` are
-  already in `pubspec.yaml`. `geolocator`, `connectivity_plus`, and `share_plus`
-  are not present. Existing settings are read synchronously from shared
+  already in `pubspec.yaml`; `geolocator` was added in Phase 1 and
+  `connectivity_plus`/`share_plus` in Phase 2. Existing settings are read synchronously from shared
   preferences by `settingsProvider`; the settings UI is `SettingsPanel`.
 - Both `lib/admin/` and `lib/passenger/` are present. Shared startup is in
   `lib/core/app/bootstrap.dart`, not a root-level `lib/main.dart`.
@@ -39,7 +39,28 @@
   `lib/passenger/screens/onboarding_screen.dart`,
   `lib/passenger/router.dart`, `lib/core/widgets/settings_panel.dart`,
   `lib/l10n/app_*.arb`, `test/preferences_service_test.dart`, Android manifest.
-- [ ] Phase 2 — offline cache/status, saved places/routes/favorites, and recent trips.
+- [x] Phase 2 — added API response caching with bundled-data fallback, an offline
+  status banner, persisted named places, saved route snapshots, station/line
+  favorites, recent-trip history (deduplicated and capped at 20), and saved-items
+  UI. Station source badges use the dataset's existing `source` field. Files:
+  `lib/core/services/api_service.dart`,
+  `lib/core/services/local_transit_services.dart`,
+  `lib/core/providers/local_transit_provider.dart`,
+  `lib/core/providers/connectivity_provider.dart`,
+  `lib/core/widgets/offline_banner.dart`,
+  `lib/core/models/local_transit_data.dart`,
+  `lib/core/models/network.dart`,
+  `lib/core/models/preferred_place.dart`,
+  `lib/core/models/trip.dart`,
+  `lib/passenger/screens/saved_items_screen.dart`,
+  `lib/passenger/screens/search_screen.dart`,
+  `lib/passenger/screens/results_screen.dart`,
+  `lib/passenger/screens/trip_detail_screen.dart`,
+  `lib/passenger/screens/map_screen.dart`,
+  `lib/passenger/router.dart`, `lib/passenger/screens/home_screen.dart`,
+  `lib/l10n/app_*.arb`, and `test/local_transit_services_test.dart`,
+  `test/api_service_offline_test.dart`. Validation: targeted tests including
+  `transit_data_contract_test.dart` passed; `flutter analyze` reported no issues.
 - [ ] Phase 3 — nearest-station lookup, filters, walking estimates, and arrival mode.
 - [ ] Phase 4 — AI dashboard, model comparison, simulation empty states, and transparency.
 - [ ] Phase 5 — home/splash/pitch polish, full tests/analyze, and remaining limitations.

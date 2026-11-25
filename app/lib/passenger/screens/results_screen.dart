@@ -75,7 +75,13 @@ class ResultsScreen extends ConsumerWidget {
                     Reveal(
                       delay: Duration(milliseconds: 150 + i * 140),
                       offset: 0.18,
-                      child: TripResultCard(trip: sorted[i], isFastest: i == 0),
+                      child: TripResultCard(
+                        trip: sorted[i],
+                        isFastest: i == 0,
+                        query: query,
+                        fromName: nameOf(query.fromId),
+                        toName: nameOf(query.toId),
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.lg),
                   ],

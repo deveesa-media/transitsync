@@ -1,0 +1,321 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/models/local_transit_data.dart';
+import '../../core/models/network.dart';
+import '../../core/models/preferred_place.dart';
+import '../../core/providers/local_transit_provider.dart';
+import '../../core/providers/transit_providers.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../core/utils/formatters.dart';
+import '../../core/widgets/data_source_badge.dart';
+import '../../core/widgets/transit_app_bar.dart';
+import '../widgets/place_picker_sheet.dart';
+
+class SavedItemsScreen extends ConsumerWidget {
+  const SavedItemsScreen({super.key});
+
+  Future<String?> _askName(BuildContext context, {String? initialValue}) async {
+    final controller = TextEditingController(text: initialValue);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.placeName),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: context.l10n.placeName),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text.trim()),
+            child: Text(context.l10n.savePlace),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (name == null || name.trim().isEmpty) return null;
+    return name.trim();
+  }
+
+  Future<void> _addPlace(BuildContext context, WidgetRef ref) async {
+    final selection = await showModalBottomSheet<PlaceSelection>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => const PlacePickerSheet(),
+    );
+    if (selection == null || !context.mounted) return;
+    final name = await _askName(context);
+    if (name == null || !context.mounted) return;
+    final places = ref.read(placesProvider);
+    await ref
+        .read(placesProvider.notifier)
+        .upsert(
+          SavedPlace(
+            id: selection.station.id,
+            name: name,
+            place: PreferredPlace.fromStation(selection.station),
+            position: places.length,
+          ),
+        );
+  }
+
+  Future<void> _renamePlace(
+    BuildContext context,
+    WidgetRef ref,
+    SavedPlace place,
+  ) async {
+    final name = await _askName(context, initialValue: place.name);
+    if (name == null) return;
+    await ref
+        .read(placesProvider.notifier)
+        .upsert(
+          SavedPlace(
+            id: place.id,
+            name: name,
+            place: place.place,
+            position: place.position,
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final language = context.langCode;
+    final places = ref.watch(placesProvider);
+    final routes = ref.watch(savedRoutesProvider);
+    final recent = ref.watch(recentTripsProvider);
+    final favorites = ref.watch(favoritesProvider);
+    final stations = switch (ref.watch(stationsProvider)) {
+      AsyncData(:final value) => value,
+      _ => const <Station>[],
+    };
+    final lines = switch (ref.watch(lineStatusProvider)) {
+      AsyncData(:final value) => value,
+      _ => const [],
+    };
+
+    return Scaffold(
+      appBar: TransitAppBar(title: Text(l10n.savedItemsTitle)),
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.lg,
+                AppSpacing.lg,
+                AppSpacing.sm,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.savedPlacesTitle,
+                        style: context.text.titleLarge,
+                      ),
+                    ),
+                    IconButton.filledTonal(
+                      tooltip: l10n.addPlace,
+                      onPressed: () => _addPlace(context, ref),
+                      icon: const Icon(Icons.add),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (places.isEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                sliver: SliverToBoxAdapter(child: Text(l10n.emptySavedPlaces)),
+              )
+            else
+              SliverReorderableList(
+                itemCount: places.length,
+                onReorderItem: (oldIndex, newIndex) => ref
+                    .read(placesProvider.notifier)
+                    .reorder(oldIndex, newIndex),
+                itemBuilder: (context, index) {
+                  final place = places[index];
+                  return ListTile(
+                    key: ValueKey(place.id),
+                    leading: ReorderableDragStartListener(
+                      index: index,
+                      child: const Icon(Icons.drag_handle),
+                    ),
+                    title: Text(place.name),
+                    subtitle: Wrap(
+                      spacing: AppSpacing.sm,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(place.place.nameFor(language)),
+                        DataSourceBadge(source: place.place.source.json),
+                      ],
+                    ),
+                    onTap: () => _renamePlace(context, ref, place),
+                    trailing: IconButton(
+                      tooltip: l10n.deleteItem,
+                      onPressed: () =>
+                          ref.read(placesProvider.notifier).remove(place.id),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  );
+                },
+              ),
+            _section(context, l10n.favoritesTitle),
+            if (favorites.stationIds.isEmpty && favorites.lineIds.isEmpty)
+              _empty(l10n.emptyFavorites)
+            else ...[
+              for (final id in favorites.stationIds)
+                _sliver(_favoriteStation(context, ref, id, stations)),
+              for (final id in favorites.lineIds)
+                _sliver(
+                  ListTile(
+                    key: ValueKey('line-$id'),
+                    leading: const Icon(Icons.route_outlined),
+                    title: Text(
+                      lines
+                              .where((line) => line.code == id)
+                              .firstOrNull
+                              ?.name
+                              .of(language) ??
+                          id,
+                    ),
+                    trailing: IconButton(
+                      tooltip: l10n.deleteItem,
+                      onPressed: () =>
+                          ref.read(favoritesProvider.notifier).toggleLine(id),
+                      icon: const Icon(Icons.star),
+                    ),
+                  ),
+                ),
+            ],
+            _section(context, l10n.savedRoutesTitle),
+            if (routes.isEmpty)
+              _empty(l10n.emptySavedRoutes)
+            else
+              for (final route in routes)
+                _sliver(
+                  ListTile(
+                    key: ValueKey('route-${route.id}'),
+                    leading: const Icon(Icons.bookmark_outline),
+                    title: Text('${route.fromName} → ${route.toName}'),
+                    subtitle: Wrap(
+                      spacing: AppSpacing.sm,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          '${route.trip.totalMinutes} ${l10n.minUnit} · '
+                          '${formatClock(route.trip.departureMinuteOfDay)}',
+                        ),
+                        DataSourceBadge(source: route.source),
+                      ],
+                    ),
+                    onTap: () => context.push(
+                      '/trip/${Uri.encodeComponent(route.trip.id)}',
+                      extra: route,
+                    ),
+                    trailing: IconButton(
+                      tooltip: l10n.deleteItem,
+                      onPressed: () => ref
+                          .read(savedRoutesProvider.notifier)
+                          .remove(route.id),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  ),
+                ),
+            _section(context, l10n.recentTripsTitle),
+            if (recent.isEmpty)
+              _empty(l10n.emptyRecentTrips)
+            else ...[
+              for (final trip in recent)
+                _sliver(
+                  ListTile(
+                    key: ValueKey('recent-${trip.fromId}-${trip.toId}'),
+                    leading: const Icon(Icons.history),
+                    title: Text('${trip.fromName} → ${trip.toName}'),
+                    onTap: () => context.push(
+                      Uri(
+                        path: '/results',
+                        queryParameters: {'from': trip.fromId, 'to': trip.toId},
+                      ).toString(),
+                    ),
+                    trailing: IconButton(
+                      tooltip: l10n.deleteItem,
+                      onPressed: () => ref
+                          .read(recentTripsProvider.notifier)
+                          .remove(trip.fromId, trip.toId),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ),
+                ),
+              SliverToBoxAdapter(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: () =>
+                        ref.read(recentTripsProvider.notifier).clear(),
+                    child: Text(l10n.clearRecentTrips),
+                  ),
+                ),
+              ),
+            ],
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xl)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _section(BuildContext context, String title) => SliverToBoxAdapter(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.sm,
+      ),
+      child: Text(title, style: context.text.titleMedium),
+    ),
+  );
+
+  Widget _empty(String message) => SliverPadding(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+    sliver: SliverToBoxAdapter(child: Text(message)),
+  );
+
+  Widget _sliver(Widget child) => SliverToBoxAdapter(child: child);
+
+  Widget _favoriteStation(
+    BuildContext context,
+    WidgetRef ref,
+    String id,
+    List<Station> stations,
+  ) {
+    final station = stations.where((item) => item.id == id).firstOrNull;
+    return ListTile(
+      key: ValueKey('station-$id'),
+      leading: const Icon(Icons.train_outlined),
+      title: Text(station?.name.of(context.langCode) ?? id),
+      subtitle: station == null
+          ? null
+          : DataSourceBadge(source: station.source.json),
+      trailing: IconButton(
+        tooltip: context.l10n.deleteItem,
+        onPressed: () => ref.read(favoritesProvider.notifier).toggleStation(id),
+        icon: const Icon(Icons.star),
+      ),
+    );
+  }
+}

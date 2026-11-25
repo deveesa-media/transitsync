@@ -2,12 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/models/trip.dart';
+import '../core/models/local_transit_data.dart';
 import '../core/motion/app_page.dart';
 import '../core/providers/settings_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/results_screen.dart';
+import 'screens/saved_items_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/trip_detail_screen.dart';
@@ -46,6 +48,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
             appPage(state: state, child: const MapScreen()),
       ),
       GoRoute(
+        path: '/saved',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const SavedItemsScreen()),
+      ),
+      GoRoute(
         path: '/results',
         pageBuilder: (context, state) {
           final params = state.uri.queryParameters;
@@ -63,10 +70,21 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/trip/:id',
-        pageBuilder: (context, state) => appPage(
-          state: state,
-          child: TripDetailScreen(tripId: state.pathParameters['id']!),
-        ),
+        pageBuilder: (context, state) {
+          final params = state.uri.queryParameters;
+          final extra = state.extra;
+          return appPage(
+            state: state,
+            child: TripDetailScreen(
+              tripId: state.pathParameters['id']!,
+              fromId: params['from'],
+              toId: params['to'],
+              fromName: params['fromName'],
+              toName: params['toName'],
+              savedRoute: extra is SavedRoute ? extra : null,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: '/settings',

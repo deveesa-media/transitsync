@@ -534,4 +534,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'Recommencer la configuration';
+
+  @override
+  String get offlineBannerText =>
+      'Vous êtes hors ligne. Les données enregistrées sont utilisées.';
+
+  @override
+  String get connectionStatusUnavailable => 'État du réseau indisponible.';
+
+  @override
+  String get simulationBadge => 'Simulation · données synthétiques';
+
+  @override
+  String get savedItemsTitle => 'Enregistrés';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get savedPlacesTitle => 'Lieux enregistrés';
+
+  @override
+  String get savedRoutesTitle => 'Itinéraires enregistrés';
+
+  @override
+  String get recentTripsTitle => 'Trajets récents';
+
+  @override
+  String get favoritesTitle => 'Stations et lignes favorites';
+
+  @override
+  String get addPlace => 'Ajouter un lieu';
+
+  @override
+  String get placeName => 'Nom du lieu';
+
+  @override
+  String get emptySavedPlaces => 'Aucun lieu enregistré.';
+
+  @override
+  String get emptySavedRoutes => 'Aucun itinéraire enregistré.';
+
+  @override
+  String get emptyRecentTrips => 'Vos recherches récentes apparaîtront ici.';
+
+  @override
+  String get emptyFavorites => 'Aucune station ou ligne favorite.';
+
+  @override
+  String get saveRoute => 'Enregistrer l’itinéraire';
+
+  @override
+  String get routeSaved => 'Itinéraire enregistré pour un accès hors ligne.';
+
+  @override
+  String get clearRecentTrips => 'Effacer les trajets récents';
+
+  @override
+  String get deleteItem => 'Supprimer';
+
+  @override
+  String get savePlace => 'Enregistrer le lieu';
 }
