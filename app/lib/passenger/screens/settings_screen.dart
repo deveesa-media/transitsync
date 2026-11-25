@@ -13,8 +13,8 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: TransitAppBar(title: Text(context.l10n.settings)),
-      body: SafeArea(
-        child: const ContentWidth(
+      body: const SafeArea(
+        child: ContentWidth(
           child: SingleChildScrollView(
             padding: EdgeInsets.all(AppSpacing.lg),
             child: SettingsPanel(),
