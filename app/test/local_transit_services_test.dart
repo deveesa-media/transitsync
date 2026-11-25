@@ -5,6 +5,7 @@ import 'package:app/core/models/preferred_place.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/local_transit_services.dart';
+import 'package:app/core/services/saved_route_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -77,6 +78,25 @@ void main() {
     expect(loaded.trip.toJson(), route.trip.toJson());
     expect(loaded.savedAt, savedAt);
     expect(loaded.source, 'simulation');
+  });
+
+  test('shared route codes preserve the complete saved trip snapshot', () {
+    final route = SavedRoute(
+      id: 'a|b|trip',
+      fromId: 'a',
+      toId: 'b',
+      fromName: 'Start',
+      toName: 'End',
+      trip: _trip('trip'),
+      source: 'simulation',
+      savedAt: DateTime.utc(2025, 1, 1),
+    );
+    final codec = SavedRouteCodec();
+
+    final imported = codec.decode(codec.encode(route));
+
+    expect(imported.toJson(), route.toJson());
+    expect(() => codec.decode('not-a-route-code'), throwsFormatException);
   });
 
   test('favorites toggle stations and lines independently', () async {

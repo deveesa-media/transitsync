@@ -211,5 +211,128 @@
   "startTripFromStation": "ابدأ رحلة من هنا",
   "showStationOnMap": "اعرض على الخريطة",
   "stationRegionUnavailable": "بيانات منطقة المحطة غير متاحة؛ اختر محطة البداية يدويًا.",
-  "mapTilesUnavailable": "الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة."
+  "mapTilesUnavailable": "الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة.",
+  "aiModelComparisonTitle": "مقارنة WAPE بين النماذج",
+  "aiDashboardTitle": "تحليلات الذكاء الاصطناعي",
+  "aiSyntheticNotice": "نتائج الذكاء الاصطناعي من بيانات اصطناعية وليست أعداد ركاب حقيقية.",
+  "aiBestModel": "أقل WAPE لهذه الفترة: {model}",
+  "@aiBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTestPeriod": "الاختبار",
+  "aiValidationPeriod": "التحقق",
+  "aiForecastCapacityTitle": "الطلب المتوقع مقابل السعة",
+  "aiForecastUnavailable": "لم يُقدَّم ملف توقعات بالساعة أو السعة.",
+  "aiHeatmapTitle": "خريطة حرارية للطلب بالساعة",
+  "aiHourlyUnavailable": "لا تتوفر بعد صفوف توقعات لكل خط ولكل ساعة.",
+  "aiPeakHoursTitle": "ساعات الذروة الاصطناعية حسب الخط",
+  "aiRouteRankingTitle": "إجمالي الركاب الاصطناعي حسب الخط",
+  "aiRouteFilter": "الخط",
+  "aiPeriodFilter": "فترة التقييم",
+  "aiTrainPeriod": "فترة التدريب: {start} – {end}",
+  "@aiTrainPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPeakHour": "{hour} · {passengers} راكب",
+  "@aiPeakHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "passengers": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAveragePerHour": "المتوسط في الساعة: {value}",
+  "@aiAveragePerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaxHour": "أعلى قيمة في ساعة: {value}",
+  "@aiMaxHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonTitle": "التقليدي مقابل TransitSync",
+  "comparisonUnavailable": "لم تُقدَّم نتائج مقارنة للمحاكاة؛ لذلك لا يمكن عرض نسب تحسن.",
+  "transparencyTitle": "شفافية البيانات",
+  "sourceBreakdownTitle": "سجلات المواصلات حسب المصدر",
+  "sourceCountPercent": "{count} سجل · {percent}٪",
+  "@sourceCountPercent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBreakdownNote": "النسب تعدّ حقل المصدر في سجلات المحطات والخطوط والطرق، ولا تمثل بيانات الركاب.",
+  "sourceLicenseTitle": "المصادر والتراخيص",
+  "sourceAttribution": "الإسناد",
+  "aiSourceNote": "ملفات نتائج الذكاء الاصطناعي تصرّح بأن مصدر بياناتها اصطناعي، ولا تتضمن مشاهدات ركاب حقيقية.",
+  "shareTrip": "مشاركة الرحلة",
+  "shareOrigin": "من: {place}",
+  "@shareOrigin": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDestination": "إلى: {place}",
+  "@shareDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareModes": "الوسائل: {modes}",
+  "@shareModes": {
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDuration": "المدة: {minutes} دقيقة",
+  "@shareDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImportCode": "رمز الاستيراد: {code}",
+  "@shareImportCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "importRoute": "استيراد رمز طريق",
+  "routeCodeHint": "الصق رمز طريق TransitSync.",
+  "invalidRouteCode": "رمز الطريق غير صالح أو غير مدعوم.",
+  "routeImported": "تم استيراد الطريق وحفظه للاستخدام دون اتصال."
 }

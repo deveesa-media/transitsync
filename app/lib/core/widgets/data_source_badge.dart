@@ -14,6 +14,7 @@ class DataSourceBadge extends StatelessWidget {
       'open_data' => context.l10n.mapSourceOpenData,
       'osm' => context.l10n.mapSourceOsm,
       'simulation' => context.l10n.simulationBadge,
+      'synthetic' => context.l10n.simulationBadge,
       _ => source,
     };
     final scheme = Theme.of(context).colorScheme;

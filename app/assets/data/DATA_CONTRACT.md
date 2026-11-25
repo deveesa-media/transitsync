@@ -181,3 +181,31 @@ The committed file reports `generated_at` in `meta`; its current counts are **13
 - **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Source entries with no retained records can remain after a merge; they do not increase the data counts.
 - **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
 - The sample station above is from the file. No real complete `routes[]` example is available yet.
+
+## 12. AI results and source configuration
+
+These are separate, copied AI result assets. They do not extend or alter the
+`transit_data.json` schema. Files copied from `../ai/results/` retain their
+original field names and values:
+
+- `ai_metrics.json` is the AI team's `metrics.json`. Its top-level fields are
+  `model_name`, `feature_columns`, `calendar_model_name`,
+  `calendar_feature_columns`, `calendar_test_metrics`, `data_source`,
+  `train_period`, `test_metrics`, `sklearn_version`,
+  `crowding_percentiles`, and `crowding_thresholds`. The test metric keys are
+  `MAE`, `RMSE`, `R2`, and `WAPE_%`; `data_source` is `synthetic`.
+- `model_comparison.csv` has columns `model,split,MAE,RMSE,R2,WAPE_%`. `split`
+  identifies the reported validation or test period.
+- `peak_hours_by_route.csv` has columns
+  `route_id,peak_hour_1,avg_passengers_1,peak_hour_2,avg_passengers_2,peak_hour_3,avg_passengers_3`.
+- `route_ranking.csv` has columns
+  `route_id,route_name,total_passengers,avg_per_hour,max_in_one_hour,avg_per_day`.
+- `source_config.json` contains `transit_sources`, copied from the current
+  transit dataset's `meta.sources` entries without renaming their fields, and
+  `ai_data_source`, which identifies the AI results as `synthetic`.
+
+The current AI output does not include row-level hourly predictions, service
+capacity, confidence intervals, or traditional-versus-TransitSync simulation
+results. The app must show an unavailable/empty state for those views rather
+than derive or invent their values. All numeric AI output is synthetic and
+must carry a simulation notice.

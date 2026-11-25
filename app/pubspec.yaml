@@ -73,7 +73,12 @@ flutter:
   assets:
     - assets/images/transitsync_logo.png
     - assets/data/transit_data.json
-    
+    - assets/data/ai_metrics.json
+    - assets/data/model_comparison.csv
+    - assets/data/peak_hours_by_route.csv
+    - assets/data/route_ranking.csv
+    - assets/data/source_config.json
+
 flutter_launcher_icons:
   android: true
   ios: false

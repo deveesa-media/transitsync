@@ -661,4 +661,145 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mapTilesUnavailable =>
       'Le fond de carte est indisponible hors ligne. Les stations et lignes restent visibles.';
+
+  @override
+  String get aiModelComparisonTitle => 'Comparaison WAPE des modèles';
+
+  @override
+  String get aiDashboardTitle => 'Analyses IA';
+
+  @override
+  String get aiSyntheticNotice =>
+      'Les résultats IA utilisent des données synthétiques, pas des comptages réels.';
+
+  @override
+  String aiBestModel(String model) {
+    return 'WAPE le plus faible pour cette période : $model';
+  }
+
+  @override
+  String get aiTestPeriod => 'Test';
+
+  @override
+  String get aiValidationPeriod => 'Validation';
+
+  @override
+  String get aiForecastCapacityTitle => 'Demande prévue vs capacité';
+
+  @override
+  String get aiForecastUnavailable =>
+      'Aucun fichier de prévision horaire ou de capacité n’a été fourni.';
+
+  @override
+  String get aiHeatmapTitle => 'Carte thermique horaire de la demande';
+
+  @override
+  String get aiHourlyUnavailable =>
+      'Les prévisions par ligne et par heure ne sont pas encore disponibles.';
+
+  @override
+  String get aiPeakHoursTitle => 'Heures de pointe synthétiques par ligne';
+
+  @override
+  String get aiRouteRankingTitle =>
+      'Totaux synthétiques de passagers par ligne';
+
+  @override
+  String get aiRouteFilter => 'Ligne';
+
+  @override
+  String get aiPeriodFilter => 'Période d’évaluation';
+
+  @override
+  String aiTrainPeriod(String start, String end) {
+    return 'Période d’entraînement : $start – $end';
+  }
+
+  @override
+  String aiPeakHour(String hour, String passengers) {
+    return '$hour · $passengers passagers';
+  }
+
+  @override
+  String aiAveragePerHour(String value) {
+    return 'Moyenne horaire : $value';
+  }
+
+  @override
+  String aiMaxHour(String value) {
+    return 'Maximum en une heure : $value';
+  }
+
+  @override
+  String get comparisonTitle => 'Traditionnel vs TransitSync';
+
+  @override
+  String get comparisonUnavailable =>
+      'Aucun résultat de simulation comparative n’a été fourni. Aucun gain ne peut être affiché.';
+
+  @override
+  String get transparencyTitle => 'Transparence des données';
+
+  @override
+  String get sourceBreakdownTitle => 'Enregistrements de transport par source';
+
+  @override
+  String sourceCountPercent(String count, String percent) {
+    return '$count enregistrements · $percent %';
+  }
+
+  @override
+  String get sourceBreakdownNote =>
+      'Les pourcentages comptent le champ source des stations, lignes et itinéraires ; ils ne représentent pas les passagers.';
+
+  @override
+  String get sourceLicenseTitle => 'Sources et licences';
+
+  @override
+  String get sourceAttribution => 'Attribution';
+
+  @override
+  String get aiSourceNote =>
+      'Les fichiers de résultats IA indiquent des données synthétiques, sans observations réelles de passagers.';
+
+  @override
+  String get shareTrip => 'Partager le trajet';
+
+  @override
+  String shareOrigin(String place) {
+    return 'Départ : $place';
+  }
+
+  @override
+  String shareDestination(String place) {
+    return 'Arrivée : $place';
+  }
+
+  @override
+  String shareModes(String modes) {
+    return 'Modes : $modes';
+  }
+
+  @override
+  String shareDuration(int minutes) {
+    return 'Durée : $minutes min';
+  }
+
+  @override
+  String shareImportCode(String code) {
+    return 'Code d’importation : $code';
+  }
+
+  @override
+  String get importRoute => 'Importer un code d’itinéraire';
+
+  @override
+  String get routeCodeHint => 'Collez un code d’itinéraire TransitSync.';
+
+  @override
+  String get invalidRouteCode =>
+      'Ce code d’itinéraire est invalide ou non pris en charge.';
+
+  @override
+  String get routeImported => 'Itinéraire importé et enregistré hors ligne.';
 }

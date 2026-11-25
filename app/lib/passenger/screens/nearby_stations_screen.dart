@@ -21,7 +21,9 @@ import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
 class NearbyStationsScreen extends ConsumerStatefulWidget {
-  const NearbyStationsScreen({super.key});
+  const NearbyStationsScreen({super.key, this.allowTripSearch = true});
+
+  final bool allowTripSearch;
 
   @override
   ConsumerState<NearbyStationsScreen> createState() =>
@@ -235,6 +237,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                       ),
                       onStartTrip: () =>
                           unawaited(_startTrip(results[index].station)),
+                      allowTripSearch: widget.allowTripSearch,
                       onToggleFavorite: () => ref
                           .read(favoritesProvider.notifier)
                           .toggleStation(results[index].station.id),
@@ -281,6 +284,7 @@ class _StationCard extends StatelessWidget {
     required this.hasArrived,
     required this.onShowMap,
     required this.onStartTrip,
+    required this.allowTripSearch,
     required this.onToggleFavorite,
     required this.onToggleWalking,
   });
@@ -291,6 +295,7 @@ class _StationCard extends StatelessWidget {
   final bool hasArrived;
   final VoidCallback onShowMap;
   final VoidCallback onStartTrip;
+  final bool allowTripSearch;
   final VoidCallback onToggleFavorite;
   final VoidCallback onToggleWalking;
 
@@ -371,11 +376,12 @@ class _StationCard extends StatelessWidget {
                   icon: const Icon(Icons.map_outlined),
                   label: Text(l10n.showStationOnMap),
                 ),
-                TextButton.icon(
-                  onPressed: onStartTrip,
-                  icon: const Icon(Icons.route_outlined),
-                  label: Text(l10n.startTripFromStation),
-                ),
+                if (allowTripSearch)
+                  TextButton.icon(
+                    onPressed: onStartTrip,
+                    icon: const Icon(Icons.route_outlined),
+                    label: Text(l10n.startTripFromStation),
+                  ),
                 OutlinedButton.icon(
                   onPressed: onToggleWalking,
                   icon: Icon(

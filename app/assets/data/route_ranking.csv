@@ -1,0 +1,4 @@
+route_id,route_name,total_passengers,avg_per_hour,max_in_one_hour,avg_per_day
+M1,Metro Line 1,1356675030,97680.0,354480,1855917.0
+M2,Metro Line 2,931284806,67052.0,232547,1273987.0
+M3,Metro Line 3,645554275,46480.0,210591,883111.0

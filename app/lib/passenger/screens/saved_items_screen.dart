@@ -7,6 +7,7 @@ import '../../core/models/network.dart';
 import '../../core/models/preferred_place.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/services/saved_route_codec.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
@@ -67,6 +68,53 @@ class SavedItemsScreen extends ConsumerWidget {
             position: places.length,
           ),
         );
+  }
+
+  Future<void> _importRoute(BuildContext context, WidgetRef ref) async {
+    final controller = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.importRoute),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          minLines: 2,
+          maxLines: 5,
+          decoration: InputDecoration(
+            hintText: context.l10n.routeCodeHint,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: Text(context.l10n.importRoute),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (code == null || !context.mounted) return;
+    try {
+      final route = SavedRouteCodec().decode(code);
+      await ref.read(savedRoutesProvider.notifier).save(route);
+    } on FormatException {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.invalidRouteCode)));
+      }
+      return;
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.routeImported)));
+    }
   }
 
   Future<void> _renamePlace(
@@ -201,7 +249,7 @@ class SavedItemsScreen extends ConsumerWidget {
                   ),
                 ),
             ],
-            _section(context, l10n.savedRoutesTitle),
+            _savedRoutesHeading(context, ref),
             if (routes.isEmpty)
               _empty(l10n.emptySavedRoutes)
             else
@@ -289,6 +337,33 @@ class SavedItemsScreen extends ConsumerWidget {
       child: Text(title, style: context.text.titleMedium),
     ),
   );
+
+  Widget _savedRoutesHeading(BuildContext context, WidgetRef ref) =>
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.savedRoutesTitle,
+                  style: context.text.titleMedium,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => _importRoute(context, ref),
+                icon: const Icon(Icons.download_outlined),
+                label: Text(context.l10n.importRoute),
+              ),
+            ],
+          ),
+        ),
+      );
 
   Widget _empty(String message) => SliverPadding(
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
