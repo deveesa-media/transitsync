@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/models/transit_data.dart';
+import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/utils/context_extensions.dart';
@@ -11,7 +15,14 @@ import '../../core/widgets/async_view.dart';
 import '../../core/widgets/transit_app_bar.dart';
 
 class MapScreen extends ConsumerStatefulWidget {
-  const MapScreen({super.key});
+  const MapScreen({
+    super.key,
+    this.selectLocation = false,
+    this.focusStationId,
+  });
+
+  final bool selectLocation;
+  final String? focusStationId;
 
   @override
   ConsumerState<MapScreen> createState() => _MapScreenState();
@@ -29,18 +40,41 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: TransitAppBar(title: Text(l10n.mapTitle)),
+      appBar: TransitAppBar(
+        title: Text(l10n.mapTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.nearestStationButton,
+            onPressed: () => unawaited(context.push('/nearby')),
+            icon: const Icon(Icons.near_me_outlined),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: AsyncView<TransitDataset>(
           value: ref.watch(transitDatasetProvider),
           onRetry: () => ref.invalidate(transitDatasetProvider),
-          builder: (dataset) => _buildMap(context, dataset),
+          builder: (dataset) => _buildMap(
+            context,
+            dataset,
+            isOffline: ref
+                .watch(connectivityProvider)
+                .when(
+                  data: (isOnline) => !isOnline,
+                  loading: () => false,
+                  error: (error, stackTrace) => false,
+                ),
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildMap(BuildContext context, TransitDataset dataset) {
+  Widget _buildMap(
+    BuildContext context,
+    TransitDataset dataset, {
+    required bool isOffline,
+  }) {
     final l10n = context.l10n;
     final regions =
         dataset.stations
@@ -55,7 +89,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       (region) => region.startsWith('EG|'),
       orElse: () => regions.first,
     );
-    final region = regions.contains(_region) ? _region! : defaultRegion;
+    final focusCandidate = dataset.stations
+        .where((station) => station.id == widget.focusStationId)
+        .firstOrNull;
+    final focusRegion = focusCandidate == null
+        ? null
+        : '${focusCandidate.country}|${focusCandidate.city}';
+    final region = regions.contains(_region)
+        ? _region!
+        : focusRegion != null && regions.contains(focusRegion)
+        ? focusRegion
+        : defaultRegion;
     final parts = region.split('|');
     final country = parts.first;
     final city = parts.skip(1).join('|');
@@ -63,7 +107,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         .where((station) => station.country == country && station.city == city)
         .toList();
     final visibleStations = regionStations
-        .where((station) => station.types.any(_selectedTypes.contains))
+        .where(
+          (station) =>
+              station.types.any(_selectedTypes.contains) ||
+              station.id == widget.focusStationId,
+        )
         .toList();
     final visibleLines = dataset.lines
         .where(
@@ -74,7 +122,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               _selectedTypes.contains(line.transportType),
         )
         .toList();
-    final centerStation = regionStations.first;
+    final focusedStation = regionStations
+        .where((station) => station.id == widget.focusStationId)
+        .firstOrNull;
+    final centerStation = focusedStation ?? regionStations.first;
     final center = LatLng(centerStation.lat, centerStation.lng);
     final cameraStations = visibleStations.isEmpty
         ? regionStations
@@ -85,6 +136,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
     return Column(
       children: [
+        if (widget.selectLocation)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: Text(
+              l10n.manualLocationHint,
+              style: context.text.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: DropdownButtonFormField<String>(
@@ -209,27 +269,35 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 key: ValueKey(region),
                 options: MapOptions(
                   initialCenter: center,
-                  initialZoom: 12,
-                  initialCameraFit: CameraFit.coordinates(
-                    coordinates: [
-                      for (final station in cameraStations)
-                        LatLng(station.lat, station.lng),
-                    ],
-                    padding: const EdgeInsets.all(32),
-                    maxZoom: 15,
-                  ),
+                  initialZoom: focusedStation == null ? 12 : 16,
+                  backgroundColor: context.colors.surfaceContainerHighest,
+                  initialCameraFit: focusedStation == null
+                      ? CameraFit.coordinates(
+                          coordinates: [
+                            for (final station in cameraStations)
+                              LatLng(station.lat, station.lng),
+                          ],
+                          padding: const EdgeInsets.all(32),
+                          maxZoom: 15,
+                        )
+                      : null,
                   minZoom: 3,
                   maxZoom: 19,
+                  onTap: widget.selectLocation
+                      ? (tapPosition, point) => context.pop(point)
+                      : null,
                 ),
                 children: [
-                  TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'com.transitsync.app',
-                    tileBuilder: Theme.of(context).brightness == Brightness.dark
-                        ? darkModeTileBuilder
-                        : null,
-                  ),
+                  if (!isOffline)
+                    TileLayer(
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.transitsync.app',
+                      tileBuilder:
+                          Theme.of(context).brightness == Brightness.dark
+                          ? darkModeTileBuilder
+                          : null,
+                    ),
                   PolylineLayer(
                     polylines: [
                       for (final line in visibleLines)
@@ -271,6 +339,21 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   ),
                 ],
               ),
+              if (isOffline)
+                PositionedDirectional(
+                  top: 12,
+                  start: 12,
+                  end: 12,
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        l10n.mapTilesUnavailable,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
               if (visibleStations.isEmpty)
                 PositionedDirectional(
                   top: 12,

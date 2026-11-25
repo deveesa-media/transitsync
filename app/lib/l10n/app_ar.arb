@@ -172,5 +172,44 @@
   "routeSaved": "تم حفظ الطريق للاستخدام دون اتصال.",
   "clearRecentTrips": "مسح الرحلات الأخيرة",
   "deleteItem": "حذف",
-  "savePlace": "حفظ المكان"
+  "savePlace": "حفظ المكان",
+  "nearestStationButton": "أقرب محطة ليا",
+  "nearestStationsTitle": "محطات قريبة مني",
+  "modeAll": "الكل",
+  "locationServicesDisabled": "فعّل خدمات الموقع أو اختر نقطة على الخريطة.",
+  "locationPositionUnavailable": "تعذّر تحديد موقعك. اختر نقطة على الخريطة.",
+  "manualLocationTitle": "اختيار موقع على الخريطة",
+  "manualLocationHint": "اضغط على الخريطة لتحديد نقطة البداية.",
+  "noNearbyStations": "لا توجد محطات تطابق وسيلة النقل المحددة.",
+  "distanceEstimate": "حوالي {meters} م بخط مستقيم",
+  "@distanceEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "walkingDuration": "حوالي {minutes} دقيقة مشياً",
+  "@walkingDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideWalkingRange": "أبعد من مسافة المشي التي تفضلها",
+  "arrivalNotification": "وصلت إلى {station}.",
+  "@arrivalNotification": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "startWalking": "امشِ إلى المحطة",
+  "stopWalking": "إيقاف وضع المشي",
+  "startTripFromStation": "ابدأ رحلة من هنا",
+  "showStationOnMap": "اعرض على الخريطة",
+  "stationRegionUnavailable": "بيانات منطقة المحطة غير متاحة؛ اختر محطة البداية يدويًا.",
+  "mapTilesUnavailable": "الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة."
 }

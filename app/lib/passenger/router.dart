@@ -5,8 +5,10 @@ import '../core/models/trip.dart';
 import '../core/models/local_transit_data.dart';
 import '../core/motion/app_page.dart';
 import '../core/providers/settings_provider.dart';
+import 'widgets/place_picker_sheet.dart';
 import 'screens/home_screen.dart';
 import 'screens/map_screen.dart';
+import 'screens/nearby_stations_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/results_screen.dart';
 import 'screens/saved_items_screen.dart';
@@ -39,13 +41,30 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/search',
-        pageBuilder: (context, state) =>
-            appPage(state: state, child: const SearchScreen()),
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+          return appPage(
+            state: state,
+            child: SearchScreen(
+              initialFrom: extra is PlaceSelection ? extra : null,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: '/map',
+        pageBuilder: (context, state) => appPage(
+          state: state,
+          child: MapScreen(
+            selectLocation: state.uri.queryParameters['pick'] == 'true',
+            focusStationId: state.uri.queryParameters['station'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/nearby',
         pageBuilder: (context, state) =>
-            appPage(state: state, child: const MapScreen()),
+            appPage(state: state, child: const NearbyStationsScreen()),
       ),
       GoRoute(
         path: '/saved',

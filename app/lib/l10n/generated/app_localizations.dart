@@ -1102,6 +1102,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save place'**
   String get savePlace;
+
+  /// No description provided for @nearestStationButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest station'**
+  String get nearestStationButton;
+
+  /// No description provided for @nearestStationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations near me'**
+  String get nearestStationsTitle;
+
+  /// No description provided for @modeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get modeAll;
+
+  /// No description provided for @locationServicesDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services or choose a point on the map.'**
+  String get locationServicesDisabled;
+
+  /// No description provided for @locationPositionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read your location. Choose a point on the map.'**
+  String get locationPositionUnavailable;
+
+  /// No description provided for @manualLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location on the map'**
+  String get manualLocationTitle;
+
+  /// No description provided for @manualLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to set your starting point.'**
+  String get manualLocationHint;
+
+  /// No description provided for @noNearbyStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No stations match this transport filter.'**
+  String get noNearbyStations;
+
+  /// No description provided for @distanceEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {meters} m in a straight line'**
+  String distanceEstimate(int meters);
+
+  /// No description provided for @walkingDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min on foot'**
+  String walkingDuration(int minutes);
+
+  /// No description provided for @outsideWalkingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond your preferred walking distance'**
+  String get outsideWalkingRange;
+
+  /// No description provided for @arrivalNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve reached {station}.'**
+  String arrivalNotification(String station);
+
+  /// No description provided for @startWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to station'**
+  String get startWalking;
+
+  /// No description provided for @stopWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop walking mode'**
+  String get stopWalking;
+
+  /// No description provided for @startTripFromStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a trip from here'**
+  String get startTripFromStation;
+
+  /// No description provided for @showStationOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get showStationOnMap;
+
+  /// No description provided for @stationRegionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Station area information is unavailable; choose a start station manually.'**
+  String get stationRegionUnavailable;
+
+  /// No description provided for @mapTilesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tiles are unavailable offline. Stations and routes remain visible.'**
+  String get mapTilesUnavailable;
 }
 
 class _AppLocalizationsDelegate

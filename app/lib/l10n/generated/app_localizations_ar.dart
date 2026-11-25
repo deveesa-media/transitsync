@@ -594,4 +594,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savePlace => 'حفظ المكان';
+
+  @override
+  String get nearestStationButton => 'أقرب محطة ليا';
+
+  @override
+  String get nearestStationsTitle => 'محطات قريبة مني';
+
+  @override
+  String get modeAll => 'الكل';
+
+  @override
+  String get locationServicesDisabled =>
+      'فعّل خدمات الموقع أو اختر نقطة على الخريطة.';
+
+  @override
+  String get locationPositionUnavailable =>
+      'تعذّر تحديد موقعك. اختر نقطة على الخريطة.';
+
+  @override
+  String get manualLocationTitle => 'اختيار موقع على الخريطة';
+
+  @override
+  String get manualLocationHint => 'اضغط على الخريطة لتحديد نقطة البداية.';
+
+  @override
+  String get noNearbyStations => 'لا توجد محطات تطابق وسيلة النقل المحددة.';
+
+  @override
+  String distanceEstimate(int meters) {
+    return 'حوالي $meters م بخط مستقيم';
+  }
+
+  @override
+  String walkingDuration(int minutes) {
+    return 'حوالي $minutes دقيقة مشياً';
+  }
+
+  @override
+  String get outsideWalkingRange => 'أبعد من مسافة المشي التي تفضلها';
+
+  @override
+  String arrivalNotification(String station) {
+    return 'وصلت إلى $station.';
+  }
+
+  @override
+  String get startWalking => 'امشِ إلى المحطة';
+
+  @override
+  String get stopWalking => 'إيقاف وضع المشي';
+
+  @override
+  String get startTripFromStation => 'ابدأ رحلة من هنا';
+
+  @override
+  String get showStationOnMap => 'اعرض على الخريطة';
+
+  @override
+  String get stationRegionUnavailable =>
+      'بيانات منطقة المحطة غير متاحة؛ اختر محطة البداية يدويًا.';
+
+  @override
+  String get mapTilesUnavailable =>
+      'الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة.';
 }

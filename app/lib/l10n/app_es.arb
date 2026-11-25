@@ -186,5 +186,44 @@
   "routeSaved": "Ruta guardada para usar sin conexión.",
   "clearRecentTrips": "Borrar viajes recientes",
   "deleteItem": "Eliminar",
-  "savePlace": "Guardar lugar"
+  "savePlace": "Guardar lugar",
+  "nearestStationButton": "Estación más cercana",
+  "nearestStationsTitle": "Estaciones cercanas",
+  "modeAll": "Todas",
+  "locationServicesDisabled": "Activa la ubicación o elige un punto en el mapa.",
+  "locationPositionUnavailable": "No se pudo obtener tu ubicación. Elige un punto en el mapa.",
+  "manualLocationTitle": "Elegir una ubicación en el mapa",
+  "manualLocationHint": "Toca el mapa para fijar el punto de partida.",
+  "noNearbyStations": "Ninguna estación coincide con este filtro.",
+  "distanceEstimate": "Aproximadamente {meters} m en línea recta",
+  "@distanceEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "walkingDuration": "Unos {minutes} min a pie",
+  "@walkingDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideWalkingRange": "Más lejos de tu distancia preferida para caminar",
+  "arrivalNotification": "Has llegado a {station}.",
+  "@arrivalNotification": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "startWalking": "Caminar hasta la estación",
+  "stopWalking": "Detener el seguimiento a pie",
+  "startTripFromStation": "Iniciar un viaje desde aquí",
+  "showStationOnMap": "Ver en el mapa",
+  "stationRegionUnavailable": "No se conoce la zona de la estación; elige el inicio manualmente.",
+  "mapTilesUnavailable": "El mapa no está disponible sin conexión, pero se muestran estaciones y líneas."
 }

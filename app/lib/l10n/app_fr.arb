@@ -186,5 +186,44 @@
   "routeSaved": "Itinéraire enregistré pour un accès hors ligne.",
   "clearRecentTrips": "Effacer les trajets récents",
   "deleteItem": "Supprimer",
-  "savePlace": "Enregistrer le lieu"
+  "savePlace": "Enregistrer le lieu",
+  "nearestStationButton": "Station la plus proche",
+  "nearestStationsTitle": "Stations à proximité",
+  "modeAll": "Tout",
+  "locationServicesDisabled": "Activez la localisation ou choisissez un point sur la carte.",
+  "locationPositionUnavailable": "Position indisponible. Choisissez un point sur la carte.",
+  "manualLocationTitle": "Choisir un lieu sur la carte",
+  "manualLocationHint": "Touchez la carte pour définir le point de départ.",
+  "noNearbyStations": "Aucune station ne correspond à ce filtre.",
+  "distanceEstimate": "Environ {meters} m à vol d’oiseau",
+  "@distanceEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "walkingDuration": "Environ {minutes} min à pied",
+  "@walkingDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideWalkingRange": "Au-delà de votre distance de marche préférée",
+  "arrivalNotification": "Vous êtes arrivé à {station}.",
+  "@arrivalNotification": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "startWalking": "Marcher jusqu’à la station",
+  "stopWalking": "Arrêter le suivi à pied",
+  "startTripFromStation": "Commencer un trajet ici",
+  "showStationOnMap": "Afficher sur la carte",
+  "stationRegionUnavailable": "La zone de la station est inconnue ; choisissez un départ manuellement.",
+  "mapTilesUnavailable": "Le fond de carte est indisponible hors ligne. Les stations et lignes restent visibles."
 }

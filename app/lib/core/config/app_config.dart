@@ -10,4 +10,6 @@ abstract final class AppConfig {
     'API_BASE_URL',
     defaultValue: '',
   );
+  static const int nearestStationLimit = 8;
+  static const int arrivalRadiusMeters = 35;
 }

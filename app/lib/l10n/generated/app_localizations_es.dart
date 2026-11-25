@@ -595,4 +595,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get savePlace => 'Guardar lugar';
+
+  @override
+  String get nearestStationButton => 'Estación más cercana';
+
+  @override
+  String get nearestStationsTitle => 'Estaciones cercanas';
+
+  @override
+  String get modeAll => 'Todas';
+
+  @override
+  String get locationServicesDisabled =>
+      'Activa la ubicación o elige un punto en el mapa.';
+
+  @override
+  String get locationPositionUnavailable =>
+      'No se pudo obtener tu ubicación. Elige un punto en el mapa.';
+
+  @override
+  String get manualLocationTitle => 'Elegir una ubicación en el mapa';
+
+  @override
+  String get manualLocationHint =>
+      'Toca el mapa para fijar el punto de partida.';
+
+  @override
+  String get noNearbyStations => 'Ninguna estación coincide con este filtro.';
+
+  @override
+  String distanceEstimate(int meters) {
+    return 'Aproximadamente $meters m en línea recta';
+  }
+
+  @override
+  String walkingDuration(int minutes) {
+    return 'Unos $minutes min a pie';
+  }
+
+  @override
+  String get outsideWalkingRange =>
+      'Más lejos de tu distancia preferida para caminar';
+
+  @override
+  String arrivalNotification(String station) {
+    return 'Has llegado a $station.';
+  }
+
+  @override
+  String get startWalking => 'Caminar hasta la estación';
+
+  @override
+  String get stopWalking => 'Detener el seguimiento a pie';
+
+  @override
+  String get startTripFromStation => 'Iniciar un viaje desde aquí';
+
+  @override
+  String get showStationOnMap => 'Ver en el mapa';
+
+  @override
+  String get stationRegionUnavailable =>
+      'No se conoce la zona de la estación; elige el inicio manualmente.';
+
+  @override
+  String get mapTilesUnavailable =>
+      'El mapa no está disponible sin conexión, pero se muestran estaciones y líneas.';
 }

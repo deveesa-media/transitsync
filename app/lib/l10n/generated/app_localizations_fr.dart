@@ -595,4 +595,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get savePlace => 'Enregistrer le lieu';
+
+  @override
+  String get nearestStationButton => 'Station la plus proche';
+
+  @override
+  String get nearestStationsTitle => 'Stations à proximité';
+
+  @override
+  String get modeAll => 'Tout';
+
+  @override
+  String get locationServicesDisabled =>
+      'Activez la localisation ou choisissez un point sur la carte.';
+
+  @override
+  String get locationPositionUnavailable =>
+      'Position indisponible. Choisissez un point sur la carte.';
+
+  @override
+  String get manualLocationTitle => 'Choisir un lieu sur la carte';
+
+  @override
+  String get manualLocationHint =>
+      'Touchez la carte pour définir le point de départ.';
+
+  @override
+  String get noNearbyStations => 'Aucune station ne correspond à ce filtre.';
+
+  @override
+  String distanceEstimate(int meters) {
+    return 'Environ $meters m à vol d’oiseau';
+  }
+
+  @override
+  String walkingDuration(int minutes) {
+    return 'Environ $minutes min à pied';
+  }
+
+  @override
+  String get outsideWalkingRange =>
+      'Au-delà de votre distance de marche préférée';
+
+  @override
+  String arrivalNotification(String station) {
+    return 'Vous êtes arrivé à $station.';
+  }
+
+  @override
+  String get startWalking => 'Marcher jusqu’à la station';
+
+  @override
+  String get stopWalking => 'Arrêter le suivi à pied';
+
+  @override
+  String get startTripFromStation => 'Commencer un trajet ici';
+
+  @override
+  String get showStationOnMap => 'Afficher sur la carte';
+
+  @override
+  String get stationRegionUnavailable =>
+      'La zone de la station est inconnue ; choisissez un départ manuellement.';
+
+  @override
+  String get mapTilesUnavailable =>
+      'Le fond de carte est indisponible hors ligne. Les stations et lignes restent visibles.';
 }
