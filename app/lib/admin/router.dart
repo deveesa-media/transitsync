@@ -15,6 +15,7 @@ import 'screens/lines_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/overview_screen.dart';
 import 'screens/performance_screen.dart';
+import 'screens/pitch_screen.dart';
 import 'screens/transparency_screen.dart';
 
 Page<void> _page(Widget child) => NoTransitionPage<void>(child: child);
@@ -58,6 +59,10 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/performance',
             pageBuilder: (context, state) => _page(const PerformanceScreen()),
+          ),
+          GoRoute(
+            path: '/pitch',
+            pageBuilder: (context, state) => _page(const PitchScreen()),
           ),
           GoRoute(
             path: '/ai',

@@ -293,6 +293,29 @@ class SavedItemsScreen extends ConsumerWidget {
                     key: ValueKey('recent-${trip.fromId}-${trip.toId}'),
                     leading: const Icon(Icons.history),
                     title: Text('${trip.fromName} → ${trip.toName}'),
+                    subtitle: Wrap(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        DataSourceBadge(
+                          source:
+                              stations
+                                  .where((station) => station.id == trip.fromId)
+                                  .firstOrNull
+                                  ?.source
+                                  .json ??
+                              'unknown',
+                        ),
+                        DataSourceBadge(
+                          source:
+                              stations
+                                  .where((station) => station.id == trip.toId)
+                                  .firstOrNull
+                                  ?.source
+                                  .json ??
+                              'unknown',
+                        ),
+                      ],
+                    ),
                     onTap: () => context.push(
                       Uri(
                         path: '/results',

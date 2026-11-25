@@ -455,5 +455,38 @@
   "importRoute": "Import route code",
   "routeCodeHint": "Paste a TransitSync route code.",
   "invalidRouteCode": "This route code is invalid or unsupported.",
-  "routeImported": "Route imported and saved for offline access."
+  "routeImported": "Route imported and saved for offline access.",
+  "pitchTitle": "TransitSync at a glance",
+  "pitchProblemTitle": "The problem",
+  "pitchProblemBody": "Transit data is fragmented, and the current dataset has no complete timetables.",
+  "pitchSolutionTitle": "The solution",
+  "pitchSolutionBody": "Source-labeled data, nearby-station discovery, offline access, and a clear separation between transit records and simulated AI results.",
+  "pitchImpactTitle": "What the experiment shows",
+  "pitchImpactBody": "This is a model comparison on synthetic data only, not a measured outcome for real passengers.",
+  "pitchBaseline": "Strongest baseline: {model} · WAPE {wape}%",
+  "@pitchBaseline": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchBestModel": "Best evaluated model: {model} · WAPE {wape}%",
+  "@pitchBestModel": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchRelativeImprovement": "Relative WAPE reduction vs. strongest baseline: {percent}%",
+  "@pitchRelativeImprovement": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "pitchNoComparison": "No comparable test rows are available in the result files.",
+  "pitchSyntheticFootnote": "All AI figures here come from synthetic simulation data.",
+  "pitchViewAi": "View AI insights",
+  "navPitch": "Pitch",
+  "sourceUnknown": "Source unavailable",
+  "navMore": "More"
 }

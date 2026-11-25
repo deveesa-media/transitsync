@@ -22,6 +22,7 @@ class AdminShell extends ConsumerWidget {
     '/fleet',
     '/performance',
     '/ai',
+    '/pitch',
   ];
   static const _icons = [
     Icons.dashboard_outlined,
@@ -30,6 +31,7 @@ class AdminShell extends ConsumerWidget {
     Icons.directions_bus_outlined,
     Icons.compare_arrows,
     Icons.auto_awesome_outlined,
+    Icons.slideshow_outlined,
   ];
 
   void _openSettings(BuildContext context) {
@@ -47,6 +49,28 @@ class AdminShell extends ConsumerWidget {
     );
   }
 
+  void _openMore(BuildContext context, List<String> labels) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var index = 4; index < _paths.length; index++)
+              ListTile(
+                leading: Icon(_icons[index]),
+                title: Text(labels[index]),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  context.go(_paths[index]);
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -57,6 +81,7 @@ class AdminShell extends ConsumerWidget {
       l10n.navFleet,
       l10n.navPerformance,
       l10n.aiDashboardTitle,
+      l10n.navPitch,
     ];
     var index = _paths.indexWhere((path) => location.startsWith(path));
     if (index < 0 &&
@@ -69,6 +94,7 @@ class AdminShell extends ConsumerWidget {
       index = _paths.indexOf('/ai');
     }
     if (index < 0) index = 0;
+    final bottomIndex = index < 4 ? index : 4;
 
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 800;
@@ -132,14 +158,24 @@ class AdminShell extends ConsumerWidget {
       bottomNavigationBar: wide
           ? null
           : NavigationBar(
-              selectedIndex: index,
-              onDestinationSelected: goTo,
+              selectedIndex: bottomIndex,
+              onDestinationSelected: (selected) {
+                if (selected == 4) {
+                  _openMore(context, labels);
+                } else {
+                  goTo(selected);
+                }
+              },
               destinations: [
-                for (var i = 0; i < _paths.length; i++)
+                for (var i = 0; i < 4; i++)
                   NavigationDestination(
                     icon: Icon(_icons[i]),
                     label: labels[i],
                   ),
+                NavigationDestination(
+                  icon: const Icon(Icons.more_horiz),
+                  label: l10n.navMore,
+                ),
               ],
             ),
     );

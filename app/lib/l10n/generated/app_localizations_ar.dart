@@ -796,4 +796,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routeImported => 'تم استيراد الطريق وحفظه للاستخدام دون اتصال.';
+
+  @override
+  String get pitchTitle => 'TransitSync في لمحة';
+
+  @override
+  String get pitchProblemTitle => 'المشكلة';
+
+  @override
+  String get pitchProblemBody =>
+      'بيانات النقل متفرقة، ولا يتضمن الملف الحالي جداول رحلات مكتملة.';
+
+  @override
+  String get pitchSolutionTitle => 'الحل';
+
+  @override
+  String get pitchSolutionBody =>
+      'بيانات موثقة المصدر، واكتشاف أقرب محطة، واستخدام دون اتصال، مع فصل واضح بين بيانات النقل ونتائج الذكاء الاصطناعي المحاكاة.';
+
+  @override
+  String get pitchImpactTitle => 'ما الذي أظهرته التجربة؟';
+
+  @override
+  String get pitchImpactBody =>
+      'هذه مقارنة نماذج على بيانات اصطناعية فقط، وليست قياساً لنتائج ركاب حقيقيين.';
+
+  @override
+  String pitchBaseline(String model, String wape) {
+    return 'أقوى خط أساس: $model · WAPE $wape٪';
+  }
+
+  @override
+  String pitchBestModel(String model, String wape) {
+    return 'أفضل نموذج مُقيّم: $model · WAPE $wape٪';
+  }
+
+  @override
+  String pitchRelativeImprovement(String percent) {
+    return 'انخفاض WAPE مقارنة بأقوى خط أساس: $percent٪';
+  }
+
+  @override
+  String get pitchNoComparison =>
+      'لا تتوفر صفوف اختبار قابلة للمقارنة في ملفات النتائج.';
+
+  @override
+  String get pitchSyntheticFootnote =>
+      'جميع أرقام الذكاء الاصطناعي هنا من بيانات محاكاة اصطناعية.';
+
+  @override
+  String get pitchViewAi => 'عرض تحليلات الذكاء الاصطناعي';
+
+  @override
+  String get navPitch => 'العرض التقديمي';
+
+  @override
+  String get sourceUnknown => 'المصدر غير متاح';
+
+  @override
+  String get navMore => 'المزيد';
 }
