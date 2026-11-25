@@ -5,22 +5,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/models/local_transit_data.dart';
+import '../../core/models/governorate.dart';
+import '../../core/models/network.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/providers/local_transit_provider.dart';
+import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
+import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
-  const SearchScreen({super.key, this.initialFrom});
+  const SearchScreen({super.key, this.initialFrom, this.initialToStationId});
 
   final PlaceSelection? initialFrom;
+  final String? initialToStationId;
 
   @override
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
@@ -29,6 +34,7 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   PlaceSelection? _from;
   PlaceSelection? _to;
+  bool _destinationOverridden = false;
   int? _minuteOfDay; // null = leave now
 
   @override
@@ -63,15 +69,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     setState(() => _minuteOfDay = time.hour * 60 + time.minute);
   }
 
-  void _swap() => setState(() {
-    final from = _from;
-    _from = _to;
+  void _swap(PlaceSelection? from, PlaceSelection? to) => setState(() {
+    _destinationOverridden = true;
+    _from = to;
     _to = from;
   });
 
-  Future<void> _search() async {
-    final from = _from;
-    final to = _to;
+  Future<void> _search(PlaceSelection? from, PlaceSelection? to) async {
     if (from == null || to == null || from.station.id == to.station.id) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.chooseBothPlaces)));
@@ -105,6 +109,33 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final l10n = context.l10n;
     final lang = context.langCode;
     final minute = _minuteOfDay;
+    final stations = switch (ref.watch(stationsProvider)) {
+      AsyncData(:final value) => value,
+      _ => const <Station>[],
+    };
+    final governorates = switch (ref.watch(governoratesProvider)) {
+      AsyncData(:final value) => value,
+      _ => const <Governorate>[],
+    };
+    final destinationStation = stations
+        .where((station) => station.id == widget.initialToStationId)
+        .firstOrNull;
+    final destinationGovernorate = destinationStation == null
+        ? null
+        : governorates
+              .where((item) => item.id == destinationStation.governorateId)
+              .firstOrNull;
+    final from = _from;
+    final to =
+        _to ??
+        (_destinationOverridden ||
+                destinationStation == null ||
+                destinationGovernorate == null
+            ? null
+            : PlaceSelection(
+                governorate: destinationGovernorate,
+                station: destinationStation,
+              ));
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.whereTo)),
       body: SafeArea(
@@ -116,8 +147,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 child: _PlaceField(
                   label: l10n.fromLabel,
                   icon: Icons.trip_origin,
-                  value: _from?.station.name.of(lang),
-                  subtitle: _from?.governorate.name.of(lang),
+                  value: from?.station.name.of(lang),
+                  subtitle: from?.governorate.name.of(lang),
+                  source: from?.station.source.json,
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: true),
                 ),
@@ -127,7 +159,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 child: IconButton.filledTonal(
                   tooltip: l10n.swapPlaces,
                   iconSize: 28,
-                  onPressed: _swap,
+                  onPressed: () => _swap(from, to),
                   icon: const Icon(Icons.swap_vert),
                 ),
               ),
@@ -136,8 +168,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 child: _PlaceField(
                   label: l10n.toLabel,
                   icon: Icons.flag,
-                  value: _to?.station.name.of(lang),
-                  subtitle: _to?.governorate.name.of(lang),
+                  value: to?.station.name.of(lang),
+                  subtitle: to?.governorate.name.of(lang),
+                  source: to?.station.source.json,
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: false),
                 ),
@@ -173,7 +206,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 child: BigButton(
                   label: l10n.searchTrips,
                   icon: Icons.search,
-                  onPressed: () => unawaited(_search()),
+                  onPressed: () => unawaited(_search(from, to)),
                 ),
               ),
             ],
@@ -192,6 +225,7 @@ class _PlaceField extends StatelessWidget {
     required this.onTap,
     this.value,
     this.subtitle,
+    this.source,
   });
 
   final String label;
@@ -199,6 +233,7 @@ class _PlaceField extends StatelessWidget {
   final String hint;
   final String? value;
   final String? subtitle;
+  final String? source;
   final VoidCallback onTap;
 
   @override
@@ -234,6 +269,7 @@ class _PlaceField extends StatelessWidget {
                       subtitle!,
                       style: context.text.bodyMedium?.copyWith(color: muted),
                     ),
+                  if (source != null) DataSourceBadge(source: source!),
                 ],
               ),
             ),

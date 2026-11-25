@@ -348,5 +348,38 @@
   "importRoute": "Importer un code d’itinéraire",
   "routeCodeHint": "Collez un code d’itinéraire TransitSync.",
   "invalidRouteCode": "Ce code d’itinéraire est invalide ou non pris en charge.",
-  "routeImported": "Itinéraire importé et enregistré hors ligne."
+  "routeImported": "Itinéraire importé et enregistré hors ligne.",
+  "pitchTitle": "TransitSync en bref",
+  "pitchProblemTitle": "Le problème",
+  "pitchProblemBody": "Les données de transport sont fragmentées et le jeu actuel ne contient pas d’horaires complets.",
+  "pitchSolutionTitle": "La solution",
+  "pitchSolutionBody": "Des données avec sources identifiées, la recherche de stations proches, l’accès hors ligne et une séparation claire entre les données de transport et les résultats IA simulés.",
+  "pitchImpactTitle": "Ce que montre l’expérience",
+  "pitchImpactBody": "Cette comparaison de modèles utilise uniquement des données synthétiques ; elle ne mesure pas les résultats réels des voyageurs.",
+  "pitchBaseline": "Meilleure référence : {model} · WAPE {wape} %",
+  "@pitchBaseline": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchBestModel": "Meilleur modèle évalué : {model} · WAPE {wape} %",
+  "@pitchBestModel": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchRelativeImprovement": "Réduction relative du WAPE par rapport à la meilleure référence : {percent} %",
+  "@pitchRelativeImprovement": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "pitchNoComparison": "Aucune ligne de test comparable n’est disponible dans les fichiers de résultats.",
+  "pitchSyntheticFootnote": "Tous les chiffres IA ici proviennent de données de simulation synthétiques.",
+  "pitchViewAi": "Voir les analyses IA",
+  "navPitch": "Présentation",
+  "sourceUnknown": "Source indisponible",
+  "navMore": "Plus"
 }

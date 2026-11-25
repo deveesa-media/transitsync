@@ -47,6 +47,7 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
             state: state,
             child: SearchScreen(
               initialFrom: extra is PlaceSelection ? extra : null,
+              initialToStationId: state.uri.queryParameters['to'],
             ),
           );
         },

@@ -334,5 +334,38 @@
   "importRoute": "استيراد رمز طريق",
   "routeCodeHint": "الصق رمز طريق TransitSync.",
   "invalidRouteCode": "رمز الطريق غير صالح أو غير مدعوم.",
-  "routeImported": "تم استيراد الطريق وحفظه للاستخدام دون اتصال."
+  "routeImported": "تم استيراد الطريق وحفظه للاستخدام دون اتصال.",
+  "pitchTitle": "TransitSync في لمحة",
+  "pitchProblemTitle": "المشكلة",
+  "pitchProblemBody": "بيانات النقل متفرقة، ولا يتضمن الملف الحالي جداول رحلات مكتملة.",
+  "pitchSolutionTitle": "الحل",
+  "pitchSolutionBody": "بيانات موثقة المصدر، واكتشاف أقرب محطة، واستخدام دون اتصال، مع فصل واضح بين بيانات النقل ونتائج الذكاء الاصطناعي المحاكاة.",
+  "pitchImpactTitle": "ما الذي أظهرته التجربة؟",
+  "pitchImpactBody": "هذه مقارنة نماذج على بيانات اصطناعية فقط، وليست قياساً لنتائج ركاب حقيقيين.",
+  "pitchBaseline": "أقوى خط أساس: {model} · WAPE {wape}٪",
+  "@pitchBaseline": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchBestModel": "أفضل نموذج مُقيّم: {model} · WAPE {wape}٪",
+  "@pitchBestModel": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "wape": { "type": "String" }
+    }
+  },
+  "pitchRelativeImprovement": "انخفاض WAPE مقارنة بأقوى خط أساس: {percent}٪",
+  "@pitchRelativeImprovement": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "pitchNoComparison": "لا تتوفر صفوف اختبار قابلة للمقارنة في ملفات النتائج.",
+  "pitchSyntheticFootnote": "جميع أرقام الذكاء الاصطناعي هنا من بيانات محاكاة اصطناعية.",
+  "pitchViewAi": "عرض تحليلات الذكاء الاصطناعي",
+  "navPitch": "العرض التقديمي",
+  "sourceUnknown": "المصدر غير متاح",
+  "navMore": "المزيد"
 }

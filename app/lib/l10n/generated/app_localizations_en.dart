@@ -794,4 +794,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeImported => 'Route imported and saved for offline access.';
+
+  @override
+  String get pitchTitle => 'TransitSync at a glance';
+
+  @override
+  String get pitchProblemTitle => 'The problem';
+
+  @override
+  String get pitchProblemBody =>
+      'Transit data is fragmented, and the current dataset has no complete timetables.';
+
+  @override
+  String get pitchSolutionTitle => 'The solution';
+
+  @override
+  String get pitchSolutionBody =>
+      'Source-labeled data, nearby-station discovery, offline access, and a clear separation between transit records and simulated AI results.';
+
+  @override
+  String get pitchImpactTitle => 'What the experiment shows';
+
+  @override
+  String get pitchImpactBody =>
+      'This is a model comparison on synthetic data only, not a measured outcome for real passengers.';
+
+  @override
+  String pitchBaseline(String model, String wape) {
+    return 'Strongest baseline: $model · WAPE $wape%';
+  }
+
+  @override
+  String pitchBestModel(String model, String wape) {
+    return 'Best evaluated model: $model · WAPE $wape%';
+  }
+
+  @override
+  String pitchRelativeImprovement(String percent) {
+    return 'Relative WAPE reduction vs. strongest baseline: $percent%';
+  }
+
+  @override
+  String get pitchNoComparison =>
+      'No comparable test rows are available in the result files.';
+
+  @override
+  String get pitchSyntheticFootnote =>
+      'All AI figures here come from synthetic simulation data.';
+
+  @override
+  String get pitchViewAi => 'View AI insights';
+
+  @override
+  String get navPitch => 'Pitch';
+
+  @override
+  String get sourceUnknown => 'Source unavailable';
+
+  @override
+  String get navMore => 'More';
 }

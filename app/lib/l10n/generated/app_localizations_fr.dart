@@ -802,4 +802,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get routeImported => 'Itinéraire importé et enregistré hors ligne.';
+
+  @override
+  String get pitchTitle => 'TransitSync en bref';
+
+  @override
+  String get pitchProblemTitle => 'Le problème';
+
+  @override
+  String get pitchProblemBody =>
+      'Les données de transport sont fragmentées et le jeu actuel ne contient pas d’horaires complets.';
+
+  @override
+  String get pitchSolutionTitle => 'La solution';
+
+  @override
+  String get pitchSolutionBody =>
+      'Des données avec sources identifiées, la recherche de stations proches, l’accès hors ligne et une séparation claire entre les données de transport et les résultats IA simulés.';
+
+  @override
+  String get pitchImpactTitle => 'Ce que montre l’expérience';
+
+  @override
+  String get pitchImpactBody =>
+      'Cette comparaison de modèles utilise uniquement des données synthétiques ; elle ne mesure pas les résultats réels des voyageurs.';
+
+  @override
+  String pitchBaseline(String model, String wape) {
+    return 'Meilleure référence : $model · WAPE $wape %';
+  }
+
+  @override
+  String pitchBestModel(String model, String wape) {
+    return 'Meilleur modèle évalué : $model · WAPE $wape %';
+  }
+
+  @override
+  String pitchRelativeImprovement(String percent) {
+    return 'Réduction relative du WAPE par rapport à la meilleure référence : $percent %';
+  }
+
+  @override
+  String get pitchNoComparison =>
+      'Aucune ligne de test comparable n’est disponible dans les fichiers de résultats.';
+
+  @override
+  String get pitchSyntheticFootnote =>
+      'Tous les chiffres IA ici proviennent de données de simulation synthétiques.';
+
+  @override
+  String get pitchViewAi => 'Voir les analyses IA';
+
+  @override
+  String get navPitch => 'Présentation';
+
+  @override
+  String get sourceUnknown => 'Source indisponible';
+
+  @override
+  String get navMore => 'Plus';
 }

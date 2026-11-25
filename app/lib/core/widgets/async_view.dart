@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../theme/app_spacing.dart';
 import '../utils/context_extensions.dart';
+import 'skeleton_loader.dart';
 
 /// One place that decides how loading and errors look, so every screen
 /// explains the problem and what to do, instead of showing a raw error.
@@ -40,7 +41,7 @@ class _LoadingView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: AppSpacing.md,
           children: [
-            const CircularProgressIndicator(),
+            const SkeletonLoader(),
             Text(context.l10n.loading, style: context.text.bodyLarge),
           ],
         ),

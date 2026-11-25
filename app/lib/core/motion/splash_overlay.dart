@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../providers/startup_provider.dart';
 import '../theme/app_colors.dart';
 import 'motion.dart';
 
@@ -13,24 +16,35 @@ import 'motion.dart';
 ///
 /// Because it is an overlay (not a route), it works the same for the
 /// passenger app and the admin dashboard, and never touches navigation.
-class SplashOverlay extends StatefulWidget {
+class SplashOverlay extends ConsumerStatefulWidget {
   const SplashOverlay({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<SplashOverlay> createState() => _SplashOverlayState();
+  ConsumerState<SplashOverlay> createState() => _SplashOverlayState();
 }
 
-class _SplashOverlayState extends State<SplashOverlay>
+class _SplashOverlayState extends ConsumerState<SplashOverlay>
     with SingleTickerProviderStateMixin {
+  static const _maximumWait = Duration(seconds: 6);
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2600),
   );
+  Timer? _maximumWaitTimer;
+  Timer? _reducedMotionTimer;
   bool _started = false;
+  bool _dataReady = false;
+  bool _animationDone = false;
   bool _leaving = false;
   bool _gone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _maximumWaitTimer = Timer(_maximumWait, () => _tryLeave(force: true));
+  }
 
   @override
   void didChangeDependencies() {
@@ -38,27 +52,59 @@ class _SplashOverlayState extends State<SplashOverlay>
     if (_started) return;
     _started = true;
     if (reduceMotion(context)) {
-      // No movement: just show the name briefly.
       _controller.value = 1;
-      Future<void>.delayed(const Duration(milliseconds: 700), _leave);
+      _reducedMotionTimer = Timer(
+        const Duration(milliseconds: 700),
+        _finishAnimation,
+      );
     } else {
-      _controller.forward().whenComplete(_leave);
+      _controller.forward().whenComplete(_finishAnimation);
     }
   }
 
-  void _leave() {
+  void _finishAnimation() {
+    if (!mounted) return;
+    _animationDone = true;
+    _tryLeave();
+  }
+
+  void _tryLeave({bool force = false}) {
     if (!mounted || _leaving) return;
+    if (!force && (!_dataReady || !_animationDone)) return;
     setState(() => _leaving = true);
+  }
+
+  void _skipAnimation() {
+    _reducedMotionTimer?.cancel();
+    _controller.stop();
+    _animationDone = true;
+    _tryLeave();
   }
 
   @override
   void dispose() {
+    _maximumWaitTimer?.cancel();
+    _reducedMotionTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final readiness = ref.watch(startupReadinessProvider);
+    ref.listen(startupReadinessProvider, (previous, next) {
+      if (next.hasValue || next.hasError) {
+        _dataReady = true;
+        _tryLeave();
+      }
+    });
+    if (readiness.hasValue || readiness.hasError) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _dataReady = true;
+        _tryLeave();
+      });
+    }
     // The app stays at the same place in the tree, so removing the overlay
     // never rebuilds the router or loses its state.
     return Stack(
@@ -71,7 +117,7 @@ class _SplashOverlayState extends State<SplashOverlay>
               ignoring: _leaving,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: _leave,
+                onTap: _skipAnimation,
                 child: AnimatedOpacity(
                   opacity: _leaving ? 0 : 1,
                   duration: const Duration(milliseconds: 380),
@@ -106,22 +152,25 @@ class _SplashContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppPalette.yellow,
-      child:LayoutBuilder(
-  builder: (context, constraints) {
-    final size = Size(constraints.maxWidth, constraints.maxHeight);
-    if (size.isEmpty) return const SizedBox.shrink();
-    final path = _routePath(size);
-    final metric = path.computeMetrics().first;
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = Size(constraints.maxWidth, constraints.maxHeight);
+          if (size.isEmpty) return const SizedBox.shrink();
+          final path = _routePath(size);
+          final metric = path.computeMetrics().first;
           return AnimatedBuilder(
             animation: animation,
             builder: (context, _) {
               final t = animation.value;
-              final progress = Curves.easeInOutCubic
-                  .transform(const Interval(0.0, 0.72).transform(t));
-              final textT = Curves.easeOutCubic
-                  .transform(const Interval(0.6, 0.9).transform(t));
-              final tangent =
-                  metric.getTangentForOffset(metric.length * progress);
+              final progress = Curves.easeInOutCubic.transform(
+                const Interval(0.0, 0.72).transform(t),
+              );
+              final textT = Curves.easeOutCubic.transform(
+                const Interval(0.6, 0.9).transform(t),
+              );
+              final tangent = metric.getTangentForOffset(
+                metric.length * progress,
+              );
               final position = tangent?.position ?? Offset.zero;
               final angle = tangent == null
                   ? 0.0
@@ -242,11 +291,7 @@ class _RoutePainter extends CustomPainter {
       if (local <= 0) continue;
       final scale = Curves.easeOutBack.transform(local);
       final center = metric.getTangentForOffset(metric.length * stop)!.position;
-      canvas.drawCircle(
-        center,
-        16 * scale,
-        Paint()..color = AppPalette.paper,
-      );
+      canvas.drawCircle(center, 16 * scale, Paint()..color = AppPalette.paper);
       canvas.drawCircle(
         center,
         16 * scale,

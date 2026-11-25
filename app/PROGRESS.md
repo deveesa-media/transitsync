@@ -102,7 +102,26 @@
   `test/{transit_data_contract_test.dart,local_transit_services_test.dart}`.
   Validation: AI data-contract tests and saved-route codec tests passed;
   `flutter analyze` reported no issues.
-- [ ] Phase 5 — home/splash/pitch polish, full tests/analyze, and remaining limitations.
+- [x] Phase 5 — startup now waits for persisted settings, saved places, and the
+  transit dataset before dismissing the splash (2.6-second animation minimum,
+  6-second maximum wait, and an error/timeout fallback). Replaced generic
+  loading spinners with theme-based skeletons, expanded Home with one-tap saved
+  destination prefill, recent trips, favorites and saved routes, completed
+  source badges for those station views, and
+  added a responsive operator pitch screen whose model comparison and relative
+  WAPE change are computed from the copied result file. Small-screen operator
+  navigation groups secondary views under More. Files:
+  `lib/core/providers/startup_provider.dart`,
+  `lib/core/motion/splash_overlay.dart`,
+  `lib/core/widgets/{async_view.dart,skeleton_loader.dart,data_source_badge.dart}`,
+  `lib/core/services/ai_comparison_service.dart`,
+  `lib/admin/screens/pitch_screen.dart`, `lib/admin/router.dart`,
+  `lib/admin/screens/admin_shell.dart`,
+  `lib/passenger/screens/{home_screen.dart,search_screen.dart,results_screen.dart,saved_items_screen.dart}`,
+  `lib/passenger/widgets/place_picker_sheet.dart`, `lib/passenger/router.dart`,
+  `lib/l10n/app_*.arb`, generated localizations, and
+  `test/ai_comparison_service_test.dart`. Validation: full `flutter test`
+  passed (62 tests); `flutter analyze` reported no issues.
 
 ## AI data contract required from the AI team
 
@@ -116,6 +135,9 @@
 - Needed for traditional-vs-TransitSync comparisons: simulation result rows
   containing the exact metric name, baseline value, TransitSync value, unit,
   and run/source metadata. No values will be fabricated in the app.
+- Proactive saved-line crowd alerts remain deferred: the current transit data
+  contract has no crowd/load field, and `JsonTransitRepository` returns no line
+  statuses. Adding alerts without a sourced status feed would invent live data.
 
 ## Device checks
 

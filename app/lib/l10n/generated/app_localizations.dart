@@ -1432,6 +1432,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Route imported and saved for offline access.'**
   String get routeImported;
+
+  /// No description provided for @pitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TransitSync at a glance'**
+  String get pitchTitle;
+
+  /// No description provided for @pitchProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The problem'**
+  String get pitchProblemTitle;
+
+  /// No description provided for @pitchProblemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit data is fragmented, and the current dataset has no complete timetables.'**
+  String get pitchProblemBody;
+
+  /// No description provided for @pitchSolutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The solution'**
+  String get pitchSolutionTitle;
+
+  /// No description provided for @pitchSolutionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Source-labeled data, nearby-station discovery, offline access, and a clear separation between transit records and simulated AI results.'**
+  String get pitchSolutionBody;
+
+  /// No description provided for @pitchImpactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the experiment shows'**
+  String get pitchImpactTitle;
+
+  /// No description provided for @pitchImpactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a model comparison on synthetic data only, not a measured outcome for real passengers.'**
+  String get pitchImpactBody;
+
+  /// No description provided for @pitchBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest baseline: {model} · WAPE {wape}%'**
+  String pitchBaseline(String model, String wape);
+
+  /// No description provided for @pitchBestModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Best evaluated model: {model} · WAPE {wape}%'**
+  String pitchBestModel(String model, String wape);
+
+  /// No description provided for @pitchRelativeImprovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative WAPE reduction vs. strongest baseline: {percent}%'**
+  String pitchRelativeImprovement(String percent);
+
+  /// No description provided for @pitchNoComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'No comparable test rows are available in the result files.'**
+  String get pitchNoComparison;
+
+  /// No description provided for @pitchSyntheticFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'All AI figures here come from synthetic simulation data.'**
+  String get pitchSyntheticFootnote;
+
+  /// No description provided for @pitchViewAi.
+  ///
+  /// In en, this message translates to:
+  /// **'View AI insights'**
+  String get pitchViewAi;
+
+  /// No description provided for @navPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get navPitch;
+
+  /// No description provided for @sourceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Source unavailable'**
+  String get sourceUnknown;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
 }
 
 class _AppLocalizationsDelegate

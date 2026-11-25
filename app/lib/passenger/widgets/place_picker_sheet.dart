@@ -10,6 +10,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
 
 /// What the passenger picked: a place and the governorate it belongs to.
@@ -28,7 +29,9 @@ Future<PreferredPlace?> showPreferredPlacePicker(BuildContext context) async {
     showDragHandle: true,
     builder: (_) => const PlacePickerSheet(),
   );
-  return selection == null ? null : PreferredPlace.fromStation(selection.station);
+  return selection == null
+      ? null
+      : PreferredPlace.fromStation(selection.station);
 }
 
 /// Two steps in one sheet: choose the governorate (27, searchable in any
@@ -111,8 +114,10 @@ class _GovernorateStep extends ConsumerWidget {
               Text(l10n.chooseGovernorate, style: context.text.headlineSmall),
               TextField(
                 onChanged: onQueryChanged,
-                decoration: appInputDecoration(context, l10n.searchHint)
-                    .copyWith(prefixIcon: const Icon(Icons.search)),
+                decoration: appInputDecoration(
+                  context,
+                  l10n.searchHint,
+                ).copyWith(prefixIcon: const Icon(Icons.search)),
               ),
             ],
           ),
@@ -126,12 +131,12 @@ class _GovernorateStep extends ConsumerWidget {
               final matches = normalized.isEmpty
                   ? all
                   : all
-                      .where(
-                        (g) => g.name.values.values.any(
-                          (name) => name.toLowerCase().contains(normalized),
-                        ),
-                      )
-                      .toList();
+                        .where(
+                          (g) => g.name.values.values.any(
+                            (name) => name.toLowerCase().contains(normalized),
+                          ),
+                        )
+                        .toList();
               return ListView.separated(
                 itemCount: matches.length,
                 separatorBuilder: (context, index) => const Divider(),
@@ -139,8 +144,9 @@ class _GovernorateStep extends ConsumerWidget {
                   final item = matches[index];
                   return ListTile(
                     minTileHeight: 60,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
                     title: Text(
                       item.name.of(lang),
                       style: context.text.titleMedium,
@@ -214,8 +220,10 @@ class _StationStep extends ConsumerWidget {
           ),
           child: TextField(
             onChanged: onQueryChanged,
-            decoration: appInputDecoration(context, l10n.searchHint)
-                .copyWith(prefixIcon: const Icon(Icons.search)),
+            decoration: appInputDecoration(
+              context,
+              l10n.searchHint,
+            ).copyWith(prefixIcon: const Icon(Icons.search)),
           ),
         ),
         Expanded(
@@ -224,17 +232,20 @@ class _StationStep extends ConsumerWidget {
             onRetry: () => ref.invalidate(stationsProvider),
             builder: (all) {
               // Search in every language, then list A to Z in the app language.
-              final stations = all
-                  .where((s) => s.governorateId == governorate.id)
-                  .where(
-                    (s) =>
-                        normalized.isEmpty ||
-                        s.name.values.values.any(
-                          (name) => name.toLowerCase().contains(normalized),
-                        ),
-                  )
-                  .toList()
-                ..sort((a, b) => a.name.of(lang).compareTo(b.name.of(lang)));
+              final stations =
+                  all
+                      .where((s) => s.governorateId == governorate.id)
+                      .where(
+                        (s) =>
+                            normalized.isEmpty ||
+                            s.name.values.values.any(
+                              (name) => name.toLowerCase().contains(normalized),
+                            ),
+                      )
+                      .toList()
+                    ..sort(
+                      (a, b) => a.name.of(lang).compareTo(b.name.of(lang)),
+                    );
               return ListView.separated(
                 itemCount: stations.length,
                 separatorBuilder: (context, index) => const Divider(),
@@ -243,8 +254,9 @@ class _StationStep extends ConsumerWidget {
                   final onMetro = station.metroLines.isNotEmpty;
                   return ListTile(
                     minTileHeight: 60,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
                     leading: Icon(
                       onMetro ? Icons.directions_subway : Icons.place_outlined,
                     ),
@@ -258,6 +270,7 @@ class _StationStep extends ConsumerWidget {
                             '${station.metroLines.join(' · ')}',
                           )
                         : null,
+                    trailing: DataSourceBadge(source: station.source.json),
                     onTap: () => Navigator.of(context).pop(
                       PlaceSelection(
                         governorate: governorate,
