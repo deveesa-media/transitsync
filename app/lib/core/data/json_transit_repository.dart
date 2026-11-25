@@ -259,7 +259,7 @@ class JsonTransitRepository implements TransitRepository {
   @override
   Future<OverviewStats> getOverview() async {
     await _load();
-    return OverviewStats(
+    return const OverviewStats(
       passengersToday: 0,
       avgWaitMinutes: 0,
       busyLines: 0,
