@@ -804,6 +804,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ruta importada y guardada para usar sin conexión.';
 
   @override
+  String get routeAlreadySaved => 'Esta ruta ya está guardada.';
+
+  @override
+  String get pasteRouteCode => 'Pegar desde el portapapeles';
+
+  @override
   String get pitchTitle => 'TransitSync en breve';
 
   @override

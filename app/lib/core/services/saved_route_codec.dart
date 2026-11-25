@@ -15,15 +15,23 @@ class SavedRouteCodec {
     if (!normalized.startsWith(prefix)) {
       throw const FormatException('Unsupported TransitSync route code');
     }
-    final encoded = normalized.substring(prefix.length);
-    final decoded = jsonDecode(
-      utf8.decode(base64Url.decode(base64Url.normalize(encoded))),
-    );
-    if (decoded is! Map<String, dynamic>) {
-      throw const FormatException(
-        'TransitSync route code must contain an object',
+    try {
+      final encoded = normalized.substring(prefix.length);
+      final decoded = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(encoded))),
       );
+      if (decoded is! Map<String, dynamic>) {
+        throw const FormatException(
+          'TransitSync route code must contain an object',
+        );
+      }
+      return SavedRoute.fromJson(decoded.cast<String, Object?>());
+    } on FormatException {
+      rethrow;
+    } on TypeError {
+      throw const FormatException('Invalid TransitSync route payload');
+    } on ArgumentError {
+      throw const FormatException('Invalid TransitSync route payload');
     }
-    return SavedRoute.fromJson(decoded.cast<String, Object?>());
   }
 }

@@ -335,6 +335,8 @@
   "routeCodeHint": "الصق رمز طريق TransitSync.",
   "invalidRouteCode": "رمز الطريق غير صالح أو غير مدعوم.",
   "routeImported": "تم استيراد الطريق وحفظه للاستخدام دون اتصال.",
+  "routeAlreadySaved": "هذا الطريق محفوظ بالفعل.",
+  "pasteRouteCode": "لصق من الحافظة",
   "pitchTitle": "TransitSync في لمحة",
   "pitchProblemTitle": "المشكلة",
   "pitchProblemBody": "بيانات النقل متفرقة، ولا يتضمن الملف الحالي جداول رحلات مكتملة.",

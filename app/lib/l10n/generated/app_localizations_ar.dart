@@ -798,6 +798,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get routeImported => 'تم استيراد الطريق وحفظه للاستخدام دون اتصال.';
 
   @override
+  String get routeAlreadySaved => 'هذا الطريق محفوظ بالفعل.';
+
+  @override
+  String get pasteRouteCode => 'لصق من الحافظة';
+
+  @override
   String get pitchTitle => 'TransitSync في لمحة';
 
   @override

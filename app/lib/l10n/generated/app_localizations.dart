@@ -1433,6 +1433,18 @@ abstract class AppLocalizations {
   /// **'Route imported and saved for offline access.'**
   String get routeImported;
 
+  /// No description provided for @routeAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This route is already saved.'**
+  String get routeAlreadySaved;
+
+  /// No description provided for @pasteRouteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get pasteRouteCode;
+
   /// No description provided for @pitchTitle.
   ///
   /// In en, this message translates to:

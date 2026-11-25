@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -71,46 +72,17 @@ class SavedItemsScreen extends ConsumerWidget {
   }
 
   Future<void> _importRoute(BuildContext context, WidgetRef ref) async {
-    final controller = TextEditingController();
-    final code = await showDialog<String>(
+    final existingRouteIds = ref
+        .read(savedRoutesProvider)
+        .map((route) => route.id)
+        .toSet();
+    final route = await showDialog<SavedRoute>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.importRoute),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          minLines: 2,
-          maxLines: 5,
-          decoration: InputDecoration(
-            hintText: context.l10n.routeCodeHint,
-            border: const OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text),
-            child: Text(context.l10n.importRoute),
-          ),
-        ],
-      ),
+      builder: (_) =>
+          _ImportSavedRouteDialog(existingRouteIds: existingRouteIds),
     );
-    controller.dispose();
-    if (code == null || !context.mounted) return;
-    try {
-      final route = SavedRouteCodec().decode(code);
-      await ref.read(savedRoutesProvider.notifier).save(route);
-    } on FormatException {
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(context.l10n.invalidRouteCode)));
-      }
-      return;
-    }
+    if (route == null || !context.mounted) return;
+    await ref.read(savedRoutesProvider.notifier).save(route);
     if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.routeImported)));
@@ -416,4 +388,96 @@ class SavedItemsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _ImportSavedRouteDialog extends StatefulWidget {
+  const _ImportSavedRouteDialog({required this.existingRouteIds});
+
+  final Set<String> existingRouteIds;
+
+  @override
+  State<_ImportSavedRouteDialog> createState() =>
+      _ImportSavedRouteDialogState();
+}
+
+class _ImportSavedRouteDialogState extends State<_ImportSavedRouteDialog> {
+  final _controller = TextEditingController();
+  String? _errorMessage;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pasteCode() async {
+    final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
+    if (!mounted) return;
+    final text = clipboard?.text;
+    if (text == null) return;
+    _controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() => _errorMessage = null);
+  }
+
+  void _importCode() {
+    try {
+      final route = SavedRouteCodec().decode(_controller.text);
+      if (widget.existingRouteIds.contains(route.id)) {
+        setState(() => _errorMessage = context.l10n.routeAlreadySaved);
+        return;
+      }
+      Navigator.of(context).pop(route);
+    } on FormatException {
+      setState(() => _errorMessage = context.l10n.invalidRouteCode);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(context.l10n.importRoute),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          key: const ValueKey('saved-route-code-field'),
+          controller: _controller,
+          autofocus: true,
+          minLines: 2,
+          maxLines: 5,
+          onChanged: (_) {
+            if (_errorMessage != null) {
+              setState(() => _errorMessage = null);
+            }
+          },
+          decoration: InputDecoration(
+            hintText: context.l10n.routeCodeHint,
+            errorText: _errorMessage,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton.icon(
+            onPressed: _pasteCode,
+            icon: const Icon(Icons.content_paste),
+            label: Text(context.l10n.pasteRouteCode),
+          ),
+        ),
+      ],
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(context.l10n.cancel),
+      ),
+      FilledButton(
+        onPressed: _importCode,
+        child: Text(context.l10n.importRoute),
+      ),
+    ],
+  );
 }

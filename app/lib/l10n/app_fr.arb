@@ -349,6 +349,8 @@
   "routeCodeHint": "Collez un code d’itinéraire TransitSync.",
   "invalidRouteCode": "Ce code d’itinéraire est invalide ou non pris en charge.",
   "routeImported": "Itinéraire importé et enregistré hors ligne.",
+  "routeAlreadySaved": "Cet itinéraire est déjà enregistré.",
+  "pasteRouteCode": "Coller depuis le presse-papiers",
   "pitchTitle": "TransitSync en bref",
   "pitchProblemTitle": "Le problème",
   "pitchProblemBody": "Les données de transport sont fragmentées et le jeu actuel ne contient pas d’horaires complets.",
