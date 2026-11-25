@@ -796,6 +796,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeImported => 'Route imported and saved for offline access.';
 
   @override
+  String get routeAlreadySaved => 'This route is already saved.';
+
+  @override
+  String get pasteRouteCode => 'Paste from clipboard';
+
+  @override
   String get pitchTitle => 'TransitSync at a glance';
 
   @override

@@ -123,6 +123,17 @@
   `test/ai_comparison_service_test.dart`. Validation: full `flutter test`
   passed (62 tests); `flutter analyze` reported no issues.
 
+## Fixes
+
+- [x] Part 1 — fixed the saved-route import crash by moving the text controller
+  into a stateful dialog that owns its lifecycle. Empty, corrupt, and malformed
+  route payloads now show a translated inline error without closing the dialog;
+  duplicate routes are reported without overwriting the saved copy, and a
+  clipboard paste action is available. The codec normalizes malformed nested
+  route structures to `FormatException`. Files: `lib/passenger/screens/saved_items_screen.dart`,
+  `lib/core/services/saved_route_codec.dart`, `lib/l10n/app_*.arb`,
+  generated localizations, and `test/saved_route_import_test.dart`.
+
 ## AI data contract required from the AI team
 
 - Current files are only aggregate metrics/model comparisons and analysis

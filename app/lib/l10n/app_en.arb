@@ -456,6 +456,8 @@
   "routeCodeHint": "Paste a TransitSync route code.",
   "invalidRouteCode": "This route code is invalid or unsupported.",
   "routeImported": "Route imported and saved for offline access.",
+  "routeAlreadySaved": "This route is already saved.",
+  "pasteRouteCode": "Paste from clipboard",
   "pitchTitle": "TransitSync at a glance",
   "pitchProblemTitle": "The problem",
   "pitchProblemBody": "Transit data is fragmented, and the current dataset has no complete timetables.",

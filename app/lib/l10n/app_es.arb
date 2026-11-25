@@ -349,6 +349,8 @@
   "routeCodeHint": "Pega un código de ruta de TransitSync.",
   "invalidRouteCode": "El código de ruta no es válido o no es compatible.",
   "routeImported": "Ruta importada y guardada para usar sin conexión.",
+  "routeAlreadySaved": "Esta ruta ya está guardada.",
+  "pasteRouteCode": "Pegar desde el portapapeles",
   "pitchTitle": "TransitSync en breve",
   "pitchProblemTitle": "El problema",
   "pitchProblemBody": "Los datos de transporte están fragmentados y el conjunto actual no incluye horarios completos.",

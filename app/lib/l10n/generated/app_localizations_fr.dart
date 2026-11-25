@@ -804,6 +804,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get routeImported => 'Itinéraire importé et enregistré hors ligne.';
 
   @override
+  String get routeAlreadySaved => 'Cet itinéraire est déjà enregistré.';
+
+  @override
+  String get pasteRouteCode => 'Coller depuis le presse-papiers';
+
+  @override
   String get pitchTitle => 'TransitSync en bref';
 
   @override
