@@ -30,11 +30,9 @@ class TransitMaterialApp extends ConsumerWidget {
       builder: (context, child) {
         final media = MediaQuery.of(context);
 
-        // Respect the phone's font-size setting, and add our own
-        // "large text" option on top (never below 1x, never above 2.2x).
+        // The chosen scale is applied on top of the phone's text scale.
         final system = media.textScaler.scale(1.0);
-        final extra = settings.largeText ? 1.25 : 1.0;
-        final factor = (system * extra).clamp(1.0, 2.2).toDouble();
+        final factor = (system * settings.textScale).clamp(0.75, 2.2).toDouble();
 
         return MediaQuery(
           data: media.copyWith(

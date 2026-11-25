@@ -123,5 +123,48 @@
   "mapSourceOsm": "OpenStreetMap · communauté",
   "noSchedulesAvailable": "Aucun horaire vérifié n’est encore disponible ; les résultats de trajet ne peuvent pas être affichés.",
   "modeTram": "Tramway",
-  "modeFerry": "Ferry"
+  "modeFerry": "Ferry",
+  "onboardingTitle": "Configurer TransitSync",
+  "onboardingIntro": "Choisissez les options qui facilitent vos trajets. Vous pourrez les modifier dans les paramètres.",
+  "onboardingLanguageTitle": "Choisir la langue",
+  "onboardingTextSizeTitle": "Choisir la taille du texte",
+  "textSizeHint": "Visualisez le texte pendant que vous changez sa taille.",
+  "textPreview": "Des réglages adaptés rendent votre trajet plus clair.",
+  "textSizeSmall": "Petite",
+  "textSizeNormal": "Normale",
+  "textSizeLarge": "Grande",
+  "textSizeVeryLarge": "Très grande",
+  "onboardingThemeTitle": "Choisir l’apparence",
+  "themePreviewHint": "Prévisualisez l’application ou suivez l’apparence de l’appareil.",
+  "onboardingWalkingTitle": "Votre façon de marcher",
+  "walkingTimeHint": "Ces choix estiment le temps de marche jusqu’à une station ; la distance est approximative.",
+  "walkingSpeedTitle": "Allure de marche",
+  "paceSlow": "Tranquille",
+  "paceNormal": "Normale",
+  "paceFast": "Rapide",
+  "maxWalkingDistanceTitle": "Marche maximale jusqu’à une station",
+  "walkDistance": "{meters, select, 300{300 m} 600{600 m} 1000{1 km} 1500{1,5 km} other{{meters} m}}",
+  "@walkDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPlacesTitle": "Enregistrer des lieux utiles",
+  "onboardingPlacesHint": "Facultatif : choisissez le domicile ou le travail dans la liste des stations.",
+  "homePlace": "Domicile",
+  "workPlace": "Travail",
+  "onboardingLocationTitle": "Utiliser votre position",
+  "locationRationale": "La position aide à trouver les stations proches et à suivre la marche. Elle reste sur l’appareil.",
+  "requestLocation": "Autoriser la position",
+  "locationGranted": "L’autorisation de localisation est prête.",
+  "locationDenied": "Position indisponible ou autorisation refusée. Vous pouvez choisir une station manuellement.",
+  "chooseManually": "Je choisirai manuellement",
+  "onboardingNext": "Suivant",
+  "onboardingSkip": "Ignorer",
+  "onboardingFinish": "Terminer",
+  "settingsFontSize": "Taille du texte",
+  "settingsWalking": "Préférences de marche",
+  "resetOnboarding": "Recommencer la configuration"
 }
