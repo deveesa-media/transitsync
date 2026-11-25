@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'network.dart';
+import 'transit_data.dart';
 
 @immutable
 class PreferredPlace {
@@ -10,6 +11,7 @@ class PreferredPlace {
     required this.names,
     required this.latitude,
     required this.longitude,
+    this.source = DataSource.openData,
   });
 
   factory PreferredPlace.fromStation(Station station) {
@@ -19,16 +21,19 @@ class PreferredPlace {
       names: station.name.values,
       latitude: station.latitude,
       longitude: station.longitude,
+      source: station.source,
     );
   }
 
   factory PreferredPlace.fromJson(Map<String, dynamic> json) {
     final names = json['names'];
+    final source = json['source'];
     if (json['station_id'] is! String ||
         json['governorate_id'] is! String ||
         names is! Map<String, dynamic> ||
         json['latitude'] is! num ||
-        json['longitude'] is! num) {
+        json['longitude'] is! num ||
+        (source != null && source is! String)) {
       throw const FormatException('Invalid saved preferred place.');
     }
     return PreferredPlace(
@@ -42,6 +47,9 @@ class PreferredPlace {
       }),
       latitude: (json['latitude'] as num).toDouble(),
       longitude: (json['longitude'] as num).toDouble(),
+      source: source == null
+          ? DataSource.openData
+          : DataSource.parse(source as String, 'saved_place.source'),
     );
   }
 
@@ -50,6 +58,7 @@ class PreferredPlace {
   final Map<String, String> names;
   final double latitude;
   final double longitude;
+  final DataSource source;
 
   String nameFor(String languageCode) =>
       names[languageCode] ?? names['en'] ?? names.values.first;
@@ -60,5 +69,6 @@ class PreferredPlace {
     'names': names,
     'latitude': latitude,
     'longitude': longitude,
+    'source': source.json,
   };
 }

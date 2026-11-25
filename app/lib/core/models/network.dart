@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'enums.dart';
 import 'localized_text.dart';
+import 'transit_data.dart';
 
 @immutable
 class Station {
@@ -13,6 +14,7 @@ class Station {
     this.latitude = 0,
     this.longitude = 0,
     this.modes = const <TransitMode>[],
+    this.source = DataSource.openData,
   });
 
   final String id;
@@ -26,10 +28,12 @@ class Station {
   final double latitude;
   final double longitude;
   final List<TransitMode> modes;
+  final DataSource source;
 
   bool get isMetro => modes.contains(TransitMode.metro);
   bool get isTrain => modes.contains(TransitMode.train);
 }
+
 @immutable
 class LineStatus {
   const LineStatus({

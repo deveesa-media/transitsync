@@ -533,4 +533,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'Repetir configuración';
+
+  @override
+  String get offlineBannerText =>
+      'Estás sin conexión. Se usan los datos de transporte guardados.';
+
+  @override
+  String get connectionStatusUnavailable =>
+      'El estado de la conexión no está disponible.';
+
+  @override
+  String get simulationBadge => 'Simulación · datos sintéticos';
+
+  @override
+  String get savedItemsTitle => 'Guardados';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get savedPlacesTitle => 'Lugares guardados';
+
+  @override
+  String get savedRoutesTitle => 'Rutas guardadas';
+
+  @override
+  String get recentTripsTitle => 'Viajes recientes';
+
+  @override
+  String get favoritesTitle => 'Estaciones y líneas favoritas';
+
+  @override
+  String get addPlace => 'Añadir un lugar';
+
+  @override
+  String get placeName => 'Nombre del lugar';
+
+  @override
+  String get emptySavedPlaces => 'Aún no hay lugares guardados.';
+
+  @override
+  String get emptySavedRoutes => 'Aún no hay rutas guardadas.';
+
+  @override
+  String get emptyRecentTrips => 'Tus búsquedas recientes aparecerán aquí.';
+
+  @override
+  String get emptyFavorites => 'Aún no hay estaciones ni líneas favoritas.';
+
+  @override
+  String get saveRoute => 'Guardar ruta';
+
+  @override
+  String get routeSaved => 'Ruta guardada para usar sin conexión.';
+
+  @override
+  String get clearRecentTrips => 'Borrar viajes recientes';
+
+  @override
+  String get deleteItem => 'Eliminar';
+
+  @override
+  String get savePlace => 'Guardar lugar';
 }

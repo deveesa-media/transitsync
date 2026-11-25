@@ -29,6 +29,14 @@ class TripLeg {
   final LocalizedText from;
   final LocalizedText to;
   final int minutes;
+
+  Map<String, Object> toJson() => {
+    'mode': mode.name,
+    'line': lineCode,
+    'from': from.values,
+    'to': to.values,
+    'minutes': minutes,
+  };
 }
 
 @immutable
@@ -74,6 +82,18 @@ class Trip {
   int get arrivalMinuteOfDay => (departureMinuteOfDay + totalMinutes) % 1440;
 
   Set<TransitMode> get modes => legs.map((leg) => leg.mode).toSet();
+
+  Map<String, Object> toJson() => {
+    'id': id,
+    'departure': formatClock(departureMinuteOfDay),
+    'totalMinutes': totalMinutes,
+    'waitMinutes': waitMinutes,
+    'transfers': transfers,
+    'crowdLevel': crowd.name,
+    'crowdSource': crowdSource.name,
+    'isLive': isLive,
+    'legs': legs.map((leg) => leg.toJson()).toList(),
+  };
 }
 
 @immutable

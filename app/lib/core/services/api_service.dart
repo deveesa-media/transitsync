@@ -85,14 +85,23 @@ class AssetTransitDataSource implements TransitDataSource {
 }
 
 class HttpTransitDataSource implements TransitDataSource {
-  HttpTransitDataSource({Uri? endpoint, http.Client? client, Duration? timeout})
-    : _endpoint = endpoint ?? ApiConfig.datasetUri,
-      _client = client ?? http.Client(),
-      _timeout = timeout ?? ApiConfig.timeout;
+  HttpTransitDataSource({
+    Uri? endpoint,
+    http.Client? client,
+    Duration? timeout,
+    this.readCache,
+    this.writeCache,
+    this.fallback,
+  }) : _endpoint = endpoint ?? ApiConfig.datasetUri,
+       _client = client ?? http.Client(),
+       _timeout = timeout ?? ApiConfig.timeout;
 
   final Uri _endpoint;
   final http.Client _client;
   final Duration _timeout;
+  final Future<String?> Function()? readCache;
+  final Future<void> Function(String body)? writeCache;
+  final TransitDataSource? fallback;
 
   @override
   Future<TransitDataset> load() async {
@@ -102,34 +111,82 @@ class HttpTransitDataSource implements TransitDataSource {
           .get(_endpoint, headers: const {'Accept': 'application/json'})
           .timeout(_timeout);
     } on TimeoutException {
-      throw const ApiException('The server took too long to answer');
+      return _useOfflineData(
+        const ApiException('The server took too long to answer'),
+      );
     } catch (error) {
-      throw ApiException('Could not reach the server: $error');
+      return _useOfflineData(
+        ApiException('Could not reach the server: $error'),
+      );
     }
     if (response.statusCode != 200) {
-      throw ApiException(
-        'Unexpected answer from the server',
-        statusCode: response.statusCode,
+      return _useOfflineData(
+        ApiException(
+          'Unexpected answer from the server',
+          statusCode: response.statusCode,
+        ),
       );
     }
     try {
-      return await _parse(utf8.decode(response.bodyBytes));
+      final body = utf8.decode(response.bodyBytes);
+      final dataset = await _parse(body);
+      await writeCache?.call(body);
+      return dataset;
     } on FormatException catch (error) {
       throw ApiException(
         'The server sent data that breaks the contract: ${error.message}',
       );
     }
   }
+
+  Future<TransitDataset> _useOfflineData(ApiException networkError) async {
+    ApiException? cacheError;
+    final cached = await readCache?.call();
+    if (cached != null) {
+      try {
+        return await _parse(cached);
+      } on FormatException catch (error) {
+        cacheError = ApiException(
+          'Saved offline data is invalid: ${error.message}',
+        );
+      }
+    }
+
+    if (fallback != null) {
+      try {
+        return await fallback!.load();
+      } on ApiException catch (error) {
+        throw ApiException(
+          '${networkError.message}; offline data unavailable: ${error.message}',
+          statusCode: networkError.statusCode,
+        );
+      }
+    }
+    if (cacheError != null) {
+      throw ApiException(
+        '${networkError.message}; ${cacheError.message}',
+        statusCode: networkError.statusCode,
+      );
+    }
+    throw networkError;
+  }
 }
 
 /// What the rest of the app talks to.
 class ApiService {
-  ApiService({TransitDataSource? source})
-    : _source =
-          source ??
-          (ApiConfig.useBackend
-              ? HttpTransitDataSource()
-              : AssetTransitDataSource());
+  ApiService({
+    TransitDataSource? source,
+    Future<String?> Function()? readCache,
+    Future<void> Function(String body)? writeCache,
+  }) : _source =
+           source ??
+           (ApiConfig.useBackend
+               ? HttpTransitDataSource(
+                   readCache: readCache,
+                   writeCache: writeCache,
+                   fallback: AssetTransitDataSource(),
+                 )
+               : AssetTransitDataSource());
 
   final TransitDataSource _source;
 

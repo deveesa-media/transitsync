@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/local_transit_data.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/providers/local_transit_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
@@ -12,14 +17,14 @@ import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
-class SearchScreen extends StatefulWidget {
+class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  ConsumerState<SearchScreen> createState() => _SearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _SearchScreenState extends ConsumerState<SearchScreen> {
   PlaceSelection? _from;
   PlaceSelection? _to;
   int? _minuteOfDay; // null = leave now
@@ -51,20 +56,31 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _swap() => setState(() {
-        final from = _from;
-        _from = _to;
-        _to = from;
-      });
+    final from = _from;
+    _from = _to;
+    _to = from;
+  });
 
-  void _search() {
+  Future<void> _search() async {
     final from = _from;
     final to = _to;
     if (from == null || to == null || from.station.id == to.station.id) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.chooseBothPlaces)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.chooseBothPlaces)));
       return;
     }
+    await ref
+        .read(recentTripsProvider.notifier)
+        .add(
+          RecentTrip(
+            fromId: from.station.id,
+            toId: to.station.id,
+            fromName: from.station.name.of(context.langCode),
+            toName: to.station.name.of(context.langCode),
+            usedAt: DateTime.now(),
+          ),
+        );
+    if (!mounted) return;
     final uri = Uri(
       path: '/results',
       queryParameters: {
@@ -73,7 +89,7 @@ class _SearchScreenState extends State<SearchScreen> {
         if (_minuteOfDay != null) 'at': '$_minuteOfDay',
       },
     );
-    context.push(uri.toString());
+    unawaited(context.push(uri.toString()));
   }
 
   @override
@@ -149,7 +165,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: BigButton(
                   label: l10n.searchTrips,
                   icon: Icons.search,
-                  onPressed: _search,
+                  onPressed: () => unawaited(_search()),
                 ),
               ),
             ],
@@ -201,8 +217,9 @@ class _PlaceField extends StatelessWidget {
                   ),
                   Text(
                     value ?? hint,
-                    style: context.text.titleMedium
-                        ?.copyWith(color: hasValue ? null : muted),
+                    style: context.text.titleMedium?.copyWith(
+                      color: hasValue ? null : muted,
+                    ),
                   ),
                   if (subtitle != null)
                     Text(

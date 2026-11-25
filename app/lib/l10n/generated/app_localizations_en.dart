@@ -531,4 +531,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'Run setup again';
+
+  @override
+  String get offlineBannerText => 'You’re offline. Using saved transit data.';
+
+  @override
+  String get connectionStatusUnavailable => 'Network status is unavailable.';
+
+  @override
+  String get simulationBadge => 'Simulation · synthetic data';
+
+  @override
+  String get savedItemsTitle => 'Saved';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get savedPlacesTitle => 'Saved places';
+
+  @override
+  String get savedRoutesTitle => 'Saved routes';
+
+  @override
+  String get recentTripsTitle => 'Recent trips';
+
+  @override
+  String get favoritesTitle => 'Favorite stations and lines';
+
+  @override
+  String get addPlace => 'Add a place';
+
+  @override
+  String get placeName => 'Place name';
+
+  @override
+  String get emptySavedPlaces => 'No saved places yet.';
+
+  @override
+  String get emptySavedRoutes => 'No saved routes yet.';
+
+  @override
+  String get emptyRecentTrips => 'Your recent searches will appear here.';
+
+  @override
+  String get emptyFavorites => 'No favorite stations or lines yet.';
+
+  @override
+  String get saveRoute => 'Save route';
+
+  @override
+  String get routeSaved => 'Route saved for offline access.';
+
+  @override
+  String get clearRecentTrips => 'Clear recent trips';
+
+  @override
+  String get deleteItem => 'Delete';
+
+  @override
+  String get savePlace => 'Save place';
 }
