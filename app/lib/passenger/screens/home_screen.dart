@@ -72,6 +72,15 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 Reveal(
+                  delay: const Duration(milliseconds: 360),
+                  child: BigButton(
+                    label: l10n.nearestStationButton,
+                    icon: Icons.near_me_outlined,
+                    filled: false,
+                    onPressed: () => context.push('/nearby'),
+                  ),
+                ),
+                Reveal(
                   delay: const Duration(milliseconds: 370),
                   child: BigButton(
                     label: l10n.savedItemsTitle,

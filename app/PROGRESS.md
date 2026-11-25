@@ -61,7 +61,23 @@
   `lib/l10n/app_*.arb`, and `test/local_transit_services_test.dart`,
   `test/api_service_offline_test.dart`. Validation: targeted tests including
   `transit_data_contract_test.dart` passed; `flutter analyze` reported no issues.
-- [ ] Phase 3 — nearest-station lookup, filters, walking estimates, and arrival mode.
+- [x] Phase 3 — added a Haversine-based nearest-station service with iterative
+  bounding-box narrowing, transport filters (including tram and ferry), walking
+  time/range estimates from settings, current-location and manual-map selection,
+  live walking progress with arrival notification, and map focus/navigation.
+  Config: nearest-results limit and arrival radius in `lib/core/config/app_config.dart`.
+  Files: `lib/core/services/nearest_station_service.dart`,
+  `lib/core/services/location_service.dart`,
+  `lib/core/providers/nearby_stations_provider.dart`,
+  `lib/passenger/screens/nearby_stations_screen.dart`,
+  `lib/passenger/screens/map_screen.dart`, `lib/passenger/screens/home_screen.dart`,
+  `lib/passenger/screens/search_screen.dart`, `lib/passenger/router.dart`,
+  `lib/core/models/enums.dart`, `lib/core/widgets/mode_ui.dart`,
+  `lib/core/data/json_transit_repository.dart`, `lib/l10n/app_*.arb`, and
+  `test/nearest_station_service_test.dart`. Validation: Haversine/filter/range
+  tests, a 10,000-station performance check (<1 second), the transit data
+  contract tests, and `flutter analyze` all passed. GPS/arrival behavior still
+  requires the Android device checks below.
 - [ ] Phase 4 — AI dashboard, model comparison, simulation empty states, and transparency.
 - [ ] Phase 5 — home/splash/pitch polish, full tests/analyze, and remaining limitations.
 

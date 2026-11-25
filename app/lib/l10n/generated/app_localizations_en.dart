@@ -591,4 +591,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savePlace => 'Save place';
+
+  @override
+  String get nearestStationButton => 'Nearest station';
+
+  @override
+  String get nearestStationsTitle => 'Stations near me';
+
+  @override
+  String get modeAll => 'All';
+
+  @override
+  String get locationServicesDisabled =>
+      'Turn on location services or choose a point on the map.';
+
+  @override
+  String get locationPositionUnavailable =>
+      'Could not read your location. Choose a point on the map.';
+
+  @override
+  String get manualLocationTitle => 'Choose a location on the map';
+
+  @override
+  String get manualLocationHint => 'Tap the map to set your starting point.';
+
+  @override
+  String get noNearbyStations => 'No stations match this transport filter.';
+
+  @override
+  String distanceEstimate(int meters) {
+    return 'About $meters m in a straight line';
+  }
+
+  @override
+  String walkingDuration(int minutes) {
+    return 'About $minutes min on foot';
+  }
+
+  @override
+  String get outsideWalkingRange => 'Beyond your preferred walking distance';
+
+  @override
+  String arrivalNotification(String station) {
+    return 'You’ve reached $station.';
+  }
+
+  @override
+  String get startWalking => 'Walk to station';
+
+  @override
+  String get stopWalking => 'Stop walking mode';
+
+  @override
+  String get startTripFromStation => 'Start a trip from here';
+
+  @override
+  String get showStationOnMap => 'Show on map';
+
+  @override
+  String get stationRegionUnavailable =>
+      'Station area information is unavailable; choose a start station manually.';
+
+  @override
+  String get mapTilesUnavailable =>
+      'Map tiles are unavailable offline. Stations and routes remain visible.';
 }

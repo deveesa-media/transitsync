@@ -293,5 +293,44 @@
   "routeSaved": "Route saved for offline access.",
   "clearRecentTrips": "Clear recent trips",
   "deleteItem": "Delete",
-  "savePlace": "Save place"
+  "savePlace": "Save place",
+  "nearestStationButton": "Nearest station",
+  "nearestStationsTitle": "Stations near me",
+  "modeAll": "All",
+  "locationServicesDisabled": "Turn on location services or choose a point on the map.",
+  "locationPositionUnavailable": "Could not read your location. Choose a point on the map.",
+  "manualLocationTitle": "Choose a location on the map",
+  "manualLocationHint": "Tap the map to set your starting point.",
+  "noNearbyStations": "No stations match this transport filter.",
+  "distanceEstimate": "About {meters} m in a straight line",
+  "@distanceEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "walkingDuration": "About {minutes} min on foot",
+  "@walkingDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideWalkingRange": "Beyond your preferred walking distance",
+  "arrivalNotification": "You’ve reached {station}.",
+  "@arrivalNotification": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "startWalking": "Walk to station",
+  "stopWalking": "Stop walking mode",
+  "startTripFromStation": "Start a trip from here",
+  "showStationOnMap": "Show on map",
+  "stationRegionUnavailable": "Station area information is unavailable; choose a start station manually.",
+  "mapTilesUnavailable": "Map tiles are unavailable offline. Stations and routes remain visible."
 }

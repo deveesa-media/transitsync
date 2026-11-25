@@ -113,11 +113,15 @@ class JsonTransitRepository implements TransitRepository {
       case 'rail':
       case 'railway':
         return TransitMode.train;
+      case 'tram':
+        return TransitMode.tram;
       case 'bus':
         return TransitMode.bus;
       case 'microbus':
       case 'minibus':
         return TransitMode.microbus;
+      case 'ferry':
+        return TransitMode.ferry;
       default:
         return null;
     }

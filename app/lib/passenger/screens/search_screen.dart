@@ -18,7 +18,9 @@ import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
-  const SearchScreen({super.key});
+  const SearchScreen({super.key, this.initialFrom});
+
+  final PlaceSelection? initialFrom;
 
   @override
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
@@ -28,6 +30,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   PlaceSelection? _from;
   PlaceSelection? _to;
   int? _minuteOfDay; // null = leave now
+
+  @override
+  void initState() {
+    super.initState();
+    _from = widget.initialFrom;
+  }
 
   Future<void> _pick({required bool isFrom}) async {
     final selection = await showModalBottomSheet<PlaceSelection>(
