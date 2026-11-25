@@ -1,0 +1,685 @@
+import 'package:flutter/foundation.dart';
+
+/// Typed view of `assets/data/transit_data.json` (contract v1, see
+/// `assets/data/DATA_CONTRACT.md`).
+///
+/// JSON keys are written EXACTLY as in the contract (snake_case). Dart names
+/// are camelCase. If a required key is missing the parser throws a
+/// [FormatException] that says where, so a wrong file fails loudly.
+
+/// Where a fact comes from. Shown to the user as a badge.
+enum DataSource {
+  official('official'),
+  openData('open_data'),
+  osm('osm');
+
+  const DataSource(this.json);
+
+  final String json;
+
+  static DataSource parse(String value, String where) {
+    for (final source in values) {
+      if (source.json == value) return source;
+    }
+    throw FormatException('$where: unknown source "$value"');
+  }
+}
+
+enum TransportType {
+  metro('metro'),
+  train('train'),
+  tram('tram'),
+  bus('bus'),
+  microbus('microbus'),
+  ferry('ferry');
+
+  const TransportType(this.json);
+
+  final String json;
+
+  static TransportType parse(String value, String where) {
+    for (final type in values) {
+      if (type.json == value) return type;
+    }
+    throw FormatException('$where: unknown transport type "$value"');
+  }
+}
+
+T _required<T>(Map<String, dynamic> json, String key, String where) {
+  final value = json[key];
+  if (value is! T) {
+    throw FormatException('$where: "$key" is missing or not a ${T.toString()}');
+  }
+  return value;
+}
+
+Map<String, dynamic> _object(Object? value, String where) {
+  if (value is Map<String, dynamic>) return value;
+  throw FormatException('$where: expected an object');
+}
+
+List<dynamic> _array(Object? value, String where) {
+  if (value is List<dynamic>) return value;
+  throw FormatException('$where: expected an array');
+}
+
+void _checkKeys(
+  Map<String, dynamic> json,
+  String where, {
+  required Set<String> required,
+  Set<String> optional = const {},
+}) {
+  final missing = required.difference(json.keys.toSet());
+  final unexpected = json.keys.toSet().difference(required.union(optional));
+  if (missing.isNotEmpty || unexpected.isNotEmpty) {
+    throw FormatException(
+      '$where: missing fields ${missing.toList()} or unexpected fields ${unexpected.toList()}',
+    );
+  }
+}
+
+String _string(Object? value, String where) {
+  if (value is String) return value;
+  throw FormatException('$where: expected a string');
+}
+
+String? _optionalString(Map<String, dynamic> json, String key) {
+  if (!json.containsKey(key)) return null;
+  return _string(json[key], key);
+}
+
+@immutable
+class DatasetSourceInfo {
+  const DatasetSourceInfo({
+    required this.id,
+    required this.name,
+    required this.publisher,
+    required this.url,
+    required this.license,
+    required this.type,
+    required this.retrievedAt,
+    this.notes,
+  });
+
+  factory DatasetSourceInfo.fromJson(Map<String, dynamic> json) {
+    const where = 'meta.sources[]';
+    _checkKeys(
+      json,
+      where,
+      required: const {
+        'id',
+        'name',
+        'publisher',
+        'url',
+        'license',
+        'type',
+        'retrieved_at',
+      },
+      optional: const {'notes'},
+    );
+    return DatasetSourceInfo(
+      id: _required<String>(json, 'id', where),
+      name: _required<String>(json, 'name', where),
+      publisher: _required<String>(json, 'publisher', where),
+      url: _required<String>(json, 'url', where),
+      license: _required<String>(json, 'license', where),
+      type: DataSource.parse(_required<String>(json, 'type', where), where),
+      retrievedAt: _required<String>(json, 'retrieved_at', where),
+      notes: _optionalString(json, 'notes'),
+    );
+  }
+
+  final String id;
+  final String name;
+  final String publisher;
+  final String url;
+  final String license;
+  final DataSource type;
+  final String retrievedAt;
+  final String? notes;
+}
+
+@immutable
+class TransitMeta {
+  const TransitMeta({
+    required this.schemaVersion,
+    required this.datasetId,
+    required this.generatedAt,
+    required this.sources,
+    required this.stationCount,
+    required this.lineCount,
+    required this.routeCount,
+  });
+
+  factory TransitMeta.fromJson(Map<String, dynamic> json) {
+    const where = 'meta';
+    _checkKeys(
+      json,
+      where,
+      required: const {
+        'schema_version',
+        'dataset_id',
+        'generated_at',
+        'sources',
+        'counts',
+      },
+      optional: const {'generator'},
+    );
+    final counts = _object(
+      _required<Object>(json, 'counts', where),
+      'meta.counts',
+    );
+    _checkKeys(
+      counts,
+      'meta.counts',
+      required: const {'stations', 'lines', 'routes'},
+    );
+    return TransitMeta(
+      schemaVersion: _required<String>(json, 'schema_version', where),
+      datasetId: _required<String>(json, 'dataset_id', where),
+      generatedAt: _required<String>(json, 'generated_at', where),
+      sources: _array(_required<Object>(json, 'sources', where), 'meta.sources')
+          .map((e) => DatasetSourceInfo.fromJson(_object(e, 'meta.sources[]')))
+          .toList(),
+      stationCount: _required<int>(counts, 'stations', 'meta.counts'),
+      lineCount: _required<int>(counts, 'lines', 'meta.counts'),
+      routeCount: _required<int>(counts, 'routes', 'meta.counts'),
+    );
+  }
+
+  final String schemaVersion;
+  final String datasetId;
+  final String generatedAt;
+  final List<DatasetSourceInfo> sources;
+  final int stationCount;
+  final int lineCount;
+  final int routeCount;
+}
+
+@immutable
+class TransitStation {
+  const TransitStation({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.city,
+    required this.country,
+    required this.lat,
+    required this.lng,
+    required this.types,
+    required this.source,
+    this.sourceRef,
+  });
+
+  factory TransitStation.fromJson(Map<String, dynamic> json) {
+    final id = _required<String>(json, 'id', 'station');
+    final where = 'station "$id"';
+    _checkKeys(
+      json,
+      where,
+      required: const {
+        'id',
+        'name_ar',
+        'name_en',
+        'city',
+        'country',
+        'lat',
+        'lng',
+        'types',
+        'source',
+      },
+      optional: const {'source_ref'},
+    );
+    return TransitStation(
+      id: id,
+      nameAr: _required<String>(json, 'name_ar', where),
+      nameEn: _required<String>(json, 'name_en', where),
+      city: _required<String>(json, 'city', where),
+      country: _required<String>(json, 'country', where),
+      lat: _required<num>(json, 'lat', where).toDouble(),
+      lng: _required<num>(json, 'lng', where).toDouble(),
+      types: _array(_required<Object>(json, 'types', where), '$where.types')
+          .map((e) => TransportType.parse(_string(e, '$where.types[]'), where))
+          .toList(),
+      source: DataSource.parse(_required<String>(json, 'source', where), where),
+      sourceRef: _optionalString(json, 'source_ref'),
+    );
+  }
+
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final String city;
+  final String country;
+  final double lat;
+  final double lng;
+  final List<TransportType> types;
+  final DataSource source;
+  final String? sourceRef;
+
+  /// Name in the app language. Falls back to the other language when empty.
+  String name(String languageCode) {
+    final preferred = languageCode == 'ar' ? nameAr : nameEn;
+    if (preferred.isNotEmpty) return preferred;
+    return nameAr.isNotEmpty ? nameAr : nameEn;
+  }
+}
+
+@immutable
+class TransitLine {
+  const TransitLine({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.transportType,
+    required this.company,
+    required this.city,
+    required this.country,
+    required this.stationIds,
+    required this.source,
+    this.code,
+    this.shape,
+    this.sourceRef,
+    this.notes,
+  });
+
+  factory TransitLine.fromJson(Map<String, dynamic> json) {
+    final id = _required<String>(json, 'id', 'line');
+    final where = 'line "$id"';
+    _checkKeys(
+      json,
+      where,
+      required: const {
+        'id',
+        'name_ar',
+        'name_en',
+        'transport_type',
+        'company',
+        'city',
+        'country',
+        'station_ids',
+        'source',
+      },
+      optional: const {'code', 'shape', 'source_ref', 'notes'},
+    );
+    List<List<double>>? shape;
+    if (json.containsKey('shape')) {
+      final points = _array(json['shape'], '$where.shape');
+      if (points.length < 2) {
+        throw FormatException('$where.shape: expected at least two points');
+      }
+      shape = points.map((point) {
+        final coordinates = _array(point, '$where.shape[]');
+        if (coordinates.length != 2 ||
+            coordinates.any((coordinate) => coordinate is! num)) {
+          throw FormatException('$where.shape[]: expected [lat, lng]');
+        }
+        final lat = (coordinates[0] as num).toDouble();
+        final lng = (coordinates[1] as num).toDouble();
+        if (!lat.isFinite ||
+            !lng.isFinite ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180) {
+          throw FormatException('$where.shape[]: invalid coordinates');
+        }
+        return <double>[lat, lng];
+      }).toList();
+    }
+    return TransitLine(
+      id: id,
+      code: _optionalString(json, 'code'),
+      nameAr: _required<String>(json, 'name_ar', where),
+      nameEn: _required<String>(json, 'name_en', where),
+      transportType: TransportType.parse(
+        _required<String>(json, 'transport_type', where),
+        where,
+      ),
+      company: _required<String>(json, 'company', where),
+      city: _required<String>(json, 'city', where),
+      country: _required<String>(json, 'country', where),
+      stationIds: _array(
+        _required<Object>(json, 'station_ids', where),
+        '$where.station_ids',
+      ).map((e) => _string(e, '$where.station_ids[]')).toList(),
+      shape: shape,
+      source: DataSource.parse(_required<String>(json, 'source', where), where),
+      sourceRef: _optionalString(json, 'source_ref'),
+      notes: _optionalString(json, 'notes'),
+    );
+  }
+
+  final String id;
+  final String? code;
+  final String nameAr;
+  final String nameEn;
+  final TransportType transportType;
+  final String company;
+  final String city;
+  final String country;
+  final List<String> stationIds;
+
+  /// Optional real geometry, a list of `[lat, lng]`.
+  final List<List<double>>? shape;
+  final DataSource source;
+  final String? sourceRef;
+  final String? notes;
+
+  String name(String languageCode) {
+    final preferred = languageCode == 'ar' ? nameAr : nameEn;
+    if (preferred.isNotEmpty) return preferred;
+    return nameAr.isNotEmpty ? nameAr : nameEn;
+  }
+}
+
+/// One official service between two stations, with real times.
+@immutable
+class TransitRoute {
+  const TransitRoute({
+    required this.id,
+    required this.fromStationId,
+    required this.toStationId,
+    required this.transportType,
+    required this.company,
+    required this.departure,
+    required this.arrival,
+    required this.source,
+    this.lineId,
+    this.headwayMin,
+    this.serviceDays,
+    this.sourceRef,
+  });
+
+  factory TransitRoute.fromJson(Map<String, dynamic> json) {
+    final id = _required<String>(json, 'id', 'route');
+    final where = 'route "$id"';
+    _checkKeys(
+      json,
+      where,
+      required: const {
+        'id',
+        'from_station_id',
+        'to_station_id',
+        'transport_type',
+        'company',
+        'departure',
+        'arrival',
+        'source',
+      },
+      optional: const {'line_id', 'headway_min', 'service_days', 'source_ref'},
+    );
+    final days = json['service_days'];
+    final headway = json['headway_min'];
+    if (json.containsKey('headway_min') && headway is! num) {
+      throw FormatException('$where: "headway_min" must be a number');
+    }
+    if (headway is num && headway <= 0) {
+      throw FormatException('$where: "headway_min" must be positive');
+    }
+    List<String>? serviceDays;
+    if (json.containsKey('service_days')) {
+      serviceDays = _array(
+        days,
+        '$where.service_days',
+      ).map((e) => _string(e, '$where.service_days[]')).toList();
+      const validDays = {'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'};
+      if (serviceDays.isEmpty ||
+          serviceDays.toSet().length != serviceDays.length ||
+          serviceDays.any((day) => !validDays.contains(day))) {
+        throw FormatException('$where: invalid "service_days"');
+      }
+    }
+    return TransitRoute(
+      id: id,
+      lineId: _optionalString(json, 'line_id'),
+      fromStationId: _required<String>(json, 'from_station_id', where),
+      toStationId: _required<String>(json, 'to_station_id', where),
+      transportType: TransportType.parse(
+        _required<String>(json, 'transport_type', where),
+        where,
+      ),
+      company: _required<String>(json, 'company', where),
+      departure: _required<String>(json, 'departure', where),
+      arrival: _required<String>(json, 'arrival', where),
+      headwayMin: headway is num ? headway.toDouble() : null,
+      serviceDays: serviceDays,
+      source: DataSource.parse(_required<String>(json, 'source', where), where),
+      sourceRef: _optionalString(json, 'source_ref'),
+    );
+  }
+
+  final String id;
+  final String? lineId;
+  final String fromStationId;
+  final String toStationId;
+  final TransportType transportType;
+  final String company;
+
+  /// "HH:mm", local time. Hours 24 to 47 mean after midnight.
+  final String departure;
+  final String arrival;
+  final double? headwayMin;
+  final List<String>? serviceDays;
+  final DataSource source;
+  final String? sourceRef;
+}
+
+/// The whole file, with quick lookups.
+class TransitDataset {
+  TransitDataset({
+    required this.meta,
+    required this.stations,
+    required this.lines,
+    required this.routes,
+  }) : _stationsById = {for (final s in stations) s.id: s},
+       _linesById = {for (final l in lines) l.id: l};
+
+  factory TransitDataset.fromJson(Map<String, dynamic> json) {
+    _checkKeys(
+      json,
+      'root',
+      required: const {'meta', 'stations', 'lines', 'routes'},
+    );
+    final dataset = TransitDataset(
+      meta: TransitMeta.fromJson(
+        _required<Map<String, dynamic>>(json, 'meta', 'root'),
+      ),
+      stations: _array(
+        _required<Object>(json, 'stations', 'root'),
+        'stations',
+      ).map((e) => TransitStation.fromJson(_object(e, 'stations[]'))).toList(),
+      lines: _array(
+        _required<Object>(json, 'lines', 'root'),
+        'lines',
+      ).map((e) => TransitLine.fromJson(_object(e, 'lines[]'))).toList(),
+      routes: _array(
+        _required<Object>(json, 'routes', 'root'),
+        'routes',
+      ).map((e) => TransitRoute.fromJson(_object(e, 'routes[]'))).toList(),
+    );
+    _validateDataset(dataset);
+    return dataset;
+  }
+
+  final TransitMeta meta;
+  final List<TransitStation> stations;
+  final List<TransitLine> lines;
+  final List<TransitRoute> routes;
+
+  final Map<String, TransitStation> _stationsById;
+  final Map<String, TransitLine> _linesById;
+
+  TransitStation? station(String id) => _stationsById[id];
+
+  TransitLine? line(String id) => _linesById[id];
+
+  List<TransitLine> linesAt(String stationId) =>
+      lines.where((l) => l.stationIds.contains(stationId)).toList();
+
+  List<TransitRoute> routesOfLine(String lineId) =>
+      routes.where((r) => r.lineId == lineId).toList();
+
+  /// Cities that have at least one station, sorted.
+  List<String> get cities =>
+      (stations.map((s) => s.city).toSet().toList()..sort());
+
+  /// Share of stations per source, 0..1. Used by the transparency screen.
+  Map<DataSource, double> get stationShareBySource {
+    if (stations.isEmpty) return const {};
+    final counts = <DataSource, int>{};
+    for (final station in stations) {
+      counts.update(station.source, (v) => v + 1, ifAbsent: () => 1);
+    }
+    return counts.map((k, v) => MapEntry(k, v / stations.length));
+  }
+}
+
+void _validateDataset(TransitDataset dataset) {
+  final meta = dataset.meta;
+  if (meta.sources.isEmpty) {
+    throw const FormatException('meta.sources: must not be empty');
+  }
+  if (!RegExp(r'^1\.[0-9]+\.[0-9]+$').hasMatch(meta.schemaVersion) ||
+      meta.datasetId.trim().isEmpty ||
+      DateTime.tryParse(meta.generatedAt) == null) {
+    throw const FormatException(
+      'meta: invalid version, dataset id, or generated_at',
+    );
+  }
+  if (meta.stationCount != dataset.stations.length ||
+      meta.lineCount != dataset.lines.length ||
+      meta.routeCount != dataset.routes.length) {
+    throw const FormatException('meta.counts do not match the data arrays');
+  }
+
+  final sources = <String, DataSource>{};
+  for (final source in meta.sources) {
+    if (source.id.length > 120 ||
+        !RegExp(r'^[a-z0-9][a-z0-9_.-]*$').hasMatch(source.id) ||
+        source.name.trim().isEmpty ||
+        source.publisher.trim().isEmpty ||
+        source.url.trim().isEmpty ||
+        source.license.trim().isEmpty ||
+        DateTime.tryParse(source.retrievedAt) == null) {
+      throw FormatException('meta.sources: invalid source "${source.id}"');
+    }
+    if (sources.containsKey(source.id)) {
+      throw FormatException('meta.sources: duplicate source id "${source.id}"');
+    }
+    sources[source.id] = source.type;
+  }
+
+  void checkId(String id, String where) {
+    if (id.length > 120 || !RegExp(r'^[a-z0-9][a-z0-9_.-]*$').hasMatch(id)) {
+      throw FormatException('$where: invalid id "$id"');
+    }
+  }
+
+  void checkSource(DataSource source, String? sourceRef, String where) {
+    if (sourceRef == null) {
+      if (sources.values.contains(source)) return;
+      throw FormatException('$where: source is not declared in meta.sources');
+    }
+    final sourceId = sourceRef.split(':').first;
+    final expectedType = sources[sourceId];
+    if (expectedType == null) {
+      throw FormatException(
+        '$where: source_ref is not declared in meta.sources',
+      );
+    }
+    if (expectedType != source) {
+      throw FormatException('$where: source type does not match meta.sources');
+    }
+  }
+
+  void checkUniqueIds<T>(
+    Iterable<T> records,
+    String Function(T) idOf,
+    String where,
+  ) {
+    final seen = <String>{};
+    for (final record in records) {
+      final id = idOf(record);
+      checkId(id, where);
+      if (!seen.add(id)) throw FormatException('$where: duplicate id "$id"');
+    }
+  }
+
+  checkUniqueIds(dataset.stations, (station) => station.id, 'stations');
+  checkUniqueIds(dataset.lines, (line) => line.id, 'lines');
+  checkUniqueIds(dataset.routes, (route) => route.id, 'routes');
+
+  final stationIds = dataset.stations.map((station) => station.id).toSet();
+  for (final station in dataset.stations) {
+    if (station.nameAr.trim().isEmpty && station.nameEn.trim().isEmpty) {
+      throw FormatException(
+        'station "${station.id}": at least one name is required',
+      );
+    }
+    if (station.city.trim().isEmpty ||
+        !RegExp(r'^[A-Z]{2}$').hasMatch(station.country)) {
+      throw FormatException('station "${station.id}": invalid city or country');
+    }
+    if (!station.lat.isFinite ||
+        !station.lng.isFinite ||
+        station.lat < -90 ||
+        station.lat > 90 ||
+        station.lng < -180 ||
+        station.lng > 180) {
+      throw FormatException('station "${station.id}": invalid coordinates');
+    }
+    if (station.types.isEmpty ||
+        station.types.toSet().length != station.types.length) {
+      throw FormatException('station "${station.id}": invalid transport types');
+    }
+    checkSource(station.source, station.sourceRef, 'station "${station.id}"');
+  }
+
+  final lineIds = dataset.lines.map((line) => line.id).toSet();
+  for (final line in dataset.lines) {
+    if (line.nameAr.trim().isEmpty && line.nameEn.trim().isEmpty) {
+      throw FormatException('line "${line.id}": at least one name is required');
+    }
+    if (line.city.trim().isEmpty ||
+        !RegExp(r'^[A-Z]{2}$').hasMatch(line.country) ||
+        line.stationIds.length < 2) {
+      throw FormatException(
+        'line "${line.id}": invalid city, country, or stations',
+      );
+    }
+    for (final stationId in line.stationIds) {
+      if (!stationIds.contains(stationId)) {
+        throw FormatException(
+          'line "${line.id}": unknown station "$stationId"',
+        );
+      }
+    }
+    checkSource(line.source, line.sourceRef, 'line "${line.id}"');
+  }
+
+  final clock = RegExp(r'^(?:[0-3][0-9]|4[0-7]):[0-5][0-9]$');
+  for (final route in dataset.routes) {
+    if (!stationIds.contains(route.fromStationId) ||
+        !stationIds.contains(route.toStationId)) {
+      throw FormatException('route "${route.id}": unknown station reference');
+    }
+    if (route.lineId != null && !lineIds.contains(route.lineId)) {
+      throw FormatException('route "${route.id}": unknown line reference');
+    }
+    if (!clock.hasMatch(route.departure) || !clock.hasMatch(route.arrival)) {
+      throw FormatException('route "${route.id}": invalid time');
+    }
+    final departure = _minutesAfterMidnight(route.departure);
+    final arrival = _minutesAfterMidnight(route.arrival);
+    if (arrival < departure) {
+      throw FormatException('route "${route.id}": arrival precedes departure');
+    }
+    checkSource(route.source, route.sourceRef, 'route "${route.id}"');
+  }
+}
+
+int _minutesAfterMidnight(String time) {
+  final parts = time.split(':');
+  return int.parse(parts[0]) * 60 + int.parse(parts[1]);
+}

@@ -106,12 +106,12 @@ class _SplashContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppPalette.yellow,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final size = Size(constraints.maxWidth, constraints.maxHeight);
-          final path = _routePath(size);
-          final metric = path.computeMetrics().first;
-
+      child:LayoutBuilder(
+  builder: (context, constraints) {
+    final size = Size(constraints.maxWidth, constraints.maxHeight);
+    if (size.isEmpty) return const SizedBox.shrink();
+    final path = _routePath(size);
+    final metric = path.computeMetrics().first;
           return AnimatedBuilder(
             animation: animation,
             builder: (context, _) {

@@ -1,0 +1,31 @@
+{
+  "data_type": "SYNTHETIC - not real measurements",
+  "seed": 42,
+  "period": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "service_hours": [
+    5,
+    23
+  ],
+  "routes": {
+    "M1": "Metro Line 1",
+    "M2": "Metro Line 2",
+    "M3": "Metro Line 3"
+  },
+  "target_mean_daily": {
+    "M1": 1847247,
+    "M2": 1271758,
+    "M3": 880995
+  },
+  "calibration_sources": "Cairo Metro annual ridership 2023 (1,460M); relative line sizes from published daily figures (L1 1.3M, L2 0.895M, L3 0.62M; different years).",
+  "ASSUMPTIONS": [
+    "Hourly peak shapes",
+    "Day-of-week factors (Fri/Sat weekend)",
+    "Holiday factor 0.70, Ramadan factor 0.88, growth 3%/yr",
+    "AR(1) daily and hourly random shocks",
+    "Holiday dates approximate",
+    "No weather or special events"
+  ]
+}

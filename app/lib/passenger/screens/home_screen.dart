@@ -62,7 +62,16 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 Reveal(
-                  delay: const Duration(milliseconds: 360),
+                  delay: const Duration(milliseconds: 320),
+                  child: BigButton(
+                    label: l10n.exploreMap,
+                    icon: Icons.map_outlined,
+                    filled: false,
+                    onPressed: () => context.push('/map'),
+                  ),
+                ),
+                Reveal(
+                  delay: const Duration(milliseconds: 420),
                   child: BigButton(
                     label: l10n.settings,
                     icon: Icons.settings,

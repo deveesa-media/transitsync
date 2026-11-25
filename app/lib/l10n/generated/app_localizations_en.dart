@@ -355,4 +355,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String placesIn(String governorate) {
     return 'Places in $governorate';
   }
+
+  @override
+  String get noDataForGovernorate =>
+      'No transit data for this governorate yet.';
+
+  @override
+  String get exploreMap => 'Explore map';
+
+  @override
+  String get mapTitle => 'Transit map';
+
+  @override
+  String get mapRegion => 'City and country';
+
+  @override
+  String get mapModes => 'Transport types';
+
+  @override
+  String mapStationCount(int count) {
+    return '$count stations';
+  }
+
+  @override
+  String mapLineCount(int count) {
+    return '$count mapped lines';
+  }
+
+  @override
+  String get mapNoStations =>
+      'No stations of these transport types are available in this region.';
+
+  @override
+  String get mapOsmAttribution =>
+      'Community-mapped OpenStreetMap data; not official';
+
+  @override
+  String get mapSourceOfficial => 'Official source';
+
+  @override
+  String get mapSourceOpenData => 'Open data';
+
+  @override
+  String get mapSourceOsm => 'OpenStreetMap · community';
+
+  @override
+  String get noSchedulesAvailable =>
+      'No verified timetable data is available yet, so trip results cannot be displayed.';
+
+  @override
+  String get modeTram => 'Tram';
+
+  @override
+  String get modeFerry => 'Ferry';
 }

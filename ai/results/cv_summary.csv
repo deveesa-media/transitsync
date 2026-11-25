@@ -1,0 +1,5 @@
+model,MAE_mean,MAE_std,WAPE_%_mean,gain_vs_baseline_%,folds_beating_baseline
+Random Forest,6055.1,710.18,8.5,42.69,8/8
+HistGradientBoosting,6060.67,531.09,8.5,42.42,8/8
+Baseline: historical mean,11195.22,4241.82,15.82,0.0,-
+Baseline: seasonal naive,11750.49,2964.64,16.56,-7.91,2/8

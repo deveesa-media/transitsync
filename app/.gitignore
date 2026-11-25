@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+data_raw/
+fetch_progress_best.json
+assets/data/*.backup.json
+assets/data/*.before_*.json
+assets/data/transit_data_egypt_osm.json

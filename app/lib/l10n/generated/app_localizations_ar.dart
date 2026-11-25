@@ -360,4 +360,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String placesIn(String governorate) {
     return 'الأماكن في $governorate';
   }
+
+  @override
+  String get noDataForGovernorate =>
+      'لا توجد بيانات مواصلات لهذه المحافظة بعد.';
+
+  @override
+  String get exploreMap => 'استكشف الخريطة';
+
+  @override
+  String get mapTitle => 'خريطة المواصلات';
+
+  @override
+  String get mapRegion => 'المدينة والدولة';
+
+  @override
+  String get mapModes => 'أنواع النقل';
+
+  @override
+  String mapStationCount(int count) {
+    return '$count محطة';
+  }
+
+  @override
+  String mapLineCount(int count) {
+    return '$count خط مرسوم';
+  }
+
+  @override
+  String get mapNoStations => 'لا توجد محطات لهذا النوع في هذه المنطقة.';
+
+  @override
+  String get mapOsmAttribution => 'خرائط مجتمعية من OpenStreetMap وليست رسمية';
+
+  @override
+  String get mapSourceOfficial => 'مصدر رسمي';
+
+  @override
+  String get mapSourceOpenData => 'بيانات مفتوحة';
+
+  @override
+  String get mapSourceOsm => 'OpenStreetMap · مجتمعي';
+
+  @override
+  String get noSchedulesAvailable =>
+      'لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.';
+
+  @override
+  String get modeTram => 'الترام';
+
+  @override
+  String get modeFerry => 'العبّارة';
 }

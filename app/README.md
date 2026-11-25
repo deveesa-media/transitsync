@@ -49,9 +49,10 @@ lib/
 ├── core/            shared by both apps
 │   ├── app/         bootstrap + MaterialApp (theme, language, text scale)
 │   ├── config/      build-time settings (--dart-define), no secrets
-│   ├── data/        TransitRepository (interface) + MockTransitRepository
+│   ├── data/        TransitRepository + JSON-backed repository
 │   ├── models/      Trip, Station, LineStatus, analytics...
-│   ├── providers/   Riverpod: settings (saved), data providers
+│   ├── providers/   Riverpod: settings and data providers
+│   ├── services/    ApiService: bundled JSON or backend API
 │   ├── theme/       colors, spacing, ThemeData (day + night)
 │   ├── utils/       formatters, BuildContext helpers
 │   └── widgets/     TicketCard, BorderedCard, CrowdBadge, SettingsPanel...
@@ -62,19 +63,56 @@ lib/
 
 ## Rules we follow
 
-- **Screens never talk to the network.** They read providers, providers use `TransitRepository`.
-  Mock today; real API later by adding `ApiTransitRepository` and switching it in
-  `core/providers/transit_providers.dart`.
+- **Screens never talk to the network or parse JSON.** They read providers, which use
+  `TransitRepository`; the JSON repository loads the shared typed dataset through `ApiService`.
+  The service reads the bundled asset by default and switches to the backend with `API_BASE_URL`.
 - **No text inside widgets.** Every visible string is in the `.arb` files.
 - **Crowd level is never color alone**: color + icon shape + words (+ "live" / "estimated").
 - **Big touch targets** (56 to 64dp), real text scaling (phone setting + "Large text").
 - **Day and night** for every screen; **RTL and LTR** come from the language.
 
+## Real data layer (Phase 1)
+
+```
+assets/data/
+├── transit_data.json          the real data (send this to the backend)
+├── transit_data.schema.json   machine-checkable schema
+└── DATA_CONTRACT.md           what every field means
+lib/core/models/transit_data.dart        typed model of the file
+lib/core/services/api_service.dart       the ONLY place that knows where data comes from
+lib/core/providers/transit_data_provider.dart   what screens read
+tool/                                    scripts that build/extend the file
+```
+
+The `http` dependency and transit asset are already declared in `pubspec.yaml`.
+Keep the asset declaration:
+
+```yaml
+flutter:
+  assets:
+    - assets/data/transit_data.json
+```
+
+Then `flutter pub get` and `flutter test` (the contract test must be green before the file goes anywhere).
+
+Switch to the backend with no code change: `flutter run --dart-define=API_BASE_URL=https://your-backend.example.com`.
+
+Extend the file (needs internet, run from `app/`):
+
+```bash
+dart run tool/import_gtfs.dart --input <gtfs folder> --city Alexandria --country EG ...   # see the header of the file
+dart run tool/fetch_osm_transit.dart --contact you@example.com --only eg-alexandria,eg-tanta
+dart run tool/fetch_osm_transit.dart --contact you@example.com                            # all 27 capitals + world cities
+```
+
+Both tools merge into the file, re-check the contract and refuse to write if it breaks.
+
 ## Governorates
 
-All 27 governorates are in the app (names in 4 languages). The passenger picks the governorate first,
-then a place. Cairo and Giza have the **whole Cairo Metro network** (3 lines, 84 stations, route finder with
-line changes). Alexandria has hand-picked places; every other governorate has two sample places. Trips are simulated, and the app says so ("Demo data"). See `docs/data-sources.md`.
+All 27 governorates are in the app (names in 4 languages), but station coverage
+depends on the records in the canonical dataset and varies by area. Trip results
+remain empty until complete, sourced timetable routes are available; no
+departure or arrival times are estimated. See `docs/data-sources.md`.
 
 ## Motion
 
@@ -105,4 +143,5 @@ line changes). Alexandria has hand-picked places; every other governorate has tw
 - Map on the trip screen (`flutter_map`).
 - Real GTFS import for Cairo, Giza and Alexandria (backend), see `docs/data-sources.md`.
 - "My places" (save Home and Work) for one-tap trips.
-- `ApiTransitRepository` once the backend and `docs/api-contract.md` are agreed.
+- Complete, verified timetables are not in the current dataset (`routes` is empty);
+  see `docs/data-sources.md` before importing any schedule.

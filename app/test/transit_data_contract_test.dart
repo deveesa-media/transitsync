@@ -1,0 +1,461 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:app/core/data/json_transit_repository.dart';
+import 'package:app/core/models/transit_data.dart';
+import 'package:app/core/models/trip.dart';
+import 'package:app/core/services/api_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+/// Checks `assets/data/transit_data.json` against DATA_CONTRACT.md.
+/// If this test fails, the file must NOT be sent to the backend.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  final file = File('assets/data/transit_data.json');
+  late String body;
+  late Map<String, dynamic> raw;
+  late TransitDataset dataset;
+
+  setUpAll(() {
+    body = file.readAsStringSync();
+    raw = jsonDecode(body) as Map<String, dynamic>;
+    dataset = parseTransitDataset(body);
+  });
+
+  Set<String> keysOf(Object? record) =>
+      (record! as Map<String, dynamic>).keys.toSet();
+
+  String idOf(Object? record) =>
+      (record! as Map<String, dynamic>)['id'] as String;
+
+  group('contract: field names', () {
+    test('top level has exactly meta, stations, lines, routes', () {
+      expect(raw.keys.toSet(), {'meta', 'stations', 'lines', 'routes'});
+    });
+
+    test('stations use only contract fields', () {
+      const required = {
+        'id',
+        'name_ar',
+        'name_en',
+        'city',
+        'country',
+        'lat',
+        'lng',
+        'types',
+        'source',
+      };
+      const optional = {'source_ref'};
+      for (final s in raw['stations'] as List<dynamic>) {
+        final keys = keysOf(s);
+        expect(keys.containsAll(required), isTrue, reason: idOf(s));
+        expect(
+          required.union(optional).containsAll(keys),
+          isTrue,
+          reason: idOf(s),
+        );
+      }
+    });
+
+    test('lines use only contract fields', () {
+      const required = {
+        'id',
+        'name_ar',
+        'name_en',
+        'transport_type',
+        'company',
+        'city',
+        'country',
+        'station_ids',
+        'source',
+      };
+      const optional = {'code', 'shape', 'source_ref', 'notes'};
+      for (final l in raw['lines'] as List<dynamic>) {
+        final keys = keysOf(l);
+        expect(keys.containsAll(required), isTrue, reason: idOf(l));
+        expect(
+          required.union(optional).containsAll(keys),
+          isTrue,
+          reason: idOf(l),
+        );
+      }
+    });
+
+    test('routes use only contract fields', () {
+      const required = {
+        'id',
+        'from_station_id',
+        'to_station_id',
+        'transport_type',
+        'company',
+        'departure',
+        'arrival',
+        'source',
+      };
+      const optional = {'line_id', 'headway_min', 'service_days', 'source_ref'};
+      for (final r in raw['routes'] as List<dynamic>) {
+        final keys = keysOf(r);
+        expect(keys.containsAll(required), isTrue, reason: idOf(r));
+        expect(
+          required.union(optional).containsAll(keys),
+          isTrue,
+          reason: idOf(r),
+        );
+      }
+    });
+  });
+
+  group('contract: integrity', () {
+    test('ids are unique inside each array', () {
+      for (final key in ['stations', 'lines', 'routes']) {
+        final ids = (raw[key] as List<dynamic>)
+            .map((e) => (e as Map<String, dynamic>)['id'] as String)
+            .toList();
+        expect(ids.toSet().length, ids.length, reason: key);
+      }
+    });
+
+    test('ids use the allowed characters', () {
+      final pattern = RegExp(r'^[a-z0-9][a-z0-9_.-]*$');
+      for (final s in dataset.stations) {
+        expect(pattern.hasMatch(s.id), isTrue, reason: s.id);
+      }
+      for (final l in dataset.lines) {
+        expect(pattern.hasMatch(l.id), isTrue, reason: l.id);
+      }
+    });
+
+    test('every reference points to an existing station or line', () {
+      for (final l in dataset.lines) {
+        expect(l.stationIds.length, greaterThanOrEqualTo(2), reason: l.id);
+        for (final id in l.stationIds) {
+          expect(dataset.station(id), isNotNull, reason: '${l.id} -> $id');
+        }
+      }
+      for (final r in dataset.routes) {
+        expect(dataset.station(r.fromStationId), isNotNull, reason: r.id);
+        expect(dataset.station(r.toStationId), isNotNull, reason: r.id);
+        if (r.lineId != null) {
+          expect(dataset.line(r.lineId!), isNotNull, reason: r.id);
+        }
+        final clock = RegExp(r'^(?:[0-3][0-9]|4[0-7]):[0-5][0-9]$');
+        expect(clock.hasMatch(r.departure), isTrue, reason: r.id);
+        expect(clock.hasMatch(r.arrival), isTrue, reason: r.id);
+      }
+    });
+
+    test('meta.counts match the arrays', () {
+      expect(dataset.meta.stationCount, dataset.stations.length);
+      expect(dataset.meta.lineCount, dataset.lines.length);
+      expect(dataset.meta.routeCount, dataset.routes.length);
+    });
+
+    test('every source_ref starts with a source declared in meta.sources', () {
+      final ids = dataset.meta.sources.map((s) => s.id).toSet();
+      String? head(String? ref) => ref?.split(':').first;
+      for (final s in dataset.stations) {
+        expect(ids, contains(head(s.sourceRef)), reason: s.id);
+      }
+      for (final l in dataset.lines) {
+        expect(ids, contains(head(l.sourceRef)), reason: l.id);
+      }
+      for (final r in dataset.routes) {
+        if (r.sourceRef != null) {
+          expect(ids, contains(head(r.sourceRef)), reason: r.id);
+        }
+      }
+    });
+
+    test('every station has at least one name', () {
+      for (final s in dataset.stations) {
+        expect(
+          s.nameAr.isNotEmpty || s.nameEn.isNotEmpty,
+          isTrue,
+          reason: s.id,
+        );
+      }
+    });
+
+    test('all station coordinates are finite WGS84 values', () {
+      for (final s in dataset.stations) {
+        expect(s.lat.isFinite && s.lng.isFinite, isTrue, reason: s.id);
+        expect(s.lat, inInclusiveRange(-90, 90), reason: s.id);
+        expect(s.lng, inInclusiveRange(-180, 180), reason: s.id);
+      }
+    });
+
+    test('each record source agrees with its declared source metadata', () {
+      final sources = {
+        for (final source in dataset.meta.sources) source.id: source.type,
+      };
+      void verifySource(String? sourceRef, DataSource source, String id) {
+        final sourceId = sourceRef?.split(':').first;
+        if (sourceId != null) {
+          expect(sources[sourceId], source, reason: id);
+        } else {
+          expect(sources.values, contains(source), reason: id);
+        }
+      }
+
+      for (final station in dataset.stations) {
+        verifySource(station.sourceRef, station.source, station.id);
+      }
+      for (final line in dataset.lines) {
+        verifySource(line.sourceRef, line.source, line.id);
+      }
+      for (final route in dataset.routes) {
+        verifySource(route.sourceRef, route.source, route.id);
+      }
+    });
+
+    test('parser rejects invalid coordinates and dangling line references', () {
+      final invalidCoordinates = Map<String, dynamic>.from(raw);
+      final stations = (raw['stations'] as List<dynamic>)
+          .map(
+            (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
+          )
+          .toList();
+      stations.first['lat'] = 91;
+      invalidCoordinates['stations'] = stations;
+      expect(
+        () => TransitDataset.fromJson(invalidCoordinates),
+        throwsFormatException,
+      );
+
+      final danglingReference = Map<String, dynamic>.from(raw);
+      final lines = (raw['lines'] as List<dynamic>)
+          .map(
+            (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
+          )
+          .toList();
+      (lines.first['station_ids'] as List<dynamic>)[0] = 'missing-station';
+      danglingReference['lines'] = lines;
+      expect(
+        () => TransitDataset.fromJson(danglingReference),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('no invented data', () {
+    test('no demo / mock / fake / dummy / sample text anywhere', () {
+      final forbidden = RegExp(
+        'demo|mock|fake|dummy|sample',
+        caseSensitive: false,
+      );
+      expect(forbidden.hasMatch(body), isFalse);
+    });
+
+    test('Egyptian stations are inside Egypt', () {
+      for (final s in dataset.stations.where((s) => s.country == 'EG')) {
+        expect(s.lat, inInclusiveRange(21.5, 31.9), reason: s.id);
+        expect(s.lng, inInclusiveRange(24.5, 37.0), reason: s.id);
+      }
+    });
+
+    test(
+      'neighbouring stations of a metro or tram line are close together',
+      () {
+        double km(TransitStation a, TransitStation b) {
+          const r = 6371.0;
+          double rad(double d) => d * math.pi / 180;
+          final dLat = rad(b.lat - a.lat);
+          final dLng = rad(b.lng - a.lng);
+          final h =
+              math.pow(math.sin(dLat / 2), 2) +
+              math.cos(rad(a.lat)) *
+                  math.cos(rad(b.lat)) *
+                  math.pow(math.sin(dLng / 2), 2);
+          return 2 * r * math.asin(math.sqrt(h));
+        }
+
+        // Only lines from verified sources: OSM lines can be regional or wrongly ordered.
+        for (final l in dataset.lines.where(
+          (l) =>
+              (l.transportType == TransportType.metro ||
+                  l.transportType == TransportType.tram) &&
+              l.source != DataSource.osm,
+        )) {
+          for (var i = 0; i < l.stationIds.length - 1; i++) {
+            final a = dataset.station(l.stationIds[i])!;
+            final b = dataset.station(l.stationIds[i + 1])!;
+            expect(
+              km(a, b),
+              lessThan(8),
+              reason: '${l.id}: ${a.id} -> ${b.id}',
+            );
+          }
+        }
+      },
+    );
+  });
+
+  group('what the file contains today', () {
+    test('Cairo Metro: 61 stations, Line 1 has 35, Line 2 has 20', () {
+      expect(
+        dataset.stations.where((s) => s.id.startsWith('eg-metro-')).length,
+        61,
+      );
+      expect(dataset.line('eg-metro-m1')!.stationIds, hasLength(35));
+      expect(dataset.line('eg-metro-m2')!.stationIds, hasLength(20));
+    });
+
+    test('interchanges are one station on two lines', () {
+      expect(
+        dataset.linesAt('eg-metro-sadat').map((l) => l.code),
+        containsAll(['M1', 'M2']),
+      );
+      expect(
+        dataset.linesAt('eg-metro-ramses').map((l) => l.code),
+        containsAll(['M1', 'M2']),
+      );
+      expect(
+        dataset.linesAt('eg-metro-attaba').map((l) => l.code),
+        containsAll(['M2', 'M3']),
+      );
+    });
+
+    test('data share by source adds up to 100%', () {
+      final total = dataset.stationShareBySource.values.fold<double>(
+        0,
+        (a, b) => a + b,
+      );
+      expect(total, closeTo(1.0, 1e-9));
+    });
+
+    test('route list stays empty rather than inventing timetable values', () {
+      expect(dataset.routes, isEmpty);
+    });
+
+    test('only connected OSM route geometries are available to draw', () {
+      final shapedLines = dataset.lines
+          .where((line) => line.shape != null)
+          .toList();
+      expect(
+        shapedLines.map((line) => line.id).toSet(),
+        {
+          'osm-r14350102',
+          'osm-r2063304',
+          'osm-r421705',
+          'osm-r421706',
+        },
+      );
+      for (final line in shapedLines) {
+        expect(line.source, DataSource.osm, reason: line.id);
+        expect(line.shape, isNotEmpty, reason: line.id);
+        final firstStop = dataset.station(line.stationIds.first)!;
+        final lastStop = dataset.station(line.stationIds.last)!;
+        expect(line.shape!.first[0], closeTo(firstStop.lat, 1e-6));
+        expect(line.shape!.first[1], closeTo(firstStop.lng, 1e-6));
+        expect(line.shape!.last[0], closeTo(lastStop.lat, 1e-6));
+        expect(line.shape!.last[1], closeTo(lastStop.lng, 1e-6));
+        for (final point in line.shape!) {
+          expect(point[0], inInclusiveRange(-90, 90), reason: line.id);
+          expect(point[1], inInclusiveRange(-180, 180), reason: line.id);
+        }
+      }
+      expect(dataset.line('osm-r280689')!.shape, isNull);
+    });
+  });
+
+  group('ApiService', () {
+    final endpoint = Uri.parse('https://backend.test/api/v1/transit-data');
+
+    test('reads the dataset through the swappable source', () async {
+      final service = ApiService(source: _StringSource(body));
+      final loaded = await service.fetchDataset();
+      expect(loaded.stations, hasLength(dataset.stations.length));
+    });
+
+    test('loads the bundled asset through the local data source', () async {
+      final loaded = await AssetTransitDataSource().load();
+      expect(loaded.stations, hasLength(dataset.stations.length));
+    });
+
+    test('repository loads typed stations through ApiService', () async {
+      final repository = JsonTransitRepository(
+        apiService: ApiService(source: _StringSource(body)),
+      );
+      final stations = await repository.getStations();
+      expect(stations, isNotEmpty);
+      expect(stations.every((station) => station.latitude.isFinite), isTrue);
+    });
+
+    test('repository does not invent trips without timetable routes', () async {
+      final repository = JsonTransitRepository(
+        apiService: ApiService(source: _StringSource(body)),
+      );
+      final trips = await repository.searchTrips(
+        const TripQuery(fromId: 'eg-metro-maadi', toId: 'eg-metro-sadat'),
+      );
+      expect(trips, isEmpty);
+      expect(await repository.getTrip('unlisted-service'), isNull);
+    });
+
+    test('HTTP source parses a 200 answer', () async {
+      final client = MockClient((request) async {
+        expect(request.url, endpoint);
+        return http.Response.bytes(utf8.encode(body), 200);
+      });
+      final service = ApiService(
+        source: HttpTransitDataSource(endpoint: endpoint, client: client),
+      );
+      expect((await service.fetchDataset()).stations, isNotEmpty);
+    });
+
+    test('HTTP source reports a server error', () async {
+      final client = MockClient((request) async => http.Response('boom', 500));
+      final service = ApiService(
+        source: HttpTransitDataSource(endpoint: endpoint, client: client),
+      );
+      await expectLater(
+        service.fetchDataset(),
+        throwsA(isA<ApiException>().having((e) => e.statusCode, 'status', 500)),
+      );
+    });
+
+    test('HTTP source rejects data that breaks the contract', () async {
+      final client = MockClient(
+        (request) async => http.Response(
+          '{"meta": {}, "stations": [], "lines": [], "routes": []}',
+          200,
+        ),
+      );
+      final service = ApiService(
+        source: HttpTransitDataSource(endpoint: endpoint, client: client),
+      );
+      await expectLater(service.fetchDataset(), throwsA(isA<ApiException>()));
+    });
+
+    test('HTTP source rejects semantically invalid coordinates', () async {
+      final invalid = Map<String, dynamic>.from(raw);
+      final stations = (raw['stations'] as List<dynamic>)
+          .map(
+            (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
+          )
+          .toList();
+      stations.first['lng'] = -181;
+      invalid['stations'] = stations;
+      final client = MockClient(
+        (request) async => http.Response(jsonEncode(invalid), 200),
+      );
+      final service = ApiService(
+        source: HttpTransitDataSource(endpoint: endpoint, client: client),
+      );
+      await expectLater(service.fetchDataset(), throwsA(isA<ApiException>()));
+    });
+  });
+}
+
+class _StringSource implements TransitDataSource {
+  const _StringSource(this.body);
+
+  final String body;
+
+  @override
+  Future<TransitDataset> load() async => parseTransitDataset(body);
+}

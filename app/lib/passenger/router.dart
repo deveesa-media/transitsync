@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/models/trip.dart';
 import '../core/motion/app_page.dart';
 import 'screens/home_screen.dart';
+import 'screens/map_screen.dart';
 import 'screens/results_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
@@ -22,6 +23,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
         path: '/search',
         pageBuilder: (context, state) =>
             appPage(state: state, child: const SearchScreen()),
+      ),
+      GoRoute(
+        path: '/map',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const MapScreen()),
       ),
       GoRoute(
         path: '/results',

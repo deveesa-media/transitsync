@@ -1,0 +1,183 @@
+# TransitSync transit data: DATA CONTRACT v1.0.0
+
+**للـ Backend:** الملف `transit_data.json` هو المصدر المرجعي، والـ endpoint يرجّع **نفس الشكل تماماً**. أسماء الحقول جزء ثابت من العقد. الـ JSON Schema في `transit_data.schema.json` (draft-07).
+
+Files in this folder
+- `transit_data.json`: the data (this contract).
+- `transit_data.schema.json`: machine-checkable schema.
+- `DATA_CONTRACT.md`: this file.
+
+## 1. Rules (no exceptions)
+
+1. **No invented data.** Every station, line and route comes from a source listed in `meta.sources`. If something is missing, it is left out. Nothing is estimated "to fill the gap".
+2. **Field names never change.** Optional fields may be absent; they are never renamed.
+3. Every record has `source`, so the app can always show where a fact comes from.
+4. Coordinates are WGS84 decimal degrees. Text is UTF-8.
+
+## 2. Top level
+
+```json
+{
+  "meta":     { },
+  "stations": [ ],
+  "lines":    [ ],
+  "routes":   [ ]
+}
+```
+
+`routes` may be empty. **Empty means "no complete timetable record is available in this contract", not "no service"**. Do not generate times to fill the gap.
+
+## 3. `source` (on stations, lines, routes)
+
+| value | meaning | example |
+|---|---|---|
+| `official` | published by the operator or transport authority | an operator's own GTFS feed or timetable |
+| `open_data` | a third-party open dataset; not an operator endorsement | Transport for Cairo GTFS |
+| `osm` | OpenStreetMap contributors (ODbL); community-mapped, not official | stops and route relations from Overpass or an OSM extract |
+
+`open_data` is intentionally distinct: the Cairo Metro GTFS is not published by the operator, so labeling it `official` would be inaccurate. Keep all three source values distinct.
+
+## 4. `stations[]`
+
+| field | type | required | notes |
+|---|---|---|---|
+| `id` | string | yes | unique, stable, pattern `^[a-z0-9][a-z0-9_.-]*$`. Examples: `eg-metro-helwan`, `osm-n123456` |
+| `name_ar` | string | yes | Arabic name. May be `""` if unknown, but **at least one** of `name_ar` / `name_en` is non-empty |
+| `name_en` | string | yes | English name (same rule) |
+| `city` | string | yes | city in English, e.g. `Cairo`, `Giza`, `Alexandria`, `London`. For `osm` data it is the **nearest city of `tool/osm_cities.json`** to the stop (OSM routes cross city borders), so a stop between two cities gets the closer one |
+| `country` | string | yes | ISO 3166-1 alpha-2, upper case: `EG`, `GB`, `FR` |
+| `lat` | number | yes | -90 to 90 |
+| `lng` | number | yes | -180 to 180 |
+| `types` | string[] | yes | one or more of `metro, train, tram, bus, microbus, ferry` |
+| `source` | string | yes | see section 3 |
+| `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
+
+```json
+{
+  "id": "eg-metro-sadat",
+  "name_ar": "السادات (وسط البلد)",
+  "name_en": "Sadat (Downtown)",
+  "city": "Cairo",
+  "country": "EG",
+  "lat": 30.043924,
+  "lng": 31.23566,
+  "types": ["metro"],
+  "source": "open_data",
+  "source_ref": "tfc_cairo_metro_gtfs_2016:86_SAD_METRO"
+}
+```
+
+An interchange is **one** station record. Lines point to it.
+
+## 5. `lines[]`
+
+| field | type | required | notes |
+|---|---|---|---|
+| `id` | string | yes | unique |
+| `code` | string | no | short label shown on the badge: `M1`, `B7`, `Victoria` |
+| `name_ar`, `name_en` | string | yes | same rule as stations |
+| `transport_type` | string | yes | one value from section 4 |
+| `company` | string | yes | operator name. `""` if the source does not say |
+| `city`, `country` | string | yes | as stations |
+| `station_ids` | string[] | yes | ordered, at least 2, every id exists in `stations` |
+| `shape` | `[lat, lng][]` | no | sourced route geometry for the map, in `[latitude, longitude]` order. Draw a line only when this field exists; never substitute straight station-to-station segments. |
+| `source` | string | yes | |
+| `source_ref` | string | no | |
+| `notes` | string | no | human remark, e.g. `"PARTIAL: ..."` |
+
+A line with a branch (a fork) is stored as **two lines**, one per branch, because `station_ids` is a single ordered list.
+
+## 6. `routes[]`: official services (timetable)
+
+A route is **one service between two stations with real times**. It is the part that answers "when does it leave".
+
+| field | type | required | notes |
+|---|---|---|---|
+| `id` | string | yes | unique |
+| `line_id` | string | no | the line it belongs to (must exist) |
+| `from_station_id`, `to_station_id` | string | yes | must exist in `stations` |
+| `transport_type` | string | yes | |
+| `company` | string | yes | `""` if unknown |
+| `departure`, `arrival` | string | yes | `"HH:mm"`, 24h, **local time of the city**. Hours `24` to `47` are allowed for services after midnight (GTFS convention) |
+| `headway_min` | number | no | if the service repeats all day, minutes between vehicles. Then `departure` = first departure of the day |
+| `service_days` | string[] | no | any of `mon tue wed thu fri sat sun`. Absent = every day |
+| `source` | string | yes | one of `official`, `open_data`, `osm`; see section 3 |
+| `source_ref` | string | no | source ID and source record ID, e.g. `source-id:trip-id` |
+
+The current file has no real record that satisfies all these fields. Its `routes` array is `[]`; no route example is supplied here rather than inventing times, a company, or station pair.
+
+## 7. `meta`
+
+```json
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "transitsync-transit-data",
+  "generated_at": "2026-11-25T09:58:39Z",
+  "generator": "free text",
+  "sources": [ { "id": "...", "name": "...", "publisher": "...", "url": "...",
+                 "license": "...", "type": "open_data", "retrieved_at": "2026-11-23", "notes": "..." } ],
+  "counts": { "stations": 13184, "lines": 747, "routes": 0 }
+}
+```
+
+- `sources[].id` is what `source_ref` starts with.
+- `counts` must equal the real array lengths.
+- `license` and `notes` carry the legal text. **Keep attribution** and respect "non-commercial" where the licence says so.
+- Bump `schema_version`: patch for fixes, minor for new optional fields. A new major version means a breaking change and needs the frontend to agree first.
+
+| `meta` field | type | required | meaning |
+|---|---|---|---|
+| `schema_version` | string | yes | contract version |
+| `dataset_id` | string | yes | stable dataset identifier |
+| `generated_at` | ISO 8601 date-time string | yes | time this dataset document was assembled |
+| `generator` | string | no | tool or process that assembled it |
+| `sources` | object[] | yes | source descriptions listed below |
+| `counts` | object | yes | exact counts for the three top-level arrays |
+
+Each `meta.sources[]` object has required string fields `id`, `name`, `publisher`,
+`url`, `license`, `type`, and `retrieved_at`; `notes` is an optional string.
+`type` uses the values in section 3. `retrieved_at` is an ISO date. `counts`
+contains required non-negative integer fields `stations`, `lines`, and `routes`.
+
+## 8. Integrity rules (checked by `flutter test`)
+
+1. All `id`s are unique inside their array.
+2. Every `lines[].station_ids[]`, `routes[].from_station_id`, `routes[].to_station_id` exists in `stations`.
+3. `routes[].line_id`, when present, exists in `lines`.
+4. The part of `source_ref` before `:` (or the whole value) is an `id` in `meta.sources`.
+5. `meta.counts` equals the array lengths.
+6. No text containing `demo`, `mock`, `fake`, `dummy` or `sample`.
+
+Run the app tests from `app\` with `flutter test`. The model parser additionally
+rejects unknown fields, invalid WGS84 coordinates, invalid source values, and
+malformed source/line/route references before data reaches the repository.
+
+## 9. How the backend serves it
+
+`GET /api/v1/transit-data` returns this exact document (`Content-Type: application/json`).
+The app reads it in `lib/core/services/api_service.dart`. Until the backend is ready it reads `assets/data/transit_data.json` instead; switching needs **no code change**:
+
+```
+flutter run --dart-define=API_BASE_URL=https://your-backend.example.com
+```
+
+For large datasets the backend may also add `?city=Alexandria&country=EG` filters later (a minor version bump).
+
+## 10. How the file is produced
+
+| source | tool (run on a machine with internet) |
+|---|---|
+| any GTFS folder (agency feeds, Alexandria, Giza, Cairo bus...) | `dart run tool/import_gtfs.dart --input <folder> ...` |
+| OpenStreetMap (all governorates, other countries) | `dart run tool/fetch_osm_transit.dart --cities tool/osm_cities.json` |
+
+Both tools **merge** into `assets/data/transit_data.json` (they replace only what they previously wrote for the same source), update `meta`, and print a summary. Run `flutter test` afterwards.
+
+## 11. What this version contains
+
+The committed file reports `generated_at` in `meta`; its current counts are **13,184 stations, 747 lines, and 0 routes**:
+
+- **Egypt:** 4,497 stations and 8 lines: 61 Cairo Metro stations and 3 GTFS lines from Transport for Cairo (Line 1: 35 stations; Line 2: 20; partial Line 3: 9), plus OSM community-mapped data. Other OSM coverage is uneven and is not an official inventory.
+- **Other countries:** 8,687 OSM stations and lines in nine countries. OSM is community-contributed data under ODbL, not official operator data.
+- **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Source entries with no retained records can remain after a merge; they do not increase the data counts.
+- **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
+- The sample station above is from the file. No real complete `routes[]` example is available yet.

@@ -94,5 +94,20 @@
   "demoDataNote": "بيانات تجريبية: المواعيد والزحام محاكاة.",
   "chooseGovernorate": "اختر المحافظة",
   "searchHint": "ابحث",
-  "placesIn": "الأماكن في {governorate}"
+  "placesIn": "الأماكن في {governorate}",
+  "noDataForGovernorate": "لا توجد بيانات مواصلات لهذه المحافظة بعد.",
+  "exploreMap": "استكشف الخريطة",
+  "mapTitle": "خريطة المواصلات",
+  "mapRegion": "المدينة والدولة",
+  "mapModes": "أنواع النقل",
+  "mapStationCount": "{count} محطة",
+  "mapLineCount": "{count} خط مرسوم",
+  "mapNoStations": "لا توجد محطات لهذا النوع في هذه المنطقة.",
+  "mapOsmAttribution": "خرائط مجتمعية من OpenStreetMap وليست رسمية",
+  "mapSourceOfficial": "مصدر رسمي",
+  "mapSourceOpenData": "بيانات مفتوحة",
+  "mapSourceOsm": "OpenStreetMap · مجتمعي",
+  "noSchedulesAvailable": "لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.",
+  "modeTram": "الترام",
+  "modeFerry": "العبّارة"
 }
