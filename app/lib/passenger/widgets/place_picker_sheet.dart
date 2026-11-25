@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/governorate.dart';
 import '../../core/models/network.dart';
+import '../../core/models/preferred_place.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -17,6 +18,17 @@ class PlaceSelection {
 
   final Governorate governorate;
   final Station station;
+}
+
+Future<PreferredPlace?> showPreferredPlacePicker(BuildContext context) async {
+  final selection = await showModalBottomSheet<PlaceSelection>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (_) => const PlacePickerSheet(),
+  );
+  return selection == null ? null : PreferredPlace.fromStation(selection.station);
 }
 
 /// Two steps in one sheet: choose the governorate (27, searchable in any

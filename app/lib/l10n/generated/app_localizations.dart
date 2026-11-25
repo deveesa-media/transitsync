@@ -766,6 +766,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ferry'**
   String get modeFerry;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up TransitSync'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the options that make your trips easier. You can change them later in Settings.'**
+  String get onboardingIntro;
+
+  /// No description provided for @onboardingLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get onboardingLanguageTitle;
+
+  /// No description provided for @onboardingTextSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose text size'**
+  String get onboardingTextSizeTitle;
+
+  /// No description provided for @textSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview your choice as you change it.'**
+  String get textSizeHint;
+
+  /// No description provided for @textPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'A clearer trip starts with the right settings.'**
+  String get textPreview;
+
+  /// No description provided for @textSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get textSizeSmall;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeVeryLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get textSizeVeryLarge;
+
+  /// No description provided for @onboardingThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your appearance'**
+  String get onboardingThemeTitle;
+
+  /// No description provided for @themePreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the app style and follow your device if you prefer.'**
+  String get themePreviewHint;
+
+  /// No description provided for @onboardingWalkingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you like to walk?'**
+  String get onboardingWalkingTitle;
+
+  /// No description provided for @walkingTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These choices estimate walking time to a station; distance is approximate.'**
+  String get walkingTimeHint;
+
+  /// No description provided for @walkingSpeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking pace'**
+  String get walkingSpeedTitle;
+
+  /// No description provided for @paceSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get paceSlow;
+
+  /// No description provided for @paceNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get paceNormal;
+
+  /// No description provided for @paceFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Brisk'**
+  String get paceFast;
+
+  /// No description provided for @maxWalkingDistanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum walk to a station'**
+  String get maxWalkingDistanceTitle;
+
+  /// No description provided for @walkDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters, select, 300{300 m} 600{600 m} 1000{1 km} 1500{1.5 km} other{{meters} m}}'**
+  String walkDistance(String meters);
+
+  /// No description provided for @onboardingPlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save useful places'**
+  String get onboardingPlacesTitle;
+
+  /// No description provided for @onboardingPlacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: choose home or work from the existing station list.'**
+  String get onboardingPlacesHint;
+
+  /// No description provided for @homePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homePlace;
+
+  /// No description provided for @workPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get workPlace;
+
+  /// No description provided for @onboardingLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your location'**
+  String get onboardingLocationTitle;
+
+  /// No description provided for @locationRationale.
+  ///
+  /// In en, this message translates to:
+  /// **'Location helps find nearby stations and update walking progress. It stays on this device.'**
+  String get locationRationale;
+
+  /// No description provided for @requestLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get requestLocation;
+
+  /// No description provided for @locationGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is ready.'**
+  String get locationGranted;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is unavailable or permission was denied. You can choose a station manually.'**
+  String get locationDenied;
+
+  /// No description provided for @chooseManually.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll choose manually'**
+  String get chooseManually;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get onboardingFinish;
+
+  /// No description provided for @settingsFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsFontSize;
+
+  /// No description provided for @settingsWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking preferences'**
+  String get settingsWalking;
+
+  /// No description provided for @resetOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Run setup again'**
+  String get resetOnboarding;
 }
 
 class _AppLocalizationsDelegate

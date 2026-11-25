@@ -409,4 +409,129 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modeFerry => 'Ferry';
+
+  @override
+  String get onboardingTitle => 'Configurer TransitSync';
+
+  @override
+  String get onboardingIntro =>
+      'Choisissez les options qui facilitent vos trajets. Vous pourrez les modifier dans les paramètres.';
+
+  @override
+  String get onboardingLanguageTitle => 'Choisir la langue';
+
+  @override
+  String get onboardingTextSizeTitle => 'Choisir la taille du texte';
+
+  @override
+  String get textSizeHint =>
+      'Visualisez le texte pendant que vous changez sa taille.';
+
+  @override
+  String get textPreview =>
+      'Des réglages adaptés rendent votre trajet plus clair.';
+
+  @override
+  String get textSizeSmall => 'Petite';
+
+  @override
+  String get textSizeNormal => 'Normale';
+
+  @override
+  String get textSizeLarge => 'Grande';
+
+  @override
+  String get textSizeVeryLarge => 'Très grande';
+
+  @override
+  String get onboardingThemeTitle => 'Choisir l’apparence';
+
+  @override
+  String get themePreviewHint =>
+      'Prévisualisez l’application ou suivez l’apparence de l’appareil.';
+
+  @override
+  String get onboardingWalkingTitle => 'Votre façon de marcher';
+
+  @override
+  String get walkingTimeHint =>
+      'Ces choix estiment le temps de marche jusqu’à une station ; la distance est approximative.';
+
+  @override
+  String get walkingSpeedTitle => 'Allure de marche';
+
+  @override
+  String get paceSlow => 'Tranquille';
+
+  @override
+  String get paceNormal => 'Normale';
+
+  @override
+  String get paceFast => 'Rapide';
+
+  @override
+  String get maxWalkingDistanceTitle => 'Marche maximale jusqu’à une station';
+
+  @override
+  String walkDistance(String meters) {
+    String _temp0 = intl.Intl.selectLogic(meters, {
+      '300': '300 m',
+      '600': '600 m',
+      '1000': '1 km',
+      '1500': '1,5 km',
+      'other': '$meters m',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingPlacesTitle => 'Enregistrer des lieux utiles';
+
+  @override
+  String get onboardingPlacesHint =>
+      'Facultatif : choisissez le domicile ou le travail dans la liste des stations.';
+
+  @override
+  String get homePlace => 'Domicile';
+
+  @override
+  String get workPlace => 'Travail';
+
+  @override
+  String get onboardingLocationTitle => 'Utiliser votre position';
+
+  @override
+  String get locationRationale =>
+      'La position aide à trouver les stations proches et à suivre la marche. Elle reste sur l’appareil.';
+
+  @override
+  String get requestLocation => 'Autoriser la position';
+
+  @override
+  String get locationGranted => 'L’autorisation de localisation est prête.';
+
+  @override
+  String get locationDenied =>
+      'Position indisponible ou autorisation refusée. Vous pouvez choisir une station manuellement.';
+
+  @override
+  String get chooseManually => 'Je choisirai manuellement';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingSkip => 'Ignorer';
+
+  @override
+  String get onboardingFinish => 'Terminer';
+
+  @override
+  String get settingsFontSize => 'Taille du texte';
+
+  @override
+  String get settingsWalking => 'Préférences de marche';
+
+  @override
+  String get resetOnboarding => 'Recommencer la configuration';
 }

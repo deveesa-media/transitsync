@@ -408,4 +408,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeFerry => 'Ferry';
+
+  @override
+  String get onboardingTitle => 'Set up TransitSync';
+
+  @override
+  String get onboardingIntro =>
+      'Choose the options that make your trips easier. You can change them later in Settings.';
+
+  @override
+  String get onboardingLanguageTitle => 'Choose your language';
+
+  @override
+  String get onboardingTextSizeTitle => 'Choose text size';
+
+  @override
+  String get textSizeHint => 'Preview your choice as you change it.';
+
+  @override
+  String get textPreview => 'A clearer trip starts with the right settings.';
+
+  @override
+  String get textSizeSmall => 'Small';
+
+  @override
+  String get textSizeNormal => 'Regular';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeVeryLarge => 'Extra large';
+
+  @override
+  String get onboardingThemeTitle => 'Choose your appearance';
+
+  @override
+  String get themePreviewHint =>
+      'Preview the app style and follow your device if you prefer.';
+
+  @override
+  String get onboardingWalkingTitle => 'How do you like to walk?';
+
+  @override
+  String get walkingTimeHint =>
+      'These choices estimate walking time to a station; distance is approximate.';
+
+  @override
+  String get walkingSpeedTitle => 'Walking pace';
+
+  @override
+  String get paceSlow => 'Relaxed';
+
+  @override
+  String get paceNormal => 'Average';
+
+  @override
+  String get paceFast => 'Brisk';
+
+  @override
+  String get maxWalkingDistanceTitle => 'Maximum walk to a station';
+
+  @override
+  String walkDistance(String meters) {
+    String _temp0 = intl.Intl.selectLogic(meters, {
+      '300': '300 m',
+      '600': '600 m',
+      '1000': '1 km',
+      '1500': '1.5 km',
+      'other': '$meters m',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingPlacesTitle => 'Save useful places';
+
+  @override
+  String get onboardingPlacesHint =>
+      'Optional: choose home or work from the existing station list.';
+
+  @override
+  String get homePlace => 'Home';
+
+  @override
+  String get workPlace => 'Work';
+
+  @override
+  String get onboardingLocationTitle => 'Use your location';
+
+  @override
+  String get locationRationale =>
+      'Location helps find nearby stations and update walking progress. It stays on this device.';
+
+  @override
+  String get requestLocation => 'Allow location';
+
+  @override
+  String get locationGranted => 'Location permission is ready.';
+
+  @override
+  String get locationDenied =>
+      'Location is unavailable or permission was denied. You can choose a station manually.';
+
+  @override
+  String get chooseManually => 'I’ll choose manually';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingFinish => 'Finish';
+
+  @override
+  String get settingsFontSize => 'Text size';
+
+  @override
+  String get settingsWalking => 'Walking preferences';
+
+  @override
+  String get resetOnboarding => 'Run setup again';
 }

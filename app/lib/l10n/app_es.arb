@@ -123,5 +123,48 @@
   "mapSourceOsm": "OpenStreetMap · comunidad",
   "noSchedulesAvailable": "Aún no hay horarios verificados, por lo que no se pueden mostrar resultados de viaje.",
   "modeTram": "Tranvía",
-  "modeFerry": "Ferri"
+  "modeFerry": "Ferri",
+  "onboardingTitle": "Configurar TransitSync",
+  "onboardingIntro": "Elige opciones para facilitar tus viajes. Podrás cambiarlas después en Ajustes.",
+  "onboardingLanguageTitle": "Elige el idioma",
+  "onboardingTextSizeTitle": "Elige el tamaño del texto",
+  "textSizeHint": "Previsualiza el texto mientras cambias su tamaño.",
+  "textPreview": "Una configuración adecuada hace tu viaje más claro.",
+  "textSizeSmall": "Pequeño",
+  "textSizeNormal": "Normal",
+  "textSizeLarge": "Grande",
+  "textSizeVeryLarge": "Muy grande",
+  "onboardingThemeTitle": "Elige la apariencia",
+  "themePreviewHint": "Previsualiza la aplicación o sigue la apariencia del dispositivo.",
+  "onboardingWalkingTitle": "¿Cómo prefieres caminar?",
+  "walkingTimeHint": "Estas opciones estiman el tiempo a pie hasta una estación; la distancia es aproximada.",
+  "walkingSpeedTitle": "Ritmo al caminar",
+  "paceSlow": "Tranquilo",
+  "paceNormal": "Normal",
+  "paceFast": "Rápido",
+  "maxWalkingDistanceTitle": "Máxima distancia a pie hasta una estación",
+  "walkDistance": "{meters, select, 300{300 m} 600{600 m} 1000{1 km} 1500{1,5 km} other{{meters} m}}",
+  "@walkDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPlacesTitle": "Guarda lugares útiles",
+  "onboardingPlacesHint": "Opcional: elige casa o trabajo de la lista actual de estaciones.",
+  "homePlace": "Casa",
+  "workPlace": "Trabajo",
+  "onboardingLocationTitle": "Usa tu ubicación",
+  "locationRationale": "La ubicación ayuda a encontrar estaciones cercanas y seguir el trayecto a pie. Permanece en este dispositivo.",
+  "requestLocation": "Permitir ubicación",
+  "locationGranted": "El permiso de ubicación está listo.",
+  "locationDenied": "Ubicación no disponible o permiso denegado. Puedes elegir una estación manualmente.",
+  "chooseManually": "La elegiré manualmente",
+  "onboardingNext": "Siguiente",
+  "onboardingSkip": "Omitir",
+  "onboardingFinish": "Terminar",
+  "settingsFontSize": "Tamaño del texto",
+  "settingsWalking": "Preferencias para caminar",
+  "resetOnboarding": "Repetir configuración"
 }

@@ -9,6 +9,8 @@
   already in `pubspec.yaml`. `geolocator`, `connectivity_plus`, and `share_plus`
   are not present. Existing settings are read synchronously from shared
   preferences by `settingsProvider`; the settings UI is `SettingsPanel`.
+- Both `lib/admin/` and `lib/passenger/` are present. Shared startup is in
+  `lib/core/app/bootstrap.dart`, not a root-level `lib/main.dart`.
 - Reusable UI exists: `AsyncView`, `TransitAppBar`, `place_picker_sheet.dart`,
   `station_picker_sheet.dart`, `context_extensions.dart`, and the theme tokens.
   Four ARB locales exist: Arabic, English, French, and Spanish. Android exists;
@@ -29,7 +31,14 @@
 - [x] Phase 0 — checkpoint, confirm project facts, fix the two const warnings,
   and record discovered AI data. Files: `lib/core/data/json_transit_repository.dart`,
   `lib/passenger/screens/settings_screen.dart`, `PROGRESS.md`.
-- [ ] Phase 1 — persisted preferences, first-run onboarding, and settings.
+- [x] Phase 1 — persisted preferences, first-run onboarding, and settings.
+  Added `PreferencesService`, a Riverpod service provider, first-run routing,
+  six setup steps, settings controls, place selection, and foreground location
+  permission. Files: `lib/core/services/preferences_service.dart`,
+  `lib/core/providers/settings_provider.dart`,
+  `lib/passenger/screens/onboarding_screen.dart`,
+  `lib/passenger/router.dart`, `lib/core/widgets/settings_panel.dart`,
+  `lib/l10n/app_*.arb`, `test/preferences_service_test.dart`, Android manifest.
 - [ ] Phase 2 — offline cache/status, saved places/routes/favorites, and recent trips.
 - [ ] Phase 3 — nearest-station lookup, filters, walking estimates, and arrival mode.
 - [ ] Phase 4 — AI dashboard, model comparison, simulation empty states, and transparency.

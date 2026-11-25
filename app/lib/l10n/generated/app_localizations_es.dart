@@ -407,4 +407,130 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get modeFerry => 'Ferri';
+
+  @override
+  String get onboardingTitle => 'Configurar TransitSync';
+
+  @override
+  String get onboardingIntro =>
+      'Elige opciones para facilitar tus viajes. Podrás cambiarlas después en Ajustes.';
+
+  @override
+  String get onboardingLanguageTitle => 'Elige el idioma';
+
+  @override
+  String get onboardingTextSizeTitle => 'Elige el tamaño del texto';
+
+  @override
+  String get textSizeHint =>
+      'Previsualiza el texto mientras cambias su tamaño.';
+
+  @override
+  String get textPreview =>
+      'Una configuración adecuada hace tu viaje más claro.';
+
+  @override
+  String get textSizeSmall => 'Pequeño';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Grande';
+
+  @override
+  String get textSizeVeryLarge => 'Muy grande';
+
+  @override
+  String get onboardingThemeTitle => 'Elige la apariencia';
+
+  @override
+  String get themePreviewHint =>
+      'Previsualiza la aplicación o sigue la apariencia del dispositivo.';
+
+  @override
+  String get onboardingWalkingTitle => '¿Cómo prefieres caminar?';
+
+  @override
+  String get walkingTimeHint =>
+      'Estas opciones estiman el tiempo a pie hasta una estación; la distancia es aproximada.';
+
+  @override
+  String get walkingSpeedTitle => 'Ritmo al caminar';
+
+  @override
+  String get paceSlow => 'Tranquilo';
+
+  @override
+  String get paceNormal => 'Normal';
+
+  @override
+  String get paceFast => 'Rápido';
+
+  @override
+  String get maxWalkingDistanceTitle =>
+      'Máxima distancia a pie hasta una estación';
+
+  @override
+  String walkDistance(String meters) {
+    String _temp0 = intl.Intl.selectLogic(meters, {
+      '300': '300 m',
+      '600': '600 m',
+      '1000': '1 km',
+      '1500': '1,5 km',
+      'other': '$meters m',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingPlacesTitle => 'Guarda lugares útiles';
+
+  @override
+  String get onboardingPlacesHint =>
+      'Opcional: elige casa o trabajo de la lista actual de estaciones.';
+
+  @override
+  String get homePlace => 'Casa';
+
+  @override
+  String get workPlace => 'Trabajo';
+
+  @override
+  String get onboardingLocationTitle => 'Usa tu ubicación';
+
+  @override
+  String get locationRationale =>
+      'La ubicación ayuda a encontrar estaciones cercanas y seguir el trayecto a pie. Permanece en este dispositivo.';
+
+  @override
+  String get requestLocation => 'Permitir ubicación';
+
+  @override
+  String get locationGranted => 'El permiso de ubicación está listo.';
+
+  @override
+  String get locationDenied =>
+      'Ubicación no disponible o permiso denegado. Puedes elegir una estación manualmente.';
+
+  @override
+  String get chooseManually => 'La elegiré manualmente';
+
+  @override
+  String get onboardingNext => 'Siguiente';
+
+  @override
+  String get onboardingSkip => 'Omitir';
+
+  @override
+  String get onboardingFinish => 'Terminar';
+
+  @override
+  String get settingsFontSize => 'Tamaño del texto';
+
+  @override
+  String get settingsWalking => 'Preferencias para caminar';
+
+  @override
+  String get resetOnboarding => 'Repetir configuración';
 }

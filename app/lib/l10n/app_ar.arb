@@ -109,5 +109,48 @@
   "mapSourceOsm": "OpenStreetMap · مجتمعي",
   "noSchedulesAvailable": "لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.",
   "modeTram": "الترام",
-  "modeFerry": "العبّارة"
+  "modeFerry": "العبّارة",
+  "onboardingTitle": "إعداد TransitSync",
+  "onboardingIntro": "اختر ما يجعل رحلاتك أسهل. يمكنك تغيير اختياراتك لاحقًا من الإعدادات.",
+  "onboardingLanguageTitle": "اختر لغتك",
+  "onboardingTextSizeTitle": "اختر حجم النص",
+  "textSizeHint": "شاهد معاينة النص أثناء تغيير حجمه.",
+  "textPreview": "إعداد مناسب يجعل رحلتك أوضح.",
+  "textSizeSmall": "صغير",
+  "textSizeNormal": "عادي",
+  "textSizeLarge": "كبير",
+  "textSizeVeryLarge": "كبير جدًا",
+  "onboardingThemeTitle": "اختر المظهر",
+  "themePreviewHint": "عاين شكل التطبيق أو اتبع مظهر جهازك.",
+  "onboardingWalkingTitle": "كيف تفضّل المشي؟",
+  "walkingTimeHint": "تساعد هذه الاختيارات على تقدير وقت المشي إلى المحطة؛ المسافة تقريبية.",
+  "walkingSpeedTitle": "سرعة المشي",
+  "paceSlow": "هادئ",
+  "paceNormal": "عادي",
+  "paceFast": "سريع",
+  "maxWalkingDistanceTitle": "أقصى مسافة مشي للمحطة",
+  "walkDistance": "{meters, select, 300{300 م} 600{600 م} 1000{1 كم} 1500{1.5 كم} other{{meters} م}}",
+  "@walkDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPlacesTitle": "احفظ الأماكن المهمة",
+  "onboardingPlacesHint": "اختياري: اختر البيت أو الشغل من قائمة المحطات الحالية.",
+  "homePlace": "البيت",
+  "workPlace": "الشغل",
+  "onboardingLocationTitle": "استخدم موقعك",
+  "locationRationale": "يساعد الموقع في العثور على أقرب محطة ومتابعة المشي. يبقى على هذا الجهاز.",
+  "requestLocation": "السماح بالموقع",
+  "locationGranted": "إذن الموقع جاهز.",
+  "locationDenied": "الموقع غير متاح أو تم رفض الإذن. يمكنك اختيار محطة يدويًا.",
+  "chooseManually": "سأختار يدويًا",
+  "onboardingNext": "التالي",
+  "onboardingSkip": "تخطي",
+  "onboardingFinish": "إنهاء",
+  "settingsFontSize": "حجم النص",
+  "settingsWalking": "تفضيلات المشي",
+  "resetOnboarding": "إعادة التجهيز"
 }

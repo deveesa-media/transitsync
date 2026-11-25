@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../core/models/trip.dart';
 import '../core/motion/app_page.dart';
+import '../core/providers/settings_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/map_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/results_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
@@ -12,8 +14,22 @@ import 'screens/trip_detail_screen.dart';
 
 final passengerRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
-    initialLocation: '/',
+    initialLocation: ref.read(settingsProvider).onboardingDone
+        ? '/'
+        : '/onboarding',
+    redirect: (context, state) {
+      final onboardingDone = ref.read(settingsProvider).onboardingDone;
+      final onOnboarding = state.matchedLocation == '/onboarding';
+      if (!onboardingDone && !onOnboarding) return '/onboarding';
+      if (onboardingDone && onOnboarding) return '/';
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: '/onboarding',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const OnboardingScreen()),
+      ),
       GoRoute(
         path: '/',
         pageBuilder: (context, state) =>

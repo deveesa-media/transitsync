@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/preferred_place.dart';
+import '../services/preferences_service.dart';
+
 /// Overridden in `bootstrap()` with the real instance, so reading settings
 /// stays synchronous and the first frame already has the right theme/language.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('sharedPreferencesProvider not overridden'),
+);
+
+final preferencesServiceProvider = Provider<PreferencesService>(
+  (ref) => PreferencesService(ref.watch(sharedPreferencesProvider)),
 );
 
 @immutable
@@ -13,76 +20,130 @@ class AppSettings {
   const AppSettings({
     this.themeMode = ThemeMode.system,
     this.locale,
-    this.largeText = false,
+    this.textScale = 1,
     this.reduceMotion = false,
+    this.walkingSpeedKmh = 5,
+    this.maxWalkingDistanceMeters = 600,
+    this.onboardingDone = false,
+    this.homePlace,
+    this.workPlace,
   });
 
   final ThemeMode themeMode;
 
   /// `null` means "follow the phone's language".
   final Locale? locale;
-  final bool largeText;
+  final double textScale;
   final bool reduceMotion;
+  final double walkingSpeedKmh;
+  final int maxWalkingDistanceMeters;
+  final bool onboardingDone;
+  final PreferredPlace? homePlace;
+  final PreferredPlace? workPlace;
 
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? locale,
     bool clearLocale = false,
-    bool? largeText,
+    double? textScale,
     bool? reduceMotion,
+    double? walkingSpeedKmh,
+    int? maxWalkingDistanceMeters,
+    bool? onboardingDone,
+    PreferredPlace? homePlace,
+    bool clearHomePlace = false,
+    PreferredPlace? workPlace,
+    bool clearWorkPlace = false,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
       locale: clearLocale ? null : (locale ?? this.locale),
-      largeText: largeText ?? this.largeText,
+      textScale: textScale ?? this.textScale,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      walkingSpeedKmh: walkingSpeedKmh ?? this.walkingSpeedKmh,
+      maxWalkingDistanceMeters:
+          maxWalkingDistanceMeters ?? this.maxWalkingDistanceMeters,
+      onboardingDone: onboardingDone ?? this.onboardingDone,
+      homePlace: clearHomePlace ? null : (homePlace ?? this.homePlace),
+      workPlace: clearWorkPlace ? null : (workPlace ?? this.workPlace),
     );
   }
 }
 
 class SettingsNotifier extends Notifier<AppSettings> {
-  static const _themeKey = 'settings.themeMode';
-  static const _localeKey = 'settings.locale';
-  static const _largeTextKey = 'settings.largeText';
-  static const _reduceMotionKey = 'settings.reduceMotion';
-
-  SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
+  PreferencesService get _service => ref.read(preferencesServiceProvider);
 
   @override
   AppSettings build() {
-    final themeName = _prefs.getString(_themeKey);
-    final language = _prefs.getString(_localeKey);
     return AppSettings(
-      themeMode: ThemeMode.values.asNameMap()[themeName] ?? ThemeMode.system,
-      locale: language == null ? null : Locale(language),
-      largeText: _prefs.getBool(_largeTextKey) ?? false,
-      reduceMotion: _prefs.getBool(_reduceMotionKey) ?? false,
+      themeMode: _service.themeMode,
+      locale: _service.localeCode == null ? null : Locale(_service.localeCode!),
+      textScale: _service.textScale,
+      reduceMotion: _service.reduceMotion,
+      walkingSpeedKmh: _service.walkingSpeedKmh,
+      maxWalkingDistanceMeters: _service.maxWalkingDistanceMeters,
+      onboardingDone: _service.onboardingDone,
+      homePlace: _service.homePlace,
+      workPlace: _service.workPlace,
     );
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     state = state.copyWith(themeMode: mode);
-    await _prefs.setString(_themeKey, mode.name);
+    await _service.setThemeMode(mode);
   }
 
   Future<void> setLocale(Locale? locale) async {
-    if (locale == null) {
-      state = state.copyWith(clearLocale: true);
-      await _prefs.remove(_localeKey);
-    } else {
-      state = state.copyWith(locale: locale);
-      await _prefs.setString(_localeKey, locale.languageCode);
-    }
+    state = state.copyWith(locale: locale, clearLocale: locale == null);
+    await _service.setLocale(locale);
   }
 
-  Future<void> setLargeText(bool value) async {
-    state = state.copyWith(largeText: value);
-    await _prefs.setBool(_largeTextKey, value);
+  Future<void> setTextScale(double value) async {
+    state = state.copyWith(textScale: value);
+    await _service.setTextScale(value);
   }
 
   Future<void> setReduceMotion(bool value) async {
     state = state.copyWith(reduceMotion: value);
-    await _prefs.setBool(_reduceMotionKey, value);
+    await _service.setReduceMotion(value);
+  }
+
+  Future<void> setWalkingSpeed(double value) async {
+    state = state.copyWith(walkingSpeedKmh: value);
+    await _service.setWalkingSpeed(value);
+  }
+
+  Future<void> setMaxWalkingDistance(int value) async {
+    state = state.copyWith(maxWalkingDistanceMeters: value);
+    await _service.setMaxWalkingDistance(value);
+  }
+
+  Future<void> setPreferredPlace({
+    required bool isHome,
+    required PreferredPlace? place,
+  }) async {
+    state = isHome
+        ? state.copyWith(homePlace: place, clearHomePlace: place == null)
+        : state.copyWith(workPlace: place, clearWorkPlace: place == null);
+    if (isHome) {
+      await _service.setHomePlace(place);
+    } else {
+      await _service.setWorkPlace(place);
+    }
+  }
+
+  Future<void> completeOnboarding({bool useDefaults = false}) async {
+    if (useDefaults) {
+      await _service.resetForSkip();
+      state = const AppSettings();
+    }
+    state = state.copyWith(onboardingDone: true);
+    await _service.setOnboardingDone(true);
+  }
+
+  Future<void> reopenOnboarding() async {
+    state = state.copyWith(onboardingDone: false);
+    await _service.setOnboardingDone(false);
   }
 }
 

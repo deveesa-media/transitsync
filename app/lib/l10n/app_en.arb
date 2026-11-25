@@ -230,5 +230,48 @@
   "mapSourceOsm": "OpenStreetMap · community",
   "noSchedulesAvailable": "No verified timetable data is available yet, so trip results cannot be displayed.",
   "modeTram": "Tram",
-  "modeFerry": "Ferry"
+  "modeFerry": "Ferry",
+  "onboardingTitle": "Set up TransitSync",
+  "onboardingIntro": "Choose the options that make your trips easier. You can change them later in Settings.",
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingTextSizeTitle": "Choose text size",
+  "textSizeHint": "Preview your choice as you change it.",
+  "textPreview": "A clearer trip starts with the right settings.",
+  "textSizeSmall": "Small",
+  "textSizeNormal": "Regular",
+  "textSizeLarge": "Large",
+  "textSizeVeryLarge": "Extra large",
+  "onboardingThemeTitle": "Choose your appearance",
+  "themePreviewHint": "Preview the app style and follow your device if you prefer.",
+  "onboardingWalkingTitle": "How do you like to walk?",
+  "walkingTimeHint": "These choices estimate walking time to a station; distance is approximate.",
+  "walkingSpeedTitle": "Walking pace",
+  "paceSlow": "Relaxed",
+  "paceNormal": "Average",
+  "paceFast": "Brisk",
+  "maxWalkingDistanceTitle": "Maximum walk to a station",
+  "walkDistance": "{meters, select, 300{300 m} 600{600 m} 1000{1 km} 1500{1.5 km} other{{meters} m}}",
+  "@walkDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPlacesTitle": "Save useful places",
+  "onboardingPlacesHint": "Optional: choose home or work from the existing station list.",
+  "homePlace": "Home",
+  "workPlace": "Work",
+  "onboardingLocationTitle": "Use your location",
+  "locationRationale": "Location helps find nearby stations and update walking progress. It stays on this device.",
+  "requestLocation": "Allow location",
+  "locationGranted": "Location permission is ready.",
+  "locationDenied": "Location is unavailable or permission was denied. You can choose a station manually.",
+  "chooseManually": "I’ll choose manually",
+  "onboardingNext": "Next",
+  "onboardingSkip": "Skip",
+  "onboardingFinish": "Finish",
+  "settingsFontSize": "Text size",
+  "settingsWalking": "Walking preferences",
+  "resetOnboarding": "Run setup again"
 }

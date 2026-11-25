@@ -411,4 +411,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modeFerry => 'العبّارة';
+
+  @override
+  String get onboardingTitle => 'إعداد TransitSync';
+
+  @override
+  String get onboardingIntro =>
+      'اختر ما يجعل رحلاتك أسهل. يمكنك تغيير اختياراتك لاحقًا من الإعدادات.';
+
+  @override
+  String get onboardingLanguageTitle => 'اختر لغتك';
+
+  @override
+  String get onboardingTextSizeTitle => 'اختر حجم النص';
+
+  @override
+  String get textSizeHint => 'شاهد معاينة النص أثناء تغيير حجمه.';
+
+  @override
+  String get textPreview => 'إعداد مناسب يجعل رحلتك أوضح.';
+
+  @override
+  String get textSizeSmall => 'صغير';
+
+  @override
+  String get textSizeNormal => 'عادي';
+
+  @override
+  String get textSizeLarge => 'كبير';
+
+  @override
+  String get textSizeVeryLarge => 'كبير جدًا';
+
+  @override
+  String get onboardingThemeTitle => 'اختر المظهر';
+
+  @override
+  String get themePreviewHint => 'عاين شكل التطبيق أو اتبع مظهر جهازك.';
+
+  @override
+  String get onboardingWalkingTitle => 'كيف تفضّل المشي؟';
+
+  @override
+  String get walkingTimeHint =>
+      'تساعد هذه الاختيارات على تقدير وقت المشي إلى المحطة؛ المسافة تقريبية.';
+
+  @override
+  String get walkingSpeedTitle => 'سرعة المشي';
+
+  @override
+  String get paceSlow => 'هادئ';
+
+  @override
+  String get paceNormal => 'عادي';
+
+  @override
+  String get paceFast => 'سريع';
+
+  @override
+  String get maxWalkingDistanceTitle => 'أقصى مسافة مشي للمحطة';
+
+  @override
+  String walkDistance(String meters) {
+    String _temp0 = intl.Intl.selectLogic(meters, {
+      '300': '300 م',
+      '600': '600 م',
+      '1000': '1 كم',
+      '1500': '1.5 كم',
+      'other': '$meters م',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingPlacesTitle => 'احفظ الأماكن المهمة';
+
+  @override
+  String get onboardingPlacesHint =>
+      'اختياري: اختر البيت أو الشغل من قائمة المحطات الحالية.';
+
+  @override
+  String get homePlace => 'البيت';
+
+  @override
+  String get workPlace => 'الشغل';
+
+  @override
+  String get onboardingLocationTitle => 'استخدم موقعك';
+
+  @override
+  String get locationRationale =>
+      'يساعد الموقع في العثور على أقرب محطة ومتابعة المشي. يبقى على هذا الجهاز.';
+
+  @override
+  String get requestLocation => 'السماح بالموقع';
+
+  @override
+  String get locationGranted => 'إذن الموقع جاهز.';
+
+  @override
+  String get locationDenied =>
+      'الموقع غير متاح أو تم رفض الإذن. يمكنك اختيار محطة يدويًا.';
+
+  @override
+  String get chooseManually => 'سأختار يدويًا';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingFinish => 'إنهاء';
+
+  @override
+  String get settingsFontSize => 'حجم النص';
+
+  @override
+  String get settingsWalking => 'تفضيلات المشي';
+
+  @override
+  String get resetOnboarding => 'إعادة التجهيز';
 }
