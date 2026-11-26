@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/trip.dart';
 import '../../core/providers/carbon_impact_provider.dart';
+import '../../core/providers/transit_providers.dart';
 import '../../core/services/carbon_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -91,7 +92,14 @@ class CarbonImpactCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final estimate = const CarbonService().estimate(trip);
+    final stations = ref.watch(stationsProvider);
+    final estimate = switch (stations) {
+      AsyncData(:final value) => const CarbonService().estimate(
+        trip,
+        stations: value,
+      ),
+      _ => null,
+    };
     final ledger = ref.watch(carbonImpactProvider);
     final entries = switch (ledger) {
       AsyncData(:final value) => value,
@@ -105,6 +113,12 @@ class CarbonImpactCard extends ConsumerWidget {
         spacing: AppSpacing.sm,
         children: [
           Text(l10n.carbonTitle, style: context.text.titleLarge),
+          Text(
+            l10n.carbonStraightLineEstimate,
+            style: context.text.bodySmall?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
           Text(l10n.carbonEstimateDisclaimer, style: context.text.bodySmall),
           if (estimate == null)
             Text(l10n.carbonUnavailable, style: context.text.bodyMedium)

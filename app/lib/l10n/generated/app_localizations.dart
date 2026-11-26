@@ -1583,16 +1583,22 @@ abstract class AppLocalizations {
   /// **'Green impact'**
   String get carbonTitle;
 
+  /// No description provided for @carbonStraightLineEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate (straight-line)'**
+  String get carbonStraightLineEstimate;
+
   /// No description provided for @carbonEstimateDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.'**
+  /// **'Approximate estimate using published 2024 factors; not specific to Egypt.'**
   String get carbonEstimateDisclaimer;
 
   /// No description provided for @carbonUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'No estimate is available because this trip is missing complete route geometry or a supported emission factor.'**
+  /// **'No estimate is available because a station name is ambiguous or missing from the dataset, or the mode has no supported emission factor.'**
   String get carbonUnavailable;
 
   /// No description provided for @carbonSavings.
@@ -1664,7 +1670,7 @@ abstract class AppLocalizations {
   /// No description provided for @carbonFormula.
   ///
   /// In en, this message translates to:
-  /// **'We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.'**
+  /// **'For each leg, we match the boarding and alighting station names to sourced station records. Only exact, unique matches with valid coordinates are used; their straight-line distance is calculated with the Haversine formula. This does not follow the route shape. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Ambiguous or unavailable stations and unsupported modes mean no estimate is shown.'**
   String get carbonFormula;
 
   /// No description provided for @carbonFactorsSource.

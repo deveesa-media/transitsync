@@ -1,11 +1,17 @@
 import 'package:app/core/config/emission_factors.dart';
 import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/localized_text.dart';
+import 'package:app/core/models/network.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/carbon_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Trip _trip({required TransitMode mode, List<TripCoordinate>? geometry}) => Trip(
+Trip _trip({
+  required TransitMode mode,
+  String from = 'Start',
+  String to = 'End',
+  List<TripCoordinate>? geometry,
+}) => Trip(
   id: 'trip-1',
   departureMinuteOfDay: 480,
   totalMinutes: 20,
@@ -18,8 +24,8 @@ Trip _trip({required TransitMode mode, List<TripCoordinate>? geometry}) => Trip(
     TripLeg(
       mode: mode,
       lineCode: 'L1',
-      from: const LocalizedText({'en': 'Start'}),
-      to: const LocalizedText({'en': 'End'}),
+      from: LocalizedText({'en': from}),
+      to: LocalizedText({'en': to}),
       minutes: 20,
       geometry: geometry,
     ),
@@ -28,14 +34,27 @@ Trip _trip({required TransitMode mode, List<TripCoordinate>? geometry}) => Trip(
 
 void main() {
   const service = CarbonService();
-  const equatorRoute = [
-    TripCoordinate(latitude: 0, longitude: 0),
-    TripCoordinate(latitude: 0, longitude: 0.01),
+  const stations = [
+    Station(
+      id: 'start',
+      name: LocalizedText({'en': 'Start'}),
+      governorateId: 'test',
+      latitude: 0,
+      longitude: 0,
+    ),
+    Station(
+      id: 'end',
+      name: LocalizedText({'en': 'End'}),
+      governorateId: 'test',
+      latitude: 0,
+      longitude: 0.01,
+    ),
   ];
 
-  test('uses routed geometry and sourced factors for its estimate', () {
+  test('uses straight-line station coordinates and sourced factors', () {
     final estimate = service.estimate(
-      _trip(mode: TransitMode.train, geometry: equatorRoute),
+      _trip(mode: TransitMode.train),
+      stations: stations,
     )!;
     final expectedDistance = 1111.949;
 
@@ -59,19 +78,36 @@ void main() {
     expect(estimate.treeYearsEquivalent, greaterThan(0));
   });
 
-  test(
-    'does not replace missing route geometry with straight-line distance',
-    () {
-      expect(service.estimate(_trip(mode: TransitMode.train)), isNull);
-    },
-  );
+  test('does not estimate when station names do not resolve uniquely', () {
+    expect(
+      service.estimate(
+        _trip(mode: TransitMode.train),
+        stations: const [
+          ...stations,
+          Station(
+            id: 'another-end',
+            name: LocalizedText({'en': 'End'}),
+            governorateId: 'other',
+            latitude: 1,
+            longitude: 1,
+          ),
+        ],
+      ),
+      isNull,
+    );
+    expect(
+      service.estimate(
+        _trip(mode: TransitMode.train, from: 'Unknown'),
+        stations: stations,
+      ),
+      isNull,
+    );
+  });
 
   test('does not estimate modes without a cited factor', () {
     expect(EmissionFactors.forMode(TransitMode.microbus), isNull);
     expect(
-      service.estimate(
-        _trip(mode: TransitMode.microbus, geometry: equatorRoute),
-      ),
+      service.estimate(_trip(mode: TransitMode.microbus), stations: stations),
       isNull,
     );
   });
@@ -79,30 +115,47 @@ void main() {
   test('walking has zero operational emissions', () {
     expect(EmissionFactors.forMode(TransitMode.walk), 0);
     final estimate = service.estimate(
-      _trip(mode: TransitMode.walk, geometry: equatorRoute),
+      _trip(mode: TransitMode.walk),
+      stations: stations,
     )!;
     expect(estimate.transitKgCo2e, 0);
   });
 
-  test(
-    'trip geometry survives serialization and invalid points are rejected',
-    () {
-      final leg = _trip(
-        mode: TransitMode.train,
-        geometry: equatorRoute,
-      ).legs.single;
+  test('sums the straight-line distance of each ride leg', () {
+    final twoLegTrip = Trip(
+      id: 'two-legs',
+      departureMinuteOfDay: 480,
+      totalMinutes: 40,
+      waitMinutes: 0,
+      transfers: 1,
+      crowd: CrowdLevel.low,
+      crowdSource: CrowdSource.predicted,
+      isLive: false,
+      legs: [
+        _trip(mode: TransitMode.train).legs.single,
+        const TripLeg(
+          mode: TransitMode.train,
+          lineCode: 'L2',
+          from: LocalizedText({'en': 'End'}),
+          to: LocalizedText({'en': 'Finish'}),
+          minutes: 20,
+        ),
+      ],
+    );
+    final estimate = service.estimate(
+      twoLegTrip,
+      stations: [
+        ...stations,
+        const Station(
+          id: 'finish',
+          name: LocalizedText({'en': 'Finish'}),
+          governorateId: 'test',
+          latitude: 0,
+          longitude: 0.02,
+        ),
+      ],
+    )!;
 
-      expect(TripLeg.fromJson(leg.toJson()).geometry, equatorRoute);
-      expect(
-        () => TripLeg.fromJson({
-          ...leg.toJson(),
-          'geometry': [
-            [0, 0],
-            [91, 0],
-          ],
-        }),
-        throwsFormatException,
-      );
-    },
-  );
+    expect(estimate.distanceMeters, closeTo(2223.898, 0.4));
+  });
 }
