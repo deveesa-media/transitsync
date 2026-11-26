@@ -9,9 +9,30 @@ import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/api_service.dart';
 import 'package:app/core/services/transparency_service.dart';
+import 'package:app/core/widgets/station_name_label.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+double _distanceMeters(
+  double firstLat,
+  double firstLng,
+  double secondLat,
+  double secondLng,
+) {
+  const earthRadiusMeters = 6371000.0;
+  double radians(double degrees) => degrees * math.pi / 180;
+  final latitude1 = radians(firstLat);
+  final latitude2 = radians(secondLat);
+  final deltaLatitude = latitude2 - latitude1;
+  final deltaLongitude = radians(secondLng - firstLng);
+  final haversine =
+      math.pow(math.sin(deltaLatitude / 2), 2) +
+      math.cos(latitude1) *
+          math.cos(latitude2) *
+          math.pow(math.sin(deltaLongitude / 2), 2);
+  return 2 * earthRadiusMeters * math.asin(math.sqrt(haversine));
+}
 
 /// Checks `assets/data/transit_data.json` against DATA_CONTRACT.md.
 /// If this test fails, the file must NOT be sent to the backend.
@@ -211,6 +232,21 @@ void main() {
       }
     });
 
+    test('deduplicated stations leave no orphan line or route references', () {
+      final stationIds = dataset.stations.map((station) => station.id).toSet();
+      for (final line in dataset.lines) {
+        expect(
+          line.stationIds.every(stationIds.contains),
+          isTrue,
+          reason: line.id,
+        );
+      }
+      for (final route in dataset.routes) {
+        expect(stationIds, contains(route.fromStationId), reason: route.id);
+        expect(stationIds, contains(route.toStationId), reason: route.id);
+      }
+    });
+
     test('meta.counts match the arrays', () {
       expect(dataset.meta.stationCount, dataset.stations.length);
       expect(dataset.meta.lineCount, dataset.lines.length);
@@ -240,6 +276,42 @@ void main() {
           isTrue,
           reason: s.id,
         );
+      }
+    });
+
+    test('deduplication leaves no same-name, same-mode station within 50m', () {
+      final groups = <String, List<TransitStation>>{};
+      final punctuation = RegExp(r'[\p{P}\p{Z}\p{M}]', unicode: true);
+      for (final station in dataset.stations) {
+        final name = station.nameAr.trim().isNotEmpty
+            ? station.nameAr
+            : station.nameEn;
+        if (!isUsableStationName(name)) continue;
+        final normalized = name.toLowerCase().replaceAll(punctuation, '');
+        if (normalized.isEmpty) continue;
+        groups
+            .putIfAbsent('${station.country}|$normalized', () => [])
+            .add(station);
+      }
+
+      for (final group in groups.values) {
+        for (var firstIndex = 0; firstIndex < group.length; firstIndex++) {
+          for (
+            var secondIndex = firstIndex + 1;
+            secondIndex < group.length;
+            secondIndex++
+          ) {
+            final first = group[firstIndex];
+            final second = group[secondIndex];
+            final sameMode = first.types.any(second.types.contains);
+            if (!sameMode) continue;
+            expect(
+              _distanceMeters(first.lat, first.lng, second.lat, second.lng),
+              greaterThanOrEqualTo(50),
+              reason: '${first.id} and ${second.id}',
+            );
+          }
+        }
       }
     });
 
@@ -409,10 +481,24 @@ void main() {
         expect(line.shape, isNotEmpty, reason: line.id);
         final firstStop = dataset.station(line.stationIds.first)!;
         final lastStop = dataset.station(line.stationIds.last)!;
-        expect(line.shape!.first[0], closeTo(firstStop.lat, 1e-6));
-        expect(line.shape!.first[1], closeTo(firstStop.lng, 1e-6));
-        expect(line.shape!.last[0], closeTo(lastStop.lat, 1e-6));
-        expect(line.shape!.last[1], closeTo(lastStop.lng, 1e-6));
+        expect(
+          _distanceMeters(
+            line.shape!.first[0],
+            line.shape!.first[1],
+            firstStop.lat,
+            firstStop.lng,
+          ),
+          lessThan(50),
+        );
+        expect(
+          _distanceMeters(
+            line.shape!.last[0],
+            line.shape!.last[1],
+            lastStop.lat,
+            lastStop.lng,
+          ),
+          lessThan(50),
+        );
         for (final point in line.shape!) {
           expect(point[0], inInclusiveRange(-90, 90), reason: line.id);
           expect(point[1], inInclusiveRange(-180, 180), reason: line.id);
@@ -446,15 +532,28 @@ void main() {
     });
 
     test('repository does not pretend an English name is Arabic', () async {
+      final fixture = jsonDecode(body) as Map<String, dynamic>;
+      final stationRecords = (fixture['stations'] as List<dynamic>)
+          .map(
+            (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
+          )
+          .toList();
+      final sourceStation = stationRecords.firstWhere(
+        (station) =>
+            station['country'] == 'EG' &&
+            (station['name_en'] as String).trim().isNotEmpty,
+      );
+      sourceStation['name_ar'] = '';
+      fixture['stations'] = stationRecords;
       final repository = JsonTransitRepository(
-        apiService: ApiService(source: _StringSource(body)),
+        apiService: ApiService(source: _StringSource(jsonEncode(fixture))),
       );
       final station = (await repository.getStations()).singleWhere(
-        (item) => item.id == 'osm-n9077161277',
+        (item) => item.id == sourceStation['id'],
       );
 
       expect(station.name.values.containsKey('ar'), isFalse);
-      expect(station.name.of('ar'), 'Sudan');
+      expect(station.name.of('ar'), sourceStation['name_en']);
     });
 
     test('repository does not invent trips without timetable routes', () async {
