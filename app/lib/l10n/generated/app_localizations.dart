@@ -1732,6 +1732,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I found a missing transit station near these coordinates: {latitude}, {longitude}. Please help add it to TransitSync.'**
   String helpAddStationMessage(String latitude, String longitude);
+
+  /// No description provided for @fakeCallButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Call me'**
+  String get fakeCallButton;
+
+  /// No description provided for @fakeCallSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your pretend call'**
+  String get fakeCallSetupTitle;
+
+  /// No description provided for @fakeCallSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who calls and when. Everything stays on this device.'**
+  String get fakeCallSetupHint;
+
+  /// No description provided for @fakeCallCallerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller name'**
+  String get fakeCallCallerName;
+
+  /// No description provided for @fakeCallDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay in seconds'**
+  String get fakeCallDelay;
+
+  /// No description provided for @fakeCallDelayRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from 1 to 3600 seconds.'**
+  String get fakeCallDelayRangeHint;
+
+  /// No description provided for @fakeCallStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start countdown'**
+  String get fakeCallStart;
+
+  /// No description provided for @fakeCallCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Call starts in {seconds, plural, =1{1 second} other{{seconds} seconds}}.'**
+  String fakeCallCountdown(int seconds);
+
+  /// No description provided for @fakeCallIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get fakeCallIncoming;
+
+  /// No description provided for @fakeCallAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get fakeCallAnswer;
+
+  /// No description provided for @fakeCallDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get fakeCallDecline;
+
+  /// No description provided for @fakeCallEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End call'**
+  String get fakeCallEnd;
+
+  /// No description provided for @fakeCallDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Call duration: {time}'**
+  String fakeCallDuration(String time);
+
+  /// No description provided for @fakeCallBackgroundNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pretend call timer ended while the app was in the background. No system notification was sent.'**
+  String get fakeCallBackgroundNotice;
+
+  /// No description provided for @fakeCallNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a caller name.'**
+  String get fakeCallNameRequired;
+
+  /// No description provided for @fakeCallDelayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a delay from 1 to 3600 seconds.'**
+  String get fakeCallDelayInvalid;
+
+  /// No description provided for @fakeCallSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your call settings could not be saved on this device.'**
+  String get fakeCallSaveError;
 }
 
 class _AppLocalizationsDelegate

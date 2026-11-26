@@ -978,4 +978,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String helpAddStationMessage(String latitude, String longitude) {
     return 'I found a missing transit station near these coordinates: $latitude, $longitude. Please help add it to TransitSync.';
   }
+
+  @override
+  String get fakeCallButton => 'Call me';
+
+  @override
+  String get fakeCallSetupTitle => 'Set up your pretend call';
+
+  @override
+  String get fakeCallSetupHint =>
+      'Choose who calls and when. Everything stays on this device.';
+
+  @override
+  String get fakeCallCallerName => 'Caller name';
+
+  @override
+  String get fakeCallDelay => 'Delay in seconds';
+
+  @override
+  String get fakeCallDelayRangeHint => 'Choose from 1 to 3600 seconds.';
+
+  @override
+  String get fakeCallStart => 'Start countdown';
+
+  @override
+  String fakeCallCountdown(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Call starts in $_temp0.';
+  }
+
+  @override
+  String get fakeCallIncoming => 'Incoming call';
+
+  @override
+  String get fakeCallAnswer => 'Answer';
+
+  @override
+  String get fakeCallDecline => 'Decline';
+
+  @override
+  String get fakeCallEnd => 'End call';
+
+  @override
+  String fakeCallDuration(String time) {
+    return 'Call duration: $time';
+  }
+
+  @override
+  String get fakeCallBackgroundNotice =>
+      'Your pretend call timer ended while the app was in the background. No system notification was sent.';
+
+  @override
+  String get fakeCallNameRequired => 'Enter a caller name.';
+
+  @override
+  String get fakeCallDelayInvalid => 'Enter a delay from 1 to 3600 seconds.';
+
+  @override
+  String get fakeCallSaveError =>
+      'Your call settings could not be saved on this device.';
 }

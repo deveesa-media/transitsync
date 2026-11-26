@@ -19,10 +19,14 @@ class PreferencesService {
   static const _homePlaceKey = 'settings.homePlace';
   static const _workPlaceKey = 'settings.workPlace';
   static const _lastMapRegionKey = 'map.lastRegion';
+  static const _fakeCallDelayKey = 'settings.fakeCallDelaySeconds';
+  static const _fakeCallNameKey = 'settings.fakeCallName';
 
   static const allowedTextScales = <double>[0.85, 1, 1.15, 1.3];
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
   static const allowedWalkingDistances = <int>[300, 600, 1000, 1500];
+  static const defaultFakeCallDelaySeconds = 10;
+  static const defaultFakeCallName = 'ماما';
 
   final SharedPreferences _prefs;
 
@@ -53,6 +57,17 @@ class PreferencesService {
   PreferredPlace? get homePlace => _readPlace(_homePlaceKey);
   PreferredPlace? get workPlace => _readPlace(_workPlaceKey);
   String? get lastMapRegion => _prefs.getString(_lastMapRegionKey);
+  int get fakeCallDelaySeconds {
+    final saved = _prefs.getInt(_fakeCallDelayKey);
+    return saved != null && saved >= 1 && saved <= 3600
+        ? saved
+        : defaultFakeCallDelaySeconds;
+  }
+
+  String get fakeCallName {
+    final saved = _prefs.getString(_fakeCallNameKey);
+    return saved == null || saved.trim().isEmpty ? defaultFakeCallName : saved;
+  }
 
   Future<void> setThemeMode(ThemeMode value) =>
       _save(_prefs.setString(_themeKey, value.name), _themeKey);
@@ -103,6 +118,25 @@ class PreferencesService {
       throw ArgumentError.value(value, 'value', 'Map region cannot be empty.');
     }
     return _save(_prefs.setString(_lastMapRegionKey, value), _lastMapRegionKey);
+  }
+
+  Future<void> setFakeCallDelaySeconds(int value) {
+    if (value < 1 || value > 3600) {
+      throw ArgumentError.value(
+        value,
+        'value',
+        'Fake call delay must be between 1 and 3600 seconds.',
+      );
+    }
+    return _save(_prefs.setInt(_fakeCallDelayKey, value), _fakeCallDelayKey);
+  }
+
+  Future<void> setFakeCallName(String value) {
+    final name = value.trim();
+    if (name.isEmpty) {
+      throw ArgumentError.value(value, 'value', 'Caller name cannot be empty.');
+    }
+    return _save(_prefs.setString(_fakeCallNameKey, name), _fakeCallNameKey);
   }
 
   Future<void> resetForSkip() async {

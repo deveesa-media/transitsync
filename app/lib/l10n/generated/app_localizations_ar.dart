@@ -978,4 +978,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String helpAddStationMessage(String latitude, String longitude) {
     return 'وجدت محطة مواصلات غير مدرجة قرب الإحداثيات التالية: $latitude، $longitude. يُرجى المساعدة في إضافتها إلى TransitSync.';
   }
+
+  @override
+  String get fakeCallButton => 'كلميني';
+
+  @override
+  String get fakeCallSetupTitle => 'جهّزي المكالمة الوهمية';
+
+  @override
+  String get fakeCallSetupHint =>
+      'اختاري المتصل وموعد المكالمة. تظل الإعدادات على هذا الجهاز.';
+
+  @override
+  String get fakeCallCallerName => 'اسم المتصل';
+
+  @override
+  String get fakeCallDelay => 'التأخير بالثواني';
+
+  @override
+  String get fakeCallDelayRangeHint => 'اختاري من ثانية إلى 3600 ثانية.';
+
+  @override
+  String get fakeCallStart => 'ابدئي العد التنازلي';
+
+  @override
+  String fakeCallCountdown(int seconds) {
+    return 'ستبدأ المكالمة خلال $seconds ثانية.';
+  }
+
+  @override
+  String get fakeCallIncoming => 'مكالمة واردة';
+
+  @override
+  String get fakeCallAnswer => 'رد';
+
+  @override
+  String get fakeCallDecline => 'رفض';
+
+  @override
+  String get fakeCallEnd => 'إنهاء المكالمة';
+
+  @override
+  String fakeCallDuration(String time) {
+    return 'مدة المكالمة: $time';
+  }
+
+  @override
+  String get fakeCallBackgroundNotice =>
+      'انتهى مؤقت المكالمة الوهمية والتطبيق في الخلفية. لم يُرسل أي إشعار للنظام.';
+
+  @override
+  String get fakeCallNameRequired => 'اكتبي اسم المتصل.';
+
+  @override
+  String get fakeCallDelayInvalid => 'أدخلي تأخيراً من ثانية إلى 3600 ثانية.';
+
+  @override
+  String get fakeCallSaveError => 'تعذّر حفظ إعدادات المكالمة على هذا الجهاز.';
 }

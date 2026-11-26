@@ -446,5 +446,22 @@
       "latitude": { "type": "String" },
       "longitude": { "type": "String" }
     }
-  }
+  },
+  "fakeCallButton": "Appelle-moi",
+  "fakeCallSetupTitle": "Préparer votre faux appel",
+  "fakeCallSetupHint": "Choisissez l’appelant et le délai. Tout reste sur cet appareil.",
+  "fakeCallCallerName": "Nom de l’appelant",
+  "fakeCallDelay": "Délai en secondes",
+  "fakeCallDelayRangeHint": "Choisissez entre 1 et 3600 secondes.",
+  "fakeCallStart": "Lancer le compte à rebours",
+  "fakeCallCountdown": "Appel dans {seconds} seconde(s).",
+  "fakeCallIncoming": "Appel entrant",
+  "fakeCallAnswer": "Répondre",
+  "fakeCallDecline": "Refuser",
+  "fakeCallEnd": "Terminer l’appel",
+  "fakeCallDuration": "Durée de l’appel : {time}",
+  "fakeCallBackgroundNotice": "Le minuteur du faux appel s’est terminé en arrière-plan. Aucune notification système n’a été envoyée.",
+  "fakeCallNameRequired": "Saisissez un nom d’appelant.",
+  "fakeCallDelayInvalid": "Saisissez un délai de 1 à 3600 secondes.",
+  "fakeCallSaveError": "Impossible d’enregistrer les réglages de l’appel sur cet appareil."
 }
