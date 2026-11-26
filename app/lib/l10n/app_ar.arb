@@ -540,6 +540,60 @@
   "safetyLit": "مذكور أنها مضاءة في البيانات",
   "safetyUnlit": "مذكور أنها غير مضاءة في البيانات",
   "safetyStationSources": "مصادر بيانات المحطات",
+  "feedbackTitle": "تقييم رحلة حديثة",
+  "feedbackOpenForm": "تقييم رحلة",
+  "feedbackAdminTitle": "ملاحظات الركاب",
+  "feedbackIntro": "تُحفظ الملاحظة على هذا الجهاز أولًا، ولا تُرسل إلى الخادم حاليًا.",
+  "feedbackChooseTrip": "اختيار رحلة من السجل",
+  "feedbackNoRecentTrips": "لا توجد رحلات حديثة لتقييمها.",
+  "feedbackTripUnavailable": "بيانات المحطة لهذه الرحلة غير متاحة.",
+  "feedbackRating": "تقييم الرحلة من نجمة إلى خمس نجوم",
+  "feedbackRatingLabel": "تقييم {rating} من 5",
+  "@feedbackRatingLabel": {
+    "placeholders": {
+      "rating": { "type": "int" }
+    }
+  },
+  "feedbackDriverQuestion": "هل كان السائق جيدًا؟",
+  "feedbackDriverGood": "نعم",
+  "feedbackDriverNo": "لا",
+  "feedbackDriverNotApplicable": "لا ينطبق",
+  "feedbackIssueQuestion": "هل توجد مشكلة؟",
+  "feedbackIssueCrowded": "ازدحام",
+  "feedbackIssueReckless": "قيادة متهورة",
+  "feedbackIssueAirConditioning": "التكييف",
+  "feedbackIssueDarkStation": "محطة مظلمة",
+  "feedbackIssueNewRoute": "اقتراح خط جديد",
+  "feedbackAffectedStation": "المحطة المرتبطة بالملاحظة",
+  "feedbackLineOptional": "الخط (اختياري)",
+  "feedbackLineUnknown": "غير محدد",
+  "feedbackNote": "ملاحظة قصيرة (اختياري)",
+  "feedbackNoteHint": "اكتب تفاصيل مختصرة دون معلومات شخصية.",
+  "feedbackSubmit": "حفظ الملاحظة",
+  "feedbackLocalNotice": "تُحفظ الملاحظة محليًا على هذا الجهاز فقط إلى أن تتوفر خدمة الإرسال.",
+  "feedbackSavedWaiting": "تم حفظ ملاحظتك وستُرسل عند توفر الخدمة.",
+  "feedbackSaveFailure": "تعذّر حفظ الملاحظة على هذا الجهاز.",
+  "feedbackFilters": "تصفية الملاحظات",
+  "feedbackFilterAll": "الكل",
+  "feedbackFilterIssue": "نوع المشكلة",
+  "feedbackFilterRegion": "المنطقة",
+  "feedbackFilterLine": "الخط",
+  "feedbackNoMatches": "لا توجد ملاحظات تطابق عوامل التصفية.",
+  "feedbackNoMapCoordinates": "لا تتوفر إحداثيات محطات موثوقة لعرض هذه الملاحظات على الخريطة.",
+  "feedbackAlertTitle": "تكررت مشكلة {issue} في {count} ملاحظات",
+  "@feedbackAlertTitle": {
+    "placeholders": {
+      "issue": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "feedbackAlertGroup": "المنطقة: {region} · الخط: {line}",
+  "@feedbackAlertGroup": {
+    "placeholders": {
+      "region": { "type": "String" },
+      "line": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "جهات اتصال موثوقة",
   "trustedContactsLocalNotice": "تُحفظ الأسماء والأرقام محليًا على هذا الجهاز ولا تُرسل إلى الخادم.",
   "trustedContactsConsentNeeded": "تتطلب إضافة جهة اتصال موافقة صريحة.",

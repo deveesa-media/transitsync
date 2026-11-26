@@ -1,0 +1,359 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/data/feedback_repository.dart';
+import '../../core/models/local_transit_data.dart';
+import '../../core/models/network.dart';
+import '../../core/models/transit_data.dart';
+import '../../core/models/trip_feedback.dart';
+import '../../core/providers/feedback_provider.dart';
+import '../../core/providers/local_transit_provider.dart';
+import '../../core/providers/transit_data_provider.dart';
+import '../../core/providers/transit_providers.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/backend_pending_notice.dart';
+import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/station_name_label.dart';
+import '../../core/widgets/transit_app_bar.dart';
+import '../../l10n/generated/app_localizations.dart';
+
+class FeedbackScreen extends ConsumerStatefulWidget {
+  const FeedbackScreen({super.key});
+
+  @override
+  ConsumerState<FeedbackScreen> createState() => _FeedbackScreenState();
+}
+
+class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
+  final _noteController = TextEditingController();
+  int? _selectedTripIndex;
+  String? _selectedStationId;
+  String? _selectedLineId;
+  int? _rating;
+  DriverFeedback? _driverFeedback;
+  FeedbackIssue? _issue;
+
+  @override
+  void dispose() {
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  void _selectTrip(int index, RecentTrip trip) {
+    setState(() {
+      _selectedTripIndex = index;
+      _selectedStationId = trip.fromId;
+      _selectedLineId = null;
+      _rating = null;
+      _driverFeedback = null;
+      _issue = null;
+      _noteController.clear();
+    });
+  }
+
+  Future<void> _saveFeedback({
+    required RecentTrip trip,
+    required Station? fromStation,
+    required Station? toStation,
+  }) async {
+    final station = [
+      if (fromStation != null) fromStation,
+      if (toStation != null && toStation.id != fromStation?.id) toStation,
+    ].where((item) => item.id == _selectedStationId).firstOrNull;
+    final rating = _rating;
+    final driverFeedback = _driverFeedback;
+    final issue = _issue;
+    if (station == null ||
+        rating == null ||
+        driverFeedback == null ||
+        issue == null) {
+      return;
+    }
+
+    final createdAt = DateTime.now();
+    final feedback = TripFeedback(
+      id: '${createdAt.microsecondsSinceEpoch}:${trip.fromId}:${trip.toId}',
+      fromStationId: trip.fromId,
+      toStationId: trip.toId,
+      stationId: station.id,
+      regionId: station.governorateId,
+      lineId: _selectedLineId,
+      rating: rating,
+      driverFeedback: driverFeedback,
+      issue: issue,
+      note: _noteController.text.trim().isEmpty
+          ? null
+          : _noteController.text.trim(),
+      createdAt: createdAt,
+    );
+
+    try {
+      await ref.read(feedbackRepositoryProvider).save(feedback);
+    } on StateError {
+      if (mounted) _showMessage(context.l10n.feedbackSaveFailure);
+      return;
+    } on FormatException {
+      if (mounted) _showMessage(context.l10n.feedbackSaveFailure);
+      return;
+    }
+    if (!mounted) return;
+    ref.invalidate(feedbackRecordsProvider);
+    try {
+      await ref.read(feedbackRepositoryProvider).submitPending();
+    } on NotConnectedException {
+      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+    }
+    if (!mounted) return;
+    setState(() {
+      _rating = null;
+      _driverFeedback = null;
+      _issue = null;
+      _selectedLineId = null;
+      _noteController.clear();
+    });
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final recentTrips = ref.watch(recentTripsProvider);
+    final stations = switch (ref.watch(stationsProvider)) {
+      AsyncData(:final value) => value,
+      _ => const <Station>[],
+    };
+    final transitDataset = switch (ref.watch(transitDatasetProvider)) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    final selectedTrip = _selectedTripIndex == null ||
+            _selectedTripIndex! >= recentTrips.length
+        ? null
+        : recentTrips[_selectedTripIndex!];
+    final fromStation = selectedTrip == null
+        ? null
+        : stations.where((station) => station.id == selectedTrip.fromId).firstOrNull;
+    final toStation = selectedTrip == null
+        ? null
+        : stations.where((station) => station.id == selectedTrip.toId).firstOrNull;
+    final stationChoices = [
+      if (fromStation != null) fromStation,
+      if (toStation != null && toStation.id != fromStation?.id) toStation,
+    ];
+    final selectedNetworkStation = transitDataset?.station(_selectedStationId ?? '');
+    final lines = selectedNetworkStation == null
+        ? const <TransitLine>[]
+        : transitDataset!.lines
+              .where(
+                (line) =>
+                    line.city == selectedNetworkStation.city &&
+                    line.stationIds.contains(selectedNetworkStation.id),
+              )
+              .toList()
+          ..sort((first, second) => first.name(context.langCode).compareTo(
+            second.name(context.langCode),
+          ));
+
+    return Scaffold(
+      appBar: TransitAppBar(title: Text(l10n.feedbackTitle)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            Text(l10n.feedbackIntro, style: context.text.bodyMedium),
+            const SizedBox(height: AppSpacing.md),
+            Text(l10n.feedbackChooseTrip, style: context.text.titleLarge),
+            if (recentTrips.isEmpty)
+              BorderedCard(child: Text(l10n.feedbackNoRecentTrips))
+            else
+              for (var index = 0; index < recentTrips.length; index++)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
+                  child: BorderedCard(
+                    onTap: () => _selectTrip(index, recentTrips[index]),
+                    child: Row(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        Icon(
+                          _selectedTripIndex == index
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked,
+                          color: context.colors.primary,
+                        ),
+                        Expanded(
+                          child: Text(
+                            '${recentTrips[index].fromName} → '
+                            '${recentTrips[index].toName}',
+                            style: context.text.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            if (selectedTrip != null) ...[
+              const SizedBox(height: AppSpacing.md),
+              if (fromStation == null || toStation == null)
+                const BackendPendingNotice()
+              else
+                _buildForm(
+                  stationChoices: stationChoices,
+                  lines: lines,
+                  onSave: () => _saveFeedback(
+                    trip: selectedTrip,
+                    fromStation: fromStation,
+                    toStation: toStation,
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildForm({
+    required List<Station> stationChoices,
+    required List<TransitLine> lines,
+    required VoidCallback onSave,
+  }) {
+    final l10n = context.l10n;
+    final selectedStation = stationChoices
+        .where((station) => station.id == _selectedStationId)
+        .firstOrNull;
+    final canSave =
+        selectedStation != null &&
+        _rating != null &&
+        _driverFeedback != null &&
+        _issue != null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        Text(l10n.feedbackRating, style: context.text.titleLarge),
+        Wrap(
+          alignment: WrapAlignment.start,
+          children: [
+            for (var value = 1; value <= 5; value++)
+              IconButton(
+                tooltip: l10n.feedbackRatingLabel(value),
+                onPressed: () => setState(() => _rating = value),
+                icon: Icon(
+                  value <= (_rating ?? 0) ? Icons.star : Icons.star_border,
+                  color: context.colors.tertiary,
+                  size: 32,
+                ),
+              ),
+          ],
+        ),
+        Text(l10n.feedbackDriverQuestion, style: context.text.titleMedium),
+        Wrap(
+          spacing: AppSpacing.sm,
+          children: [
+            for (final value in DriverFeedback.values)
+              ChoiceChip(
+                label: Text(_driverLabel(l10n, value)),
+                selected: _driverFeedback == value,
+                onSelected: (_) => setState(() => _driverFeedback = value),
+              ),
+          ],
+        ),
+        Text(l10n.feedbackIssueQuestion, style: context.text.titleMedium),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final value in FeedbackIssue.values)
+              ChoiceChip(
+                label: Text(_issueLabel(l10n, value)),
+                selected: _issue == value,
+                onSelected: (_) => setState(() => _issue = value),
+              ),
+          ],
+        ),
+        DropdownButtonFormField<String>(
+          initialValue: _selectedStationId,
+          decoration: InputDecoration(
+            labelText: l10n.feedbackAffectedStation,
+            border: const OutlineInputBorder(),
+          ),
+          items: [
+            for (final station in stationChoices)
+              DropdownMenuItem(
+                value: station.id,
+                child: StationNameLabel(
+                  name: station.name.of(context.langCode),
+                  englishOnly:
+                      context.langCode == 'ar' &&
+                      !station.name.values.containsKey('ar'),
+                ),
+              ),
+          ],
+          onChanged: (value) => setState(() {
+            _selectedStationId = value;
+            _selectedLineId = null;
+          }),
+        ),
+        DropdownButtonFormField<String?>(
+          initialValue: _selectedLineId,
+          decoration: InputDecoration(
+            labelText: l10n.feedbackLineOptional,
+            border: const OutlineInputBorder(),
+          ),
+          items: [
+            DropdownMenuItem(
+              value: null,
+              child: Text(l10n.feedbackLineUnknown),
+            ),
+            for (final line in lines)
+              DropdownMenuItem(
+                value: line.id,
+                child: Text(line.name(context.langCode)),
+              ),
+          ],
+          onChanged: (value) => setState(() => _selectedLineId = value),
+        ),
+        TextField(
+          controller: _noteController,
+          maxLength: 280,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.feedbackNote,
+            hintText: l10n.feedbackNoteHint,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        FilledButton.icon(
+          onPressed: canSave ? onSave : null,
+          icon: const Icon(Icons.save_outlined),
+          label: Text(l10n.feedbackSubmit),
+        ),
+        Text(l10n.feedbackLocalNotice, style: context.text.bodySmall),
+      ],
+    );
+  }
+
+  String _driverLabel(AppLocalizations l10n, DriverFeedback value) =>
+      switch (value) {
+        DriverFeedback.good => l10n.feedbackDriverGood,
+        DriverFeedback.no => l10n.feedbackDriverNo,
+        DriverFeedback.notApplicable => l10n.feedbackDriverNotApplicable,
+      };
+
+  String _issueLabel(AppLocalizations l10n, FeedbackIssue value) =>
+      switch (value) {
+        FeedbackIssue.crowded => l10n.feedbackIssueCrowded,
+        FeedbackIssue.recklessDriver => l10n.feedbackIssueReckless,
+        FeedbackIssue.airConditioning => l10n.feedbackIssueAirConditioning,
+        FeedbackIssue.darkStation => l10n.feedbackIssueDarkStation,
+        FeedbackIssue.newRoute => l10n.feedbackIssueNewRoute,
+      };
+}

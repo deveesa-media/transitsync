@@ -671,6 +671,60 @@
   "safetyLit": "Reported as lit in the data",
   "safetyUnlit": "Reported as unlit in the data",
   "safetyStationSources": "Station data sources",
+  "feedbackTitle": "Rate a recent trip",
+  "feedbackOpenForm": "Rate a trip",
+  "feedbackAdminTitle": "Passenger feedback",
+  "feedbackIntro": "Feedback is saved on this device first and is not currently sent to a server.",
+  "feedbackChooseTrip": "Choose a trip from your history",
+  "feedbackNoRecentTrips": "There are no recent trips to rate.",
+  "feedbackTripUnavailable": "Station data for this trip is unavailable.",
+  "feedbackRating": "Rate the trip from one to five stars",
+  "feedbackRatingLabel": "Rating: {rating} out of 5",
+  "@feedbackRatingLabel": {
+    "placeholders": {
+      "rating": { "type": "int" }
+    }
+  },
+  "feedbackDriverQuestion": "Was the driver good?",
+  "feedbackDriverGood": "Yes",
+  "feedbackDriverNo": "No",
+  "feedbackDriverNotApplicable": "Not applicable",
+  "feedbackIssueQuestion": "Was there an issue?",
+  "feedbackIssueCrowded": "Crowding",
+  "feedbackIssueReckless": "Reckless driving",
+  "feedbackIssueAirConditioning": "Air conditioning",
+  "feedbackIssueDarkStation": "Dark station",
+  "feedbackIssueNewRoute": "Suggest a new route",
+  "feedbackAffectedStation": "Station related to the feedback",
+  "feedbackLineOptional": "Line (optional)",
+  "feedbackLineUnknown": "Not specified",
+  "feedbackNote": "Short note (optional)",
+  "feedbackNoteHint": "Add brief details without personal information.",
+  "feedbackSubmit": "Save feedback",
+  "feedbackLocalNotice": "Feedback stays in a local queue on this device until submission is available.",
+  "feedbackSavedWaiting": "Your feedback was saved and will be sent when service is available.",
+  "feedbackSaveFailure": "Feedback could not be saved on this device.",
+  "feedbackFilters": "Filter feedback",
+  "feedbackFilterAll": "All",
+  "feedbackFilterIssue": "Issue",
+  "feedbackFilterRegion": "Region",
+  "feedbackFilterLine": "Line",
+  "feedbackNoMatches": "No feedback matches these filters.",
+  "feedbackNoMapCoordinates": "Verified station coordinates are not available to map this feedback.",
+  "feedbackAlertTitle": "{issue} repeated in {count} reports",
+  "@feedbackAlertTitle": {
+    "placeholders": {
+      "issue": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "feedbackAlertGroup": "Region: {region} · Line: {line}",
+  "@feedbackAlertGroup": {
+    "placeholders": {
+      "region": { "type": "String" },
+      "line": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "Trusted contacts",
   "trustedContactsLocalNotice": "Names and numbers are stored on this device only and are not sent to a server.",
   "trustedContactsConsentNeeded": "Explicit consent is required before adding a contact.",

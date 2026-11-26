@@ -554,6 +554,60 @@
   "safetyLit": "Indiqué comme éclairé dans les données",
   "safetyUnlit": "Indiqué comme non éclairé dans les données",
   "safetyStationSources": "Sources des données des stations",
+  "feedbackTitle": "Évaluer un trajet récent",
+  "feedbackOpenForm": "Évaluer un trajet",
+  "feedbackAdminTitle": "Avis des passagers",
+  "feedbackIntro": "L’avis est d’abord enregistré sur cet appareil et n’est pas envoyé à un serveur actuellement.",
+  "feedbackChooseTrip": "Choisir un trajet de l’historique",
+  "feedbackNoRecentTrips": "Aucun trajet récent à évaluer.",
+  "feedbackTripUnavailable": "Les données des stations de ce trajet ne sont pas disponibles.",
+  "feedbackRating": "Évaluer le trajet de une à cinq étoiles",
+  "feedbackRatingLabel": "Évaluation : {rating} sur 5",
+  "@feedbackRatingLabel": {
+    "placeholders": {
+      "rating": { "type": "int" }
+    }
+  },
+  "feedbackDriverQuestion": "Le conducteur était-il satisfaisant ?",
+  "feedbackDriverGood": "Oui",
+  "feedbackDriverNo": "Non",
+  "feedbackDriverNotApplicable": "Sans objet",
+  "feedbackIssueQuestion": "Y avait-il un problème ?",
+  "feedbackIssueCrowded": "Affluence",
+  "feedbackIssueReckless": "Conduite imprudente",
+  "feedbackIssueAirConditioning": "Climatisation",
+  "feedbackIssueDarkStation": "Station sombre",
+  "feedbackIssueNewRoute": "Suggérer un nouvel itinéraire",
+  "feedbackAffectedStation": "Station concernée par l’avis",
+  "feedbackLineOptional": "Ligne (facultatif)",
+  "feedbackLineUnknown": "Non précisée",
+  "feedbackNote": "Note courte (facultatif)",
+  "feedbackNoteHint": "Ajoutez brièvement des détails sans information personnelle.",
+  "feedbackSubmit": "Enregistrer l’avis",
+  "feedbackLocalNotice": "L’avis reste dans une file locale sur cet appareil jusqu’à ce que l’envoi soit disponible.",
+  "feedbackSavedWaiting": "Votre avis a été enregistré et sera envoyé lorsque le service sera disponible.",
+  "feedbackSaveFailure": "Impossible d’enregistrer l’avis sur cet appareil.",
+  "feedbackFilters": "Filtrer les avis",
+  "feedbackFilterAll": "Tout",
+  "feedbackFilterIssue": "Problème",
+  "feedbackFilterRegion": "Région",
+  "feedbackFilterLine": "Ligne",
+  "feedbackNoMatches": "Aucun avis ne correspond à ces filtres.",
+  "feedbackNoMapCoordinates": "Aucune coordonnée vérifiée de station n’est disponible pour afficher ces avis sur la carte.",
+  "feedbackAlertTitle": "Problème « {issue} » répété dans {count} avis",
+  "@feedbackAlertTitle": {
+    "placeholders": {
+      "issue": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "feedbackAlertGroup": "Région : {region} · Ligne : {line}",
+  "@feedbackAlertGroup": {
+    "placeholders": {
+      "region": { "type": "String" },
+      "line": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "Contacts de confiance",
   "trustedContactsLocalNotice": "Les noms et numéros sont enregistrés uniquement sur cet appareil et ne sont pas envoyés à un serveur.",
   "trustedContactsConsentNeeded": "Un consentement explicite est requis avant l’ajout d’un contact.",
