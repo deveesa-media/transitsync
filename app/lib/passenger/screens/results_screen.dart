@@ -91,9 +91,10 @@ class ResultsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   for (var i = 0; i < sorted.length; i++) ...[
-                    Reveal(
-                      delay: Duration(milliseconds: 150 + i * 140),
-                      offset: 0.18,
+                    StaggeredReveal(
+                      key: ValueKey('trip-result-${sorted[i].id}'),
+                      identity: 'trip-result-${sorted[i].id}',
+                      index: i,
                       child: TripResultCard(
                         trip: sorted[i],
                         isFastest: i == 0,

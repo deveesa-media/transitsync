@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/models/transit_data.dart';
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
@@ -248,8 +249,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: ActionChip(
-                          avatar: Icon(
-                            isFavorite ? Icons.star : Icons.star_border,
+                          avatar: MotionIconSwitcher(
+                            icon: isFavorite ? Icons.star : Icons.star_border,
+                            state: isFavorite,
+                            size: 18,
                           ),
                           label: Text(line.name(context.langCode)),
                           onPressed: () => ref
@@ -427,7 +430,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         onPressed: () => ref
                             .read(favoritesProvider.notifier)
                             .toggleStation(station.id),
-                        icon: Icon(isFavorite ? Icons.star : Icons.star_border),
+                        icon: MotionIconSwitcher(
+                          icon: isFavorite ? Icons.star : Icons.star_border,
+                          state: isFavorite,
+                        ),
                       );
                     },
                   ),

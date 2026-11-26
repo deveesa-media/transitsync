@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/trip.dart';
 import '../../core/motion/count_up.dart';
+import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -147,8 +148,10 @@ class TripResultCard extends ConsumerWidget {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               onPressed: saveRoute,
-              icon: Icon(
-                isSaved ? Icons.bookmark : Icons.bookmark_add_outlined,
+              icon: MotionIconSwitcher(
+                icon: isSaved ? Icons.bookmark : Icons.bookmark_add_outlined,
+                state: isSaved,
+                size: 18,
               ),
               label: Text(l10n.saveRoute),
             ),

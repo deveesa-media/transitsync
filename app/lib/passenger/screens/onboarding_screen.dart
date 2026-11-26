@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/motion/motion.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/location_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/location_service.dart';
@@ -54,7 +56,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _locationResult = null;
     });
     try {
-      final result = await ref.read(locationServiceProvider).requestPermission();
+      final result = await ref
+          .read(locationServiceProvider)
+          .requestPermission();
       if (mounted) setState(() => _locationResult = result);
     } finally {
       if (mounted) setState(() => _requestingLocation = false);
@@ -74,11 +78,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     setState(() => _step++);
-    _pageController.animateToPage(
-      _step,
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOut,
-    );
+    if (reduceMotion(context)) {
+      _pageController.jumpToPage(_step);
+    } else {
+      _pageController.animateToPage(
+        _step,
+        duration: MotionTokens.onboardingPage,
+        curve: MotionTokens.standardCurve,
+      );
+    }
   }
 
   @override
@@ -93,7 +101,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           for (final language in _languages)
             OptionTile(
               label: language.name,
-              selected: settings.locale?.languageCode == language.code ||
+              selected:
+                  settings.locale?.languageCode == language.code ||
                   (settings.locale == null &&
                       Localizations.localeOf(context).languageCode ==
                           language.code),
@@ -156,16 +165,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           Text(l10n.walkingSpeedTitle, style: context.text.titleMedium),
           for (final speed in PreferencesService.allowedWalkingSpeeds)
             OptionTile(
-              label: '${_paceLabel(l10n, speed)} · '
+              label:
+                  '${_paceLabel(l10n, speed)} · '
                   '${speed.toStringAsFixed(speed % 1 == 0 ? 0 : 1)} km/h',
               selected: settings.walkingSpeedKmh == speed,
-              onTap: () => ref
-                  .read(settingsProvider.notifier)
-                  .setWalkingSpeed(speed),
+              onTap: () =>
+                  ref.read(settingsProvider.notifier).setWalkingSpeed(speed),
             ),
           Text(l10n.maxWalkingDistanceTitle, style: context.text.titleMedium),
-          for (final distance
-              in PreferencesService.allowedWalkingDistances)
+          for (final distance in PreferencesService.allowedWalkingDistances)
             OptionTile(
               label: l10n.walkDistance(distance.toString()),
               selected: settings.maxWalkingDistanceMeters == distance,
@@ -180,15 +188,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         description: l10n.onboardingPlacesHint,
         children: [
           OptionTile(
-            label: settings.homePlace?.nameFor(context.langCode) ??
-                l10n.homePlace,
+            label:
+                settings.homePlace?.nameFor(context.langCode) ?? l10n.homePlace,
             icon: Icons.home_outlined,
             selected: settings.homePlace != null,
             onTap: () => _pickPlace(true),
           ),
           OptionTile(
-            label: settings.workPlace?.nameFor(context.langCode) ??
-                l10n.workPlace,
+            label:
+                settings.workPlace?.nameFor(context.langCode) ?? l10n.workPlace,
             icon: Icons.work_outline,
             selected: settings.workPlace != null,
             onTap: () => _pickPlace(false),
@@ -245,7 +253,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       label: l10n.stepNumber(index + 1),
                       selected: index == _step,
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
+                        duration: motion(context, MotionTokens.fast),
                         width: index == _step ? 24 : 10,
                         height: 10,
                         decoration: BoxDecoration(
@@ -292,12 +300,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
-  String _textScaleLabel(AppLocalizations l10n, double scale) => switch (scale) {
-    0.85 => l10n.textSizeSmall,
-    1 => l10n.textSizeNormal,
-    1.15 => l10n.textSizeLarge,
-    _ => l10n.textSizeVeryLarge,
-  };
+  String _textScaleLabel(AppLocalizations l10n, double scale) =>
+      switch (scale) {
+        0.85 => l10n.textSizeSmall,
+        1 => l10n.textSizeNormal,
+        1.15 => l10n.textSizeLarge,
+        _ => l10n.textSizeVeryLarge,
+      };
 
   String _themeLabel(AppLocalizations l10n, ThemeMode theme) => switch (theme) {
     ThemeMode.system => l10n.themeSystem,
@@ -317,7 +326,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _ => l10n.paceFast,
   };
 
-  String _locationMessage(AppLocalizations l10n, LocationPermissionResult value) {
+  String _locationMessage(
+    AppLocalizations l10n,
+    LocationPermissionResult value,
+  ) {
     return switch (value) {
       LocationPermissionResult.granted => l10n.locationGranted,
       _ => l10n.locationDenied,

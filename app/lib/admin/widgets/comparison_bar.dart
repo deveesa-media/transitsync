@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/motion/motion.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 
@@ -35,7 +36,9 @@ class ComparisonBar extends StatelessWidget {
             label,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: context.text.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         Expanded(
@@ -47,8 +50,8 @@ class ComparisonBar extends StatelessWidget {
             ),
             child: TweenAnimationBuilder<double>(
               tween: Tween<double>(begin: 0, end: fraction),
-              duration: motion(context, const Duration(milliseconds: 900)),
-              curve: Curves.easeOutCubic,
+              duration: motion(context, MotionTokens.comparisonBar),
+              curve: MotionTokens.standardCurve,
               builder: (context, animated, _) => FractionallySizedBox(
                 alignment: AlignmentDirectional.centerStart,
                 widthFactor: animated,

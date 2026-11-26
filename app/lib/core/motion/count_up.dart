@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 import 'motion.dart';
+import 'motion_tokens.dart';
 
 /// Animates a number from 0 to [value] and lets you draw it any way you want.
 class CountUpBuilder extends StatelessWidget {
@@ -9,7 +10,7 @@ class CountUpBuilder extends StatelessWidget {
     super.key,
     required this.value,
     required this.builder,
-    this.duration = const Duration(milliseconds: 1000),
+    this.duration = MotionTokens.countUp,
   });
 
   final double value;
@@ -21,7 +22,7 @@ class CountUpBuilder extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: value),
       duration: motion(context, duration),
-      curve: Curves.easeOutCubic,
+      curve: MotionTokens.standardCurve,
       builder: (context, current, _) => builder(context, current),
     );
   }
@@ -35,7 +36,7 @@ class CountUp extends StatelessWidget {
     required this.style,
     this.decimals = 0,
     this.grouping = false,
-    this.duration = const Duration(milliseconds: 1000),
+    this.duration = MotionTokens.countUp,
   });
 
   final double value;
@@ -48,13 +49,17 @@ class CountUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final formatter =
-        NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: decimals);
+    final formatter = NumberFormat.decimalPatternDigits(
+      locale: 'en',
+      decimalDigits: decimals,
+    );
     return CountUpBuilder(
       value: value,
       duration: duration,
       builder: (context, current) => Text(
-        grouping ? formatter.format(current) : current.toStringAsFixed(decimals),
+        grouping
+            ? formatter.format(current)
+            : current.toStringAsFixed(decimals),
         style: style,
       ),
     );

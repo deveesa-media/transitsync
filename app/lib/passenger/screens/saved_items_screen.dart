@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/network.dart';
 import '../../core/models/preferred_place.dart';
+import '../../core/motion/appear_builder.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/services/saved_route_codec.dart';
@@ -168,27 +169,33 @@ class SavedItemsScreen extends ConsumerWidget {
                     .reorder(oldIndex, newIndex),
                 itemBuilder: (context, index) {
                   final place = places[index];
-                  return ListTile(
-                    key: ValueKey(place.id),
-                    leading: ReorderableDragStartListener(
-                      index: index,
-                      child: const Icon(Icons.drag_handle),
-                    ),
-                    title: Text(place.name),
-                    subtitle: Wrap(
-                      spacing: AppSpacing.sm,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(place.place.nameFor(language)),
-                        DataSourceBadge(source: place.place.source.json),
-                      ],
-                    ),
-                    onTap: () => _renamePlace(context, ref, place),
-                    trailing: IconButton(
-                      tooltip: l10n.deleteItem,
-                      onPressed: () =>
-                          ref.read(placesProvider.notifier).remove(place.id),
-                      icon: const Icon(Icons.delete_outline),
+                  final identity = 'saved-place-${place.id}';
+                  return StaggeredReveal(
+                    key: ValueKey(identity),
+                    identity: identity,
+                    index: index,
+                    child: ListTile(
+                      key: ValueKey(place.id),
+                      leading: ReorderableDragStartListener(
+                        index: index,
+                        child: const Icon(Icons.drag_handle),
+                      ),
+                      title: Text(place.name),
+                      subtitle: Wrap(
+                        spacing: AppSpacing.sm,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(place.place.nameFor(language)),
+                          DataSourceBadge(source: place.place.source.json),
+                        ],
+                      ),
+                      onTap: () => _renamePlace(context, ref, place),
+                      trailing: IconButton(
+                        tooltip: l10n.deleteItem,
+                        onPressed: () =>
+                            ref.read(placesProvider.notifier).remove(place.id),
+                        icon: const Icon(Icons.delete_outline),
+                      ),
                     ),
                   );
                 },
@@ -197,27 +204,55 @@ class SavedItemsScreen extends ConsumerWidget {
             if (favorites.stationIds.isEmpty && favorites.lineIds.isEmpty)
               _empty(l10n.emptyFavorites)
             else ...[
-              for (final id in favorites.stationIds)
-                _sliver(_favoriteStation(context, ref, id, stations)),
-              for (final id in favorites.lineIds)
+              for (var index = 0; index < favorites.stationIds.length; index++)
                 _sliver(
-                  ListTile(
-                    key: ValueKey('line-$id'),
-                    leading: const Icon(Icons.route_outlined),
-                    title: Text(
-                      lines
-                              .where((line) => line.code == id)
-                              .firstOrNull
-                              ?.name
-                              .of(language) ??
-                          id,
+                  _staggered(
+                    'favorite-station-${favorites.stationIds.elementAt(index)}',
+                    index,
+                    _favoriteStation(
+                      context,
+                      ref,
+                      favorites.stationIds.elementAt(index),
+                      stations,
                     ),
-                    trailing: IconButton(
-                      tooltip: l10n.deleteItem,
-                      onPressed: () =>
-                          ref.read(favoritesProvider.notifier).toggleLine(id),
-                      icon: const Icon(Icons.star),
+                  ),
+                  key: ValueKey(
+                    'favorite-station-${favorites.stationIds.elementAt(index)}',
+                  ),
+                ),
+              for (var index = 0; index < favorites.lineIds.length; index++)
+                _sliver(
+                  _staggered(
+                    'favorite-line-${favorites.lineIds.elementAt(index)}',
+                    index,
+                    ListTile(
+                      key: ValueKey(
+                        'line-${favorites.lineIds.elementAt(index)}',
+                      ),
+                      leading: const Icon(Icons.route_outlined),
+                      title: Text(
+                        lines
+                                .where(
+                                  (line) =>
+                                      line.code ==
+                                      favorites.lineIds.elementAt(index),
+                                )
+                                .firstOrNull
+                                ?.name
+                                .of(language) ??
+                            favorites.lineIds.elementAt(index),
+                      ),
+                      trailing: IconButton(
+                        tooltip: l10n.deleteItem,
+                        onPressed: () => ref
+                            .read(favoritesProvider.notifier)
+                            .toggleLine(favorites.lineIds.elementAt(index)),
+                        icon: const Icon(Icons.star),
+                      ),
                     ),
+                  ),
+                  key: ValueKey(
+                    'favorite-line-${favorites.lineIds.elementAt(index)}',
                   ),
                 ),
             ],
@@ -225,82 +260,81 @@ class SavedItemsScreen extends ConsumerWidget {
             if (routes.isEmpty)
               _empty(l10n.emptySavedRoutes)
             else
-              for (final route in routes)
+              for (var index = 0; index < routes.length; index++)
                 _sliver(
-                  ListTile(
-                    key: ValueKey('route-${route.id}'),
-                    leading: const Icon(Icons.bookmark_outline),
-                    title: Text('${route.fromName} → ${route.toName}'),
-                    subtitle: Wrap(
-                      spacing: AppSpacing.sm,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          '${route.trip.totalMinutes} ${l10n.minUnit} · '
-                          '${formatClock(route.trip.departureMinuteOfDay)}',
-                        ),
-                        DataSourceBadge(source: route.source),
-                      ],
-                    ),
-                    onTap: () => context.push(
-                      '/trip/${Uri.encodeComponent(route.trip.id)}',
-                      extra: route,
-                    ),
-                    trailing: IconButton(
-                      tooltip: l10n.deleteItem,
-                      onPressed: () => ref
-                          .read(savedRoutesProvider.notifier)
-                          .remove(route.id),
-                      icon: const Icon(Icons.delete_outline),
-                    ),
+                  _staggered(
+                    'saved-route-${routes[index].id}',
+                    index,
+                    _savedRouteTile(context, ref, routes[index]),
                   ),
+                  key: ValueKey('saved-route-${routes[index].id}'),
                 ),
             _section(context, l10n.recentTripsTitle),
             if (recent.isEmpty)
               _empty(l10n.emptyRecentTrips)
             else ...[
-              for (final trip in recent)
+              for (var index = 0; index < recent.length; index++)
                 _sliver(
-                  ListTile(
-                    key: ValueKey('recent-${trip.fromId}-${trip.toId}'),
-                    leading: const Icon(Icons.history),
-                    title: Text('${trip.fromName} → ${trip.toName}'),
-                    subtitle: Wrap(
-                      spacing: AppSpacing.sm,
-                      children: [
-                        DataSourceBadge(
-                          source:
-                              stations
-                                  .where((station) => station.id == trip.fromId)
-                                  .firstOrNull
-                                  ?.source
-                                  .json ??
-                              'unknown',
-                        ),
-                        DataSourceBadge(
-                          source:
-                              stations
-                                  .where((station) => station.id == trip.toId)
-                                  .firstOrNull
-                                  ?.source
-                                  .json ??
-                              'unknown',
-                        ),
-                      ],
+                  _staggered(
+                    'recent-${recent[index].fromId}-${recent[index].toId}',
+                    index,
+                    ListTile(
+                      key: ValueKey(
+                        'recent-${recent[index].fromId}-${recent[index].toId}',
+                      ),
+                      leading: const Icon(Icons.history),
+                      title: Text(
+                        '${recent[index].fromName} → ${recent[index].toName}',
+                      ),
+                      subtitle: Wrap(
+                        spacing: AppSpacing.sm,
+                        children: [
+                          DataSourceBadge(
+                            source:
+                                stations
+                                    .where(
+                                      (station) =>
+                                          station.id == recent[index].fromId,
+                                    )
+                                    .firstOrNull
+                                    ?.source
+                                    .json ??
+                                'unknown',
+                          ),
+                          DataSourceBadge(
+                            source:
+                                stations
+                                    .where(
+                                      (station) =>
+                                          station.id == recent[index].toId,
+                                    )
+                                    .firstOrNull
+                                    ?.source
+                                    .json ??
+                                'unknown',
+                          ),
+                        ],
+                      ),
+                      onTap: () => context.push(
+                        Uri(
+                          path: '/results',
+                          queryParameters: {
+                            'from': recent[index].fromId,
+                            'to': recent[index].toId,
+                          },
+                        ).toString(),
+                      ),
+                      trailing: IconButton(
+                        tooltip: l10n.deleteItem,
+                        onPressed: () => ref
+                            .read(recentTripsProvider.notifier)
+                            .remove(recent[index].fromId, recent[index].toId),
+                        icon: const Icon(Icons.close),
+                      ),
                     ),
-                    onTap: () => context.push(
-                      Uri(
-                        path: '/results',
-                        queryParameters: {'from': trip.fromId, 'to': trip.toId},
-                      ).toString(),
-                    ),
-                    trailing: IconButton(
-                      tooltip: l10n.deleteItem,
-                      onPressed: () => ref
-                          .read(recentTripsProvider.notifier)
-                          .remove(trip.fromId, trip.toId),
-                      icon: const Icon(Icons.close),
-                    ),
+                  ),
+                  key: ValueKey(
+                    'recent-${recent[index].fromId}-${recent[index].toId}',
                   ),
                 ),
               SliverToBoxAdapter(
@@ -332,6 +366,48 @@ class SavedItemsScreen extends ConsumerWidget {
       child: Text(title, style: context.text.titleMedium),
     ),
   );
+
+  Widget _staggered(String identity, int index, Widget child) =>
+      StaggeredReveal(
+        key: ValueKey(identity),
+        identity: identity,
+        index: index,
+        child: child,
+      );
+
+  Widget _savedRouteTile(
+    BuildContext context,
+    WidgetRef ref,
+    SavedRoute route,
+  ) {
+    final l10n = context.l10n;
+    return ListTile(
+      key: ValueKey('route-${route.id}'),
+      leading: const Icon(Icons.bookmark_outline),
+      title: Text('${route.fromName} → ${route.toName}'),
+      subtitle: Wrap(
+        spacing: AppSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            '${route.trip.totalMinutes} ${l10n.minUnit} · '
+            '${formatClock(route.trip.departureMinuteOfDay)}',
+          ),
+          DataSourceBadge(source: route.source),
+        ],
+      ),
+      onTap: () => context.push(
+        '/trip/${Uri.encodeComponent(route.trip.id)}',
+        extra: route,
+      ),
+      trailing: IconButton(
+        tooltip: l10n.deleteItem,
+        onPressed: () =>
+            ref.read(savedRoutesProvider.notifier).remove(route.id),
+        icon: const Icon(Icons.delete_outline),
+      ),
+    );
+  }
 
   Widget _savedRoutesHeading(BuildContext context, WidgetRef ref) =>
       SliverToBoxAdapter(
@@ -365,7 +441,8 @@ class SavedItemsScreen extends ConsumerWidget {
     sliver: SliverToBoxAdapter(child: Text(message)),
   );
 
-  Widget _sliver(Widget child) => SliverToBoxAdapter(child: child);
+  Widget _sliver(Widget child, {Key? key}) =>
+      SliverToBoxAdapter(key: key, child: child);
 
   Widget _favoriteStation(
     BuildContext context,

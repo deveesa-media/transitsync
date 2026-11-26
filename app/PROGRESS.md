@@ -139,6 +139,13 @@
   dismissal fades out, and tapping only completes the animation without
   bypassing readiness or the minimum. Files: `lib/core/motion/splash_overlay.dart`
   and `test/splash_overlay_test.dart`.
+- [x] Part 3 — added shared motion duration/curve tokens and applied them to
+  existing animation widgets. Passenger and admin routes now share the same
+  RTL-aware fade/slide transition; results, saved-item, and nearby lists stagger
+  only their first eight keyed items and retain them across scrolling. Save and
+  favorite icons scale-switch, with reduced-motion behavior covered by tests.
+  Files: `lib/core/motion/`, both routers, related passenger/admin screens and
+  widgets, and `test/motion_tokens_test.dart`.
 
 ## AI data contract required from the AI team
 

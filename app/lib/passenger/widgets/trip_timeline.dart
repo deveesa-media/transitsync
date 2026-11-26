@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/trip.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/mode_ui.dart';
 
@@ -46,8 +47,11 @@ class _Step extends StatelessWidget {
     // Some legs have no line code (a train): avoid a double space.
     final instruction = raw.replaceAll(RegExp(r'\s{2,}'), ' ');
 
-    final stepDelay = Duration(milliseconds: 250 + (index - 1) * 380);
-    final lineDelay = stepDelay + const Duration(milliseconds: 200);
+    final stepDelay = MotionTokens.staggerDelay(
+      index - 1,
+      initial: MotionTokens.fast,
+    );
+    final lineDelay = stepDelay + MotionTokens.fast;
 
     return IntrinsicHeight(
       child: Row(
@@ -67,7 +71,7 @@ class _Step extends StatelessWidget {
                   Expanded(
                     child: AppearBuilder(
                       delay: lineDelay,
-                      duration: const Duration(milliseconds: 380),
+                      duration: MotionTokens.normal,
                       builder: (context, t) => Align(
                         alignment: Alignment.topCenter,
                         child: FractionallySizedBox(
@@ -94,8 +98,9 @@ class _Step extends StatelessWidget {
                   children: [
                     Text(
                       l10n.stepNumber(index),
-                      style: context.text.bodyMedium
-                          ?.copyWith(color: context.colors.onSurfaceVariant),
+                      style: context.text.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
                     ),
                     Text(instruction, style: context.text.titleMedium),
                     Text(
