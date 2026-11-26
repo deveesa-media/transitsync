@@ -498,8 +498,9 @@
   "sourceUnknown": "Source unavailable",
   "navMore": "More",
   "carbonTitle": "Green impact",
-  "carbonEstimateDisclaimer": "Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.",
-  "carbonUnavailable": "No estimate is available because this trip is missing complete route geometry or a supported emission factor.",
+  "carbonStraightLineEstimate": "Approximate (straight-line)",
+  "carbonEstimateDisclaimer": "Approximate estimate using published 2024 factors; not specific to Egypt.",
+  "carbonUnavailable": "No estimate is available because a station name is ambiguous or missing from the dataset, or the mode has no supported emission factor.",
   "carbonSavings": "Estimated net avoided emissions: {amount} kg CO2e",
   "@carbonSavings": {
     "placeholders": {
@@ -526,7 +527,7 @@
   "carbonRecordFailure": "The trip could not be saved locally. Check device storage and try again.",
   "carbonLedgerError": "Your local Green Impact data could not be read.",
   "carbonHowCalculated": "How we estimate",
-  "carbonFormula": "We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.",
+  "carbonFormula": "For each leg, we match the boarding and alighting station names to sourced station records. Only exact, unique matches with valid coordinates are used; their straight-line distance is calculated with the Haversine formula. This does not follow the route shape. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Ambiguous or unavailable stations and unsupported modes mean no estimate is shown.",
   "carbonFactorsSource": "Factors: UK DESNZ 2024 greenhouse-gas conversion factors (average local bus, national rail, London Underground, and average petrol car); EPA 2024 Greenhouse Gas Equivalencies Calculator (0.060 t CO2 per average urban tree per year). These are approximate UK/US benchmarks, not Egypt-specific measurements. Results are estimates, not an emissions inventory.",
   "carbonImpactTitle": "My Green Impact",
   "carbonTotal": "Recorded estimated net impact: {amount} kg CO2e",

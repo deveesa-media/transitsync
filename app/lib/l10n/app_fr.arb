@@ -391,8 +391,9 @@
   "sourceUnknown": "Source indisponible",
   "navMore": "Plus",
   "carbonTitle": "Mon impact écologique",
-  "carbonEstimateDisclaimer": "Estimation approximative fondée sur la géométrie disponible et des facteurs publiés en 2024 ; elle n’est pas spécifique à l’Égypte.",
-  "carbonUnavailable": "Aucune estimation : la géométrie complète du trajet ou un facteur pour le mode de transport manque.",
+  "carbonStraightLineEstimate": "Approximatif (à vol d’oiseau)",
+  "carbonEstimateDisclaimer": "Estimation approximative fondée sur des facteurs publiés en 2024 ; elle n’est pas spécifique à l’Égypte.",
+  "carbonUnavailable": "Aucune estimation si le nom d’une station est ambigu ou absent des données, ou si le mode ne dispose pas d’un facteur pris en charge.",
   "carbonSavings": "Émissions nettes évitées estimées : {amount} kg éq. CO2",
   "@carbonSavings": {
     "placeholders": {
@@ -419,7 +420,7 @@
   "carbonRecordFailure": "Impossible d’enregistrer le trajet localement. Vérifiez le stockage de l’appareil et réessayez.",
   "carbonLedgerError": "Impossible de lire les données locales de votre impact écologique.",
   "carbonHowCalculated": "Méthode d’estimation",
-  "carbonFormula": "Nous additionnons les distances le long de la géométrie fournie pour chaque segment. Émissions évitées estimées = émissions d’une voiture essence moyenne occupée par une personne sur la même distance − émissions de chaque segment de transport. La marche est comptée à zéro émission opérationnelle. Aucune estimation n’est affichée si la géométrie ou un facteur pour un mode manque.",
+  "carbonFormula": "Pour chaque segment, nous associons les noms des stations de départ et d’arrivée aux données de stations sourcées. Seules les correspondances exactes et uniques avec des coordonnées valides sont utilisées ; la distance à vol d’oiseau est calculée avec la formule de Haversine et ne suit pas le tracé du trajet. Émissions évitées estimées = émissions d’une voiture essence moyenne occupée par une personne sur la même distance − émissions de chaque segment. La marche est comptée à zéro émission opérationnelle. Aucune estimation n’est affichée si une station est ambiguë ou absente, ou si un facteur manque.",
   "carbonFactorsSource": "Facteurs : facteurs britanniques DESNZ 2024 (bus local moyen, rail national, métro de Londres et voiture essence moyenne) ; calculateur EPA 2024 (0,060 t de CO2 par arbre urbain moyen et par an). Ce sont des références approximatives britanniques/américaines, non spécifiques à l’Égypte. Les résultats sont des estimations, pas un inventaire d’émissions.",
   "carbonImpactTitle": "Mon impact écologique",
   "carbonTotal": "Impact net estimé enregistré : {amount} kg éq. CO2",

@@ -892,12 +892,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get carbonTitle => 'Mon impact écologique';
 
   @override
+  String get carbonStraightLineEstimate => 'Approximatif (à vol d’oiseau)';
+
+  @override
   String get carbonEstimateDisclaimer =>
-      'Estimation approximative fondée sur la géométrie disponible et des facteurs publiés en 2024 ; elle n’est pas spécifique à l’Égypte.';
+      'Estimation approximative fondée sur des facteurs publiés en 2024 ; elle n’est pas spécifique à l’Égypte.';
 
   @override
   String get carbonUnavailable =>
-      'Aucune estimation : la géométrie complète du trajet ou un facteur pour le mode de transport manque.';
+      'Aucune estimation si le nom d’une station est ambigu ou absent des données, ou si le mode ne dispose pas d’un facteur pris en charge.';
 
   @override
   String carbonSavings(String amount) {
@@ -944,7 +947,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'Nous additionnons les distances le long de la géométrie fournie pour chaque segment. Émissions évitées estimées = émissions d’une voiture essence moyenne occupée par une personne sur la même distance − émissions de chaque segment de transport. La marche est comptée à zéro émission opérationnelle. Aucune estimation n’est affichée si la géométrie ou un facteur pour un mode manque.';
+      'Pour chaque segment, nous associons les noms des stations de départ et d’arrivée aux données de stations sourcées. Seules les correspondances exactes et uniques avec des coordonnées valides sont utilisées ; la distance à vol d’oiseau est calculée avec la formule de Haversine et ne suit pas le tracé du trajet. Émissions évitées estimées = émissions d’une voiture essence moyenne occupée par une personne sur la même distance − émissions de chaque segment. La marche est comptée à zéro émission opérationnelle. Aucune estimation n’est affichée si une station est ambiguë ou absente, ou si un facteur manque.';
 
   @override
   String get carbonFactorsSource =>

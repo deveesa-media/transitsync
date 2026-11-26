@@ -892,12 +892,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get carbonTitle => 'Mi impacto ecológico';
 
   @override
+  String get carbonStraightLineEstimate => 'Aproximado (en línea recta)';
+
+  @override
   String get carbonEstimateDisclaimer =>
-      'Estimación aproximada basada en la geometría disponible y factores publicados en 2024; no es específica de Egipto.';
+      'Estimación aproximada basada en factores publicados en 2024; no es específica de Egipto.';
 
   @override
   String get carbonUnavailable =>
-      'No hay estimación porque falta la geometría completa del recorrido o un factor para el medio de transporte.';
+      'No hay estimación si el nombre de una estación es ambiguo o no está en los datos, o si el medio no tiene un factor compatible.';
 
   @override
   String carbonSavings(String amount) {
@@ -944,7 +947,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'Sumamos la distancia a lo largo de la geometría proporcionada para cada tramo. Ahorro estimado = emisiones de un coche de gasolina medio con una persona para la misma distancia − emisiones de cada tramo de transporte. Caminar tiene cero emisiones operativas. No se muestra una estimación si falta geometría o un factor para algún medio.';
+      'Para cada tramo, asociamos los nombres de las estaciones de subida y bajada con registros de estaciones de origen identificado. Solo usamos coincidencias exactas y únicas con coordenadas válidas; calculamos la distancia en línea recta con la fórmula de Haversine, sin seguir el trazado de la ruta. Ahorro estimado = emisiones de un coche de gasolina medio con una persona para la misma distancia − emisiones de cada tramo. Caminar tiene cero emisiones operativas. No se muestra una estimación si una estación es ambigua o no está disponible, o si falta un factor.';
 
   @override
   String get carbonFactorsSource =>

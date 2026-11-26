@@ -883,12 +883,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get carbonTitle => 'Green impact';
 
   @override
+  String get carbonStraightLineEstimate => 'Approximate (straight-line)';
+
+  @override
   String get carbonEstimateDisclaimer =>
-      'Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.';
+      'Approximate estimate using published 2024 factors; not specific to Egypt.';
 
   @override
   String get carbonUnavailable =>
-      'No estimate is available because this trip is missing complete route geometry or a supported emission factor.';
+      'No estimate is available because a station name is ambiguous or missing from the dataset, or the mode has no supported emission factor.';
 
   @override
   String carbonSavings(String amount) {
@@ -935,7 +938,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.';
+      'For each leg, we match the boarding and alighting station names to sourced station records. Only exact, unique matches with valid coordinates are used; their straight-line distance is calculated with the Haversine formula. This does not follow the route shape. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Ambiguous or unavailable stations and unsupported modes mean no estimate is shown.';
 
   @override
   String get carbonFactorsSource =>

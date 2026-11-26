@@ -283,19 +283,19 @@
 
   ## Phase 6 — local passenger features (started)
 
-  - [x] Feature 1 — added local carbon-impact estimates using only explicit trip
-    leg geometry. Distances are summed along provided route points; incomplete
-    geometry and unsupported transport modes show an unavailable state rather
-    than a straight-line or guessed value. Factors are named in
+  - [x] Feature 1 — added local carbon-impact estimates using only exact,
+    unique matches to sourced station names and coordinates. Each ride distance
+    uses Haversine between boarding and alighting stations, explicitly labeled
+    approximate and straight-line; ambiguous stations and unsupported modes
+    show unavailable rather than a guessed value. Factors are named in
     `lib/core/config/emission_factors.dart`: 2024 UK DESNZ factors (average
     petrol car, local bus, national rail, London Underground) and EPA 2024's
     average urban-tree uptake. These are marked approximate and not Egypt-specific.
     Users explicitly record completed journeys locally, once per trip; merely
     viewing a route does not change the cumulative total. Added a shared,
     non-error `BackendPendingNotice` for the city-wide carbon card and future
-    server-dependent screens. The current dataset has zero timetable routes and
-    trip legs do not carry sourced geometry, so no current journey gets a
-    fabricated estimate.
+    server-dependent screens. The bundled dataset has zero timetable routes;
+    no station coordinates or journey distances are invented.
     Sources: DESNZ 2024 conversion factors
     (https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024)
     and EPA 2024 equivalencies methodology
