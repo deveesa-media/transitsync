@@ -7,6 +7,7 @@ import '../core/motion/app_page.dart';
 import '../core/providers/settings_provider.dart';
 import 'widgets/place_picker_sheet.dart';
 import 'screens/home_screen.dart';
+import 'screens/green_impact_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/nearby_stations_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -110,6 +111,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
         path: '/settings',
         pageBuilder: (context, state) =>
             appPage(state: state, child: const SettingsScreen()),
+      ),
+      GoRoute(
+        path: '/impact',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const GreenImpactScreen()),
       ),
     ],
   );

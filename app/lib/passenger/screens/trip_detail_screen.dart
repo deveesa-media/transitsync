@@ -23,6 +23,7 @@ import '../../core/widgets/crowd_badge.dart';
 import '../../core/widgets/demo_data_note.dart';
 import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../widgets/carbon_impact_card.dart';
 import '../widgets/ride_feedback.dart';
 import '../widgets/trip_timeline.dart';
 
@@ -197,6 +198,8 @@ class _TripBody extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         TripTimeline(legs: trip.legs),
+        const SizedBox(height: AppSpacing.lg),
+        CarbonImpactCard(trip: trip),
         const SizedBox(height: AppSpacing.xl),
         OutlinedButton.icon(
           onPressed: queryFromId == null || queryToId == null

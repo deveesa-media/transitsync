@@ -222,3 +222,75 @@ capacity, confidence intervals, or traditional-versus-TransitSync simulation
 results. The app must show an unavailable/empty state for those views rather
 than derive or invent their values. All numeric AI output is synthetic and
 must carry a simulation notice.
+
+## 13. Required from the Backend (proposed; not implemented)
+
+The following server-backed features are not available in the current app.
+Their UI must continue to show an explicit pending state until these APIs and
+their real data exist. These proposals do not change the `transit_data.json`
+schema in version 1.0.0.
+
+### City-wide carbon aggregation
+
+`GET /api/v1/impact/cities/{city_id}?period=...`
+
+```json
+{
+  "city_id": "cairo",
+  "period": "2026-01",
+  "completed_trips": 0,
+  "net_avoided_kg_co2e": 0.0,
+  "methodology_version": "..."
+}
+```
+
+Return only server-aggregated, consent-compliant trip data, with the factor
+version and period. The current client stores user-recorded estimates locally;
+it must not present them as a city total.
+
+### Live location sharing
+
+- `POST /api/v1/live-shares` creates a trip share after explicit rider consent
+  and returns a high-entropy, unguessable share URL and expiry.
+- `PATCH /api/v1/live-shares/{share_id}/position` updates coordinates only
+  while the share is active.
+- `DELETE /api/v1/live-shares/{share_id}` immediately stops sharing.
+
+The server must expire a share no later than ten minutes after confirmed trip
+arrival (and enforce a bounded maximum lifetime), revoke the URL on stop, and
+avoid exposing rider identity or location to unauthorized clients.
+
+### Passenger feedback
+
+- `POST /api/v1/feedback` accepts the rider's rating, issue category, optional
+  short comment, trip/line reference, and optional location only with separate
+  consent.
+- `GET /api/v1/admin/feedback?filters=...` returns authorized, filterable
+  feedback and privacy-safe aggregation for the admin map/repeated-issue logic.
+
+The client queues feedback locally while offline and must not claim delivery
+until the server confirms it.
+
+### Driver ratings and eligibility
+
+`GET /api/v1/admin/drivers/{driver_id}/ratings?limit=...` (plus an authorized
+driver/line listing endpoint) must return real rating values, rating
+timestamps, and stable driver/line identifiers. The client must not mark a
+driver ineligible or imply a safety score when these records are unavailable.
+
+### Automatic safety notifications
+
+Any future server-sent WhatsApp or other automatic safety message requires an
+explicit, revocable rider opt-in, a verified recipient, message purpose and
+delivery status. Proposed endpoint: `POST /api/v1/safety-notifications`.
+The current app only prepares a message for the rider to review and send;
+there is no automatic send.
+
+### Trip geometry for local estimates
+
+If a future trip-planning API supplies journey legs, each leg may include a
+`geometry` array of sourced `[latitude, longitude]` points. It must represent
+the actual route for that leg, not a straight line between stations. The app
+does not currently receive complete timetable trips or trip-leg geometry, so
+carbon and route-safety estimates remain unavailable for current timetable
+results.
