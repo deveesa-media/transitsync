@@ -554,6 +554,60 @@
   "safetyLit": "Indicado como iluminado en los datos",
   "safetyUnlit": "Indicado como no iluminado en los datos",
   "safetyStationSources": "Fuentes de datos de estaciones",
+  "feedbackTitle": "Valorar un viaje reciente",
+  "feedbackOpenForm": "Valorar un viaje",
+  "feedbackAdminTitle": "Comentarios de pasajeros",
+  "feedbackIntro": "El comentario se guarda primero en este dispositivo y actualmente no se envía a ningún servidor.",
+  "feedbackChooseTrip": "Elegir un viaje del historial",
+  "feedbackNoRecentTrips": "No hay viajes recientes para valorar.",
+  "feedbackTripUnavailable": "Los datos de estaciones de este viaje no están disponibles.",
+  "feedbackRating": "Valora el viaje de una a cinco estrellas",
+  "feedbackRatingLabel": "Valoración: {rating} de 5",
+  "@feedbackRatingLabel": {
+    "placeholders": {
+      "rating": { "type": "int" }
+    }
+  },
+  "feedbackDriverQuestion": "¿El conductor fue bueno?",
+  "feedbackDriverGood": "Sí",
+  "feedbackDriverNo": "No",
+  "feedbackDriverNotApplicable": "No aplica",
+  "feedbackIssueQuestion": "¿Hubo algún problema?",
+  "feedbackIssueCrowded": "Aglomeración",
+  "feedbackIssueReckless": "Conducción imprudente",
+  "feedbackIssueAirConditioning": "Aire acondicionado",
+  "feedbackIssueDarkStation": "Estación oscura",
+  "feedbackIssueNewRoute": "Sugerir una ruta nueva",
+  "feedbackAffectedStation": "Estación relacionada con el comentario",
+  "feedbackLineOptional": "Línea (opcional)",
+  "feedbackLineUnknown": "Sin especificar",
+  "feedbackNote": "Nota breve (opcional)",
+  "feedbackNoteHint": "Añade detalles breves sin información personal.",
+  "feedbackSubmit": "Guardar comentario",
+  "feedbackLocalNotice": "El comentario permanece en una cola local de este dispositivo hasta que se pueda enviar.",
+  "feedbackSavedWaiting": "Tu comentario se guardó y se enviará cuando el servicio esté disponible.",
+  "feedbackSaveFailure": "No se pudo guardar el comentario en este dispositivo.",
+  "feedbackFilters": "Filtrar comentarios",
+  "feedbackFilterAll": "Todos",
+  "feedbackFilterIssue": "Problema",
+  "feedbackFilterRegion": "Región",
+  "feedbackFilterLine": "Línea",
+  "feedbackNoMatches": "Ningún comentario coincide con estos filtros.",
+  "feedbackNoMapCoordinates": "No hay coordenadas verificadas de estaciones para ubicar estos comentarios en el mapa.",
+  "feedbackAlertTitle": "{issue} repetido en {count} comentarios",
+  "@feedbackAlertTitle": {
+    "placeholders": {
+      "issue": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "feedbackAlertGroup": "Región: {region} · Línea: {line}",
+  "@feedbackAlertGroup": {
+    "placeholders": {
+      "region": { "type": "String" },
+      "line": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "Contactos de confianza",
   "trustedContactsLocalNotice": "Los nombres y números se guardan solo en este dispositivo y no se envían a ningún servidor.",
   "trustedContactsConsentNeeded": "Se requiere consentimiento explícito antes de añadir un contacto.",

@@ -29,6 +29,8 @@ abstract final class AppConfig {
   static const int safetyUnlitStationScore = 35;
   static const double safetyConfidenceHighThreshold = 0.90;
   static const double safetyConfidenceMediumThreshold = 0.65;
+  static const int feedbackAlertMinimumReports = 3;
+  static const int feedbackAlertMaximumDiameterMeters = 500;
   static const int arrivalRadiusMeters = 35;
   static const int safetyLateGraceMinutes = 15;
 }

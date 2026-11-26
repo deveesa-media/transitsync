@@ -10,6 +10,7 @@ import 'widgets/place_picker_sheet.dart';
 import 'screens/home_screen.dart';
 import 'screens/green_impact_screen.dart';
 import 'screens/fake_call_screen.dart';
+import 'screens/feedback_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/meeting_point_screen.dart';
 import 'screens/nearby_stations_screen.dart';
@@ -77,6 +78,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
         path: '/meeting-point',
         pageBuilder: (context, state) =>
             appPage(state: state, child: const MeetingPointScreen()),
+      ),
+      GoRoute(
+        path: '/feedback',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const FeedbackScreen()),
       ),
       GoRoute(
         path: '/nearby',
