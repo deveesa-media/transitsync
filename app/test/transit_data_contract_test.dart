@@ -203,6 +203,45 @@ void main() {
       }
     });
 
+    test('Egypt-only dataset keeps records and provenance in scope', () {
+      expect(
+        dataset.stations.every((station) => station.country == 'EG'),
+        isTrue,
+      );
+      expect(dataset.lines.every((line) => line.country == 'EG'), isTrue);
+      expect(dataset.routes, isEmpty);
+
+      final activeSourceIds = <String>{};
+      for (final records in [
+        raw['stations'] as List<dynamic>,
+        raw['lines'] as List<dynamic>,
+        raw['routes'] as List<dynamic>,
+      ]) {
+        for (final record in records) {
+          final sourceRef = (record as Map<String, dynamic>)['source_ref'];
+          if (sourceRef is String) {
+            activeSourceIds.add(sourceRef.split(':').first);
+          }
+        }
+      }
+      final metadataSourceIds = {
+        for (final source
+            in (raw['meta'] as Map<String, dynamic>)['sources']
+                as List<dynamic>)
+          (source as Map<String, dynamic>)['id'] as String,
+      };
+      final sourceConfig = jsonDecode(
+        File('assets/data/source_config.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final configuredSourceIds = {
+        for (final source in sourceConfig['transit_sources'] as List<dynamic>)
+          (source as Map<String, dynamic>)['id'] as String,
+      };
+
+      expect(metadataSourceIds, activeSourceIds);
+      expect(configuredSourceIds, activeSourceIds);
+    });
+
     test('ids use the allowed characters', () {
       final pattern = RegExp(r'^[a-z0-9][a-z0-9_.-]*$');
       for (final s in dataset.stations) {

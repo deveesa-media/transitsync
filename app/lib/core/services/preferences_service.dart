@@ -18,6 +18,7 @@ class PreferencesService {
   static const _onboardingKey = 'settings.onboardingDone';
   static const _homePlaceKey = 'settings.homePlace';
   static const _workPlaceKey = 'settings.workPlace';
+  static const _lastMapRegionKey = 'map.lastRegion';
 
   static const allowedTextScales = <double>[0.85, 1, 1.15, 1.3];
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
@@ -51,6 +52,7 @@ class PreferencesService {
   bool get onboardingDone => _prefs.getBool(_onboardingKey) ?? false;
   PreferredPlace? get homePlace => _readPlace(_homePlaceKey);
   PreferredPlace? get workPlace => _readPlace(_workPlaceKey);
+  String? get lastMapRegion => _prefs.getString(_lastMapRegionKey);
 
   Future<void> setThemeMode(ThemeMode value) =>
       _save(_prefs.setString(_themeKey, value.name), _themeKey);
@@ -95,6 +97,13 @@ class PreferencesService {
 
   Future<void> setWorkPlace(PreferredPlace? value) =>
       _setPlace(_workPlaceKey, value);
+
+  Future<void> setLastMapRegion(String value) {
+    if (value.trim().isEmpty) {
+      throw ArgumentError.value(value, 'value', 'Map region cannot be empty.');
+    }
+    return _save(_prefs.setString(_lastMapRegionKey, value), _lastMapRegionKey);
+  }
 
   Future<void> resetForSkip() async {
     await setThemeMode(ThemeMode.system);

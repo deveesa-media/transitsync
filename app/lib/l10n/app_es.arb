@@ -98,9 +98,10 @@
   "noDataForGovernorate": "Aún no hay datos de transporte para esta gobernación.",
   "exploreMap": "Explorar el mapa",
   "mapTitle": "Mapa de transporte",
-  "mapRegion": "Ciudad y país",
+  "mapRegion": "Ciudad",
   "mapModes": "Tipos de transporte",
   "mapStationCount": "{count} estaciones",
+  "mapLimitedCoverage": "Datos limitados",
   "@mapStationCount": {
     "placeholders": {
       "count": {
@@ -175,6 +176,7 @@
   "connectionStatusUnavailable": "El estado de la conexión no está disponible.",
   "simulationBadge": "Simulación · datos sintéticos",
   "savedItemsTitle": "Guardados",
+  "savedItemUnavailable": "No disponible en los datos actuales",
   "cancel": "Cancelar",
   "savedPlacesTitle": "Lugares guardados",
   "savedRoutesTitle": "Rutas guardadas",

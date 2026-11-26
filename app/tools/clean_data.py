@@ -16,6 +16,8 @@ from audit_data import invalid_reasons, normalize_name
 APP_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = APP_ROOT / "assets" / "data" / "transit_data.json"
 DEFAULT_BACKUP = APP_ROOT / "tools" / "backup" / "transit_data.original.json"
+DEFAULT_SOURCE_CONFIG = APP_ROOT / "assets" / "data" / "source_config.json"
+SOURCE_CONFIG_BACKUP = APP_ROOT / "tools" / "backup" / "source_config.original.json"
 SOURCE_PRIORITY = {"official": 0, "open_data": 1, "osm": 2}
 TYPE_ORDER = ("metro", "train", "tram", "bus", "microbus", "ferry")
 EARTH_RADIUS_METERS = 6_371_000
@@ -196,6 +198,124 @@ def remap_references(dataset, clusters):
     return merged_groups, line_reference_updates, route_reference_updates
 
 
+def filter_to_egypt(dataset):
+    removed_by_city = {}
+
+    def record_removed(record, kind, fallback_station=None):
+        city = record.get("city") or (
+            fallback_station.get("city") if fallback_station else None
+        )
+        country = record.get("country") or (
+            fallback_station.get("country") if fallback_station else None
+        )
+        key = f"{city or '(empty)'} | {country or '(empty)'}"
+        removed_by_city.setdefault(
+            key, {"stations": 0, "lines": 0, "routes": 0}
+        )[kind] += 1
+
+    original_stations = {station["id"]: station for station in dataset["stations"]}
+    kept_stations = []
+    for station in dataset["stations"]:
+        if station["country"] == "EG":
+            kept_stations.append(station)
+        else:
+            record_removed(station, "stations")
+    station_ids = {station["id"] for station in kept_stations}
+
+    kept_lines = []
+    orphan_station_references_removed = 0
+    for line in dataset["lines"]:
+        if line["country"] != "EG":
+            record_removed(line, "lines")
+            continue
+        station_ids_for_line = [
+            station_id
+            for station_id in line["station_ids"]
+            if station_id in station_ids
+        ]
+        orphan_station_references_removed += len(
+            line["station_ids"]
+        ) - len(station_ids_for_line)
+        if len(station_ids_for_line) < 2:
+            record_removed(line, "lines")
+            continue
+        line["station_ids"] = station_ids_for_line
+        kept_lines.append(line)
+    line_ids = {line["id"] for line in kept_lines}
+
+    kept_routes = []
+    for route in dataset["routes"]:
+        from_station = original_stations.get(route["from_station_id"])
+        to_station = original_stations.get(route["to_station_id"])
+        route_country = route.get("country")
+        if route_country is None and from_station is not None and to_station is not None:
+            if from_station["country"] == to_station["country"]:
+                route_country = from_station["country"]
+        references_available = (
+            route["from_station_id"] in station_ids
+            and route["to_station_id"] in station_ids
+            and (route.get("line_id") is None or route["line_id"] in line_ids)
+        )
+        if route_country == "EG" and references_available:
+            kept_routes.append(route)
+        else:
+            record_removed(route, "routes", from_station)
+
+    dataset["stations"] = kept_stations
+    dataset["lines"] = kept_lines
+    dataset["routes"] = kept_routes
+    active_sources = {
+        record["source_ref"].split(":", 1)[0]
+        for key in ("stations", "lines", "routes")
+        for record in dataset[key]
+        if record.get("source_ref")
+    }
+    original_sources = dataset["meta"]["sources"]
+    dataset["meta"]["sources"] = [
+        source for source in original_sources if source["id"] in active_sources
+    ]
+    dataset["meta"]["counts"] = {
+        "stations": len(kept_stations),
+        "lines": len(kept_lines),
+        "routes": len(kept_routes),
+    }
+    dataset["meta"]["generated_at"] = datetime.now(timezone.utc).isoformat()
+    dataset["meta"]["generator"] = "tools/clean_data.py --egypt-only"
+    return {
+        "removed_by_city_and_country": dict(sorted(removed_by_city.items())),
+        "orphan_line_station_references_removed": orphan_station_references_removed,
+        "source_metadata_before": len(original_sources),
+        "source_metadata_after": len(dataset["meta"]["sources"]),
+        "removed_source_metadata_ids": [
+            source["id"]
+            for source in original_sources
+            if source["id"] not in active_sources
+        ],
+    }
+
+
+def filter_source_configuration(dataset, configuration):
+    original_sources = configuration["transit_sources"]
+    original_source_ids = {source["id"] for source in original_sources}
+    retained_sources = deepcopy(dataset["meta"]["sources"])
+    retained_source_ids = {source["id"] for source in retained_sources}
+    configuration["transit_sources"] = retained_sources
+    return {
+        "sources_before": len(original_sources),
+        "sources_after": len(configuration["transit_sources"]),
+        "removed_source_ids": [
+            source["id"]
+            for source in original_sources
+            if source["id"] not in retained_source_ids
+        ],
+        "added_source_ids": [
+            source["id"]
+            for source in retained_sources
+            if source["id"] not in original_source_ids
+        ],
+    }
+
+
 def write_json_atomically(path, dataset):
     temporary_path = path.with_name(path.name + ".tmp")
     try:
@@ -214,6 +334,7 @@ def main():
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--egypt-only", action="store_true")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -222,6 +343,10 @@ def main():
     backup_path.parent.mkdir(parents=True, exist_ok=True)
     if input_path == DEFAULT_INPUT.resolve() and not backup_path.exists():
         shutil.copy2(input_path, backup_path)
+
+    source_config_path = DEFAULT_SOURCE_CONFIG.resolve()
+    if args.egypt_only and not SOURCE_CONFIG_BACKUP.exists():
+        shutil.copy2(source_config_path, SOURCE_CONFIG_BACKUP)
 
     dataset = json.loads(input_path.read_text(encoding="utf-8"))
     before_count = len(dataset["stations"])
@@ -239,6 +364,18 @@ def main():
         groups.extend(merged)
         line_updates += line_changes
         route_updates += route_changes
+
+    dedup_counts = {
+        "stations": len(dataset["stations"]),
+        "lines": len(dataset["lines"]),
+        "routes": len(dataset["routes"]),
+    }
+    filter_report = filter_to_egypt(dataset) if args.egypt_only else None
+    source_config = None
+    source_config_report = None
+    if args.egypt_only:
+        source_config = json.loads(source_config_path.read_text(encoding="utf-8"))
+        source_config_report = filter_source_configuration(dataset, source_config)
 
     station_ids = {station["id"] for station in dataset["stations"]}
     orphan_references = [
@@ -265,11 +402,18 @@ def main():
         "duplicate_groups": len(groups),
         "line_station_references_remapped": line_updates,
         "route_endpoint_references_remapped": route_updates,
+        "egypt_only": args.egypt_only,
+        "counts_after_deduplication": dedup_counts,
+        "filtered_records": filter_report,
+        "source_config": source_config_report,
+        "counts_after": dataset["meta"]["counts"],
         "merged_groups": groups,
     }
     if not args.dry_run:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         write_json_atomically(output_path, dataset)
+        if source_config is not None:
+            write_json_atomically(source_config_path, source_config)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

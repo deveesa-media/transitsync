@@ -13,6 +13,9 @@ Files in this folder
 2. **Field names never change.** Optional fields may be absent; they are never renamed.
 3. Every record has `source`, so the app can always show where a fact comes from.
 4. Coordinates are WGS84 decimal degrees. Text is UTF-8.
+5. This app dataset is Egypt-only: every station and line has `country: "EG"`;
+   any route must reference Egyptian stations and a retained Egyptian line.
+   Missing Egyptian coverage is not filled with records from another country.
 
 ## 2. Top level
 
@@ -44,8 +47,8 @@ Files in this folder
 | `id` | string | yes | unique, stable, pattern `^[a-z0-9][a-z0-9_.-]*$`. Examples: `eg-metro-helwan`, `osm-n123456` |
 | `name_ar` | string | yes | Arabic name. May be `""` if unknown, but **at least one** of `name_ar` / `name_en` is non-empty |
 | `name_en` | string | yes | English name (same rule) |
-| `city` | string | yes | city in English, e.g. `Cairo`, `Giza`, `Alexandria`, `London`. For `osm` data it is the **nearest city of `tool/osm_cities.json`** to the stop (OSM routes cross city borders), so a stop between two cities gets the closer one |
-| `country` | string | yes | ISO 3166-1 alpha-2, upper case: `EG`, `GB`, `FR` |
+| `city` | string | yes | city in English, e.g. `Cairo`, `Giza`, `Alexandria`, `Minya`. For `osm` data it is the **nearest city of `tool/osm_cities.json`** to the stop (OSM routes cross city borders), so a stop between two cities gets the closer one |
+| `country` | string | yes | ISO 3166-1 alpha-2, upper case; this dataset currently permits only `EG` |
 | `lat` | number | yes | -90 to 90 |
 | `lng` | number | yes | -180 to 180 |
 | `types` | string[] | yes | one or more of `metro, train, tram, bus, microbus, ferry` |
@@ -124,7 +127,7 @@ The current file has no real record that satisfies all these fields. Its `routes
   "generator": "free text",
   "sources": [ { "id": "...", "name": "...", "publisher": "...", "url": "...",
                  "license": "...", "type": "open_data", "retrieved_at": "2026-11-23", "notes": "..." } ],
-  "counts": { "stations": 10096, "lines": 747, "routes": 0 }
+  "counts": { "stations": 3210, "lines": 8, "routes": 0 }
 }
 ```
 
@@ -183,11 +186,11 @@ Both tools **merge** into `assets/data/transit_data.json` (they replace only wha
 ## 11. What this version contains
 
 The committed file reports `generated_at` in `meta`; its current counts are
-**10,096 stations, 747 lines, and 0 routes**:
+**3,210 stations, 8 lines, and 0 routes**:
 
 - **Egypt:** 3,210 stations and 8 lines: 61 Cairo Metro stations and 3 GTFS lines from Transport for Cairo (Line 1: 35 stations; Line 2: 20; partial Line 3: 9), plus OSM community-mapped data. Other OSM coverage is uneven and is not an official inventory.
-- **Other countries:** 6,886 OSM stations across nine countries. OSM is community-contributed data under ODbL, not official operator data.
-- **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Source entries with no retained records can remain after a merge; they do not increase the data counts.
+- **Egypt-only filtering:** the reproducible cleanup removed 6,886 stations and 739 lines from Dubai (AE), Istanbul (TR), London (GB), Mexico City (MX), Nairobi (KE), New York (US), Paris (FR), Singapore (SG), and Tokyo (JP). It also removed source metadata not referenced by the retained records. OSM coverage remains uneven and is not an official inventory.
+- **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Only sources referenced by retained Egyptian records remain in `meta.sources` and the app's `source_config.json`.
 - **Duplicate cleanup:** 3,088 station records were merged across 2,487 groups, with 3,071 line station references remapped. The original source file is preserved at `tools/backup/transit_data.original.json`; `tools/clean_data.py` prints the full merge report and can repeat the transformation.
 - **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
 - The sample station above is from the file. No real complete `routes[]` example is available yet.
@@ -211,7 +214,7 @@ original field names and values:
 - `route_ranking.csv` has columns
   `route_id,route_name,total_passengers,avg_per_hour,max_in_one_hour,avg_per_day`.
 - `source_config.json` contains `transit_sources`, copied from the current
-  transit dataset's `meta.sources` entries without renaming their fields, and
+  transit dataset's actively referenced `meta.sources` entries without renaming their fields, and
   `ai_data_source`, which identifies the AI results as `synthetic`.
 
 The current AI output does not include row-level hourly predictions, service

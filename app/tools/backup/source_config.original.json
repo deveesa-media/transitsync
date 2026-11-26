@@ -1,0 +1,255 @@
+{
+  "transit_sources": [
+    {
+      "id": "osm_ae-dubai",
+      "name": "OpenStreetMap public transport: Dubai",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 20 km around 25.2048, 55.2708). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-alexandria",
+      "name": "OpenStreetMap public transport: Alexandria",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 20 km around 31.2, 29.92). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-assiut",
+      "name": "OpenStreetMap public transport: Assiut",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 27.18, 31.18). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-aswan",
+      "name": "OpenStreetMap public transport: Aswan",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 24.09, 32.9). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-banha",
+      "name": "OpenStreetMap public transport: Banha",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 8 km around 30.46, 31.18). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-beni-suef",
+      "name": "OpenStreetMap public transport: Beni Suef",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 29.07, 31.1). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-cairo",
+      "name": "OpenStreetMap public transport: Cairo",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 25 km around 30.04, 31.24). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-damanhour",
+      "name": "OpenStreetMap public transport: Damanhour",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 8 km around 31.03, 30.47). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-giza",
+      "name": "OpenStreetMap public transport: Giza",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 15 km around 30.01, 31.21). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-luxor",
+      "name": "OpenStreetMap public transport: Luxor",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 25.69, 32.64). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-minya",
+      "name": "OpenStreetMap public transport: Minya",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 28.11, 30.75). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-qena",
+      "name": "OpenStreetMap public transport: Qena",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 8 km around 26.16, 32.72). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-shebin-el-kom",
+      "name": "OpenStreetMap public transport: Shebin El-Kom",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 8 km around 30.56, 31.01). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-sohag",
+      "name": "OpenStreetMap public transport: Sohag",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 26.56, 31.7). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_eg-tanta",
+      "name": "OpenStreetMap public transport: Tanta",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 9 km around 30.79, 31.0). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_egypt_geofabrik_20261123",
+      "name": "OpenStreetMap Egypt extract (Geofabrik)",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://download.geofabrik.de/africa/egypt.html",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Stations extracted from the Geofabrik Egypt .pbf. Names and coverage are as mapped by volunteers. Attribution required: (c) OpenStreetMap contributors. Connected route geometry was extracted from OSM way nodes for relations 14350102, 2063304, 421705, and 421706; ODbL 1.0, attribution required."
+    },
+    {
+      "id": "osm_fr-paris",
+      "name": "OpenStreetMap public transport: Paris",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 15 km around 48.8566, 2.3522). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_gb-london",
+      "name": "OpenStreetMap public transport: London",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 15 km around 51.5074, -0.1278). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_jp-tokyo",
+      "name": "OpenStreetMap public transport: Tokyo",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 20 km around 35.6762, 139.6503). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_ke-nairobi",
+      "name": "OpenStreetMap public transport: Nairobi",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 15 km around -1.2921, 36.8219). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_mx-mexico-city",
+      "name": "OpenStreetMap public transport: Mexico City",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 20 km around 19.4326, -99.1332). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_sg-singapore",
+      "name": "OpenStreetMap public transport: Singapore",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 15 km around 1.3521, 103.8198). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_tr-istanbul",
+      "name": "OpenStreetMap public transport: Istanbul",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 20 km around 41.0082, 28.9784). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "osm_us-new-york",
+      "name": "OpenStreetMap public transport: New York",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "type": "osm",
+      "retrieved_at": "2026-11-24",
+      "notes": "Pulled from the Overpass API with tool/fetch_osm_transit.dart (radius 18 km around 40.7128, -74.006). Names and routes are as mapped by volunteers; coverage varies by city. No timetables. Attribution required: © OpenStreetMap contributors."
+    },
+    {
+      "id": "tfc_cairo_metro_gtfs_2016",
+      "name": "Cairo Metro GTFS (Open Data Day Cairo 2016)",
+      "publisher": "Transport for Cairo",
+      "url": "https://github.com/transportforcairo/Metro-GTFS",
+      "license": "CC BY-NC 4.0",
+      "type": "open_data",
+      "retrieved_at": "2026-11-23",
+      "notes": "Station names and coordinates (stops.txt, 61 stations). The source says all schedules and dates are estimations, so no timetable (routes) is included. Arabic names were added by the TransitSync team. Attribution required; non-commercial use only."
+    }
+  ],
+  "ai_data_source": "synthetic"
+}

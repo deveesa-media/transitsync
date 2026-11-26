@@ -1,11 +1,14 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/local_transit_data.dart';
 import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
+import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/providers/settings_provider.dart';
+import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
 import 'package:app/core/services/local_transit_services.dart';
 import 'package:app/core/services/saved_route_codec.dart';
@@ -17,6 +20,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+late TransitDataset dataset;
 
 SavedRoute _route() => SavedRoute(
   id: 'start|end|trip',
@@ -61,13 +66,17 @@ String _malformedNestedCode() {
   return '${SavedRouteCodec.prefix}${base64Url.encode(utf8.encode(payload))}';
 }
 
-Future<SharedPreferences> _pumpSavedItems(WidgetTester tester) async {
-  SharedPreferences.setMockInitialValues({});
+Future<SharedPreferences> _pumpSavedItems(
+  WidgetTester tester, {
+  Map<String, Object> initialValues = const {},
+}) async {
+  SharedPreferences.setMockInitialValues(initialValues);
   final preferences = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
+        transitDatasetProvider.overrideWith((ref) async => dataset),
         stationsProvider.overrideWith((ref) async => const <Station>[]),
         lineStatusProvider.overrideWith((ref) async => const <LineStatus>[]),
       ],
@@ -91,6 +100,13 @@ Future<void> _openImportDialog(WidgetTester tester) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() {
+    final json = jsonDecode(
+      File('assets/data/transit_data.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    dataset = TransitDataset.fromJson(json);
+  });
 
   test('route codec handles empty, corrupt, and malformed nested payloads', () {
     final codec = SavedRouteCodec();
@@ -117,6 +133,21 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('stale favorite references are shown as unavailable', (
+    tester,
+  ) async {
+    await _pumpSavedItems(
+      tester,
+      initialValues: {
+        'transitsync.favorites.v1.stations': '["removed-station-id"]',
+      },
+    );
+
+    expect(find.text('Unavailable in the current dataset'), findsOneWidget);
+    expect(find.text('removed-station-id'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('empty and malformed route codes show an inline error', (
     tester,

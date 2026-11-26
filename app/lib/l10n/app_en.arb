@@ -205,9 +205,10 @@
   "noDataForGovernorate": "No transit data for this governorate yet.",
   "exploreMap": "Explore map",
   "mapTitle": "Transit map",
-  "mapRegion": "City and country",
+  "mapRegion": "City",
   "mapModes": "Transport types",
   "mapStationCount": "{count} stations",
+  "mapLimitedCoverage": "Limited data",
   "@mapStationCount": {
     "placeholders": {
       "count": {
@@ -282,6 +283,7 @@
   "connectionStatusUnavailable": "Network status is unavailable.",
   "simulationBadge": "Simulation · synthetic data",
   "savedItemsTitle": "Saved",
+  "savedItemUnavailable": "Unavailable in the current dataset",
   "cancel": "Cancel",
   "savedPlacesTitle": "Saved places",
   "savedRoutesTitle": "Saved routes",

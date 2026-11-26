@@ -34,6 +34,11 @@ class HomeScreen extends ConsumerWidget {
     final routes = ref.watch(savedRoutesProvider);
     final recent = ref.watch(recentTripsProvider);
     final favorites = ref.watch(favoritesProvider);
+    final datasetState = ref.watch(transitDatasetProvider);
+    final dataset = switch (datasetState) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
 
     final quickPlaces = <({String label, PreferredPlace place, IconData icon})>[
       if (settings.homePlace != null)
@@ -125,10 +130,23 @@ class HomeScreen extends ConsumerWidget {
                                     label: quickPlace.label,
                                     place: quickPlace.place,
                                     icon: quickPlace.icon,
-                                    onTap: () => _searchToPlace(
-                                      context,
-                                      quickPlace.place,
-                                    ),
+                                    unavailable:
+                                        dataset != null &&
+                                        dataset.station(
+                                              quickPlace.place.stationId,
+                                            ) ==
+                                            null,
+                                    onTap:
+                                        dataset != null &&
+                                            dataset.station(
+                                                  quickPlace.place.stationId,
+                                                ) ==
+                                                null
+                                        ? null
+                                        : () => _searchToPlace(
+                                            context,
+                                            quickPlace.place,
+                                          ),
                                   ),
                                 ),
                             ],
@@ -162,15 +180,22 @@ class HomeScreen extends ConsumerWidget {
                                     .station(trip.toId)
                                     ?.source
                                     .json,
-                                onTap: () => context.push(
-                                  Uri(
-                                    path: '/results',
-                                    queryParameters: {
-                                      'from': trip.fromId,
-                                      'to': trip.toId,
-                                    },
-                                  ).toString(),
-                                ),
+                                unavailable:
+                                    dataset.station(trip.fromId) == null ||
+                                    dataset.station(trip.toId) == null,
+                                onTap:
+                                    dataset.station(trip.fromId) == null ||
+                                        dataset.station(trip.toId) == null
+                                    ? null
+                                    : () => context.push(
+                                        Uri(
+                                          path: '/results',
+                                          queryParameters: {
+                                            'from': trip.fromId,
+                                            'to': trip.toId,
+                                          },
+                                        ).toString(),
+                                      ),
                               ),
                           ],
                         ),
@@ -206,6 +231,10 @@ class HomeScreen extends ConsumerWidget {
                       for (final route in routes.take(3))
                         _SavedRouteCard(
                           route: route,
+                          unavailable:
+                              dataset != null &&
+                              (dataset.station(route.fromId) == null ||
+                                  dataset.station(route.toId) == null),
                           onTap: () => context.push(
                             '/trip/${Uri.encodeComponent(route.trip.id)}',
                             extra: route,
@@ -258,18 +287,22 @@ class _QuickPlaceCard extends StatelessWidget {
     required this.label,
     required this.place,
     required this.icon,
+    required this.unavailable,
     required this.onTap,
   });
 
   final String label;
   final PreferredPlace place;
   final IconData icon;
-  final VoidCallback onTap;
+  final bool unavailable;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: '$label, ${place.nameFor(context.langCode)}',
+    label:
+        '$label, ${place.nameFor(context.langCode)}'
+        '${unavailable ? ', ${context.l10n.savedItemUnavailable}' : ''}',
     child: BorderedCard(
       onTap: onTap,
       child: Row(
@@ -282,7 +315,9 @@ class _QuickPlaceCard extends StatelessWidget {
               children: [
                 Text(label, style: context.text.titleMedium),
                 Text(
-                  place.nameFor(context.langCode),
+                  unavailable
+                      ? context.l10n.savedItemUnavailable
+                      : place.nameFor(context.langCode),
                   style: context.text.bodyMedium,
                 ),
               ],
@@ -300,13 +335,15 @@ class _RecentTripCard extends StatelessWidget {
     required this.trip,
     required this.fromSource,
     required this.toSource,
+    required this.unavailable,
     required this.onTap,
   });
 
   final RecentTrip trip;
   final String? fromSource;
   final String? toSource;
-  final VoidCallback onTap;
+  final bool unavailable;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => BorderedCard(
@@ -328,6 +365,11 @@ class _RecentTripCard extends StatelessWidget {
               Wrap(
                 spacing: AppSpacing.sm,
                 children: [
+                  if (unavailable)
+                    Text(
+                      context.l10n.savedItemUnavailable,
+                      style: context.text.bodySmall,
+                    ),
                   DataSourceBadge(source: fromSource ?? 'unknown'),
                   DataSourceBadge(source: toSource ?? 'unknown'),
                 ],
@@ -354,54 +396,71 @@ class _FavoriteCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stations = stationIds
-        .map(dataset.station)
-        .whereType<TransitStation>()
-        .take(4);
-    final lines = lineIds.map(dataset.line).whereType<TransitLine>().take(4);
     final l10n = context.l10n;
     final children = <Widget>[
-      for (final station in stations)
-        BorderedCard(
-          onTap: () => context.push(
-            Uri(
-              path: '/map',
-              queryParameters: {'station': station.id},
-            ).toString(),
-          ),
-          child: Row(
-            spacing: AppSpacing.md,
-            children: [
-              const Icon(Icons.place_outlined),
-              Expanded(
-                child: StationNameLabel(
-                  name: station.name(context.langCode),
-                  englishOnly:
-                      context.langCode == 'ar' && station.nameAr.isEmpty,
-                  style: context.text.titleMedium,
+      for (final id in stationIds.take(4))
+        if (dataset.station(id) case final station?)
+          BorderedCard(
+            onTap: () => context.push(
+              Uri(
+                path: '/map',
+                queryParameters: {'station': station.id},
+              ).toString(),
+            ),
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const Icon(Icons.place_outlined),
+                Expanded(
+                  child: StationNameLabel(
+                    name: station.name(context.langCode),
+                    englishOnly:
+                        context.langCode == 'ar' && station.nameAr.isEmpty,
+                    style: context.text.titleMedium,
+                  ),
                 ),
-              ),
-              DataSourceBadge(source: station.source.json),
-            ],
+                DataSourceBadge(source: station.source.json),
+              ],
+            ),
+          )
+        else
+          BorderedCard(
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const Icon(Icons.place_outlined),
+                Expanded(child: Text(l10n.savedItemUnavailable)),
+              ],
+            ),
           ),
-        ),
-      for (final line in lines)
-        BorderedCard(
-          onTap: () => context.push('/map'),
-          child: Row(
-            spacing: AppSpacing.md,
-            children: [
-              const Icon(Icons.route_outlined),
-              Expanded(
-                child: Text(
-                  line.name(context.langCode),
-                  style: context.text.titleMedium,
+      for (final id in lineIds.take(4))
+        if (dataset.line(id) case final line?)
+          BorderedCard(
+            onTap: () => context.push('/map'),
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const Icon(Icons.route_outlined),
+                Expanded(
+                  child: Text(
+                    line.name(context.langCode),
+                    style: context.text.titleMedium,
+                  ),
                 ),
-              ),
-              DataSourceBadge(source: line.source.json),
-            ],
+                DataSourceBadge(source: line.source.json),
+              ],
+            ),
+          )
+        else
+          BorderedCard(
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                const Icon(Icons.route_outlined),
+                Expanded(child: Text(l10n.savedItemUnavailable)),
+              ],
+            ),
           ),
-        ),
     ];
     return children.isEmpty
         ? Text(l10n.emptyFavorites)
@@ -414,9 +473,14 @@ class _FavoriteCards extends StatelessWidget {
 }
 
 class _SavedRouteCard extends StatelessWidget {
-  const _SavedRouteCard({required this.route, required this.onTap});
+  const _SavedRouteCard({
+    required this.route,
+    required this.unavailable,
+    required this.onTap,
+  });
 
   final SavedRoute route;
+  final bool unavailable;
   final VoidCallback onTap;
 
   @override
@@ -427,9 +491,19 @@ class _SavedRouteCard extends StatelessWidget {
       children: [
         const Icon(Icons.bookmark_outline),
         Expanded(
-          child: Text(
-            '${route.fromName} → ${route.toName}',
-            style: context.text.titleMedium,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${route.fromName} → ${route.toName}',
+                style: context.text.titleMedium,
+              ),
+              if (unavailable)
+                Text(
+                  context.l10n.savedItemUnavailable,
+                  style: context.text.bodySmall,
+                ),
+            ],
           ),
         ),
         DataSourceBadge(source: route.source),

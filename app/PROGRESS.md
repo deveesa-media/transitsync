@@ -194,6 +194,31 @@
   `assets/data/transit_data.json`, `assets/data/DATA_CONTRACT.md`, and
   `test/transit_data_contract_test.dart`. Validation: `flutter analyze` passed
   with no issues and full `flutter test` passed (78 tests).
+- [x] Part 4 — extended `tools/clean_data.py --egypt-only` to retain only
+  Egyptian stations/lines and routes whose endpoints are retained, remove
+  unreferenced foreign source metadata, and synchronize `source_config.json`.
+  Reproduced from the preserved original: stations 13,184 → 10,096 after
+  deduplication → 3,210 Egypt-only; lines 747 → 8; routes remain 0. Filtering
+  removed 6,886 stations and 739 lines: Dubai (71/7), Istanbul (344/23),
+  London (1,697/251), Mexico City (226/17), Nairobi (33/7), New York
+  (1,183/77), Paris (1,456/193), Singapore (189/9), and Tokyo (1,687/155).
+  There are no orphan station references; source metadata and transparency
+  sources were reduced from 25 to the 3 sources used by retained records.
+  The original source configuration is backed up at
+  `tools/backup/source_config.original.json`. The city selector now shows the
+  data-provided English city name, station count, and a translated limited-data
+  note below 20 stations; it remembers the last city. Stale saved home/work
+  places, places, routes, recent trips, and favorites remain stored and display
+  an unavailable label instead of being silently removed or causing a crash.
+  `DATA_CONTRACT.md` and the contract test document/assert Egypt-only scope and
+  active provenance; no JSON field names/schema were changed. Files:
+  `tools/clean_data.py`, `tools/backup/source_config.original.json`,
+  `assets/data/{transit_data.json,source_config.json,DATA_CONTRACT.md}`,
+  `lib/core/services/preferences_service.dart`,
+  `lib/core/widgets/settings_panel.dart`,
+  `lib/passenger/screens/{map_screen.dart,home_screen.dart,saved_items_screen.dart}`,
+  `lib/l10n/app_*.arb`, generated localizations, and related tests. Validation:
+  `flutter analyze` reported no issues and full `flutter test` passed (80 tests).
 
 ## AI data contract required from the AI team
 

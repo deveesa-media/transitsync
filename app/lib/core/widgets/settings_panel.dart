@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../models/preferred_place.dart';
 import '../providers/settings_provider.dart';
+import '../providers/transit_data_provider.dart';
 import '../services/preferences_service.dart';
 import '../theme/app_spacing.dart';
 import '../utils/context_extensions.dart';
@@ -30,11 +32,25 @@ class SettingsPanel extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
     final currentLanguage = settings.locale?.languageCode;
+    final dataset = onPickPlace == null
+        ? null
+        : switch (ref.watch(transitDatasetProvider)) {
+            AsyncData(:final value) => value,
+            _ => null,
+          };
+
+    String savedPlaceLabel(PreferredPlace? place, String fallback) {
+      if (place == null) return fallback;
+      final name = place.nameFor(context.langCode);
+      return dataset != null && dataset.station(place.stationId) == null
+          ? '$name · ${l10n.savedItemUnavailable}'
+          : name;
+    }
 
     Widget title(String text) => Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.sm),
-          child: Text(text, style: context.text.headlineSmall),
-        );
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Text(text, style: context.text.headlineSmall),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,11 +108,12 @@ class SettingsPanel extends ConsumerWidget {
         Text(l10n.walkingSpeedTitle, style: context.text.titleMedium),
         for (final speed in PreferencesService.allowedWalkingSpeeds)
           OptionTile(
-            label: '${switch (speed) {
-              3.5 => l10n.paceSlow,
-              5 => l10n.paceNormal,
-              _ => l10n.paceFast,
-            }} · ${speed.toStringAsFixed(speed % 1 == 0 ? 0 : 1)} km/h',
+            label:
+                '${switch (speed) {
+                  3.5 => l10n.paceSlow,
+                  5 => l10n.paceNormal,
+                  _ => l10n.paceFast,
+                }} · ${speed.toStringAsFixed(speed % 1 == 0 ? 0 : 1)} km/h',
             selected: settings.walkingSpeedKmh == speed,
             onTap: () => notifier.setWalkingSpeed(speed),
           ),
@@ -112,13 +129,13 @@ class SettingsPanel extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           title(l10n.onboardingPlacesTitle),
           OptionTile(
-            label: settings.homePlace?.nameFor(context.langCode) ?? l10n.homePlace,
+            label: savedPlaceLabel(settings.homePlace, l10n.homePlace),
             icon: Icons.home_outlined,
             selected: settings.homePlace != null,
             onTap: () => onPickPlace!(true),
           ),
           OptionTile(
-            label: settings.workPlace?.nameFor(context.langCode) ?? l10n.workPlace,
+            label: savedPlaceLabel(settings.workPlace, l10n.workPlace),
             icon: Icons.work_outline,
             selected: settings.workPlace != null,
             onTap: () => onPickPlace!(false),
