@@ -220,6 +220,32 @@
   `lib/l10n/app_*.arb`, generated localizations, and related tests. Validation:
   `flutter analyze` reported no issues and full `flutter test` passed (80 tests).
 
+## Fixes — Minya coverage (in progress; Overpass blocked)
+
+- [x] Added `tools/audit_coverage.py`. On the Egypt-only file it reports 3,210
+  stations, 8 lines, and 28 city labels. The Minya city label has 19 station
+  rows (9 train, 10 bus) and no lines; the records currently use Cairo/Geofabrik
+  source references, not `osm_eg-minya`. This replaces the earlier assumption
+  that only one Minya station exists.
+- [x] Added `tools/fetch_osm_region.py` with one Overpass POST per run, a
+  90-second client timeout, explicit TransitSync User-Agent, station/route tag
+  parsing, ODbL source metadata, a default report-only mode, and an opt-in
+  reference-safe merge using the existing <50 m/name/type deduplication rule.
+  Added offline parser/merge tests; `python -B tools\test_fetch_osm_region.py`
+  passes all three tests, including ID remapping and orphan-reference checks.
+- [ ] Overpass collection and data merge are blocked: the request to
+  `https://overpass-api.de/api/interpreter` returned HTTP 502. The script made
+  no dataset changes. Whether `العزبة` exists in the live Minya OSM response is
+  therefore unverified; no absence/presence claim or station data was
+  fabricated.
+- [ ] The >10 km nearby-station warning and its UI tests are deferred until
+  Overpass access is available, as instructed to stop when network collection
+  is blocked. To retry from `app\` in PowerShell, run:
+  `python -B tools\fetch_osm_region.py --timeout 120`
+  Review `azba_matches` and fetched station coordinates in its JSON output;
+  only after verification, rerun with `--apply` to update the dataset and
+  `source_config.json`.
+
 ## AI data contract required from the AI team
 
 - Current files are only aggregate metrics/model comparisons and analysis
