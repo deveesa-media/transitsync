@@ -581,5 +581,58 @@
   "fakeCallBackgroundNotice": "Your pretend call timer ended while the app was in the background. No system notification was sent.",
   "fakeCallNameRequired": "Enter a caller name.",
   "fakeCallDelayInvalid": "Enter a delay from 1 to 3600 seconds.",
-  "fakeCallSaveError": "Your call settings could not be saved on this device."
+  "fakeCallSaveError": "Your call settings could not be saved on this device.",
+  "trustedContactsTitle": "Trusted contacts",
+  "trustedContactsLocalNotice": "Names and numbers are stored on this device only and are not sent to a server.",
+  "trustedContactsConsentNeeded": "Explicit consent is required before adding a contact.",
+  "trustedContactsConsentGranted": "Consent is active; contact data stays on this device.",
+  "trustedContactsConsentTitle": "Consent to store contacts",
+  "trustedContactsConsentDescription": "If you agree, names and numbers are stored on this device for opening WhatsApp. No message is sent automatically. You can revoke consent to delete the saved data.",
+  "trustedContactsConsentAgree": "I agree",
+  "trustedContactsAdd": "Add contact",
+  "trustedContactsEmpty": "No contacts are saved.",
+  "trustedContactsRevoke": "Revoke consent and delete data",
+  "trustedContactsRevokeTitle": "Revoke consent?",
+  "trustedContactsRevokeConfirmation": "All trusted contacts saved on this device will be deleted.",
+  "trustedContactsName": "Name",
+  "trustedContactsPhone": "Phone number",
+  "trustedContactsPhoneHint": "Enter the international number, for example +201234567890.",
+  "trustedContactsNameRequired": "Enter a name.",
+  "trustedContactsPhoneInvalid": "Enter an international phone number with 8 to 15 digits.",
+  "trustedContactsDuplicate": "This number is already saved.",
+  "trustedContactsEdit": "Edit",
+  "trustedContactsDelete": "Delete",
+  "trustedContactsDeleteTitle": "Delete contact?",
+  "trustedContactsDeleteConfirmation": "The saved name and number will be removed from this device.",
+  "trustedContactsSave": "Save",
+  "trustedContactsSaveError": "Contacts could not be saved on this device.",
+  "safeTripTitle": "Safe-arrival check-in",
+  "safeTripLocalLocationNotice": "Location is checked on this device only while this screen is open.",
+  "safeTripManualSendNotice": "WhatsApp opens a prepared message. The rider must press Send; nothing is sent automatically.",
+  "safeTripDestinationUnavailable": "Reliable destination coordinates are unavailable in the station data.",
+  "safeTripStartTracking": "Start arrival check-in",
+  "safeTripStopTracking": "Stop check-in",
+  "safeTripTracking": "Check-in started. Expected duration: {minutes} minutes; an alert appears after an additional 15-minute grace period.",
+  "@safeTripTracking": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "safeTripArrived": "Reached {destination}. You can open a message to let someone know.",
+  "@safeTripArrived": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "safeTripLatePrompt": "The expected duration plus 15 minutes has passed. Would you like to open a message?",
+  "safeTripRecipient": "Message recipient",
+  "safeTripNoNumber": "Choose a recipient in WhatsApp",
+  "safeTripOpenWhatsApp": "Open WhatsApp",
+  "safeTripWhatsAppUnavailable": "WhatsApp could not be opened. You can copy the message and send it manually.",
+  "safeTripCopyMessage": "Copy message",
+  "safeTripMessageCopied": "Message copied.",
+  "safeTripCopyFailure": "The message could not be copied.",
+  "safeTripLocationUnavailable": "Location is unavailable. Check location permission and service, then try again.",
+  "safeTripArrivalMessage": "I arrived safely ✅",
+  "safeTripLateMessage": "Still on the way; everything is okay."
 }

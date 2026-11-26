@@ -305,14 +305,15 @@
     `assets/data/DATA_CONTRACT.md`. No server code or new package was added.
   - [ ] Feature 2 — local meeting-point selection and ranking not started.
   - [x] Feature 3 — added an offline fake-call flow from Home with an editable
-    caller and 1–3600 second delay (defaults: “ماما”, 10 seconds), both saved
+    caller and 1–3600 second delay (defaults: “جهة اتصال”, 10 seconds), both saved
     locally in `PreferencesService`. The incoming-call screen uses neutral,
     theme-based UI, a repeated haptic and audio ringtone, answer/decline
     controls, and an elapsed call timer. Added `audioplayers` because Flutter's
     one-shot system alert sound cannot loop a bundled ringtone; the original
     WAV was generated locally by `tools/generate_fake_call_tone.py` rather than
     copied from a copyrighted source. Its original ring pattern is two
-    overlapping 440/480 Hz sine pulses with smooth 30 ms cosine fades and a 1.5-second
+    overlapping 440/480 Hz sine pulses with smooth 30 ms cosine fades and a
+    1.5-second
     pause. Audio errors are logged and do not stop vibration. All feature text
     is translated in Arabic, English, French, and Spanish. If the delay expires
     while the app is backgrounded, the app shows an in-app notice when resumed;
@@ -320,7 +321,15 @@
     tests cover delay, persisted edits, incoming-call display, and ring-effect
     lifecycle.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
-  - [ ] Feature 5 — safe-arrival geofence and user-confirmed WhatsApp not started.
+  - [x] Feature 5 — added local trusted contacts with explicit, revocable
+    consent and edit/delete controls. Trip details monitor sourced destination
+    coordinates while open, trigger an arrival or expected-duration + 15-minute
+    in-app prompt, and open a prefilled WhatsApp link; the rider must press
+    Send. No background tracking, automatic send, or location upload is used.
+    Added `url_launcher` to open the external `wa.me` link and check whether
+    WhatsApp can handle its scheme; if unavailable, the UI offers to copy the
+    message. Coverage includes contact persistence, message URL encoding, and
+    simulated arrival/delay positions.
   - [ ] Feature 6 — live-share consent UI and disconnected service not started.
   - [ ] Feature 7 — local feedback queue and admin view not started.
   - [ ] Feature 8 — driver eligibility logic and backend-pending UI not started.

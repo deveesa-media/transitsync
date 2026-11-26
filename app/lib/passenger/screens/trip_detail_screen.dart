@@ -25,6 +25,7 @@ import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/carbon_impact_card.dart';
 import '../widgets/ride_feedback.dart';
+import '../widgets/safe_trip_check_in_card.dart';
 import '../widgets/trip_timeline.dart';
 
 class TripDetailScreen extends ConsumerWidget {
@@ -198,6 +199,8 @@ class _TripBody extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         TripTimeline(legs: trip.legs),
+        const SizedBox(height: AppSpacing.lg),
+        SafeTripCheckInCard(trip: trip, destinationId: queryToId),
         const SizedBox(height: AppSpacing.lg),
         CarbonImpactCard(trip: trip),
         const SizedBox(height: AppSpacing.xl),

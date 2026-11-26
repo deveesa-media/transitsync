@@ -464,5 +464,58 @@
   "fakeCallBackgroundNotice": "El temporizador de la llamada simulada terminó en segundo plano. No se envió ninguna notificación del sistema.",
   "fakeCallNameRequired": "Escribe el nombre de quien llama.",
   "fakeCallDelayInvalid": "Escribe una demora de 1 a 3600 segundos.",
-  "fakeCallSaveError": "No se pudieron guardar los ajustes de llamada en este dispositivo."
+  "fakeCallSaveError": "No se pudieron guardar los ajustes de llamada en este dispositivo.",
+  "trustedContactsTitle": "Contactos de confianza",
+  "trustedContactsLocalNotice": "Los nombres y números se guardan solo en este dispositivo y no se envían a ningún servidor.",
+  "trustedContactsConsentNeeded": "Se requiere consentimiento explícito antes de añadir un contacto.",
+  "trustedContactsConsentGranted": "El consentimiento está activo; los datos permanecen en este dispositivo.",
+  "trustedContactsConsentTitle": "Consentimiento para guardar contactos",
+  "trustedContactsConsentDescription": "Si aceptas, los nombres y números se guardarán en este dispositivo para abrir WhatsApp. No se envía ningún mensaje automáticamente. Puedes retirar el consentimiento para borrar los datos guardados.",
+  "trustedContactsConsentAgree": "Acepto",
+  "trustedContactsAdd": "Añadir contacto",
+  "trustedContactsEmpty": "No hay contactos guardados.",
+  "trustedContactsRevoke": "Retirar consentimiento y borrar datos",
+  "trustedContactsRevokeTitle": "¿Retirar el consentimiento?",
+  "trustedContactsRevokeConfirmation": "Se borrarán todos los contactos guardados en este dispositivo.",
+  "trustedContactsName": "Nombre",
+  "trustedContactsPhone": "Número de teléfono",
+  "trustedContactsPhoneHint": "Introduce el número internacional, por ejemplo +201234567890.",
+  "trustedContactsNameRequired": "Introduce un nombre.",
+  "trustedContactsPhoneInvalid": "Introduce un número internacional de 8 a 15 dígitos.",
+  "trustedContactsDuplicate": "Este número ya está guardado.",
+  "trustedContactsEdit": "Editar",
+  "trustedContactsDelete": "Eliminar",
+  "trustedContactsDeleteTitle": "¿Eliminar el contacto?",
+  "trustedContactsDeleteConfirmation": "El nombre y el número guardados se eliminarán de este dispositivo.",
+  "trustedContactsSave": "Guardar",
+  "trustedContactsSaveError": "No se pudieron guardar los contactos en este dispositivo.",
+  "safeTripTitle": "Aviso de llegada segura",
+  "safeTripLocalLocationNotice": "La ubicación se comprueba solo en este dispositivo mientras esta pantalla está abierta.",
+  "safeTripManualSendNotice": "WhatsApp abre un mensaje preparado. La persona pasajera debe pulsar Enviar; no se envía nada automáticamente.",
+  "safeTripDestinationUnavailable": "Los datos de estaciones no contienen coordenadas fiables para el destino.",
+  "safeTripStartTracking": "Iniciar seguimiento de llegada",
+  "safeTripStopTracking": "Detener seguimiento",
+  "safeTripTracking": "Seguimiento iniciado. Duración prevista: {minutes} minutos; aparece un aviso tras 15 minutos adicionales.",
+  "@safeTripTracking": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "safeTripArrived": "Llegada a {destination}. Puedes abrir un mensaje para avisar.",
+  "@safeTripArrived": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "safeTripLatePrompt": "Ha pasado la duración prevista más 15 minutos. ¿Quieres abrir un mensaje?",
+  "safeTripRecipient": "Destinatario del mensaje",
+  "safeTripNoNumber": "Elegir destinatario en WhatsApp",
+  "safeTripOpenWhatsApp": "Abrir WhatsApp",
+  "safeTripWhatsAppUnavailable": "No se pudo abrir WhatsApp. Puedes copiar el mensaje y enviarlo manualmente.",
+  "safeTripCopyMessage": "Copiar mensaje",
+  "safeTripMessageCopied": "Mensaje copiado.",
+  "safeTripCopyFailure": "No se pudo copiar el mensaje.",
+  "safeTripLocationUnavailable": "La ubicación no está disponible. Comprueba el permiso y el servicio de ubicación e inténtalo de nuevo.",
+  "safeTripArrivalMessage": "Llegué bien y sin problemas ✅",
+  "safeTripLateMessage": "Sigo en camino; todo está bien."
 }

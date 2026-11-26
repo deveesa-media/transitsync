@@ -39,15 +39,15 @@ void main() {
       id: 'start',
       name: LocalizedText({'en': 'Start'}),
       governorateId: 'test',
-      latitude: 0,
-      longitude: 0,
+      latitude: 30,
+      longitude: 31,
     ),
     Station(
       id: 'end',
       name: LocalizedText({'en': 'End'}),
       governorateId: 'test',
-      latitude: 0,
-      longitude: 0.01,
+      latitude: 30.01,
+      longitude: 31,
     ),
   ];
 
@@ -150,8 +150,8 @@ void main() {
           id: 'finish',
           name: LocalizedText({'en': 'Finish'}),
           governorateId: 'test',
-          latitude: 0,
-          longitude: 0.02,
+          latitude: 30.02,
+          longitude: 31,
         ),
       ],
     )!;

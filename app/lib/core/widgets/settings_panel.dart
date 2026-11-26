@@ -10,13 +10,19 @@ import '../theme/app_spacing.dart';
 import '../utils/context_extensions.dart';
 import 'bordered_card.dart';
 import 'option_tile.dart';
+import 'trusted_contacts_settings.dart';
 
 /// Theme, language and text size. Used by the passenger settings screen and
 /// by the admin settings dialog.
 class SettingsPanel extends ConsumerWidget {
-  const SettingsPanel({super.key, this.onPickPlace});
+  const SettingsPanel({
+    super.key,
+    this.onPickPlace,
+    this.showTrustedContacts = false,
+  });
 
   final ValueChanged<bool>? onPickPlace;
+  final bool showTrustedContacts;
 
   /// Languages are always shown in their own language.
   static const _languages = <({String code, String name})>[
@@ -125,6 +131,7 @@ class SettingsPanel extends ConsumerWidget {
             onTap: () => notifier.setMaxWalkingDistance(distance),
           ),
         Text(l10n.walkingTimeHint, style: context.text.bodySmall),
+        if (showTrustedContacts) const TrustedContactsSettings(),
         if (onPickPlace != null) ...[
           const SizedBox(height: AppSpacing.sm),
           title(l10n.onboardingPlacesTitle),

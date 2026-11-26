@@ -86,7 +86,7 @@ void main() {
     final delayField = tester.widget<TextFormField>(
       find.byKey(const ValueKey('fake-call-delay')),
     );
-    expect(callerField.controller!.text, 'ماما');
+    expect(callerField.controller!.text, 'جهة اتصال');
     expect(delayField.controller!.text, '10');
 
     await tester.enterText(

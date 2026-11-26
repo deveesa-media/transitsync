@@ -464,5 +464,58 @@
   "fakeCallBackgroundNotice": "Le minuteur du faux appel s’est terminé en arrière-plan. Aucune notification système n’a été envoyée.",
   "fakeCallNameRequired": "Saisissez un nom d’appelant.",
   "fakeCallDelayInvalid": "Saisissez un délai de 1 à 3600 secondes.",
-  "fakeCallSaveError": "Impossible d’enregistrer les réglages de l’appel sur cet appareil."
+  "fakeCallSaveError": "Impossible d’enregistrer les réglages de l’appel sur cet appareil.",
+  "trustedContactsTitle": "Contacts de confiance",
+  "trustedContactsLocalNotice": "Les noms et numéros sont enregistrés uniquement sur cet appareil et ne sont pas envoyés à un serveur.",
+  "trustedContactsConsentNeeded": "Un consentement explicite est requis avant l’ajout d’un contact.",
+  "trustedContactsConsentGranted": "Le consentement est actif ; les données restent sur cet appareil.",
+  "trustedContactsConsentTitle": "Consentement à l’enregistrement des contacts",
+  "trustedContactsConsentDescription": "Si vous acceptez, les noms et numéros seront enregistrés sur cet appareil pour ouvrir WhatsApp. Aucun message n’est envoyé automatiquement. Vous pouvez retirer votre consentement pour supprimer les données enregistrées.",
+  "trustedContactsConsentAgree": "J’accepte",
+  "trustedContactsAdd": "Ajouter un contact",
+  "trustedContactsEmpty": "Aucun contact enregistré.",
+  "trustedContactsRevoke": "Retirer le consentement et supprimer les données",
+  "trustedContactsRevokeTitle": "Retirer le consentement ?",
+  "trustedContactsRevokeConfirmation": "Tous les contacts enregistrés sur cet appareil seront supprimés.",
+  "trustedContactsName": "Nom",
+  "trustedContactsPhone": "Numéro de téléphone",
+  "trustedContactsPhoneHint": "Saisissez le numéro international, par exemple +201234567890.",
+  "trustedContactsNameRequired": "Saisissez un nom.",
+  "trustedContactsPhoneInvalid": "Saisissez un numéro international de 8 à 15 chiffres.",
+  "trustedContactsDuplicate": "Ce numéro est déjà enregistré.",
+  "trustedContactsEdit": "Modifier",
+  "trustedContactsDelete": "Supprimer",
+  "trustedContactsDeleteTitle": "Supprimer le contact ?",
+  "trustedContactsDeleteConfirmation": "Le nom et le numéro enregistrés seront supprimés de cet appareil.",
+  "trustedContactsSave": "Enregistrer",
+  "trustedContactsSaveError": "Impossible d’enregistrer les contacts sur cet appareil.",
+  "safeTripTitle": "Suivi de l’arrivée en sécurité",
+  "safeTripLocalLocationNotice": "La position est vérifiée sur cet appareil uniquement lorsque cet écran est ouvert.",
+  "safeTripManualSendNotice": "WhatsApp ouvre un message préparé. Le passager doit appuyer sur Envoyer ; aucun message n’est envoyé automatiquement.",
+  "safeTripDestinationUnavailable": "Les coordonnées fiables de la destination sont absentes des données des stations.",
+  "safeTripStartTracking": "Commencer le suivi d’arrivée",
+  "safeTripStopTracking": "Arrêter le suivi",
+  "safeTripTracking": "Suivi démarré. Durée prévue : {minutes} minutes ; une alerte apparaît après un délai supplémentaire de 15 minutes.",
+  "@safeTripTracking": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "safeTripArrived": "Arrivée à {destination}. Vous pouvez ouvrir un message pour prévenir un proche.",
+  "@safeTripArrived": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "safeTripLatePrompt": "La durée prévue, plus 15 minutes, est dépassée. Voulez-vous ouvrir un message ?",
+  "safeTripRecipient": "Destinataire du message",
+  "safeTripNoNumber": "Choisir un destinataire dans WhatsApp",
+  "safeTripOpenWhatsApp": "Ouvrir WhatsApp",
+  "safeTripWhatsAppUnavailable": "Impossible d’ouvrir WhatsApp. Vous pouvez copier le message et l’envoyer manuellement.",
+  "safeTripCopyMessage": "Copier le message",
+  "safeTripMessageCopied": "Message copié.",
+  "safeTripCopyFailure": "Impossible de copier le message.",
+  "safeTripLocationUnavailable": "Position indisponible. Vérifiez l’autorisation et le service de localisation, puis réessayez.",
+  "safeTripArrivalMessage": "Je suis arrivé·e sans problème ✅",
+  "safeTripLateMessage": "Encore en route ; tout va bien."
 }
