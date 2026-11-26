@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/analytics.dart';
 import '../../core/models/network.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -38,7 +39,7 @@ class OverviewScreen extends ConsumerWidget {
                 ),
               ),
               Reveal(
-                delay: const Duration(milliseconds: 120),
+                delay: MotionTokens.staggerDelay(1),
                 child: KpiCard(
                   label: l10n.kpiAvgWait,
                   number: stats.avgWaitMinutes,
@@ -48,7 +49,7 @@ class OverviewScreen extends ConsumerWidget {
                 ),
               ),
               Reveal(
-                delay: const Duration(milliseconds: 240),
+                delay: MotionTokens.staggerDelay(2),
                 child: KpiCard(
                   label: l10n.kpiBusyLines,
                   number: stats.busyLines.toDouble(),
@@ -56,7 +57,7 @@ class OverviewScreen extends ConsumerWidget {
                 ),
               ),
               Reveal(
-                delay: const Duration(milliseconds: 360),
+                delay: MotionTokens.staggerDelay(3),
                 child: KpiCard(
                   label: l10n.kpiFleetUse,
                   number: stats.fleetUsePercent.toDouble(),
@@ -79,7 +80,10 @@ class OverviewScreen extends ConsumerWidget {
               children: [
                 for (var i = 0; i < busiest.take(3).length; i++)
                   Reveal(
-                    delay: Duration(milliseconds: 400 + i * 120),
+                    delay: MotionTokens.staggerDelay(
+                      i,
+                      initial: MotionTokens.normal,
+                    ),
                     child: LineLoadCard(line: busiest[i]),
                   ),
               ],

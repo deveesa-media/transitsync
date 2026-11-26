@@ -18,7 +18,8 @@ import 'screens/performance_screen.dart';
 import 'screens/pitch_screen.dart';
 import 'screens/transparency_screen.dart';
 
-Page<void> _page(Widget child) => NoTransitionPage<void>(child: child);
+Page<void> _page(GoRouterState state, Widget child) =>
+    appPage(state: state, child: child);
 
 final adminRouterProvider = Provider<GoRouter>((ref) {
   final signedIn = ref.watch(adminAuthProvider);
@@ -42,48 +43,56 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: '/overview',
-            pageBuilder: (context, state) => _page(const OverviewScreen()),
+            pageBuilder: (context, state) =>
+                _page(state, const OverviewScreen()),
           ),
           GoRoute(
             path: '/demand',
-            pageBuilder: (context, state) => _page(const DemandScreen()),
+            pageBuilder: (context, state) => _page(state, const DemandScreen()),
           ),
           GoRoute(
             path: '/lines',
-            pageBuilder: (context, state) => _page(const LinesScreen()),
+            pageBuilder: (context, state) => _page(state, const LinesScreen()),
           ),
           GoRoute(
             path: '/fleet',
-            pageBuilder: (context, state) => _page(const FleetScreen()),
+            pageBuilder: (context, state) => _page(state, const FleetScreen()),
           ),
           GoRoute(
             path: '/performance',
-            pageBuilder: (context, state) => _page(const PerformanceScreen()),
+            pageBuilder: (context, state) =>
+                _page(state, const PerformanceScreen()),
           ),
           GoRoute(
             path: '/pitch',
-            pageBuilder: (context, state) => _page(const PitchScreen()),
+            pageBuilder: (context, state) => _page(state, const PitchScreen()),
           ),
           GoRoute(
             path: '/ai',
-            pageBuilder: (context, state) => _page(const AiDashboardScreen()),
+            pageBuilder: (context, state) =>
+                _page(state, const AiDashboardScreen()),
           ),
           GoRoute(
             path: '/transparency',
-            pageBuilder: (context, state) => _page(const TransparencyScreen()),
+            pageBuilder: (context, state) =>
+                _page(state, const TransparencyScreen()),
           ),
           GoRoute(
             path: '/comparison',
-            pageBuilder: (context, state) => _page(const ComparisonScreen()),
+            pageBuilder: (context, state) =>
+                _page(state, const ComparisonScreen()),
           ),
           GoRoute(
             path: '/nearby',
-            pageBuilder: (context, state) =>
-                _page(const NearbyStationsScreen(allowTripSearch: false)),
+            pageBuilder: (context, state) => _page(
+              state,
+              const NearbyStationsScreen(allowTripSearch: false),
+            ),
           ),
           GoRoute(
             path: '/map',
             pageBuilder: (context, state) => _page(
+              state,
               MapScreen(
                 selectLocation: state.uri.queryParameters['pick'] == 'true',
                 focusStationId: state.uri.queryParameters['station'],

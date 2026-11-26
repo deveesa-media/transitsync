@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/network.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -35,7 +36,7 @@ class LinesScreen extends ConsumerWidget {
                     SizedBox(
                       width: cardWidth,
                       child: Reveal(
-                        delay: Duration(milliseconds: i * 90),
+                        delay: MotionTokens.staggerDelay(i),
                         child: LineLoadCard(line: lines[i]),
                       ),
                     ),

@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_icon_switcher.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -214,47 +218,51 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                     itemCount: results.length,
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: AppSpacing.sm),
-                    itemBuilder: (context, index) => _StationCard(
-                      result: results[index],
-                      isFavorite: ref
-                          .watch(favoritesProvider)
-                          .stationIds
-                          .contains(results[index].station.id),
-                      isWalkingTo:
-                          nearby.walkingStation?.id ==
-                          results[index].station.id,
-                      hasArrived:
-                          nearby.arrivedStationId == results[index].station.id,
-                      onShowMap: () => unawaited(
-                        context.push(
-                          Uri(
-                            path: '/map',
-                            queryParameters: {
-                              'station': results[index].station.id,
-                            },
-                          ).toString(),
+                    itemBuilder: (context, index) {
+                      final result = results[index];
+                      final identity = 'nearby-${result.station.id}';
+                      return StaggeredReveal(
+                        key: ValueKey(identity),
+                        identity: identity,
+                        index: index,
+                        child: _StationCard(
+                          result: result,
+                          isFavorite: ref
+                              .watch(favoritesProvider)
+                              .stationIds
+                              .contains(result.station.id),
+                          isWalkingTo:
+                              nearby.walkingStation?.id == result.station.id,
+                          hasArrived:
+                              nearby.arrivedStationId == result.station.id,
+                          onShowMap: () => unawaited(
+                            context.push(
+                              Uri(
+                                path: '/map',
+                                queryParameters: {'station': result.station.id},
+                              ).toString(),
+                            ),
+                          ),
+                          onStartTrip: () =>
+                              unawaited(_startTrip(result.station)),
+                          allowTripSearch: widget.allowTripSearch,
+                          onToggleFavorite: () => ref
+                              .read(favoritesProvider.notifier)
+                              .toggleStation(result.station.id),
+                          onToggleWalking: () {
+                            final notifier = ref.read(
+                              nearbyStationsProvider.notifier,
+                            );
+                            if (nearby.walkingStation?.id ==
+                                result.station.id) {
+                              notifier.stopWalking();
+                            } else {
+                              unawaited(notifier.startWalking(result.station));
+                            }
+                          },
                         ),
-                      ),
-                      onStartTrip: () =>
-                          unawaited(_startTrip(results[index].station)),
-                      allowTripSearch: widget.allowTripSearch,
-                      onToggleFavorite: () => ref
-                          .read(favoritesProvider.notifier)
-                          .toggleStation(results[index].station.id),
-                      onToggleWalking: () {
-                        final notifier = ref.read(
-                          nearbyStationsProvider.notifier,
-                        );
-                        if (nearby.walkingStation?.id ==
-                            results[index].station.id) {
-                          notifier.stopWalking();
-                        } else {
-                          unawaited(
-                            notifier.startWalking(results[index].station),
-                          );
-                        }
-                      },
-                    ),
+                      );
+                    },
                   );
                 },
               ),
@@ -325,7 +333,10 @@ class _StationCard extends StatelessWidget {
                 IconButton(
                   tooltip: l10n.favoritesTitle,
                   onPressed: onToggleFavorite,
-                  icon: Icon(isFavorite ? Icons.star : Icons.star_border),
+                  icon: MotionIconSwitcher(
+                    icon: isFavorite ? Icons.star : Icons.star_border,
+                    state: isFavorite,
+                  ),
                 ),
               ],
             ),

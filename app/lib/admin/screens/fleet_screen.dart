@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/analytics.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -31,7 +32,10 @@ class FleetScreen extends ConsumerWidget {
             var maxValue = 1;
             var moved = 0;
             for (final item in items) {
-              maxValue = math.max(maxValue, math.max(item.current, item.suggested));
+              maxValue = math.max(
+                maxValue,
+                math.max(item.current, item.suggested),
+              );
               if (item.delta > 0) moved += item.delta;
             }
             return Column(
@@ -44,12 +48,17 @@ class FleetScreen extends ConsumerWidget {
                   child: Row(
                     spacing: AppSpacing.md,
                     children: [
-                      Icon(Icons.swap_horiz, color: context.colors.onPrimary, size: 32),
+                      Icon(
+                        Icons.swap_horiz,
+                        color: context.colors.onPrimary,
+                        size: 32,
+                      ),
                       Expanded(
                         child: Text(
                           l10n.fleetSummary(moved),
-                          style: context.text.titleMedium
-                              ?.copyWith(color: context.colors.onPrimary),
+                          style: context.text.titleMedium?.copyWith(
+                            color: context.colors.onPrimary,
+                          ),
                         ),
                       ),
                     ],
@@ -57,7 +66,10 @@ class FleetScreen extends ConsumerWidget {
                 ),
                 for (var i = 0; i < items.length; i++)
                   Reveal(
-                    delay: Duration(milliseconds: 150 + i * 90),
+                    delay: MotionTokens.staggerDelay(
+                      i,
+                      initial: MotionTokens.fast,
+                    ),
                     child: _FleetRow(
                       item: items[i],
                       maxValue: maxValue.toDouble(),
@@ -82,7 +94,9 @@ class _FleetRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final delta = item.delta;
-    final deltaText = delta > 0 ? '+$delta' : (delta < 0 ? '\u2212${delta.abs()}' : '0');
+    final deltaText = delta > 0
+        ? '+$delta'
+        : (delta < 0 ? '\u2212${delta.abs()}' : '0');
     return BorderedCard(
       child: Column(
         spacing: AppSpacing.md,
@@ -92,7 +106,10 @@ class _FleetRow extends StatelessWidget {
             children: [
               ModeIcon(mode: item.mode, size: 40),
               Expanded(
-                child: Text(item.code, style: AppNumbers.display(context, size: 26)),
+                child: Text(
+                  item.code,
+                  style: AppNumbers.display(context, size: 26),
+                ),
               ),
               Text(deltaText, style: AppNumbers.display(context, size: 28)),
             ],

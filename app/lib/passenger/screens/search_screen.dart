@@ -8,6 +8,7 @@ import '../../core/models/local_transit_data.dart';
 import '../../core/models/governorate.dart';
 import '../../core/models/network.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
@@ -164,7 +165,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 ),
               ),
               Reveal(
-                delay: const Duration(milliseconds: 100),
+                delay: MotionTokens.staggerDelay(1),
                 child: _PlaceField(
                   label: l10n.toLabel,
                   icon: Icons.flag,
@@ -177,7 +178,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               Reveal(
-                delay: const Duration(milliseconds: 200),
+                delay: MotionTokens.staggerDelay(2),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppSpacing.sm,
@@ -202,7 +203,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
               Reveal(
-                delay: const Duration(milliseconds: 300),
+                delay: MotionTokens.staggerDelay(3),
                 child: BigButton(
                   label: l10n.searchTrips,
                   icon: Icons.search,

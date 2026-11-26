@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../providers/startup_provider.dart';
 import '../theme/app_colors.dart';
 import 'motion.dart';
+import 'motion_tokens.dart';
 
 /// Opening animation, drawn on top of the app while it loads:
 /// a route draws itself, a vehicle drives along it, stops pop up as it
@@ -27,9 +28,9 @@ class SplashOverlay extends ConsumerStatefulWidget {
 
 class _SplashOverlayState extends ConsumerState<SplashOverlay>
     with SingleTickerProviderStateMixin {
-  static const _minimumDuration = Duration(milliseconds: 2600);
-  static const _reducedMotionDuration = Duration(milliseconds: 400);
-  static const _maximumWait = Duration(seconds: 6);
+  static const _minimumDuration = MotionTokens.splashMinimum;
+  static const _reducedMotionDuration = MotionTokens.reducedMotionSplash;
+  static const _maximumWait = MotionTokens.splashTimeout;
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: _minimumDuration,
@@ -124,8 +125,8 @@ class _SplashOverlayState extends ConsumerState<SplashOverlay>
                 onTap: _skipAnimation,
                 child: AnimatedOpacity(
                   opacity: _leaving ? 0 : 1,
-                  duration: const Duration(milliseconds: 380),
-                  curve: Curves.easeOut,
+                  duration: MotionTokens.normal,
+                  curve: MotionTokens.standardCurve,
                   onEnd: () {
                     if (_leaving && mounted) setState(() => _gone = true);
                   },
@@ -166,10 +167,10 @@ class _SplashContent extends StatelessWidget {
             animation: animation,
             builder: (context, _) {
               final t = animation.value;
-              final progress = Curves.easeInOutCubic.transform(
+              final progress = MotionTokens.emphasizedCurve.transform(
                 const Interval(0.0, 0.72).transform(t),
               );
-              final textT = Curves.easeOutCubic.transform(
+              final textT = MotionTokens.standardCurve.transform(
                 const Interval(0.6, 0.9).transform(t),
               );
               final tangent = metric.getTangentForOffset(
@@ -293,7 +294,7 @@ class _RoutePainter extends CustomPainter {
     for (final stop in _stops) {
       final local = ((progress - stop) / 0.1).clamp(0.0, 1.0).toDouble();
       if (local <= 0) continue;
-      final scale = Curves.easeOutBack.transform(local);
+      final scale = MotionTokens.overshootCurve.transform(local);
       final center = metric.getTangentForOffset(metric.length * stop)!.position;
       canvas.drawCircle(center, 16 * scale, Paint()..color = AppPalette.paper);
       canvas.drawCircle(

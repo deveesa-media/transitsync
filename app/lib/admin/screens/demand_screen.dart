@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/models/analytics.dart';
 import '../../core/motion/appear_builder.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -53,7 +54,10 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                         showCheckmark: true,
                         selectedColor: context.colors.primary,
                         backgroundColor: context.colors.surface,
-                        side: BorderSide(color: context.transit.outline, width: 2),
+                        side: BorderSide(
+                          color: context.transit.outline,
+                          width: 2,
+                        ),
                         labelStyle: context.text.titleMedium?.copyWith(
                           color: line.code == selected.code
                               ? context.colors.onPrimary
@@ -80,8 +84,8 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                         height: 340,
                         child: AppearBuilder(
                           key: ValueKey(selected.code),
-                          duration: const Duration(milliseconds: 1300),
-                          curve: Curves.easeInOutCubic,
+                          duration: MotionTokens.demandChart,
+                          curve: MotionTokens.emphasizedCurve,
                           builder: (context, t) => ClipRect(
                             clipper: _RevealClipper(t),
                             child: _DemandChart(line: selected),
@@ -122,22 +126,22 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     Widget item(Color color, String label, {bool dashed = false}) => Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
-          children: [
-            Container(
-              width: 28,
-              height: dashed ? 0 : 5,
-              decoration: BoxDecoration(
-                color: dashed ? null : color,
-                border: dashed
-                    ? Border(top: BorderSide(color: color, width: 4))
-                    : null,
-              ),
-            ),
-            Text(label, style: context.text.bodyMedium),
-          ],
-        );
+      mainAxisSize: MainAxisSize.min,
+      spacing: 8,
+      children: [
+        Container(
+          width: 28,
+          height: dashed ? 0 : 5,
+          decoration: BoxDecoration(
+            color: dashed ? null : color,
+            border: dashed
+                ? Border(top: BorderSide(color: color, width: 4))
+                : null,
+          ),
+        ),
+        Text(label, style: context.text.bodyMedium),
+      ],
+    );
 
     return Wrap(
       spacing: AppSpacing.lg,
@@ -158,12 +162,15 @@ class _DemandChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final labelStyle = context.text.bodyMedium
-        ?.copyWith(color: colors.onSurfaceVariant, fontSize: 13);
+    final labelStyle = context.text.bodyMedium?.copyWith(
+      color: colors.onSurfaceVariant,
+      fontSize: 13,
+    );
     final compact = NumberFormat.compact(locale: 'en');
 
     final predicted = <FlSpot>[
-      for (final p in line.points) FlSpot(p.hour.toDouble(), p.predicted.toDouble()),
+      for (final p in line.points)
+        FlSpot(p.hour.toDouble(), p.predicted.toDouble()),
     ];
     final actual = <FlSpot>[
       for (final p in line.points)
@@ -185,8 +192,12 @@ class _DemandChart extends StatelessWidget {
                 FlLine(color: colors.outlineVariant, strokeWidth: 1.5),
           ),
           titlesData: FlTitlesData(
-            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            topTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            rightTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
@@ -194,7 +205,10 @@ class _DemandChart extends StatelessWidget {
                 reservedSize: 32,
                 getTitlesWidget: (value, meta) => Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(formatClock(value.toInt() * 60), style: labelStyle),
+                  child: Text(
+                    formatClock(value.toInt() * 60),
+                    style: labelStyle,
+                  ),
                 ),
               ),
             ),

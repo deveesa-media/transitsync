@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'motion.dart';
+import 'motion_tokens.dart';
 
 /// Plays a 0 -> 1 animation once, after an optional [delay], and rebuilds
 /// with the eased value. With "reduce motion" it jumps straight to 1.
@@ -11,25 +12,40 @@ class AppearBuilder extends StatefulWidget {
     super.key,
     required this.builder,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 500),
-    this.curve = Curves.easeOutCubic,
+    this.duration = MotionTokens.slow,
+    this.curve = MotionTokens.standardCurve,
+    this.keepAlive = false,
   });
 
   final Widget Function(BuildContext context, double t) builder;
   final Duration delay;
   final Duration duration;
   final Curve curve;
+  final bool keepAlive;
 
   @override
   State<AppearBuilder> createState() => _AppearBuilderState();
 }
 
 class _AppearBuilderState extends State<AppearBuilder>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller =
-      AnimationController(vsync: this, duration: widget.duration);
+    with
+        SingleTickerProviderStateMixin,
+        AutomaticKeepAliveClientMixin<AppearBuilder> {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+  );
   Timer? _timer;
   bool _started = false;
+
+  @override
+  bool get wantKeepAlive => widget.keepAlive;
+
+  @override
+  void didUpdateWidget(covariant AppearBuilder oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.keepAlive != widget.keepAlive) updateKeepAlive();
+  }
 
   @override
   void didChangeDependencies() {
@@ -56,6 +72,7 @@ class _AppearBuilderState extends State<AppearBuilder>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) =>
@@ -71,6 +88,7 @@ class Reveal extends StatelessWidget {
     required this.child,
     this.delay = Duration.zero,
     this.offset = 0.12,
+    this.keepAlive = false,
   });
 
   final Widget child;
@@ -78,11 +96,13 @@ class Reveal extends StatelessWidget {
 
   /// Start position, as a fraction of the child's own height.
   final double offset;
+  final bool keepAlive;
 
   @override
   Widget build(BuildContext context) {
     return AppearBuilder(
       delay: delay,
+      keepAlive: keepAlive,
       builder: (context, t) => Opacity(
         opacity: t.clamp(0.0, 1.0).toDouble(),
         child: FractionalTranslation(
@@ -90,6 +110,30 @@ class Reveal extends StatelessWidget {
           child: child,
         ),
       ),
+    );
+  }
+}
+
+class StaggeredReveal extends StatelessWidget {
+  const StaggeredReveal({
+    super.key,
+    required this.identity,
+    required this.index,
+    required this.child,
+  });
+
+  final String identity;
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (index >= MotionTokens.staggerLimit) return child;
+    return Reveal(
+      key: ValueKey(identity),
+      delay: MotionTokens.staggerDelay(index),
+      keepAlive: true,
+      child: child,
     );
   }
 }

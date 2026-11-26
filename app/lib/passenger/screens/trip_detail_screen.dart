@@ -7,6 +7,8 @@ import '../../core/models/local_transit_data.dart';
 import '../../core/models/enums.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/motion/count_up.dart';
+import '../../core/motion/motion_icon_switcher.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/services/saved_route_codec.dart';
@@ -122,6 +124,12 @@ class _TripBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final isSaved =
+        queryFromId != null &&
+        queryToId != null &&
+        ref
+            .watch(savedRoutesProvider)
+            .any((route) => route.id == '$queryFromId|$queryToId|${trip.id}');
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -202,8 +210,11 @@ class _TripBody extends ConsumerWidget {
                         .showSnackBar(SnackBar(content: Text(l10n.routeSaved)));
                   }
                 },
-          icon: const Icon(Icons.bookmark_add_outlined),
-          label: Text(l10n.saveRoute),
+          icon: MotionIconSwitcher(
+            icon: isSaved ? Icons.bookmark : Icons.bookmark_add_outlined,
+            state: isSaved,
+          ),
+          label: Text(isSaved ? l10n.routeSaved : l10n.saveRoute),
         ),
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton.icon(
@@ -233,7 +244,10 @@ class _TripBody extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         Reveal(
-          delay: Duration(milliseconds: 400 + trip.legs.length * 380),
+          delay: MotionTokens.staggerDelay(
+            trip.legs.length,
+            initial: MotionTokens.normal,
+          ),
           child: const RideFeedback(),
         ),
         const SizedBox(height: AppSpacing.lg),

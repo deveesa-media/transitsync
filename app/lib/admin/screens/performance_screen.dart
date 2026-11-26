@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/analytics.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/motion/count_up.dart';
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -45,7 +46,7 @@ class PerformanceScreen extends ConsumerWidget {
                     children: [
                       CountUpBuilder(
                         value: hero.improvementPercent.toDouble(),
-                        duration: const Duration(milliseconds: 1400),
+                        duration: MotionTokens.performanceCount,
                         builder: (context, current) => Text(
                           l10n.improvedBy(current.round()),
                           style: AppNumbers.display(
@@ -57,27 +58,35 @@ class PerformanceScreen extends ConsumerWidget {
                       ),
                       Text(
                         _title(l10n, hero.id),
-                        style: context.text.titleLarge
-                            ?.copyWith(color: context.colors.onPrimary),
+                        style: context.text.titleLarge?.copyWith(
+                          color: context.colors.onPrimary,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 for (var i = 0; i < metrics.length; i++)
                   Reveal(
-                    delay: Duration(milliseconds: 250 + i * 150),
+                    delay: MotionTokens.staggerDelay(
+                      i,
+                      initial: MotionTokens.fast,
+                    ),
                     child: _MetricCard(metric: metrics[i]),
                   ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.sm,
                   children: [
-                    Icon(Icons.info_outline, color: context.colors.onSurfaceVariant),
+                    Icon(
+                      Icons.info_outline,
+                      color: context.colors.onSurfaceVariant,
+                    ),
                     Expanded(
                       child: Text(
                         l10n.simulatedNote,
-                        style: context.text.bodyMedium
-                            ?.copyWith(color: context.colors.onSurfaceVariant),
+                        style: context.text.bodyMedium?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
@@ -92,17 +101,18 @@ class PerformanceScreen extends ConsumerWidget {
 }
 
 String _title(AppLocalizations l10n, PerformanceMetricId id) => switch (id) {
-      PerformanceMetricId.avgWait => l10n.metricAvgWait,
-      PerformanceMetricId.utilization => l10n.metricUtilization,
-      PerformanceMetricId.crowdedHours => l10n.metricCrowded,
-    };
+  PerformanceMetricId.avgWait => l10n.metricAvgWait,
+  PerformanceMetricId.utilization => l10n.metricUtilization,
+  PerformanceMetricId.crowdedHours => l10n.metricCrowded,
+};
 
 class _MetricCard extends StatelessWidget {
   const _MetricCard({required this.metric});
 
   final PerformanceMetric metric;
 
-  String _fmt(double v) => v == v.roundToDouble() ? '${v.round()}' : v.toStringAsFixed(1);
+  String _fmt(double v) =>
+      v == v.roundToDouble() ? '${v.round()}' : v.toStringAsFixed(1);
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +126,10 @@ class _MetricCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(_title(l10n, metric.id), style: context.text.titleLarge),
+                child: Text(
+                  _title(l10n, metric.id),
+                  style: context.text.titleLarge,
+                ),
               ),
               Row(
                 mainAxisSize: MainAxisSize.min,
