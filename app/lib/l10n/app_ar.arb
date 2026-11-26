@@ -451,6 +451,66 @@
   "fakeCallNameRequired": "اسم المتصل مطلوب.",
   "fakeCallDelayInvalid": "يرجى إدخال مدة من ثانية واحدة إلى 3600 ثانية.",
   "fakeCallSaveError": "تعذّر حفظ إعدادات المكالمة على هذا الجهاز.",
+  "meetingPointTitle": "نقطة التقابل",
+  "meetingPointIntro": "حدد موقعي البداية ووقت المغادرة. التقديرات تقريبية وتعتمد على المشي بخط مستقيم فقط.",
+  "meetingPointFirst": "الموقع الأول",
+  "meetingPointSecond": "الموقع الثاني",
+  "meetingPointLocationNotSet": "لم يُحدد موقع بعد.",
+  "meetingPointMyLocation": "استخدام موقعي الحالي",
+  "meetingPointSelectMap": "اختيار من الخريطة",
+  "meetingPointCodeLabel": "رمز موقع للمشاركة",
+  "meetingPointCodeHint": "أدخل الرمز الذي شاركه الطرف الآخر",
+  "meetingPointCodeApply": "استخدام الرمز",
+  "meetingPointCodeShare": "مشاركة رمز الموقع المحدد",
+  "meetingPointCodeCopied": "نُسخ رمز الموقع.",
+  "meetingPointCodeInvalid": "رمز الموقع غير صالح. تحقق منه وحاول مجددًا.",
+  "meetingPointMissingFirst": "حدد الموقع الأول للمتابعة.",
+  "meetingPointMissingBoth": "حدد الموقعين قبل حساب الاقتراحات.",
+  "meetingPointDeparture": "وقت المغادرة",
+  "meetingPointChooseDeparture": "تغيير وقت المغادرة",
+  "meetingPointFind": "حساب أفضل نقاط التقابل",
+  "meetingPointNoStations": "لا توجد محطات بإحداثيات موثوقة قرب نقطتي البداية؛ لا يمكن حساب اقتراح.",
+  "meetingPointApproximate": "تقدير تقريبي للمشي بخط مستقيم",
+  "meetingPointWalkOnly": "أزمنة النقل غير متاحة من بيانات الرحلات؛ المعروض وقت مشي تقريبي فقط.",
+  "meetingPointMapFirst": "الموقع الأول",
+  "meetingPointMapSecond": "الموقع الثاني",
+  "meetingPointMapStation": "محطة التقابل",
+  "meetingPointArrivalFirst": "وصول الموقع الأول المتوقع: {time}",
+  "@meetingPointArrivalFirst": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointArrivalSecond": "وصول الموقع الثاني المتوقع: {time}",
+  "@meetingPointArrivalSecond": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointWaiting": "فرق الانتظار المتوقع: {minutes} دقيقة",
+  "@meetingPointWaiting": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "meetingPointLatest": "آخر وقت وصول متوقع: {time}",
+  "@meetingPointLatest": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointShareSuggestion": "مشاركة الاقتراح عبر واتساب",
+  "meetingPointCopySuggestion": "نسخ الرسالة",
+  "meetingPointWhatsAppUnavailable": "تعذّر فتح واتساب. يمكن نسخ الرسالة ومشاركتها يدويًا.",
+  "meetingPointCopySuccess": "نُسخت الرسالة.",
+  "meetingPointCopyFailure": "تعذّر نسخ الرسالة.",
+  "meetingPointShareText": "اقتراح نقطة تقابل: {station}\nوقت الوصول المتوقع: {arrival}\nالتقدير تقريبي ويعتمد على المشي فقط.",
+  "@meetingPointShareText": {
+    "placeholders": {
+      "station": { "type": "String" },
+      "arrival": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "جهات اتصال موثوقة",
   "trustedContactsLocalNotice": "تُحفظ الأسماء والأرقام محليًا على هذا الجهاز ولا تُرسل إلى الخادم.",
   "trustedContactsConsentNeeded": "تتطلب إضافة جهة اتصال موافقة صريحة.",

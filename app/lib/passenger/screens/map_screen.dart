@@ -12,6 +12,7 @@ import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
+import '../../core/services/meeting_point_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
@@ -23,10 +24,12 @@ class MapScreen extends ConsumerStatefulWidget {
     super.key,
     this.selectLocation = false,
     this.focusStationId,
+    this.meetingPoint,
   });
 
   final bool selectLocation;
   final String? focusStationId;
+  final MeetingPointMapData? meetingPoint;
 
   @override
   ConsumerState<MapScreen> createState() => _MapScreenState();
@@ -353,9 +356,26 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 key: ValueKey(region),
                 options: MapOptions(
                   initialCenter: center,
-                  initialZoom: focusedStation == null ? 12 : 16,
+                  initialZoom: widget.meetingPoint != null
+                      ? 12
+                      : focusedStation == null
+                      ? 12
+                      : 16,
                   backgroundColor: context.colors.surfaceContainerHighest,
-                  initialCameraFit: focusedStation == null
+                  initialCameraFit: widget.meetingPoint != null
+                      ? CameraFit.coordinates(
+                          coordinates: [
+                            widget.meetingPoint!.firstLocation,
+                            widget.meetingPoint!.secondLocation,
+                            LatLng(
+                              widget.meetingPoint!.suggestion.station.latitude,
+                              widget.meetingPoint!.suggestion.station.longitude,
+                            ),
+                          ],
+                          padding: const EdgeInsets.all(48),
+                          maxZoom: 15,
+                        )
+                      : focusedStation == null
                       ? CameraFit.coordinates(
                           coordinates: [
                             for (final station in cameraStations)
@@ -434,6 +454,53 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         ),
                     ],
                   ),
+                  if (widget.meetingPoint case final meetingPoint?)
+                    MarkerLayer(
+                      markers: [
+                        Marker(
+                          point: meetingPoint.firstLocation,
+                          width: 42,
+                          height: 48,
+                          child: Tooltip(
+                            message: l10n.meetingPointMapFirst,
+                            child: Icon(
+                              Icons.looks_one,
+                              color: context.colors.secondary,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                        Marker(
+                          point: meetingPoint.secondLocation,
+                          width: 42,
+                          height: 48,
+                          child: Tooltip(
+                            message: l10n.meetingPointMapSecond,
+                            child: Icon(
+                              Icons.looks_two,
+                              color: context.colors.tertiary,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                        Marker(
+                          point: LatLng(
+                            meetingPoint.suggestion.station.latitude,
+                            meetingPoint.suggestion.station.longitude,
+                          ),
+                          width: 42,
+                          height: 48,
+                          child: Tooltip(
+                            message: l10n.meetingPointMapStation,
+                            child: Icon(
+                              Icons.push_pin,
+                              color: context.colors.primary,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   const RichAttributionWidget(
                     attributions: [
                       TextSourceAttribution('© OpenStreetMap contributors'),

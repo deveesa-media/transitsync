@@ -465,6 +465,66 @@
   "fakeCallNameRequired": "Escribe el nombre de quien llama.",
   "fakeCallDelayInvalid": "Escribe una demora de 1 a 3600 segundos.",
   "fakeCallSaveError": "No se pudieron guardar los ajustes de llamada en este dispositivo.",
+  "meetingPointTitle": "Punto de encuentro",
+  "meetingPointIntro": "Define los dos puntos de partida y la hora de salida. Las estimaciones son aproximadas y solo calculan caminatas en línea recta.",
+  "meetingPointFirst": "Primer punto",
+  "meetingPointSecond": "Segundo punto",
+  "meetingPointLocationNotSet": "No se ha seleccionado ninguna ubicación.",
+  "meetingPointMyLocation": "Usar mi ubicación actual",
+  "meetingPointSelectMap": "Elegir en el mapa",
+  "meetingPointCodeLabel": "Código de ubicación para compartir",
+  "meetingPointCodeHint": "Introduce el código compartido por la otra persona",
+  "meetingPointCodeApply": "Usar código",
+  "meetingPointCodeShare": "Compartir el código de ubicación seleccionado",
+  "meetingPointCodeCopied": "Código de ubicación copiado.",
+  "meetingPointCodeInvalid": "El código de ubicación no es válido. Revísalo e inténtalo de nuevo.",
+  "meetingPointMissingFirst": "Elige el primer punto para continuar.",
+  "meetingPointMissingBoth": "Elige ambos puntos antes de calcular sugerencias.",
+  "meetingPointDeparture": "Hora de salida",
+  "meetingPointChooseDeparture": "Cambiar la hora de salida",
+  "meetingPointFind": "Buscar los mejores puntos de encuentro",
+  "meetingPointNoStations": "No hay estaciones con coordenadas verificadas cerca de estas ubicaciones; no se puede calcular una sugerencia.",
+  "meetingPointApproximate": "Estimación aproximada de caminata en línea recta",
+  "meetingPointWalkOnly": "Los datos de viaje no ofrecen horarios de transporte; solo se muestran tiempos aproximados a pie.",
+  "meetingPointMapFirst": "Primer punto",
+  "meetingPointMapSecond": "Segundo punto",
+  "meetingPointMapStation": "Estación de encuentro",
+  "meetingPointArrivalFirst": "Llegada del primer punto: {time}",
+  "@meetingPointArrivalFirst": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointArrivalSecond": "Llegada del segundo punto: {time}",
+  "@meetingPointArrivalSecond": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointWaiting": "Diferencia de espera estimada: {minutes} min",
+  "@meetingPointWaiting": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "meetingPointLatest": "Última llegada prevista: {time}",
+  "@meetingPointLatest": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointShareSuggestion": "Compartir sugerencia por WhatsApp",
+  "meetingPointCopySuggestion": "Copiar mensaje",
+  "meetingPointWhatsAppUnavailable": "No se pudo abrir WhatsApp. Puedes copiar y compartir el mensaje manualmente.",
+  "meetingPointCopySuccess": "Mensaje copiado.",
+  "meetingPointCopyFailure": "No se pudo copiar el mensaje.",
+  "meetingPointShareText": "Punto de encuentro sugerido: {station}\nLlegada prevista: {arrival}\nEsta estimación es aproximada y solo contempla caminar.",
+  "@meetingPointShareText": {
+    "placeholders": {
+      "station": { "type": "String" },
+      "arrival": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "Contactos de confianza",
   "trustedContactsLocalNotice": "Los nombres y números se guardan solo en este dispositivo y no se envían a ningún servidor.",
   "trustedContactsConsentNeeded": "Se requiere consentimiento explícito antes de añadir un contacto.",

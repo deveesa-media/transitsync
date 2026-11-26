@@ -1042,6 +1042,123 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fakeCallSaveError => 'تعذّر حفظ إعدادات المكالمة على هذا الجهاز.';
 
   @override
+  String get meetingPointTitle => 'نقطة التقابل';
+
+  @override
+  String get meetingPointIntro =>
+      'حدد موقعي البداية ووقت المغادرة. التقديرات تقريبية وتعتمد على المشي بخط مستقيم فقط.';
+
+  @override
+  String get meetingPointFirst => 'الموقع الأول';
+
+  @override
+  String get meetingPointSecond => 'الموقع الثاني';
+
+  @override
+  String get meetingPointLocationNotSet => 'لم يُحدد موقع بعد.';
+
+  @override
+  String get meetingPointMyLocation => 'استخدام موقعي الحالي';
+
+  @override
+  String get meetingPointSelectMap => 'اختيار من الخريطة';
+
+  @override
+  String get meetingPointCodeLabel => 'رمز موقع للمشاركة';
+
+  @override
+  String get meetingPointCodeHint => 'أدخل الرمز الذي شاركه الطرف الآخر';
+
+  @override
+  String get meetingPointCodeApply => 'استخدام الرمز';
+
+  @override
+  String get meetingPointCodeShare => 'مشاركة رمز الموقع المحدد';
+
+  @override
+  String get meetingPointCodeCopied => 'نُسخ رمز الموقع.';
+
+  @override
+  String get meetingPointCodeInvalid =>
+      'رمز الموقع غير صالح. تحقق منه وحاول مجددًا.';
+
+  @override
+  String get meetingPointMissingFirst => 'حدد الموقع الأول للمتابعة.';
+
+  @override
+  String get meetingPointMissingBoth => 'حدد الموقعين قبل حساب الاقتراحات.';
+
+  @override
+  String get meetingPointDeparture => 'وقت المغادرة';
+
+  @override
+  String get meetingPointChooseDeparture => 'تغيير وقت المغادرة';
+
+  @override
+  String get meetingPointFind => 'حساب أفضل نقاط التقابل';
+
+  @override
+  String get meetingPointNoStations =>
+      'لا توجد محطات بإحداثيات موثوقة قرب نقطتي البداية؛ لا يمكن حساب اقتراح.';
+
+  @override
+  String get meetingPointApproximate => 'تقدير تقريبي للمشي بخط مستقيم';
+
+  @override
+  String get meetingPointWalkOnly =>
+      'أزمنة النقل غير متاحة من بيانات الرحلات؛ المعروض وقت مشي تقريبي فقط.';
+
+  @override
+  String get meetingPointMapFirst => 'الموقع الأول';
+
+  @override
+  String get meetingPointMapSecond => 'الموقع الثاني';
+
+  @override
+  String get meetingPointMapStation => 'محطة التقابل';
+
+  @override
+  String meetingPointArrivalFirst(String time) {
+    return 'وصول الموقع الأول المتوقع: $time';
+  }
+
+  @override
+  String meetingPointArrivalSecond(String time) {
+    return 'وصول الموقع الثاني المتوقع: $time';
+  }
+
+  @override
+  String meetingPointWaiting(int minutes) {
+    return 'فرق الانتظار المتوقع: $minutes دقيقة';
+  }
+
+  @override
+  String meetingPointLatest(String time) {
+    return 'آخر وقت وصول متوقع: $time';
+  }
+
+  @override
+  String get meetingPointShareSuggestion => 'مشاركة الاقتراح عبر واتساب';
+
+  @override
+  String get meetingPointCopySuggestion => 'نسخ الرسالة';
+
+  @override
+  String get meetingPointWhatsAppUnavailable =>
+      'تعذّر فتح واتساب. يمكن نسخ الرسالة ومشاركتها يدويًا.';
+
+  @override
+  String get meetingPointCopySuccess => 'نُسخت الرسالة.';
+
+  @override
+  String get meetingPointCopyFailure => 'تعذّر نسخ الرسالة.';
+
+  @override
+  String meetingPointShareText(String station, String arrival) {
+    return 'اقتراح نقطة تقابل: $station\nوقت الوصول المتوقع: $arrival\nالتقدير تقريبي ويعتمد على المشي فقط.';
+  }
+
+  @override
   String get trustedContactsTitle => 'جهات اتصال موثوقة';
 
   @override
