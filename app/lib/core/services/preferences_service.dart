@@ -29,7 +29,7 @@ class PreferencesService {
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
   static const allowedWalkingDistances = <int>[300, 600, 1000, 1500];
   static const defaultFakeCallDelaySeconds = 10;
-  static const defaultFakeCallName = 'جهة اتصال';
+  static const defaultFakeCallName = 'اتصال وارد';
 
   final SharedPreferences _prefs;
 

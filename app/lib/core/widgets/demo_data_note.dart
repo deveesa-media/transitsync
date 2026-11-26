@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../utils/context_extensions.dart';
 
-/// Honest label: shown while the app runs on simulated data.
+/// Availability note for journey details without a verified live feed.
 class DemoDataNote extends StatelessWidget {
   const DemoDataNote({super.key});
 

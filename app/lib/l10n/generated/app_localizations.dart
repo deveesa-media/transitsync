@@ -452,7 +452,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoLoginNote.
   ///
   /// In en, this message translates to:
-  /// **'Demo mode: any email and password will work. Real sign-in is handled by the backend.'**
+  /// **'Administrator sign-in is unavailable because authentication is not connected.'**
   String get demoLoginNote;
 
   /// No description provided for @navOverview.
@@ -656,7 +656,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoDataNote.
   ///
   /// In en, this message translates to:
-  /// **'Demo data: times and crowding are simulated.'**
+  /// **'This journey has no verified live timetable or crowding information.'**
   String get demoDataNote;
 
   /// No description provided for @chooseGovernorate.
@@ -1742,19 +1742,19 @@ abstract class AppLocalizations {
   /// No description provided for @fakeCallButton.
   ///
   /// In en, this message translates to:
-  /// **'Call me'**
+  /// **'Schedule a call'**
   String get fakeCallButton;
 
   /// No description provided for @fakeCallSetupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Set up your pretend call'**
+  /// **'Set up a scheduled call'**
   String get fakeCallSetupTitle;
 
   /// No description provided for @fakeCallSetupHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose who calls and when. Everything stays on this device.'**
+  /// **'Choose a caller label and delay. Settings stay on this device.'**
   String get fakeCallSetupHint;
 
   /// No description provided for @fakeCallCallerName.
@@ -1820,7 +1820,7 @@ abstract class AppLocalizations {
   /// No description provided for @fakeCallBackgroundNotice.
   ///
   /// In en, this message translates to:
-  /// **'Your pretend call timer ended while the app was in the background. No system notification was sent.'**
+  /// **'The scheduled call timer ended while the app was in the background. No system notification was sent.'**
   String get fakeCallBackgroundNotice;
 
   /// No description provided for @fakeCallNameRequired.

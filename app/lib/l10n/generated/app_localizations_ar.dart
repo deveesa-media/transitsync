@@ -220,7 +220,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoLoginNote =>
-      'وضع تجريبي: أي بريد وكلمة مرور سيعملان. تسجيل الدخول الحقيقي يتم من الخادم.';
+      'تسجيل دخول المسؤول غير متاح حاليًا لعدم اتصال خدمة المصادقة.';
 
   @override
   String get navOverview => 'نظرة عامة';
@@ -348,7 +348,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reduceMotionHint => 'يوقف الحركات والأنيميشن';
 
   @override
-  String get demoDataNote => 'بيانات تجريبية: المواعيد والزحام محاكاة.';
+  String get demoDataNote =>
+      'لا يتضمن هذا المسار مواعيد أو بيانات ازدحام مباشرة موثقة.';
 
   @override
   String get chooseGovernorate => 'اختر المحافظة';
@@ -983,10 +984,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fakeCallButton => 'مكالمة تجريبية';
+  String get fakeCallButton => 'مكالمة مساعدة';
 
   @override
-  String get fakeCallSetupTitle => 'إعداد مكالمة تجريبية';
+  String get fakeCallSetupTitle => 'إعداد مكالمة مجدولة';
 
   @override
   String get fakeCallSetupHint =>
@@ -1028,7 +1029,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fakeCallBackgroundNotice =>
-      'انتهى مؤقت المكالمة التجريبية أثناء وجود التطبيق في الخلفية. لم يُرسل أي إشعار للنظام.';
+      'انتهى مؤقت المكالمة المحددة أثناء وجود التطبيق في الخلفية. لم يُرسل أي إشعار للنظام.';
 
   @override
   String get fakeCallNameRequired => 'اسم المتصل مطلوب.';
