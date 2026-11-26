@@ -322,6 +322,14 @@
     lifecycle. The default caller label and Arabic wording are neutral. The
     admin sign-in remains unavailable until authentication is connected; no
     sample credentials are accepted.
+  * Meeting point: added locally computed suggestions from verified station
+    coordinates, selected/map-shared starting locations, user walking speed,
+    and departure time. The interface shows the top three walking-only
+    estimates as approximate, with source labels, waiting differences, map
+    markers, WhatsApp sharing, and a copy fallback. Transit arrival times remain
+    unavailable because the current trip repository has no timetable records.
+    Service and location-code tests pass; the next pending feature is safety
+    scoring.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
   - [x] Feature 5 — added local trusted contacts with explicit, revocable
     consent and edit/delete controls. Trip details monitor sourced destination

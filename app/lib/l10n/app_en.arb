@@ -582,6 +582,66 @@
   "fakeCallNameRequired": "Enter a caller name.",
   "fakeCallDelayInvalid": "Enter a delay from 1 to 3600 seconds.",
   "fakeCallSaveError": "Your call settings could not be saved on this device.",
+  "meetingPointTitle": "Meeting point",
+  "meetingPointIntro": "Set both starting locations and the departure time. Estimates are approximate and based on straight-line walking only.",
+  "meetingPointFirst": "First location",
+  "meetingPointSecond": "Second location",
+  "meetingPointLocationNotSet": "No location selected.",
+  "meetingPointMyLocation": "Use my current location",
+  "meetingPointSelectMap": "Choose on map",
+  "meetingPointCodeLabel": "Shareable location code",
+  "meetingPointCodeHint": "Enter the code shared by the other person",
+  "meetingPointCodeApply": "Use code",
+  "meetingPointCodeShare": "Share selected location code",
+  "meetingPointCodeCopied": "Location code copied.",
+  "meetingPointCodeInvalid": "This location code is invalid. Check it and try again.",
+  "meetingPointMissingFirst": "Choose the first location to continue.",
+  "meetingPointMissingBoth": "Choose both locations before calculating suggestions.",
+  "meetingPointDeparture": "Departure time",
+  "meetingPointChooseDeparture": "Change departure time",
+  "meetingPointFind": "Find best meeting points",
+  "meetingPointNoStations": "No stations with verified coordinates are available near these locations, so no suggestion can be calculated.",
+  "meetingPointApproximate": "Approximate straight-line walking estimate",
+  "meetingPointWalkOnly": "Transit arrival times are unavailable from the trip data; only approximate walking times are shown.",
+  "meetingPointMapFirst": "First location",
+  "meetingPointMapSecond": "Second location",
+  "meetingPointMapStation": "Meeting station",
+  "meetingPointArrivalFirst": "First location arrival: {time}",
+  "@meetingPointArrivalFirst": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointArrivalSecond": "Second location arrival: {time}",
+  "@meetingPointArrivalSecond": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointWaiting": "Estimated waiting difference: {minutes} min",
+  "@meetingPointWaiting": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "meetingPointLatest": "Latest expected arrival: {time}",
+  "@meetingPointLatest": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "meetingPointShareSuggestion": "Share suggestion on WhatsApp",
+  "meetingPointCopySuggestion": "Copy message",
+  "meetingPointWhatsAppUnavailable": "WhatsApp could not be opened. You can copy and share the message manually.",
+  "meetingPointCopySuccess": "Message copied.",
+  "meetingPointCopyFailure": "The message could not be copied.",
+  "meetingPointShareText": "Suggested meeting point: {station}\nExpected arrival: {arrival}\nThis is an approximate walking-only estimate.",
+  "@meetingPointShareText": {
+    "placeholders": {
+      "station": { "type": "String" },
+      "arrival": { "type": "String" }
+    }
+  },
   "trustedContactsTitle": "Trusted contacts",
   "trustedContactsLocalNotice": "Names and numbers are stored on this device only and are not sent to a server.",
   "trustedContactsConsentNeeded": "Explicit consent is required before adding a contact.",

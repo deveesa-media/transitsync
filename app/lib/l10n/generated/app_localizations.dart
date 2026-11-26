@@ -1841,6 +1841,210 @@ abstract class AppLocalizations {
   /// **'Your call settings could not be saved on this device.'**
   String get fakeCallSaveError;
 
+  /// No description provided for @meetingPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get meetingPointTitle;
+
+  /// No description provided for @meetingPointIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Set both starting locations and the departure time. Estimates are approximate and based on straight-line walking only.'**
+  String get meetingPointIntro;
+
+  /// No description provided for @meetingPointFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First location'**
+  String get meetingPointFirst;
+
+  /// No description provided for @meetingPointSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second location'**
+  String get meetingPointSecond;
+
+  /// No description provided for @meetingPointLocationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No location selected.'**
+  String get meetingPointLocationNotSet;
+
+  /// No description provided for @meetingPointMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get meetingPointMyLocation;
+
+  /// No description provided for @meetingPointSelectMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose on map'**
+  String get meetingPointSelectMap;
+
+  /// No description provided for @meetingPointCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shareable location code'**
+  String get meetingPointCodeLabel;
+
+  /// No description provided for @meetingPointCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code shared by the other person'**
+  String get meetingPointCodeHint;
+
+  /// No description provided for @meetingPointCodeApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Use code'**
+  String get meetingPointCodeApply;
+
+  /// No description provided for @meetingPointCodeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share selected location code'**
+  String get meetingPointCodeShare;
+
+  /// No description provided for @meetingPointCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location code copied.'**
+  String get meetingPointCodeCopied;
+
+  /// No description provided for @meetingPointCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This location code is invalid. Check it and try again.'**
+  String get meetingPointCodeInvalid;
+
+  /// No description provided for @meetingPointMissingFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the first location to continue.'**
+  String get meetingPointMissingFirst;
+
+  /// No description provided for @meetingPointMissingBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose both locations before calculating suggestions.'**
+  String get meetingPointMissingBoth;
+
+  /// No description provided for @meetingPointDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure time'**
+  String get meetingPointDeparture;
+
+  /// No description provided for @meetingPointChooseDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Change departure time'**
+  String get meetingPointChooseDeparture;
+
+  /// No description provided for @meetingPointFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find best meeting points'**
+  String get meetingPointFind;
+
+  /// No description provided for @meetingPointNoStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No stations with verified coordinates are available near these locations, so no suggestion can be calculated.'**
+  String get meetingPointNoStations;
+
+  /// No description provided for @meetingPointApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate straight-line walking estimate'**
+  String get meetingPointApproximate;
+
+  /// No description provided for @meetingPointWalkOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit arrival times are unavailable from the trip data; only approximate walking times are shown.'**
+  String get meetingPointWalkOnly;
+
+  /// No description provided for @meetingPointMapFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First location'**
+  String get meetingPointMapFirst;
+
+  /// No description provided for @meetingPointMapSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second location'**
+  String get meetingPointMapSecond;
+
+  /// No description provided for @meetingPointMapStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting station'**
+  String get meetingPointMapStation;
+
+  /// No description provided for @meetingPointArrivalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First location arrival: {time}'**
+  String meetingPointArrivalFirst(String time);
+
+  /// No description provided for @meetingPointArrivalSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second location arrival: {time}'**
+  String meetingPointArrivalSecond(String time);
+
+  /// No description provided for @meetingPointWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated waiting difference: {minutes} min'**
+  String meetingPointWaiting(int minutes);
+
+  /// No description provided for @meetingPointLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest expected arrival: {time}'**
+  String meetingPointLatest(String time);
+
+  /// No description provided for @meetingPointShareSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Share suggestion on WhatsApp'**
+  String get meetingPointShareSuggestion;
+
+  /// No description provided for @meetingPointCopySuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy message'**
+  String get meetingPointCopySuggestion;
+
+  /// No description provided for @meetingPointWhatsAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened. You can copy and share the message manually.'**
+  String get meetingPointWhatsAppUnavailable;
+
+  /// No description provided for @meetingPointCopySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied.'**
+  String get meetingPointCopySuccess;
+
+  /// No description provided for @meetingPointCopyFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The message could not be copied.'**
+  String get meetingPointCopyFailure;
+
+  /// No description provided for @meetingPointShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested meeting point: {station}\nExpected arrival: {arrival}\nThis is an approximate walking-only estimate.'**
+  String meetingPointShareText(String station, String arrival);
+
   /// No description provided for @trustedContactsTitle.
   ///
   /// In en, this message translates to:

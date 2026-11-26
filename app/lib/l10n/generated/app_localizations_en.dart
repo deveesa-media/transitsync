@@ -1048,6 +1048,127 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your call settings could not be saved on this device.';
 
   @override
+  String get meetingPointTitle => 'Meeting point';
+
+  @override
+  String get meetingPointIntro =>
+      'Set both starting locations and the departure time. Estimates are approximate and based on straight-line walking only.';
+
+  @override
+  String get meetingPointFirst => 'First location';
+
+  @override
+  String get meetingPointSecond => 'Second location';
+
+  @override
+  String get meetingPointLocationNotSet => 'No location selected.';
+
+  @override
+  String get meetingPointMyLocation => 'Use my current location';
+
+  @override
+  String get meetingPointSelectMap => 'Choose on map';
+
+  @override
+  String get meetingPointCodeLabel => 'Shareable location code';
+
+  @override
+  String get meetingPointCodeHint =>
+      'Enter the code shared by the other person';
+
+  @override
+  String get meetingPointCodeApply => 'Use code';
+
+  @override
+  String get meetingPointCodeShare => 'Share selected location code';
+
+  @override
+  String get meetingPointCodeCopied => 'Location code copied.';
+
+  @override
+  String get meetingPointCodeInvalid =>
+      'This location code is invalid. Check it and try again.';
+
+  @override
+  String get meetingPointMissingFirst =>
+      'Choose the first location to continue.';
+
+  @override
+  String get meetingPointMissingBoth =>
+      'Choose both locations before calculating suggestions.';
+
+  @override
+  String get meetingPointDeparture => 'Departure time';
+
+  @override
+  String get meetingPointChooseDeparture => 'Change departure time';
+
+  @override
+  String get meetingPointFind => 'Find best meeting points';
+
+  @override
+  String get meetingPointNoStations =>
+      'No stations with verified coordinates are available near these locations, so no suggestion can be calculated.';
+
+  @override
+  String get meetingPointApproximate =>
+      'Approximate straight-line walking estimate';
+
+  @override
+  String get meetingPointWalkOnly =>
+      'Transit arrival times are unavailable from the trip data; only approximate walking times are shown.';
+
+  @override
+  String get meetingPointMapFirst => 'First location';
+
+  @override
+  String get meetingPointMapSecond => 'Second location';
+
+  @override
+  String get meetingPointMapStation => 'Meeting station';
+
+  @override
+  String meetingPointArrivalFirst(String time) {
+    return 'First location arrival: $time';
+  }
+
+  @override
+  String meetingPointArrivalSecond(String time) {
+    return 'Second location arrival: $time';
+  }
+
+  @override
+  String meetingPointWaiting(int minutes) {
+    return 'Estimated waiting difference: $minutes min';
+  }
+
+  @override
+  String meetingPointLatest(String time) {
+    return 'Latest expected arrival: $time';
+  }
+
+  @override
+  String get meetingPointShareSuggestion => 'Share suggestion on WhatsApp';
+
+  @override
+  String get meetingPointCopySuggestion => 'Copy message';
+
+  @override
+  String get meetingPointWhatsAppUnavailable =>
+      'WhatsApp could not be opened. You can copy and share the message manually.';
+
+  @override
+  String get meetingPointCopySuccess => 'Message copied.';
+
+  @override
+  String get meetingPointCopyFailure => 'The message could not be copied.';
+
+  @override
+  String meetingPointShareText(String station, String arrival) {
+    return 'Suggested meeting point: $station\nExpected arrival: $arrival\nThis is an approximate walking-only estimate.';
+  }
+
+  @override
   String get trustedContactsTitle => 'Trusted contacts';
 
   @override

@@ -103,6 +103,11 @@ class HomeScreen extends ConsumerWidget {
                   label: Text(l10n.nearestStationButton),
                 ),
                 OutlinedButton.icon(
+                  onPressed: () => context.push('/meeting-point'),
+                  icon: const Icon(Icons.people_outline),
+                  label: Text(l10n.meetingPointTitle),
+                ),
+                OutlinedButton.icon(
                   onPressed: () => context.push('/map'),
                   icon: const Icon(Icons.map_outlined),
                   label: Text(l10n.exploreMap),

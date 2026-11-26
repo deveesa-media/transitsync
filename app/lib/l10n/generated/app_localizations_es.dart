@@ -1050,6 +1050,129 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron guardar los ajustes de llamada en este dispositivo.';
 
   @override
+  String get meetingPointTitle => 'Punto de encuentro';
+
+  @override
+  String get meetingPointIntro =>
+      'Define los dos puntos de partida y la hora de salida. Las estimaciones son aproximadas y solo calculan caminatas en línea recta.';
+
+  @override
+  String get meetingPointFirst => 'Primer punto';
+
+  @override
+  String get meetingPointSecond => 'Segundo punto';
+
+  @override
+  String get meetingPointLocationNotSet =>
+      'No se ha seleccionado ninguna ubicación.';
+
+  @override
+  String get meetingPointMyLocation => 'Usar mi ubicación actual';
+
+  @override
+  String get meetingPointSelectMap => 'Elegir en el mapa';
+
+  @override
+  String get meetingPointCodeLabel => 'Código de ubicación para compartir';
+
+  @override
+  String get meetingPointCodeHint =>
+      'Introduce el código compartido por la otra persona';
+
+  @override
+  String get meetingPointCodeApply => 'Usar código';
+
+  @override
+  String get meetingPointCodeShare =>
+      'Compartir el código de ubicación seleccionado';
+
+  @override
+  String get meetingPointCodeCopied => 'Código de ubicación copiado.';
+
+  @override
+  String get meetingPointCodeInvalid =>
+      'El código de ubicación no es válido. Revísalo e inténtalo de nuevo.';
+
+  @override
+  String get meetingPointMissingFirst =>
+      'Elige el primer punto para continuar.';
+
+  @override
+  String get meetingPointMissingBoth =>
+      'Elige ambos puntos antes de calcular sugerencias.';
+
+  @override
+  String get meetingPointDeparture => 'Hora de salida';
+
+  @override
+  String get meetingPointChooseDeparture => 'Cambiar la hora de salida';
+
+  @override
+  String get meetingPointFind => 'Buscar los mejores puntos de encuentro';
+
+  @override
+  String get meetingPointNoStations =>
+      'No hay estaciones con coordenadas verificadas cerca de estas ubicaciones; no se puede calcular una sugerencia.';
+
+  @override
+  String get meetingPointApproximate =>
+      'Estimación aproximada de caminata en línea recta';
+
+  @override
+  String get meetingPointWalkOnly =>
+      'Los datos de viaje no ofrecen horarios de transporte; solo se muestran tiempos aproximados a pie.';
+
+  @override
+  String get meetingPointMapFirst => 'Primer punto';
+
+  @override
+  String get meetingPointMapSecond => 'Segundo punto';
+
+  @override
+  String get meetingPointMapStation => 'Estación de encuentro';
+
+  @override
+  String meetingPointArrivalFirst(String time) {
+    return 'Llegada del primer punto: $time';
+  }
+
+  @override
+  String meetingPointArrivalSecond(String time) {
+    return 'Llegada del segundo punto: $time';
+  }
+
+  @override
+  String meetingPointWaiting(int minutes) {
+    return 'Diferencia de espera estimada: $minutes min';
+  }
+
+  @override
+  String meetingPointLatest(String time) {
+    return 'Última llegada prevista: $time';
+  }
+
+  @override
+  String get meetingPointShareSuggestion => 'Compartir sugerencia por WhatsApp';
+
+  @override
+  String get meetingPointCopySuggestion => 'Copiar mensaje';
+
+  @override
+  String get meetingPointWhatsAppUnavailable =>
+      'No se pudo abrir WhatsApp. Puedes copiar y compartir el mensaje manualmente.';
+
+  @override
+  String get meetingPointCopySuccess => 'Mensaje copiado.';
+
+  @override
+  String get meetingPointCopyFailure => 'No se pudo copiar el mensaje.';
+
+  @override
+  String meetingPointShareText(String station, String arrival) {
+    return 'Punto de encuentro sugerido: $station\nLlegada prevista: $arrival\nEsta estimación es aproximada y solo contempla caminar.';
+  }
+
+  @override
   String get trustedContactsTitle => 'Contactos de confianza';
 
   @override
