@@ -215,6 +215,19 @@ class FetchMinyaDataTests(unittest.TestCase):
         self.assertIn("minibus", query)
         self.assertIn("out body center", query)
 
+    def test_custom_overpass_endpoints_run_before_unique_fallbacks(self):
+        custom = "https://overpass.example.test/api/interpreter"
+        self.assertEqual(
+            fetch_osm_region.overpass_endpoints(
+                (custom, fetch_osm_region.OVERPASS_URL)
+            ),
+            (
+                custom,
+                fetch_osm_region.OVERPASS_URL,
+                *fetch_osm_region.FALLBACK_OVERPASS_URLS,
+            ),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,5 +11,6 @@ abstract final class AppConfig {
     defaultValue: '',
   );
   static const int nearestStationLimit = 8;
+  static const int nearbyStationCoverageWarningMeters = 10000;
   static const int arrivalRadiusMeters = 35;
 }

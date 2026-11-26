@@ -887,4 +887,104 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get navMore => 'Más';
+
+  @override
+  String get carbonTitle => 'Mi impacto ecológico';
+
+  @override
+  String get carbonEstimateDisclaimer =>
+      'Estimación aproximada basada en la geometría disponible y factores publicados en 2024; no es específica de Egipto.';
+
+  @override
+  String get carbonUnavailable =>
+      'No hay estimación porque falta la geometría completa del recorrido o un factor para el medio de transporte.';
+
+  @override
+  String carbonSavings(String amount) {
+    return 'Emisiones netas evitadas estimadas: $amount kg CO2e';
+  }
+
+  @override
+  String carbonAdded(String amount) {
+    return 'Emisiones adicionales estimadas frente a un coche privado: $amount kg CO2e';
+  }
+
+  @override
+  String carbonTreeEquivalent(String count) {
+    return 'Aproximadamente $count años de absorción de CO2 de un árbol urbano';
+  }
+
+  @override
+  String get carbonRecordTitle => '¿Registrar un viaje completado?';
+
+  @override
+  String get carbonRecordConfirmation =>
+      '¿Guardar esta estimación en Mi impacto ecológico solo en este dispositivo? Confirma solo si completaste el viaje.';
+
+  @override
+  String get carbonRecordTrip => 'Completé este viaje';
+
+  @override
+  String get carbonRecordSuccess =>
+      'Viaje añadido a tu impacto ecológico local.';
+
+  @override
+  String get carbonAlreadyRecorded => 'Este viaje ya se había registrado.';
+
+  @override
+  String get carbonRecordFailure =>
+      'No se pudo guardar el viaje localmente. Comprueba el almacenamiento del dispositivo e inténtalo de nuevo.';
+
+  @override
+  String get carbonLedgerError =>
+      'No se pudieron leer los datos locales de tu impacto ecológico.';
+
+  @override
+  String get carbonHowCalculated => 'Cómo se estima';
+
+  @override
+  String get carbonFormula =>
+      'Sumamos la distancia a lo largo de la geometría proporcionada para cada tramo. Ahorro estimado = emisiones de un coche de gasolina medio con una persona para la misma distancia − emisiones de cada tramo de transporte. Caminar tiene cero emisiones operativas. No se muestra una estimación si falta geometría o un factor para algún medio.';
+
+  @override
+  String get carbonFactorsSource =>
+      'Factores: factores británicos DESNZ 2024 (autobús local medio, ferrocarril nacional, metro de Londres y coche de gasolina medio); calculadora EPA 2024 (0,060 t de CO2 por árbol urbano medio al año). Son referencias aproximadas del Reino Unido y EE. UU., no mediciones específicas de Egipto. Los resultados son estimaciones, no un inventario de emisiones.';
+
+  @override
+  String get carbonImpactTitle => 'Mi impacto ecológico';
+
+  @override
+  String carbonTotal(String amount) {
+    return 'Impacto neto estimado registrado: $amount kg CO2e';
+  }
+
+  @override
+  String get carbonImpactEmpty =>
+      'Aún no has añadido viajes completados. Registra el viaje desde sus detalles después de realizarlo.';
+
+  @override
+  String get cityCarbonTitle => 'Impacto ecológico de la ciudad';
+
+  @override
+  String get backendPendingNotice =>
+      'Esta función aún no está implementada en el servidor; se espera que el equipo backend la añada pronto.';
+
+  @override
+  String nearestStationOutOfRange(String distance) {
+    return 'La estación de transporte más cercana está a $distance km, fuera del rango de cobertura de 10 km. Los datos de estaciones pueden estar incompletos.';
+  }
+
+  @override
+  String get chooseStationManually => 'Elegir una estación manualmente';
+
+  @override
+  String get helpAddYourStation => 'Ayúdanos a añadir tu estación';
+
+  @override
+  String get helpAddStationTitle => 'Ayuda a añadir una estación a TransitSync';
+
+  @override
+  String helpAddStationMessage(String latitude, String longitude) {
+    return 'Encontré una estación de transporte que falta cerca de estas coordenadas: $latitude, $longitude. Ayuda a añadirla a TransitSync.';
+  }
 }

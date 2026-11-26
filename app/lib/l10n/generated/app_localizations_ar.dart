@@ -880,4 +880,102 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navMore => 'المزيد';
+
+  @override
+  String get carbonTitle => 'أثري الأخضر';
+
+  @override
+  String get carbonEstimateDisclaimer =>
+      'تقدير تقريبي يستخدم هندسة المسار المتاحة ومعاملات منشورة لعام 2024؛ ولا يمثل قياسات خاصة بمصر.';
+
+  @override
+  String get carbonUnavailable =>
+      'لا يتوفر تقدير لأن هندسة المسار الكاملة أو معامل الانبعاث لوسيلة النقل غير متاح.';
+
+  @override
+  String carbonSavings(String amount) {
+    return 'صافي الانبعاثات المتجنبة تقديريًا: $amount كجم مكافئ CO2';
+  }
+
+  @override
+  String carbonAdded(String amount) {
+    return 'انبعاثات إضافية تقديريًا مقارنة بسيارة خاصة: $amount كجم مكافئ CO2';
+  }
+
+  @override
+  String carbonTreeEquivalent(String count) {
+    return 'ما يعادل امتصاص $count سنة-شجرة حضرية من CO2 تقريبًا';
+  }
+
+  @override
+  String get carbonRecordTitle => 'تسجيل رحلة مكتملة؟';
+
+  @override
+  String get carbonRecordConfirmation =>
+      'هل تريد تسجيل هذا التقدير في «أثري الأخضر» على هذا الجهاز فقط؟ أكّد فقط إذا كنت قد أتممت الرحلة.';
+
+  @override
+  String get carbonRecordTrip => 'أتممت هذه الرحلة';
+
+  @override
+  String get carbonRecordSuccess => 'أُضيفت الرحلة إلى أثرك الأخضر على الجهاز.';
+
+  @override
+  String get carbonAlreadyRecorded => 'تم تسجيل هذه الرحلة من قبل.';
+
+  @override
+  String get carbonRecordFailure =>
+      'تعذّر حفظ الرحلة محليًا. تحقّق من مساحة الجهاز وحاول مرة أخرى.';
+
+  @override
+  String get carbonLedgerError => 'تعذّرت قراءة بيانات أثرك الأخضر المحلية.';
+
+  @override
+  String get carbonHowCalculated => 'كيف نحسب التقدير؟';
+
+  @override
+  String get carbonFormula =>
+      'نجمع المسافة على طول هندسة كل مسار مقدّمة. التوفير التقديري = انبعاثات سيارة بنزين متوسطة تقل شخصًا واحدًا للمسافة نفسها − انبعاثات كل جزء من رحلة النقل. يُسند للمشي صفر من انبعاثات التشغيل. لا نعرض تقديرًا عند نقص الهندسة أو عدم توفر معامل لوسيلة النقل.';
+
+  @override
+  String get carbonFactorsSource =>
+      'المعاملات: معاملات الحكومة البريطانية DESNZ لعام 2024 (متوسط الأتوبيس المحلي والقطار الوطني ومترو لندن وسيارة البنزين المتوسطة)؛ وآلة حاسبة وكالة حماية البيئة الأمريكية EPA لعام 2024 (0.060 طن CO2 للشجرة الحضرية المتوسطة سنويًا). هذه مؤشرات تقريبية بريطانية/أمريكية وليست قياسات خاصة بمصر. النتائج تقديرية وليست جردًا للانبعاثات.';
+
+  @override
+  String get carbonImpactTitle => 'أثري الأخضر';
+
+  @override
+  String carbonTotal(String amount) {
+    return 'صافي الأثر التقديري المسجل: $amount كجم مكافئ CO2';
+  }
+
+  @override
+  String get carbonImpactEmpty =>
+      'لم تُضف رحلات مكتملة بعد. سجّل الرحلة من تفاصيلها بعد إتمامها.';
+
+  @override
+  String get cityCarbonTitle => 'الأثر الأخضر للمدينة';
+
+  @override
+  String get backendPendingNotice =>
+      'الميزة دي لسه متعملتش من ناحية الخادم، وفريق الباك إند هيعملها قريباً.';
+
+  @override
+  String nearestStationOutOfRange(String distance) {
+    return 'أقرب محطة تبعد $distance كم، أي أكثر من نطاق التغطية البالغ 10 كم. قد تكون بيانات المحطات غير مكتملة.';
+  }
+
+  @override
+  String get chooseStationManually => 'اختار محطة يدوياً';
+
+  @override
+  String get helpAddYourStation => 'ساعدنا نضيف محطتك';
+
+  @override
+  String get helpAddStationTitle => 'ساعد في إضافة محطة إلى TransitSync';
+
+  @override
+  String helpAddStationMessage(String latitude, String longitude) {
+    return 'وجدت محطة مواصلات غير مدرجة قرب الإحداثيات التالية: $latitude، $longitude. يُرجى المساعدة في إضافتها إلى TransitSync.';
+  }
 }

@@ -496,5 +496,62 @@
   "pitchViewAi": "View AI insights",
   "navPitch": "Pitch",
   "sourceUnknown": "Source unavailable",
-  "navMore": "More"
+  "navMore": "More",
+  "carbonTitle": "Green impact",
+  "carbonEstimateDisclaimer": "Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.",
+  "carbonUnavailable": "No estimate is available because this trip is missing complete route geometry or a supported emission factor.",
+  "carbonSavings": "Estimated net avoided emissions: {amount} kg CO2e",
+  "@carbonSavings": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonAdded": "Estimated extra emissions versus a private car: {amount} kg CO2e",
+  "@carbonAdded": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonTreeEquivalent": "About {count} urban tree-years of CO2 uptake",
+  "@carbonTreeEquivalent": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "carbonRecordTitle": "Record completed trip?",
+  "carbonRecordConfirmation": "Record this estimate in Green Impact on this device only? Continue only if you completed this trip.",
+  "carbonRecordTrip": "I completed this trip",
+  "carbonRecordSuccess": "Trip added to your on-device Green Impact.",
+  "carbonAlreadyRecorded": "This trip has already been recorded.",
+  "carbonRecordFailure": "The trip could not be saved locally. Check device storage and try again.",
+  "carbonLedgerError": "Your local Green Impact data could not be read.",
+  "carbonHowCalculated": "How we estimate",
+  "carbonFormula": "We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.",
+  "carbonFactorsSource": "Factors: UK DESNZ 2024 greenhouse-gas conversion factors (average local bus, national rail, London Underground, and average petrol car); EPA 2024 Greenhouse Gas Equivalencies Calculator (0.060 t CO2 per average urban tree per year). These are approximate UK/US benchmarks, not Egypt-specific measurements. Results are estimates, not an emissions inventory.",
+  "carbonImpactTitle": "My Green Impact",
+  "carbonTotal": "Recorded estimated net impact: {amount} kg CO2e",
+  "@carbonTotal": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonImpactEmpty": "No completed trips have been added yet. Record a trip from its details after you have taken it.",
+  "cityCarbonTitle": "City-wide green impact",
+  "backendPendingNotice": "This feature has not been implemented on the backend yet; the backend team is expected to add it soon.",
+  "nearestStationOutOfRange": "The nearest transit station is {distance} km away, beyond the 10 km coverage range. Station data may be incomplete.",
+  "@nearestStationOutOfRange": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "chooseStationManually": "Choose a station manually",
+  "helpAddYourStation": "Help us add your station",
+  "helpAddStationTitle": "Help add a station to TransitSync",
+  "helpAddStationMessage": "I found a missing transit station near these coordinates: {latitude}, {longitude}. Please help add it to TransitSync.",
+  "@helpAddStationMessage": {
+    "placeholders": {
+      "latitude": { "type": "String" },
+      "longitude": { "type": "String" }
+    }
+  }
 }

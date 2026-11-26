@@ -20,6 +20,10 @@ DATA_PATH = APP_ROOT / "assets" / "data" / "transit_data.json"
 SOURCE_CONFIG_PATH = APP_ROOT / "assets" / "data" / "source_config.json"
 SOURCE_ID = "osm_eg-minya"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+FALLBACK_OVERPASS_URLS = (
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
 USER_AGENT = (
     "TransitSync/1.0 (https://github.com/deveesa-media/transitsync; "
     "Minya public-transit data import)"
@@ -75,27 +79,40 @@ def build_query():
     )
 
 
-def fetch_overpass(timeout_seconds):
-    body = urlencode({"data": build_query()}).encode("utf-8")
-    request = Request(
-        OVERPASS_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": USER_AGENT,
-        },
-        method="POST",
+def overpass_endpoints(custom_endpoints=()):
+    return tuple(
+        dict.fromkeys((*custom_endpoints, OVERPASS_URL, *FALLBACK_OVERPASS_URLS))
     )
-    try:
-        with urlopen(request, timeout=timeout_seconds) as response:
-            if response.status != 200:
-                raise RuntimeError(f"Overpass returned HTTP {response.status}")
-            return json.loads(response.read().decode("utf-8"))
-    except (HTTPError, URLError, TimeoutError) as error:
-        raise SystemExit(
-            f"Overpass request failed ({error}). No data was changed. "
-            "Retry with: python -B tools\\fetch_osm_region.py --timeout 120"
-        ) from error
+
+
+def fetch_overpass(timeout_seconds, endpoints=None):
+    body = urlencode({"data": build_query()}).encode("utf-8")
+    endpoints = overpass_endpoints() if endpoints is None else endpoints
+    failures = []
+    for endpoint in endpoints:
+        request = Request(
+            endpoint,
+            data=body,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=timeout_seconds) as response:
+                if response.status != 200:
+                    raise RuntimeError(
+                        f"Overpass returned HTTP {response.status}"
+                    )
+                return json.loads(response.read().decode("utf-8")), endpoint
+        except (HTTPError, URLError, TimeoutError, RuntimeError) as error:
+            failures.append(f"{endpoint}: {error}")
+    details = "\n".join(failures)
+    raise SystemExit(
+        f"All Overpass endpoints failed:\n{details}\nNo data was changed. "
+        "Retry with: python -B tools\\fetch_osm_region.py --timeout 120"
+    )
 
 
 def _contains_arabic(value):
@@ -379,6 +396,16 @@ def main():
     parser.add_argument("--source-config", type=Path, default=SOURCE_CONFIG_PATH)
     parser.add_argument("--timeout", type=int, default=90)
     parser.add_argument(
+        "--endpoint",
+        action="append",
+        default=[],
+        metavar="URL",
+        help=(
+            "try this Overpass endpoint first; may be supplied more than once, "
+            "then built-in endpoints are used as fallbacks"
+        ),
+    )
+    parser.add_argument(
         "--apply",
         action="store_true",
         help="merge the fetched records into the dataset and source config",
@@ -392,11 +419,14 @@ def main():
     source_config_path = args.source_config.resolve()
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     source_config = json.loads(source_config_path.read_text(encoding="utf-8"))
-    response = fetch_overpass(args.timeout)
+    response, endpoint = fetch_overpass(
+        args.timeout,
+        endpoints=overpass_endpoints(args.endpoint),
+    )
     parsed = parse_overpass(response.get("elements", []))
 
     report = {
-        "overpass_endpoint": OVERPASS_URL,
+        "overpass_endpoint": endpoint,
         "bbox_fallback": BBOX,
         "apply": args.apply,
         "fetched_station_count": len(parsed["stations"]),

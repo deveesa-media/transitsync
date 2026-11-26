@@ -389,5 +389,62 @@
   "pitchViewAi": "Ver análisis de IA",
   "navPitch": "Presentación",
   "sourceUnknown": "Fuente no disponible",
-  "navMore": "Más"
+  "navMore": "Más",
+  "carbonTitle": "Mi impacto ecológico",
+  "carbonEstimateDisclaimer": "Estimación aproximada basada en la geometría disponible y factores publicados en 2024; no es específica de Egipto.",
+  "carbonUnavailable": "No hay estimación porque falta la geometría completa del recorrido o un factor para el medio de transporte.",
+  "carbonSavings": "Emisiones netas evitadas estimadas: {amount} kg CO2e",
+  "@carbonSavings": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonAdded": "Emisiones adicionales estimadas frente a un coche privado: {amount} kg CO2e",
+  "@carbonAdded": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonTreeEquivalent": "Aproximadamente {count} años de absorción de CO2 de un árbol urbano",
+  "@carbonTreeEquivalent": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "carbonRecordTitle": "¿Registrar un viaje completado?",
+  "carbonRecordConfirmation": "¿Guardar esta estimación en Mi impacto ecológico solo en este dispositivo? Confirma solo si completaste el viaje.",
+  "carbonRecordTrip": "Completé este viaje",
+  "carbonRecordSuccess": "Viaje añadido a tu impacto ecológico local.",
+  "carbonAlreadyRecorded": "Este viaje ya se había registrado.",
+  "carbonRecordFailure": "No se pudo guardar el viaje localmente. Comprueba el almacenamiento del dispositivo e inténtalo de nuevo.",
+  "carbonLedgerError": "No se pudieron leer los datos locales de tu impacto ecológico.",
+  "carbonHowCalculated": "Cómo se estima",
+  "carbonFormula": "Sumamos la distancia a lo largo de la geometría proporcionada para cada tramo. Ahorro estimado = emisiones de un coche de gasolina medio con una persona para la misma distancia − emisiones de cada tramo de transporte. Caminar tiene cero emisiones operativas. No se muestra una estimación si falta geometría o un factor para algún medio.",
+  "carbonFactorsSource": "Factores: factores británicos DESNZ 2024 (autobús local medio, ferrocarril nacional, metro de Londres y coche de gasolina medio); calculadora EPA 2024 (0,060 t de CO2 por árbol urbano medio al año). Son referencias aproximadas del Reino Unido y EE. UU., no mediciones específicas de Egipto. Los resultados son estimaciones, no un inventario de emisiones.",
+  "carbonImpactTitle": "Mi impacto ecológico",
+  "carbonTotal": "Impacto neto estimado registrado: {amount} kg CO2e",
+  "@carbonTotal": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonImpactEmpty": "Aún no has añadido viajes completados. Registra el viaje desde sus detalles después de realizarlo.",
+  "cityCarbonTitle": "Impacto ecológico de la ciudad",
+  "backendPendingNotice": "Esta función aún no está implementada en el servidor; se espera que el equipo backend la añada pronto.",
+  "nearestStationOutOfRange": "La estación de transporte más cercana está a {distance} km, fuera del rango de cobertura de 10 km. Los datos de estaciones pueden estar incompletos.",
+  "@nearestStationOutOfRange": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "chooseStationManually": "Elegir una estación manualmente",
+  "helpAddYourStation": "Ayúdanos a añadir tu estación",
+  "helpAddStationTitle": "Ayuda a añadir una estación a TransitSync",
+  "helpAddStationMessage": "Encontré una estación de transporte que falta cerca de estas coordenadas: {latitude}, {longitude}. Ayuda a añadirla a TransitSync.",
+  "@helpAddStationMessage": {
+    "placeholders": {
+      "latitude": { "type": "String" },
+      "longitude": { "type": "String" }
+    }
+  }
 }
