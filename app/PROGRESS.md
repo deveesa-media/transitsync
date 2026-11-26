@@ -312,7 +312,7 @@
     one-shot system alert sound cannot loop a bundled ringtone; the original
     WAV was generated locally by `tools/generate_fake_call_tone.py` rather than
     copied from a copyrighted source. Its original ring pattern is two
-    overlapping 440/480 Hz sine pulses with smooth 30 ms fades and a 1.5-second
+    overlapping 440/480 Hz sine pulses with smooth 30 ms cosine fades and a 1.5-second
     pause. Audio errors are logged and do not stop vibration. All feature text
     is translated in Arabic, English, French, and Spanish. If the delay expires
     while the app is backgrounded, the app shows an in-app notice when resumed;
