@@ -103,6 +103,8 @@
   "mapStationCount": "{count} محطة",
   "mapLineCount": "{count} خط مرسوم",
   "mapNoStations": "لا توجد محطات لهذا النوع في هذه المنطقة.",
+  "mapNoLineRoutes": "لا توجد مسارات خطوط لهذه المدينة.",
+  "mapTilesError": "تعذّر تحميل خلفية الخريطة؛ المحطات والخطوط ما زالت ظاهرة.",
   "mapOsmAttribution": "خرائط مجتمعية من OpenStreetMap وليست رسمية",
   "mapSourceOfficial": "مصدر رسمي",
   "mapSourceOpenData": "بيانات مفتوحة",

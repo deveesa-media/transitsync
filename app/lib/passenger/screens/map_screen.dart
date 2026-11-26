@@ -11,6 +11,7 @@ import '../../core/models/transit_data.dart';
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/transit_app_bar.dart';
@@ -30,12 +31,61 @@ class MapScreen extends ConsumerStatefulWidget {
 }
 
 class _MapScreenState extends ConsumerState<MapScreen> {
+  static const _tileFailureThreshold = 3;
+
   String? _region;
+  double _zoom = 12;
+  int _tileFailureCount = 0;
+  int _tileRetryGeneration = 0;
+  bool _tilesUnavailable = false;
   final Set<TransportType> _selectedTypes = {
     TransportType.metro,
     TransportType.train,
     TransportType.tram,
   };
+
+  void _onTileError(TileImage tile, Object error, StackTrace? stackTrace) {
+    if (!mounted || _tilesUnavailable) return;
+    _tileFailureCount++;
+    if (_tileFailureCount >= _tileFailureThreshold) {
+      setState(() => _tilesUnavailable = true);
+    }
+  }
+
+  void _retryTiles() {
+    setState(() {
+      _tileFailureCount = 0;
+      _tilesUnavailable = false;
+      _tileRetryGeneration++;
+    });
+  }
+
+  List<TransitStation> _markersForZoom(List<TransitStation> stations) {
+    final limit = _zoom < 6
+        ? 80
+        : _zoom < 8
+        ? 160
+        : _zoom < 10
+        ? 320
+        : _zoom < 12
+        ? 600
+        : stations.length;
+    if (stations.length <= limit) return stations;
+
+    final stride = (stations.length / limit).ceil();
+    final sampled = [
+      for (var index = 0; index < stations.length; index += stride)
+        stations[index],
+    ];
+    final focused = stations
+        .where((station) => station.id == widget.focusStationId)
+        .firstOrNull;
+    if (focused != null &&
+        !sampled.any((station) => station.id == focused.id)) {
+      sampled.add(focused);
+    }
+    return sampled;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,14 +164,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               station.id == widget.focusStationId,
         )
         .toList();
-    final visibleLines = dataset.lines
+    final cityLineRoutes = dataset.lines
         .where(
           (line) =>
               line.country == country &&
               line.city == city &&
-              line.shape != null &&
-              _selectedTypes.contains(line.transportType),
+              line.shape != null,
         )
+        .toList();
+    final visibleLines = cityLineRoutes
+        .where((line) => _selectedTypes.contains(line.transportType))
         .toList();
     final focusedStation = regionStations
         .where((station) => station.id == widget.focusStationId)
@@ -131,6 +183,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final cameraStations = visibleStations.isEmpty
         ? regionStations
         : visibleStations;
+    final markerStations = _markersForZoom(visibleStations);
     final modeTypes = <TransportType>{
       for (final station in regionStations) ...station.types,
     }.toList()..sort((a, b) => a.index.compareTo(b.index));
@@ -220,7 +273,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               Expanded(
                 child: Text(
                   '${l10n.mapStationCount(visibleStations.length)} · '
-                  '${l10n.mapLineCount(visibleLines.length)}',
+                  '${cityLineRoutes.isEmpty ? l10n.mapNoLineRoutes : l10n.mapLineCount(visibleLines.length)}',
                   style: context.text.bodySmall,
                 ),
               ),
@@ -286,16 +339,23 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       : null,
                   minZoom: 3,
                   maxZoom: 19,
+                  onPositionChanged: (camera, _) {
+                    if ((camera.zoom - _zoom).abs() >= 0.5) {
+                      setState(() => _zoom = camera.zoom);
+                    }
+                  },
                   onTap: widget.selectLocation
                       ? (tapPosition, point) => context.pop(point)
                       : null,
                 ),
                 children: [
-                  if (!isOffline)
+                  if (!isOffline && !_tilesUnavailable)
                     TileLayer(
+                      key: ValueKey(_tileRetryGeneration),
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.transitsync.app',
+                      errorTileCallback: _onTileError,
                       tileBuilder:
                           Theme.of(context).brightness == Brightness.dark
                           ? darkModeTileBuilder
@@ -316,7 +376,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   ),
                   MarkerLayer(
                     markers: [
-                      for (final station in visibleStations)
+                      for (final station in markerStations)
                         Marker(
                           point: LatLng(station.lat, station.lng),
                           width: 30,
@@ -342,34 +402,61 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   ),
                 ],
               ),
-              if (isOffline)
+              if (isOffline || _tilesUnavailable || visibleStations.isEmpty)
                 PositionedDirectional(
-                  top: 12,
-                  start: 12,
-                  end: 12,
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(
-                        l10n.mapTilesUnavailable,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-              if (visibleStations.isEmpty)
-                PositionedDirectional(
-                  top: 12,
-                  start: 12,
-                  end: 12,
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(
-                        l10n.mapNoStations,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+                  top: AppSpacing.sm,
+                  start: AppSpacing.sm,
+                  end: AppSpacing.sm,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (isOffline || _tilesUnavailable)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.sm,
+                              vertical: AppSpacing.xs,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.layers_outlined,
+                                  color: context.colors.onSurfaceVariant,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: AppSpacing.xs),
+                                Expanded(
+                                  child: Text(
+                                    isOffline
+                                        ? l10n.mapTilesUnavailable
+                                        : l10n.mapTilesError,
+                                    style: context.text.bodySmall,
+                                  ),
+                                ),
+                                if (!isOffline)
+                                  TextButton(
+                                    onPressed: _retryTiles,
+                                    child: Text(l10n.retry),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      if (visibleStations.isEmpty) ...[
+                        if (isOffline || _tilesUnavailable)
+                          const SizedBox(height: AppSpacing.xs),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.sm),
+                            child: Text(
+                              l10n.mapNoStations,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               const PositionedDirectional(

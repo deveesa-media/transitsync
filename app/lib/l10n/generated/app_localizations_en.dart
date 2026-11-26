@@ -387,6 +387,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No stations of these transport types are available in this region.';
 
   @override
+  String get mapNoLineRoutes => 'No line routes are available for this city.';
+
+  @override
+  String get mapTilesError =>
+      'Map tiles could not load; stations and lines are still visible.';
+
+  @override
   String get mapOsmAttribution =>
       'Community-mapped OpenStreetMap data; not official';
 
