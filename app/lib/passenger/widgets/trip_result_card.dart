@@ -7,11 +7,13 @@ import '../../core/models/trip.dart';
 import '../../core/motion/count_up.dart';
 import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/providers/local_transit_provider.dart';
+import '../../core/services/safety_scoring_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/crowd_badge.dart';
+import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/ticket_card.dart';
 
@@ -24,6 +26,7 @@ class TripResultCard extends ConsumerWidget {
     required this.query,
     required this.fromName,
     required this.toName,
+    this.safetyScore,
   });
 
   final Trip trip;
@@ -31,6 +34,7 @@ class TripResultCard extends ConsumerWidget {
   final TripQuery query;
   final String fromName;
   final String toName;
+  final SafetyScoreResult? safetyScore;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -98,6 +102,7 @@ class TripResultCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 6,
         children: [
+          if (safetyScore != null) _SafetyScoreSummary(result: safetyScore!),
           if (isFastest)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -156,6 +161,108 @@ class TripResultCard extends ConsumerWidget {
               label: Text(l10n.saveRoute),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SafetyScoreSummary extends StatelessWidget {
+  const _SafetyScoreSummary({required this.result});
+
+  final SafetyScoreResult result;
+
+  String _confidenceLabel(BuildContext context) => switch (result.confidence) {
+    SafetyConfidence.high => context.l10n.safetyConfidenceHigh,
+    SafetyConfidence.medium => context.l10n.safetyConfidenceMedium,
+    SafetyConfidence.low => context.l10n.safetyConfidenceLow,
+  };
+
+  String _factorLabel(BuildContext context, SafetyFactorKind kind) =>
+      switch (kind) {
+        SafetyFactorKind.walkingDistance => context.l10n.safetyFactorWalking,
+        SafetyFactorKind.timeOfDay => context.l10n.safetyFactorTime,
+        SafetyFactorKind.stationSource => context.l10n.safetyFactorStation,
+        SafetyFactorKind.lighting => context.l10n.safetyFactorLighting,
+      };
+
+  String _factorDescription(BuildContext context, SafetyFactorResult factor) {
+    final l10n = context.l10n;
+    return switch (factor.kind) {
+      SafetyFactorKind.walkingDistance =>
+        factor.distanceMeters == null
+            ? l10n.safetyUnknown
+            : l10n.safetyWalkingDistance(factor.distanceMeters!),
+      SafetyFactorKind.timeOfDay =>
+        factor.isDaytime == null
+            ? l10n.safetyUnknown
+            : factor.isDaytime!
+            ? l10n.safetyDaytime
+            : l10n.safetyNight,
+      SafetyFactorKind.stationSource =>
+        factor.stationSources.isEmpty
+            ? l10n.safetyUnknown
+            : l10n.safetyStationSources,
+      SafetyFactorKind.lighting =>
+        factor.isLit == null
+            ? l10n.safetyUnknown
+            : factor.isLit!
+            ? l10n.safetyLit
+            : l10n.safetyUnlit,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: context.colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.xs,
+        children: [
+          Row(
+            spacing: AppSpacing.xs,
+            children: [
+              Icon(Icons.shield_outlined, color: context.colors.secondary),
+              Expanded(
+                child: Text(
+                  result.score == null
+                      ? l10n.safetyUnknown
+                      : l10n.safetyScoreLabel(result.score!),
+                  style: context.text.titleSmall,
+                ),
+              ),
+              Text(_confidenceLabel(context), style: context.text.bodySmall),
+            ],
+          ),
+          for (final factor in result.factors)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                Text(
+                  '${_factorLabel(context, factor.kind)}: '
+                  '${_factorDescription(context, factor)}',
+                  style: context.text.bodySmall,
+                ),
+                if (factor.kind == SafetyFactorKind.stationSource &&
+                    factor.stationSources.isNotEmpty)
+                  Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      for (final source in factor.stationSources)
+                        DataSourceBadge(source: source.json),
+                    ],
+                  ),
+              ],
+            ),
         ],
       ),
     );

@@ -2045,6 +2045,120 @@ abstract class AppLocalizations {
   /// **'Suggested meeting point: {station}\nExpected arrival: {arrival}\nThis is an approximate walking-only estimate.'**
   String meetingPointShareText(String station, String arrival);
 
+  /// No description provided for @safeTripMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank trips by estimated safety'**
+  String get safeTripMode;
+
+  /// No description provided for @safeTripModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate ranking based on walking, departure time, and station source; it is not a safety guarantee.'**
+  String get safeTripModeHint;
+
+  /// No description provided for @safetyScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated safety: {score}/100'**
+  String safetyScoreLabel(int score);
+
+  /// No description provided for @safetyConfidenceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High confidence'**
+  String get safetyConfidenceHigh;
+
+  /// No description provided for @safetyConfidenceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium confidence'**
+  String get safetyConfidenceMedium;
+
+  /// No description provided for @safetyConfidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low confidence'**
+  String get safetyConfidenceLow;
+
+  /// No description provided for @safetyDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate based on available data, not a guarantee of safety.'**
+  String get safetyDisclaimer;
+
+  /// No description provided for @safetyUnavailableDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver ratings and live lighting are unavailable without verified server data.'**
+  String get safetyUnavailableDetails;
+
+  /// No description provided for @safetyFactorWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to nearest station'**
+  String get safetyFactorWalking;
+
+  /// No description provided for @safetyFactorTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure time'**
+  String get safetyFactorTime;
+
+  /// No description provided for @safetyFactorStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected station data source'**
+  String get safetyFactorStation;
+
+  /// No description provided for @safetyFactorLighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected station lighting'**
+  String get safetyFactorLighting;
+
+  /// No description provided for @safetyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get safetyUnknown;
+
+  /// No description provided for @safetyWalkingDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String safetyWalkingDistance(int meters);
+
+  /// No description provided for @safetyDaytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime'**
+  String get safetyDaytime;
+
+  /// No description provided for @safetyNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get safetyNight;
+
+  /// No description provided for @safetyLit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported as lit in the data'**
+  String get safetyLit;
+
+  /// No description provided for @safetyUnlit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported as unlit in the data'**
+  String get safetyUnlit;
+
+  /// No description provided for @safetyStationSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Station data sources'**
+  String get safetyStationSources;
+
   /// No description provided for @trustedContactsTitle.
   ///
   /// In en, this message translates to:

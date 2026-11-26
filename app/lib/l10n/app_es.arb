@@ -525,6 +525,35 @@
       "arrival": { "type": "String" }
     }
   },
+  "safeTripMode": "Ordenar trayectos por seguridad estimada",
+  "safeTripModeHint": "Orden aproximado según caminata, hora de salida y fuente de la estación; no garantiza la seguridad.",
+  "safetyScoreLabel": "Seguridad estimada: {score}/100",
+  "@safetyScoreLabel": {
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "safetyConfidenceHigh": "Confianza alta",
+  "safetyConfidenceMedium": "Confianza media",
+  "safetyConfidenceLow": "Confianza baja",
+  "safetyDisclaimer": "Esta estimación usa los datos disponibles y no garantiza la seguridad.",
+  "safetyUnavailableDetails": "Las valoraciones de conductores y la iluminación en tiempo real no están disponibles sin datos verificados del servidor.",
+  "safetyFactorWalking": "Caminata hasta la estación más cercana",
+  "safetyFactorTime": "Hora de salida",
+  "safetyFactorStation": "Fuente de las estaciones seleccionadas",
+  "safetyFactorLighting": "Iluminación de las estaciones seleccionadas",
+  "safetyUnknown": "Desconocido",
+  "safetyWalkingDistance": "{meters} m",
+  "@safetyWalkingDistance": {
+    "placeholders": {
+      "meters": { "type": "int" }
+    }
+  },
+  "safetyDaytime": "Día",
+  "safetyNight": "Noche",
+  "safetyLit": "Indicado como iluminado en los datos",
+  "safetyUnlit": "Indicado como no iluminado en los datos",
+  "safetyStationSources": "Fuentes de datos de estaciones",
   "trustedContactsTitle": "Contactos de confianza",
   "trustedContactsLocalNotice": "Los nombres y números se guardan solo en este dispositivo y no se envían a ningún servidor.",
   "trustedContactsConsentNeeded": "Se requiere consentimiento explícito antes de añadir un contacto.",

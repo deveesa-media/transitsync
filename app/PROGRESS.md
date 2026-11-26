@@ -330,6 +330,12 @@
     unavailable because the current trip repository has no timetable records.
     Service and location-code tests pass; the next pending feature is safety
     scoring.
+  * Safety-ranked search: added named weights and scores from actual walking
+    distance to the nearest station, departure time, and selected station data
+    source. Optional verified `lit` values are preserved; missing values remain
+    unknown and reduce confidence. Results include factor reasons, confidence,
+    a no-guarantee disclaimer, and backend-pending driver-rating/live-lighting
+    notices. Scoring and contract tests pass; passenger feedback is next.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
   - [x] Feature 5 — added local trusted contacts with explicit, revocable
     consent and edit/delete controls. Trip details monitor sourced destination

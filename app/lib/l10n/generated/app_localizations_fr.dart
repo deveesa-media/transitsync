@@ -1172,6 +1172,71 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get safeTripMode =>
+      'Classer les trajets selon une estimation de sécurité';
+
+  @override
+  String get safeTripModeHint =>
+      'Classement approximatif fondé sur la marche, l’heure de départ et la source des stations ; sans garantie de sécurité.';
+
+  @override
+  String safetyScoreLabel(int score) {
+    return 'Sécurité estimée : $score/100';
+  }
+
+  @override
+  String get safetyConfidenceHigh => 'Confiance élevée';
+
+  @override
+  String get safetyConfidenceMedium => 'Confiance moyenne';
+
+  @override
+  String get safetyConfidenceLow => 'Confiance faible';
+
+  @override
+  String get safetyDisclaimer =>
+      'Cette estimation repose sur les données disponibles et ne garantit pas la sécurité.';
+
+  @override
+  String get safetyUnavailableDetails =>
+      'Les évaluations des conducteurs et l’éclairage en direct ne sont pas disponibles sans données serveur vérifiées.';
+
+  @override
+  String get safetyFactorWalking => 'Marche jusqu’à la station la plus proche';
+
+  @override
+  String get safetyFactorTime => 'Heure de départ';
+
+  @override
+  String get safetyFactorStation => 'Source des stations sélectionnées';
+
+  @override
+  String get safetyFactorLighting => 'Éclairage des stations sélectionnées';
+
+  @override
+  String get safetyUnknown => 'Inconnu';
+
+  @override
+  String safetyWalkingDistance(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get safetyDaytime => 'Jour';
+
+  @override
+  String get safetyNight => 'Nuit';
+
+  @override
+  String get safetyLit => 'Indiqué comme éclairé dans les données';
+
+  @override
+  String get safetyUnlit => 'Indiqué comme non éclairé dans les données';
+
+  @override
+  String get safetyStationSources => 'Sources des données des stations';
+
+  @override
   String get trustedContactsTitle => 'Contacts de confiance';
 
   @override

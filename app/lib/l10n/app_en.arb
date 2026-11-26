@@ -642,6 +642,35 @@
       "arrival": { "type": "String" }
     }
   },
+  "safeTripMode": "Rank trips by estimated safety",
+  "safeTripModeHint": "Approximate ranking based on walking, departure time, and station source; it is not a safety guarantee.",
+  "safetyScoreLabel": "Estimated safety: {score}/100",
+  "@safetyScoreLabel": {
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "safetyConfidenceHigh": "High confidence",
+  "safetyConfidenceMedium": "Medium confidence",
+  "safetyConfidenceLow": "Low confidence",
+  "safetyDisclaimer": "This is an estimate based on available data, not a guarantee of safety.",
+  "safetyUnavailableDetails": "Driver ratings and live lighting are unavailable without verified server data.",
+  "safetyFactorWalking": "Walk to nearest station",
+  "safetyFactorTime": "Departure time",
+  "safetyFactorStation": "Selected station data source",
+  "safetyFactorLighting": "Selected station lighting",
+  "safetyUnknown": "Unknown",
+  "safetyWalkingDistance": "{meters} m",
+  "@safetyWalkingDistance": {
+    "placeholders": {
+      "meters": { "type": "int" }
+    }
+  },
+  "safetyDaytime": "Daytime",
+  "safetyNight": "Night",
+  "safetyLit": "Reported as lit in the data",
+  "safetyUnlit": "Reported as unlit in the data",
+  "safetyStationSources": "Station data sources",
   "trustedContactsTitle": "Trusted contacts",
   "trustedContactsLocalNotice": "Names and numbers are stored on this device only and are not sent to a server.",
   "trustedContactsConsentNeeded": "Explicit consent is required before adding a contact.",

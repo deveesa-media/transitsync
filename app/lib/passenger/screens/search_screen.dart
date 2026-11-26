@@ -37,6 +37,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   PlaceSelection? _from;
   PlaceSelection? _to;
   bool _destinationOverridden = false;
+  bool _safeTripMode = false;
   int? _minuteOfDay; // null = leave now
 
   @override
@@ -107,6 +108,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         'from': from.station.id,
         'to': to.station.id,
         if (_minuteOfDay != null) 'at': '$_minuteOfDay',
+        if (_safeTripMode) 'safe': 'true',
       },
     );
     unawaited(context.push(uri.toString()));
@@ -215,6 +217,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     ),
                   ],
                 ),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.safeTripMode),
+                subtitle: Text(l10n.safeTripModeHint),
+                value: _safeTripMode,
+                onChanged: (value) => setState(() => _safeTripMode = value),
               ),
               const SizedBox(height: AppSpacing.xl),
               Reveal(

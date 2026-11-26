@@ -73,6 +73,7 @@ class JsonTransitRepository implements TransitRepository {
           longitude: existing.longitude,
           modes: merged,
           source: _preferredSource(existing.source, m.source),
+          lit: _mergeLighting(existing.lit, m.lit),
         );
         continue;
       }
@@ -95,6 +96,7 @@ class JsonTransitRepository implements TransitRepository {
         longitude: m.lng,
         modes: modes,
         source: m.source,
+        lit: m.lit,
       );
     }
 
@@ -134,6 +136,12 @@ class JsonTransitRepository implements TransitRepository {
       DataSource.osm: 2,
     };
     return priority[first]! <= priority[second]! ? first : second;
+  }
+
+  bool? _mergeLighting(bool? first, bool? second) {
+    if (first == null) return second;
+    if (second == null || first == second) return first;
+    return null;
   }
 
   String _cityToGovId(String city) {
