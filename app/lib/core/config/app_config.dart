@@ -13,4 +13,5 @@ abstract final class AppConfig {
   static const int nearestStationLimit = 8;
   static const int nearbyStationCoverageWarningMeters = 10000;
   static const int arrivalRadiusMeters = 35;
+  static const int safetyLateGraceMinutes = 15;
 }

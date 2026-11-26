@@ -983,14 +983,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fakeCallButton => 'كلميني';
+  String get fakeCallButton => 'مكالمة تجريبية';
 
   @override
-  String get fakeCallSetupTitle => 'جهّزي المكالمة الوهمية';
+  String get fakeCallSetupTitle => 'إعداد مكالمة تجريبية';
 
   @override
   String get fakeCallSetupHint =>
-      'اختاري المتصل وموعد المكالمة. تظل الإعدادات على هذا الجهاز.';
+      'اختيار اسم المتصل ووقت المكالمة. تُحفظ الإعدادات على هذا الجهاز.';
 
   @override
   String get fakeCallCallerName => 'اسم المتصل';
@@ -999,21 +999,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fakeCallDelay => 'التأخير بالثواني';
 
   @override
-  String get fakeCallDelayRangeHint => 'اختاري من ثانية إلى 3600 ثانية.';
+  String get fakeCallDelayRangeHint => 'المدة من ثانية واحدة إلى 3600 ثانية.';
 
   @override
-  String get fakeCallStart => 'ابدئي العد التنازلي';
+  String get fakeCallStart => 'بدء العد التنازلي';
 
   @override
   String fakeCallCountdown(int seconds) {
-    return 'ستبدأ المكالمة خلال $seconds ثانية.';
+    return 'باقي $seconds ثانية على المكالمة.';
   }
 
   @override
   String get fakeCallIncoming => 'مكالمة واردة';
 
   @override
-  String get fakeCallAnswer => 'رد';
+  String get fakeCallAnswer => 'قبول';
 
   @override
   String get fakeCallDecline => 'رفض';
@@ -1028,14 +1028,163 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fakeCallBackgroundNotice =>
-      'انتهى مؤقت المكالمة الوهمية والتطبيق في الخلفية. لم يُرسل أي إشعار للنظام.';
+      'انتهى مؤقت المكالمة التجريبية أثناء وجود التطبيق في الخلفية. لم يُرسل أي إشعار للنظام.';
 
   @override
-  String get fakeCallNameRequired => 'اكتبي اسم المتصل.';
+  String get fakeCallNameRequired => 'اسم المتصل مطلوب.';
 
   @override
-  String get fakeCallDelayInvalid => 'أدخلي تأخيراً من ثانية إلى 3600 ثانية.';
+  String get fakeCallDelayInvalid =>
+      'يرجى إدخال مدة من ثانية واحدة إلى 3600 ثانية.';
 
   @override
   String get fakeCallSaveError => 'تعذّر حفظ إعدادات المكالمة على هذا الجهاز.';
+
+  @override
+  String get trustedContactsTitle => 'جهات اتصال موثوقة';
+
+  @override
+  String get trustedContactsLocalNotice =>
+      'تُحفظ الأسماء والأرقام محليًا على هذا الجهاز ولا تُرسل إلى الخادم.';
+
+  @override
+  String get trustedContactsConsentNeeded =>
+      'تتطلب إضافة جهة اتصال موافقة صريحة.';
+
+  @override
+  String get trustedContactsConsentGranted =>
+      'الموافقة مفعّلة؛ البيانات محفوظة محليًا فقط.';
+
+  @override
+  String get trustedContactsConsentTitle => 'الموافقة على حفظ جهات الاتصال';
+
+  @override
+  String get trustedContactsConsentDescription =>
+      'بالموافقة، يُحفظ الاسم والرقم على هذا الجهاز لاستخدامهما عند فتح واتساب. لا تُرسل رسالة تلقائيًا، ويمكن سحب الموافقة لحذف البيانات.';
+
+  @override
+  String get trustedContactsConsentAgree => 'أوافق';
+
+  @override
+  String get trustedContactsAdd => 'إضافة جهة اتصال';
+
+  @override
+  String get trustedContactsEmpty => 'لا توجد جهات اتصال محفوظة.';
+
+  @override
+  String get trustedContactsRevoke => 'سحب الموافقة وحذف البيانات';
+
+  @override
+  String get trustedContactsRevokeTitle => 'سحب الموافقة؟';
+
+  @override
+  String get trustedContactsRevokeConfirmation =>
+      'سيؤدي ذلك إلى حذف كل جهات الاتصال المحفوظة على هذا الجهاز.';
+
+  @override
+  String get trustedContactsName => 'الاسم';
+
+  @override
+  String get trustedContactsPhone => 'رقم الهاتف';
+
+  @override
+  String get trustedContactsPhoneHint =>
+      'الرقم بصيغته الدولية، مثل +201234567890.';
+
+  @override
+  String get trustedContactsNameRequired => 'الاسم مطلوب.';
+
+  @override
+  String get trustedContactsPhoneInvalid =>
+      'رقم دولي مطلوب (من 8 إلى 15 رقمًا).';
+
+  @override
+  String get trustedContactsDuplicate => 'هذا الرقم محفوظ بالفعل.';
+
+  @override
+  String get trustedContactsEdit => 'تعديل';
+
+  @override
+  String get trustedContactsDelete => 'حذف';
+
+  @override
+  String get trustedContactsDeleteTitle => 'حذف جهة الاتصال؟';
+
+  @override
+  String get trustedContactsDeleteConfirmation =>
+      'سيُحذف الاسم والرقم المحفوظان على هذا الجهاز.';
+
+  @override
+  String get trustedContactsSave => 'حفظ';
+
+  @override
+  String get trustedContactsSaveError =>
+      'تعذّر حفظ جهات الاتصال على هذا الجهاز.';
+
+  @override
+  String get safeTripTitle => 'متابعة الوصول بأمان';
+
+  @override
+  String get safeTripLocalLocationNotice =>
+      'يُتحقق من الموقع محليًا أثناء فتح هذه الشاشة فقط.';
+
+  @override
+  String get safeTripManualSendNotice =>
+      'تُفتح الرسالة في واتساب، ولا تُرسل إلا بعد الضغط على زر الإرسال. لا يوجد إرسال تلقائي.';
+
+  @override
+  String get safeTripDestinationUnavailable =>
+      'لا تتوفر إحداثيات موثوقة للوجهة في بيانات المحطات.';
+
+  @override
+  String get safeTripStartTracking => 'بدء متابعة الوصول';
+
+  @override
+  String get safeTripStopTracking => 'إيقاف المتابعة';
+
+  @override
+  String safeTripTracking(int minutes) {
+    return 'بدأت المتابعة. المدة المتوقعة: $minutes دقيقة؛ يظهر تنبيه بعد مهلة إضافية قدرها 15 دقيقة.';
+  }
+
+  @override
+  String safeTripArrived(String destination) {
+    return 'تم الوصول إلى $destination. يمكن فتح رسالة للاطمئنان.';
+  }
+
+  @override
+  String get safeTripLatePrompt =>
+      'انتهى الوقت المتوقع مع مهلة إضافية قدرها 15 دقيقة. يمكن فتح رسالة للاطمئنان.';
+
+  @override
+  String get safeTripRecipient => 'جهة الاتصال المستلمة';
+
+  @override
+  String get safeTripNoNumber => 'اختيار مستلم في واتساب';
+
+  @override
+  String get safeTripOpenWhatsApp => 'فتح واتساب';
+
+  @override
+  String get safeTripWhatsAppUnavailable =>
+      'تعذّر فتح واتساب. يمكن نسخ الرسالة وإرسالها يدويًا.';
+
+  @override
+  String get safeTripCopyMessage => 'نسخ الرسالة';
+
+  @override
+  String get safeTripMessageCopied => 'نُسخت الرسالة.';
+
+  @override
+  String get safeTripCopyFailure => 'تعذّر نسخ الرسالة.';
+
+  @override
+  String get safeTripLocationUnavailable =>
+      'الموقع غير متاح. يلزم إذن الموقع وتفعيل الخدمة قبل إعادة المحاولة.';
+
+  @override
+  String get safeTripArrivalMessage => 'وصلت بالسلامة ✅';
+
+  @override
+  String get safeTripLateMessage => 'لسه في الطريق، وكل شيء بخير.';
 }

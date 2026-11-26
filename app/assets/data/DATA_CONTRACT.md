@@ -280,17 +280,24 @@ driver ineligible or imply a safety score when these records are unavailable.
 
 ### Automatic safety notifications
 
-Any future server-sent WhatsApp or other automatic safety message requires an
-explicit, revocable rider opt-in, a verified recipient, message purpose and
-delivery status. Proposed endpoint: `POST /api/v1/safety-notifications`.
-The current app only prepares a message for the rider to review and send;
-there is no automatic send.
+The current check-in is local-only: location is processed while the trip screen
+is open and is not uploaded. The client opens an encoded `wa.me` link; the
+rider reviews the prepared text and must press WhatsApp's Send button. The app
+does not send messages automatically or claim delivery.
+
+Any future server-sent WhatsApp or other automatic safety message requires a
+separate, explicit and revocable rider opt-in, a verified international-format
+recipient, an approved message purpose/template, delivery status, idempotency,
+rate limits, and auditable consent revocation. Proposed endpoint:
+`POST /api/v1/safety-notifications`. The endpoint must never infer consent from
+the locally saved trusted contacts.
 
 ### Trip geometry for local estimates
 
 If a future trip-planning API supplies journey legs, each leg may include a
 `geometry` array of sourced `[latitude, longitude]` points. It must represent
-the actual route for that leg, not a straight line between stations. The app
-does not currently receive complete timetable trips or trip-leg geometry, so
-carbon and route-safety estimates remain unavailable for current timetable
-results.
+the actual route for that leg, not a straight line between stations. The local
+carbon estimate currently uses Haversine distances between uniquely matched,
+sourced boarding/alighting station coordinates and labels them approximate
+straight-line distances; route-safety distances remain unavailable without
+actual route geometry.

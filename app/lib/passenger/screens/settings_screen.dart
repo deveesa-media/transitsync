@@ -21,6 +21,7 @@ class SettingsScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: SettingsPanel(
+              showTrustedContacts: true,
               onPickPlace: (isHome) async {
                 final place = await showPreferredPlacePicker(context);
                 if (!context.mounted || place == null) return;

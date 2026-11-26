@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/preferred_place.dart';
+import '../models/trusted_contact.dart';
 
 class PreferencesService {
   PreferencesService(this._prefs);
@@ -21,12 +22,14 @@ class PreferencesService {
   static const _lastMapRegionKey = 'map.lastRegion';
   static const _fakeCallDelayKey = 'settings.fakeCallDelaySeconds';
   static const _fakeCallNameKey = 'settings.fakeCallName';
+  static const _trustedContactsKey = 'safety.trustedContacts';
+  static const _trustedContactsConsentKey = 'safety.trustedContactsConsent';
 
   static const allowedTextScales = <double>[0.85, 1, 1.15, 1.3];
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
   static const allowedWalkingDistances = <int>[300, 600, 1000, 1500];
   static const defaultFakeCallDelaySeconds = 10;
-  static const defaultFakeCallName = 'ماما';
+  static const defaultFakeCallName = 'جهة اتصال';
 
   final SharedPreferences _prefs;
 
@@ -67,6 +70,24 @@ class PreferencesService {
   String get fakeCallName {
     final saved = _prefs.getString(_fakeCallNameKey);
     return saved == null || saved.trim().isEmpty ? defaultFakeCallName : saved;
+  }
+
+  bool get trustedContactsConsent =>
+      _prefs.getBool(_trustedContactsConsentKey) ?? false;
+
+  List<TrustedContact> get trustedContacts {
+    final raw = _prefs.getString(_trustedContactsKey);
+    if (raw == null) return const [];
+    final decoded = jsonDecode(raw);
+    if (decoded is! List) {
+      throw const FormatException('Trusted contacts must be a list.');
+    }
+    return decoded.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Trusted contact must be an object.');
+      }
+      return TrustedContact.fromJson(item);
+    }).toList();
   }
 
   Future<void> setThemeMode(ThemeMode value) =>
@@ -137,6 +158,73 @@ class PreferencesService {
       throw ArgumentError.value(value, 'value', 'Caller name cannot be empty.');
     }
     return _save(_prefs.setString(_fakeCallNameKey, name), _fakeCallNameKey);
+  }
+
+  Future<void> setTrustedContactsConsent() async {
+    await _save(
+      _prefs.setBool(_trustedContactsConsentKey, true),
+      _trustedContactsConsentKey,
+    );
+  }
+
+  Future<void> saveTrustedContact(
+    TrustedContact contact, {
+    String? previousPhone,
+  }) async {
+    if (!trustedContactsConsent) {
+      throw StateError('Trusted-contact consent is required.');
+    }
+    final name = contact.name.trim();
+    final phone = TrustedContact.normalizePhone(contact.phone);
+    if (name.isEmpty || !TrustedContact.isValidPhone(phone)) {
+      throw ArgumentError('Trusted contact name or phone is invalid.');
+    }
+    final contacts = trustedContacts;
+    final existingIndex = previousPhone == null
+        ? -1
+        : contacts.indexWhere((item) => item.phone == previousPhone);
+    if (previousPhone != null && existingIndex < 0) {
+      throw StateError('Trusted contact no longer exists.');
+    }
+    if (contacts.any(
+      (item) => item.phone == phone && item.phone != previousPhone,
+    )) {
+      throw ArgumentError('A trusted contact with this phone already exists.');
+    }
+    final updated = List<TrustedContact>.of(contacts);
+    final saved = TrustedContact(name: name, phone: phone);
+    if (existingIndex < 0) {
+      updated.add(saved);
+    } else {
+      updated[existingIndex] = saved;
+    }
+    await _save(
+      _prefs.setString(
+        _trustedContactsKey,
+        jsonEncode(updated.map((item) => item.toJson()).toList()),
+      ),
+      _trustedContactsKey,
+    );
+  }
+
+  Future<void> removeTrustedContact(String phone) async {
+    final contacts = trustedContacts
+      ..removeWhere((item) => item.phone == phone);
+    await _save(
+      _prefs.setString(
+        _trustedContactsKey,
+        jsonEncode(contacts.map((item) => item.toJson()).toList()),
+      ),
+      _trustedContactsKey,
+    );
+  }
+
+  Future<void> revokeTrustedContactsConsent() async {
+    await _save(_prefs.remove(_trustedContactsKey), _trustedContactsKey);
+    await _save(
+      _prefs.remove(_trustedContactsConsentKey),
+      _trustedContactsConsentKey,
+    );
   }
 
   Future<void> resetForSkip() async {

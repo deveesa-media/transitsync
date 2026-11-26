@@ -1045,4 +1045,152 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fakeCallSaveError =>
       'Your call settings could not be saved on this device.';
+
+  @override
+  String get trustedContactsTitle => 'Trusted contacts';
+
+  @override
+  String get trustedContactsLocalNotice =>
+      'Names and numbers are stored on this device only and are not sent to a server.';
+
+  @override
+  String get trustedContactsConsentNeeded =>
+      'Explicit consent is required before adding a contact.';
+
+  @override
+  String get trustedContactsConsentGranted =>
+      'Consent is active; contact data stays on this device.';
+
+  @override
+  String get trustedContactsConsentTitle => 'Consent to store contacts';
+
+  @override
+  String get trustedContactsConsentDescription =>
+      'If you agree, names and numbers are stored on this device for opening WhatsApp. No message is sent automatically. You can revoke consent to delete the saved data.';
+
+  @override
+  String get trustedContactsConsentAgree => 'I agree';
+
+  @override
+  String get trustedContactsAdd => 'Add contact';
+
+  @override
+  String get trustedContactsEmpty => 'No contacts are saved.';
+
+  @override
+  String get trustedContactsRevoke => 'Revoke consent and delete data';
+
+  @override
+  String get trustedContactsRevokeTitle => 'Revoke consent?';
+
+  @override
+  String get trustedContactsRevokeConfirmation =>
+      'All trusted contacts saved on this device will be deleted.';
+
+  @override
+  String get trustedContactsName => 'Name';
+
+  @override
+  String get trustedContactsPhone => 'Phone number';
+
+  @override
+  String get trustedContactsPhoneHint =>
+      'Enter the international number, for example +201234567890.';
+
+  @override
+  String get trustedContactsNameRequired => 'Enter a name.';
+
+  @override
+  String get trustedContactsPhoneInvalid =>
+      'Enter an international phone number with 8 to 15 digits.';
+
+  @override
+  String get trustedContactsDuplicate => 'This number is already saved.';
+
+  @override
+  String get trustedContactsEdit => 'Edit';
+
+  @override
+  String get trustedContactsDelete => 'Delete';
+
+  @override
+  String get trustedContactsDeleteTitle => 'Delete contact?';
+
+  @override
+  String get trustedContactsDeleteConfirmation =>
+      'The saved name and number will be removed from this device.';
+
+  @override
+  String get trustedContactsSave => 'Save';
+
+  @override
+  String get trustedContactsSaveError =>
+      'Contacts could not be saved on this device.';
+
+  @override
+  String get safeTripTitle => 'Safe-arrival check-in';
+
+  @override
+  String get safeTripLocalLocationNotice =>
+      'Location is checked on this device only while this screen is open.';
+
+  @override
+  String get safeTripManualSendNotice =>
+      'WhatsApp opens a prepared message. The rider must press Send; nothing is sent automatically.';
+
+  @override
+  String get safeTripDestinationUnavailable =>
+      'Reliable destination coordinates are unavailable in the station data.';
+
+  @override
+  String get safeTripStartTracking => 'Start arrival check-in';
+
+  @override
+  String get safeTripStopTracking => 'Stop check-in';
+
+  @override
+  String safeTripTracking(int minutes) {
+    return 'Check-in started. Expected duration: $minutes minutes; an alert appears after an additional 15-minute grace period.';
+  }
+
+  @override
+  String safeTripArrived(String destination) {
+    return 'Reached $destination. You can open a message to let someone know.';
+  }
+
+  @override
+  String get safeTripLatePrompt =>
+      'The expected duration plus 15 minutes has passed. Would you like to open a message?';
+
+  @override
+  String get safeTripRecipient => 'Message recipient';
+
+  @override
+  String get safeTripNoNumber => 'Choose a recipient in WhatsApp';
+
+  @override
+  String get safeTripOpenWhatsApp => 'Open WhatsApp';
+
+  @override
+  String get safeTripWhatsAppUnavailable =>
+      'WhatsApp could not be opened. You can copy the message and send it manually.';
+
+  @override
+  String get safeTripCopyMessage => 'Copy message';
+
+  @override
+  String get safeTripMessageCopied => 'Message copied.';
+
+  @override
+  String get safeTripCopyFailure => 'The message could not be copied.';
+
+  @override
+  String get safeTripLocationUnavailable =>
+      'Location is unavailable. Check location permission and service, then try again.';
+
+  @override
+  String get safeTripArrivalMessage => 'I arrived safely ✅';
+
+  @override
+  String get safeTripLateMessage => 'Still on the way; everything is okay.';
 }

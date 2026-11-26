@@ -1840,6 +1840,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your call settings could not be saved on this device.'**
   String get fakeCallSaveError;
+
+  /// No description provided for @trustedContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted contacts'**
+  String get trustedContactsTitle;
+
+  /// No description provided for @trustedContactsLocalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Names and numbers are stored on this device only and are not sent to a server.'**
+  String get trustedContactsLocalNotice;
+
+  /// No description provided for @trustedContactsConsentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Explicit consent is required before adding a contact.'**
+  String get trustedContactsConsentNeeded;
+
+  /// No description provided for @trustedContactsConsentGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent is active; contact data stays on this device.'**
+  String get trustedContactsConsentGranted;
+
+  /// No description provided for @trustedContactsConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to store contacts'**
+  String get trustedContactsConsentTitle;
+
+  /// No description provided for @trustedContactsConsentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'If you agree, names and numbers are stored on this device for opening WhatsApp. No message is sent automatically. You can revoke consent to delete the saved data.'**
+  String get trustedContactsConsentDescription;
+
+  /// No description provided for @trustedContactsConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get trustedContactsConsentAgree;
+
+  /// No description provided for @trustedContactsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact'**
+  String get trustedContactsAdd;
+
+  /// No description provided for @trustedContactsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts are saved.'**
+  String get trustedContactsEmpty;
+
+  /// No description provided for @trustedContactsRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke consent and delete data'**
+  String get trustedContactsRevoke;
+
+  /// No description provided for @trustedContactsRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke consent?'**
+  String get trustedContactsRevokeTitle;
+
+  /// No description provided for @trustedContactsRevokeConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'All trusted contacts saved on this device will be deleted.'**
+  String get trustedContactsRevokeConfirmation;
+
+  /// No description provided for @trustedContactsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get trustedContactsName;
+
+  /// No description provided for @trustedContactsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get trustedContactsPhone;
+
+  /// No description provided for @trustedContactsPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the international number, for example +201234567890.'**
+  String get trustedContactsPhoneHint;
+
+  /// No description provided for @trustedContactsNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get trustedContactsNameRequired;
+
+  /// No description provided for @trustedContactsPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an international phone number with 8 to 15 digits.'**
+  String get trustedContactsPhoneInvalid;
+
+  /// No description provided for @trustedContactsDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is already saved.'**
+  String get trustedContactsDuplicate;
+
+  /// No description provided for @trustedContactsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get trustedContactsEdit;
+
+  /// No description provided for @trustedContactsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get trustedContactsDelete;
+
+  /// No description provided for @trustedContactsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete contact?'**
+  String get trustedContactsDeleteTitle;
+
+  /// No description provided for @trustedContactsDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved name and number will be removed from this device.'**
+  String get trustedContactsDeleteConfirmation;
+
+  /// No description provided for @trustedContactsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get trustedContactsSave;
+
+  /// No description provided for @trustedContactsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts could not be saved on this device.'**
+  String get trustedContactsSaveError;
+
+  /// No description provided for @safeTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe-arrival check-in'**
+  String get safeTripTitle;
+
+  /// No description provided for @safeTripLocalLocationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is checked on this device only while this screen is open.'**
+  String get safeTripLocalLocationNotice;
+
+  /// No description provided for @safeTripManualSendNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp opens a prepared message. The rider must press Send; nothing is sent automatically.'**
+  String get safeTripManualSendNotice;
+
+  /// No description provided for @safeTripDestinationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable destination coordinates are unavailable in the station data.'**
+  String get safeTripDestinationUnavailable;
+
+  /// No description provided for @safeTripStartTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Start arrival check-in'**
+  String get safeTripStartTracking;
+
+  /// No description provided for @safeTripStopTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop check-in'**
+  String get safeTripStopTracking;
+
+  /// No description provided for @safeTripTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in started. Expected duration: {minutes} minutes; an alert appears after an additional 15-minute grace period.'**
+  String safeTripTracking(int minutes);
+
+  /// No description provided for @safeTripArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached {destination}. You can open a message to let someone know.'**
+  String safeTripArrived(String destination);
+
+  /// No description provided for @safeTripLatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The expected duration plus 15 minutes has passed. Would you like to open a message?'**
+  String get safeTripLatePrompt;
+
+  /// No description provided for @safeTripRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Message recipient'**
+  String get safeTripRecipient;
+
+  /// No description provided for @safeTripNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a recipient in WhatsApp'**
+  String get safeTripNoNumber;
+
+  /// No description provided for @safeTripOpenWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get safeTripOpenWhatsApp;
+
+  /// No description provided for @safeTripWhatsAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened. You can copy the message and send it manually.'**
+  String get safeTripWhatsAppUnavailable;
+
+  /// No description provided for @safeTripCopyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy message'**
+  String get safeTripCopyMessage;
+
+  /// No description provided for @safeTripMessageCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied.'**
+  String get safeTripMessageCopied;
+
+  /// No description provided for @safeTripCopyFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The message could not be copied.'**
+  String get safeTripCopyFailure;
+
+  /// No description provided for @safeTripLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is unavailable. Check location permission and service, then try again.'**
+  String get safeTripLocationUnavailable;
+
+  /// No description provided for @safeTripArrivalMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I arrived safely ✅'**
+  String get safeTripArrivalMessage;
+
+  /// No description provided for @safeTripLateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on the way; everything is okay.'**
+  String get safeTripLateMessage;
 }
 
 class _AppLocalizationsDelegate

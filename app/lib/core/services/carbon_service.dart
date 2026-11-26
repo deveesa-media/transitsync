@@ -49,7 +49,10 @@ class CarbonService {
         latitude: to.latitude,
         longitude: to.longitude,
       );
-      if (!fromCoordinate.isValid || !toCoordinate.isValid) return null;
+      if (!_hasStationCoordinates(fromCoordinate) ||
+          !_hasStationCoordinates(toCoordinate)) {
+        return null;
+      }
 
       final legDistanceMeters = _distanceMeters(fromCoordinate, toCoordinate);
       distanceMeters += legDistanceMeters;
@@ -82,6 +85,10 @@ class CarbonService {
     }
     return false;
   }
+
+  bool _hasStationCoordinates(TripCoordinate coordinate) =>
+      coordinate.isValid &&
+      (coordinate.latitude != 0 || coordinate.longitude != 0);
 
   double _distanceMeters(TripCoordinate from, TripCoordinate to) {
     const earthRadiusMeters = 6371000.0;

@@ -1048,4 +1048,154 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get fakeCallSaveError =>
       'Impossible d’enregistrer les réglages de l’appel sur cet appareil.';
+
+  @override
+  String get trustedContactsTitle => 'Contacts de confiance';
+
+  @override
+  String get trustedContactsLocalNotice =>
+      'Les noms et numéros sont enregistrés uniquement sur cet appareil et ne sont pas envoyés à un serveur.';
+
+  @override
+  String get trustedContactsConsentNeeded =>
+      'Un consentement explicite est requis avant l’ajout d’un contact.';
+
+  @override
+  String get trustedContactsConsentGranted =>
+      'Le consentement est actif ; les données restent sur cet appareil.';
+
+  @override
+  String get trustedContactsConsentTitle =>
+      'Consentement à l’enregistrement des contacts';
+
+  @override
+  String get trustedContactsConsentDescription =>
+      'Si vous acceptez, les noms et numéros seront enregistrés sur cet appareil pour ouvrir WhatsApp. Aucun message n’est envoyé automatiquement. Vous pouvez retirer votre consentement pour supprimer les données enregistrées.';
+
+  @override
+  String get trustedContactsConsentAgree => 'J’accepte';
+
+  @override
+  String get trustedContactsAdd => 'Ajouter un contact';
+
+  @override
+  String get trustedContactsEmpty => 'Aucun contact enregistré.';
+
+  @override
+  String get trustedContactsRevoke =>
+      'Retirer le consentement et supprimer les données';
+
+  @override
+  String get trustedContactsRevokeTitle => 'Retirer le consentement ?';
+
+  @override
+  String get trustedContactsRevokeConfirmation =>
+      'Tous les contacts enregistrés sur cet appareil seront supprimés.';
+
+  @override
+  String get trustedContactsName => 'Nom';
+
+  @override
+  String get trustedContactsPhone => 'Numéro de téléphone';
+
+  @override
+  String get trustedContactsPhoneHint =>
+      'Saisissez le numéro international, par exemple +201234567890.';
+
+  @override
+  String get trustedContactsNameRequired => 'Saisissez un nom.';
+
+  @override
+  String get trustedContactsPhoneInvalid =>
+      'Saisissez un numéro international de 8 à 15 chiffres.';
+
+  @override
+  String get trustedContactsDuplicate => 'Ce numéro est déjà enregistré.';
+
+  @override
+  String get trustedContactsEdit => 'Modifier';
+
+  @override
+  String get trustedContactsDelete => 'Supprimer';
+
+  @override
+  String get trustedContactsDeleteTitle => 'Supprimer le contact ?';
+
+  @override
+  String get trustedContactsDeleteConfirmation =>
+      'Le nom et le numéro enregistrés seront supprimés de cet appareil.';
+
+  @override
+  String get trustedContactsSave => 'Enregistrer';
+
+  @override
+  String get trustedContactsSaveError =>
+      'Impossible d’enregistrer les contacts sur cet appareil.';
+
+  @override
+  String get safeTripTitle => 'Suivi de l’arrivée en sécurité';
+
+  @override
+  String get safeTripLocalLocationNotice =>
+      'La position est vérifiée sur cet appareil uniquement lorsque cet écran est ouvert.';
+
+  @override
+  String get safeTripManualSendNotice =>
+      'WhatsApp ouvre un message préparé. Le passager doit appuyer sur Envoyer ; aucun message n’est envoyé automatiquement.';
+
+  @override
+  String get safeTripDestinationUnavailable =>
+      'Les coordonnées fiables de la destination sont absentes des données des stations.';
+
+  @override
+  String get safeTripStartTracking => 'Commencer le suivi d’arrivée';
+
+  @override
+  String get safeTripStopTracking => 'Arrêter le suivi';
+
+  @override
+  String safeTripTracking(int minutes) {
+    return 'Suivi démarré. Durée prévue : $minutes minutes ; une alerte apparaît après un délai supplémentaire de 15 minutes.';
+  }
+
+  @override
+  String safeTripArrived(String destination) {
+    return 'Arrivée à $destination. Vous pouvez ouvrir un message pour prévenir un proche.';
+  }
+
+  @override
+  String get safeTripLatePrompt =>
+      'La durée prévue, plus 15 minutes, est dépassée. Voulez-vous ouvrir un message ?';
+
+  @override
+  String get safeTripRecipient => 'Destinataire du message';
+
+  @override
+  String get safeTripNoNumber => 'Choisir un destinataire dans WhatsApp';
+
+  @override
+  String get safeTripOpenWhatsApp => 'Ouvrir WhatsApp';
+
+  @override
+  String get safeTripWhatsAppUnavailable =>
+      'Impossible d’ouvrir WhatsApp. Vous pouvez copier le message et l’envoyer manuellement.';
+
+  @override
+  String get safeTripCopyMessage => 'Copier le message';
+
+  @override
+  String get safeTripMessageCopied => 'Message copié.';
+
+  @override
+  String get safeTripCopyFailure => 'Impossible de copier le message.';
+
+  @override
+  String get safeTripLocationUnavailable =>
+      'Position indisponible. Vérifiez l’autorisation et le service de localisation, puis réessayez.';
+
+  @override
+  String get safeTripArrivalMessage => 'Je suis arrivé·e sans problème ✅';
+
+  @override
+  String get safeTripLateMessage => 'Encore en route ; tout va bien.';
 }
