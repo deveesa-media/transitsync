@@ -87,8 +87,8 @@ class JsonTransitRepository implements TransitRepository {
       stationMap[id] = Station(
         id: id,
         name: LocalizedText({
-          'en': nameEn.isEmpty ? nameAr : nameEn,
-          'ar': nameAr.isEmpty ? nameEn : nameAr,
+          if (nameEn.isNotEmpty) 'en': nameEn,
+          if (nameAr.isNotEmpty) 'ar': nameAr,
         }),
         governorateId: govId,
         latitude: m.lat,

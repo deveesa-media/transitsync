@@ -391,6 +391,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapNoStations => 'لا توجد محطات لهذا النوع في هذه المنطقة.';
 
   @override
+  String get stationEnglishOnly => 'الاسم بالإنجليزية فقط';
+
+  @override
+  String get stationWithoutName => 'محطة بدون اسم';
+
+  @override
   String get mapNoLineRoutes => 'لا توجد مسارات خطوط لهذه المدينة.';
 
   @override

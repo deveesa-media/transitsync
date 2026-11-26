@@ -388,6 +388,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune station de ces types de transport n’est disponible dans cette zone.';
 
   @override
+  String get stationEnglishOnly => 'Nom disponible uniquement en anglais';
+
+  @override
+  String get stationWithoutName => 'Station sans nom';
+
+  @override
   String get mapNoLineRoutes =>
       'Aucun itinéraire de ligne n’est disponible pour cette ville.';
 

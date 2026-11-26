@@ -117,6 +117,8 @@
     }
   },
   "mapNoStations": "No hay estaciones de estos tipos de transporte disponibles en esta zona.",
+  "stationEnglishOnly": "Nombre solo en inglés",
+  "stationWithoutName": "Estación sin nombre",
   "mapNoLineRoutes": "No hay rutas de líneas disponibles para esta ciudad.",
   "mapTilesError": "No se pudieron cargar los mosaicos; las estaciones y líneas siguen visibles.",
   "mapOsmAttribution": "Datos comunitarios de OpenStreetMap; no oficiales",

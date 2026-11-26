@@ -445,6 +445,18 @@ void main() {
       expect(stations.every((station) => station.latitude.isFinite), isTrue);
     });
 
+    test('repository does not pretend an English name is Arabic', () async {
+      final repository = JsonTransitRepository(
+        apiService: ApiService(source: _StringSource(body)),
+      );
+      final station = (await repository.getStations()).singleWhere(
+        (item) => item.id == 'osm-n9077161277',
+      );
+
+      expect(station.name.values.containsKey('ar'), isFalse);
+      expect(station.name.of('ar'), 'Sudan');
+    });
+
     test('repository does not invent trips without timetable routes', () async {
       final repository = JsonTransitRepository(
         apiService: ApiService(source: _StringSource(body)),

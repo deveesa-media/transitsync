@@ -14,6 +14,7 @@ import '../../core/providers/transit_data_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 
 class MapScreen extends ConsumerStatefulWidget {
@@ -382,7 +383,18 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                           width: 30,
                           height: 36,
                           child: Tooltip(
-                            message: station.name(context.langCode),
+                            message:
+                                station.nameAr.isEmpty &&
+                                    context.langCode == 'ar' &&
+                                    isUsableStationName(
+                                      station.name(context.langCode),
+                                    )
+                                ? '${stationDisplayName(context, station.name(context.langCode))} · '
+                                      '${l10n.stationEnglishOnly}'
+                                : stationDisplayName(
+                                    context,
+                                    station.name(context.langCode),
+                                  ),
                             child: GestureDetector(
                               onTap: () => _showStation(context, station),
                               child: Icon(
@@ -483,8 +495,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                station.name(context.langCode),
+              StationNameLabel(
+                name: station.name(context.langCode),
+                englishOnly: context.langCode == 'ar' && station.nameAr.isEmpty,
                 style: context.text.titleLarge,
               ),
               const SizedBox(height: 8),
