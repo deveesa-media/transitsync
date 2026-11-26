@@ -54,6 +54,7 @@ Files in this folder
 | `types` | string[] | yes | one or more of `metro, train, tram, bus, microbus, ferry` |
 | `source` | string | yes | see section 3 |
 | `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
+| `lit` | boolean | no | station lighting status only when explicitly verified by the source; absent means unknown |
 
 ```json
 {

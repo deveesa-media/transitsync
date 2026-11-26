@@ -133,7 +133,7 @@ void main() {
         'types',
         'source',
       };
-      const optional = {'source_ref'};
+      const optional = {'source_ref', 'lit'};
       for (final s in raw['stations'] as List<dynamic>) {
         final keys = keysOf(s);
         expect(keys.containsAll(required), isTrue, reason: idOf(s));
@@ -144,6 +144,20 @@ void main() {
         );
       }
     });
+
+    test(
+      'optional station lighting is only accepted as an explicit boolean',
+      () {
+        final station = Map<String, dynamic>.from(
+          (raw['stations'] as List<dynamic>).first as Map<String, dynamic>,
+        );
+        station['lit'] = true;
+        expect(TransitStation.fromJson(station).lit, isTrue);
+
+        station['lit'] = 'yes';
+        expect(() => TransitStation.fromJson(station), throwsFormatException);
+      },
+    );
 
     test('lines use only contract fields', () {
       const required = {

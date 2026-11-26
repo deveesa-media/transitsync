@@ -5,9 +5,12 @@ import '../../core/models/network.dart';
 import '../../core/models/trip.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/providers/settings_provider.dart';
+import '../../core/services/safety_scoring_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/backend_pending_notice.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
@@ -15,9 +18,10 @@ import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/trip_result_card.dart';
 
 class ResultsScreen extends ConsumerWidget {
-  const ResultsScreen({super.key, required this.query});
+  const ResultsScreen({super.key, required this.query, this.safeMode = false});
 
   final TripQuery query;
+  final bool safeMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,6 +31,7 @@ class ResultsScreen extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => const <Station>[],
     };
+    final settings = ref.watch(settingsProvider);
 
     Station? stationOf(String id) =>
         stations.where((station) => station.id == id).firstOrNull;
@@ -46,22 +51,66 @@ class ResultsScreen extends ConsumerWidget {
             onRetry: () => ref.invalidate(tripSearchProvider(query)),
             builder: (trips) {
               if (trips.isEmpty) {
-                return Padding(
-                  padding: const EdgeInsets.all(AppSpacing.xl),
-                  child: Center(
-                    child: Text(
-                      l10n.noSchedulesAvailable,
-                      style: context.text.titleMedium,
-                      textAlign: TextAlign.center,
+                return ListView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  children: [
+                    if (safeMode) ...[
+                      const BackendPendingNotice(),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        l10n.safetyUnavailableDetails,
+                        style: context.text.bodyMedium,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        l10n.safetyDisclaimer,
+                        style: context.text.bodyMedium,
+                      ),
+                    ],
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: Center(
+                        child: Text(
+                          l10n.noSchedulesAvailable,
+                          style: context.text.titleMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 );
               }
-              final sorted = [...trips]
-                ..sort((a, b) => a.totalMinutes.compareTo(b.totalMinutes));
+              final safetyRanked = safeMode
+                  ? const SafetyScoringService().rankTrips(
+                      trips: trips,
+                      stations: stations,
+                      originStation: stationOf(query.fromId),
+                      destinationStation: stationOf(query.toId),
+                      walkingSpeedKmh: settings.walkingSpeedKmh,
+                    )
+                  : const <SafetyScoredTrip>[];
+              final sortedTrips =
+                  safeMode
+                        ? safetyRanked.map((item) => item.trip).toList()
+                        : [...trips]
+                    ..sort((a, b) => a.totalMinutes.compareTo(b.totalMinutes));
+              final safetyByTripId = {
+                for (final item in safetyRanked) item.trip.id: item.result,
+              };
               return ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
+                  if (safeMode) ...[
+                    const BackendPendingNotice(),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      l10n.safetyUnavailableDetails,
+                      style: context.text.bodyMedium,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(l10n.safetyDisclaimer, style: context.text.bodyMedium),
+                    const SizedBox(height: AppSpacing.lg),
+                  ],
                   Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
@@ -92,17 +141,18 @@ class ResultsScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  for (var i = 0; i < sorted.length; i++) ...[
+                  for (var i = 0; i < sortedTrips.length; i++) ...[
                     StaggeredReveal(
-                      key: ValueKey('trip-result-${sorted[i].id}'),
-                      identity: 'trip-result-${sorted[i].id}',
+                      key: ValueKey('trip-result-${sortedTrips[i].id}'),
+                      identity: 'trip-result-${sortedTrips[i].id}',
                       index: i,
                       child: TripResultCard(
-                        trip: sorted[i],
-                        isFastest: i == 0,
+                        trip: sortedTrips[i],
+                        isFastest: !safeMode && i == 0,
                         query: query,
                         fromName: nameOf(query.fromId),
                         toName: nameOf(query.toId),
+                        safetyScore: safetyByTripId[sortedTrips[i].id],
                       ),
                     ),
                     const SizedBox(height: AppSpacing.lg),

@@ -88,6 +88,15 @@ String? _optionalString(Map<String, dynamic> json, String key) {
   return _string(json[key], key);
 }
 
+bool? _optionalBool(Map<String, dynamic> json, String key, String where) {
+  if (!json.containsKey(key)) return null;
+  final value = json[key];
+  if (value is! bool) {
+    throw FormatException('$where: "$key" must be a boolean when present');
+  }
+  return value;
+}
+
 @immutable
 class DatasetSourceInfo {
   const DatasetSourceInfo({
@@ -209,6 +218,7 @@ class TransitStation {
     required this.types,
     required this.source,
     this.sourceRef,
+    this.lit,
   });
 
   factory TransitStation.fromJson(Map<String, dynamic> json) {
@@ -228,7 +238,7 @@ class TransitStation {
         'types',
         'source',
       },
-      optional: const {'source_ref'},
+      optional: const {'source_ref', 'lit'},
     );
     return TransitStation(
       id: id,
@@ -243,6 +253,7 @@ class TransitStation {
           .toList(),
       source: DataSource.parse(_required<String>(json, 'source', where), where),
       sourceRef: _optionalString(json, 'source_ref'),
+      lit: _optionalBool(json, 'lit', where),
     );
   }
 
@@ -256,6 +267,7 @@ class TransitStation {
   final List<TransportType> types;
   final DataSource source;
   final String? sourceRef;
+  final bool? lit;
 
   /// Name in the app language. Falls back to the other language when empty.
   String name(String languageCode) {

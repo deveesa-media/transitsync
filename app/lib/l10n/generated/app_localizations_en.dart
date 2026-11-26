@@ -1169,6 +1169,70 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get safeTripMode => 'Rank trips by estimated safety';
+
+  @override
+  String get safeTripModeHint =>
+      'Approximate ranking based on walking, departure time, and station source; it is not a safety guarantee.';
+
+  @override
+  String safetyScoreLabel(int score) {
+    return 'Estimated safety: $score/100';
+  }
+
+  @override
+  String get safetyConfidenceHigh => 'High confidence';
+
+  @override
+  String get safetyConfidenceMedium => 'Medium confidence';
+
+  @override
+  String get safetyConfidenceLow => 'Low confidence';
+
+  @override
+  String get safetyDisclaimer =>
+      'This is an estimate based on available data, not a guarantee of safety.';
+
+  @override
+  String get safetyUnavailableDetails =>
+      'Driver ratings and live lighting are unavailable without verified server data.';
+
+  @override
+  String get safetyFactorWalking => 'Walk to nearest station';
+
+  @override
+  String get safetyFactorTime => 'Departure time';
+
+  @override
+  String get safetyFactorStation => 'Selected station data source';
+
+  @override
+  String get safetyFactorLighting => 'Selected station lighting';
+
+  @override
+  String get safetyUnknown => 'Unknown';
+
+  @override
+  String safetyWalkingDistance(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get safetyDaytime => 'Daytime';
+
+  @override
+  String get safetyNight => 'Night';
+
+  @override
+  String get safetyLit => 'Reported as lit in the data';
+
+  @override
+  String get safetyUnlit => 'Reported as unlit in the data';
+
+  @override
+  String get safetyStationSources => 'Station data sources';
+
+  @override
   String get trustedContactsTitle => 'Trusted contacts';
 
   @override

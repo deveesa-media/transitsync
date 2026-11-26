@@ -100,6 +100,7 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
                 toId: params['to'] ?? '',
                 departMinuteOfDay: int.tryParse(params['at'] ?? ''),
               ),
+              safeMode: params['safe'] == 'true',
             ),
           );
         },

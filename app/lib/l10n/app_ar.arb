@@ -511,6 +511,35 @@
       "arrival": { "type": "String" }
     }
   },
+  "safeTripMode": "ترتيب الرحلات حسب تقدير السلامة",
+  "safeTripModeHint": "ترتيب تقريبي يعتمد على المشي ووقت المغادرة ومصدر المحطة؛ لا يضمن السلامة.",
+  "safetyScoreLabel": "تقدير السلامة: {score}/100",
+  "@safetyScoreLabel": {
+    "placeholders": {
+      "score": { "type": "int" }
+    }
+  },
+  "safetyConfidenceHigh": "ثقة عالية",
+  "safetyConfidenceMedium": "ثقة متوسطة",
+  "safetyConfidenceLow": "ثقة منخفضة",
+  "safetyDisclaimer": "هذا مؤشر تقديري من البيانات المتاحة، وليس ضمانًا للسلامة.",
+  "safetyUnavailableDetails": "تقييم السائق والإضاءة الحية غير متاحين دون بيانات موثوقة من الخادم.",
+  "safetyFactorWalking": "المشي إلى أقرب محطة",
+  "safetyFactorTime": "وقت المغادرة",
+  "safetyFactorStation": "مصدر المحطات المحددة",
+  "safetyFactorLighting": "إضاءة المحطات المحددة",
+  "safetyUnknown": "غير معروف",
+  "safetyWalkingDistance": "{meters} م",
+  "@safetyWalkingDistance": {
+    "placeholders": {
+      "meters": { "type": "int" }
+    }
+  },
+  "safetyDaytime": "نهار",
+  "safetyNight": "ليل",
+  "safetyLit": "مذكور أنها مضاءة في البيانات",
+  "safetyUnlit": "مذكور أنها غير مضاءة في البيانات",
+  "safetyStationSources": "مصادر بيانات المحطات",
   "trustedContactsTitle": "جهات اتصال موثوقة",
   "trustedContactsLocalNotice": "تُحفظ الأسماء والأرقام محليًا على هذا الجهاز ولا تُرسل إلى الخادم.",
   "trustedContactsConsentNeeded": "تتطلب إضافة جهة اتصال موافقة صريحة.",
