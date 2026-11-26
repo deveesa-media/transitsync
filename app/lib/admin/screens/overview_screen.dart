@@ -9,6 +9,7 @@ import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/backend_pending_notice.dart';
 import '../widgets/admin_page.dart';
 import '../widgets/kpi_card.dart';
 import '../widgets/line_load_card.dart';
@@ -90,6 +91,8 @@ class OverviewScreen extends ConsumerWidget {
             );
           },
         ),
+        Text(l10n.cityCarbonTitle, style: context.text.headlineSmall),
+        const BackendPendingNotice(),
       ],
     );
   }

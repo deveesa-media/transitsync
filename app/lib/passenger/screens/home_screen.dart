@@ -107,6 +107,11 @@ class HomeScreen extends ConsumerWidget {
                   icon: const Icon(Icons.map_outlined),
                   label: Text(l10n.exploreMap),
                 ),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/impact'),
+                  icon: const Icon(Icons.eco_outlined),
+                  label: Text(l10n.carbonImpactTitle),
+                ),
                 _Section(
                   title: l10n.savedPlacesTitle,
                   trailing: _openSaved(context, l10n.savedItemsTitle),

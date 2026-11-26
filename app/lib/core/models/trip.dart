@@ -12,15 +12,42 @@ class TripLeg {
     required this.from,
     required this.to,
     required this.minutes,
+    this.geometry,
   });
 
   factory TripLeg.fromJson(Map<String, dynamic> json) {
+    List<TripCoordinate>? geometry;
+    if (json.containsKey('geometry')) {
+      final points = json['geometry'];
+      if (points is! List || points.length < 2) {
+        throw const FormatException(
+          'trip.leg.geometry: expected at least two points',
+        );
+      }
+      geometry = points.map((point) {
+        if (point is! List ||
+            point.length != 2 ||
+            point.any((coordinate) => coordinate is! num)) {
+          throw const FormatException(
+            'trip.leg.geometry: expected [latitude, longitude]',
+          );
+        }
+        return TripCoordinate(
+          latitude: (point[0] as num).toDouble(),
+          longitude: (point[1] as num).toDouble(),
+        );
+      }).toList();
+      if (geometry.any((point) => !point.isValid)) {
+        throw const FormatException('trip.leg.geometry: invalid coordinates');
+      }
+    }
     return TripLeg(
       mode: TransitMode.values.byName(json['mode'] as String),
       lineCode: (json['line'] as String?) ?? '',
       from: LocalizedText.fromJson(json['from'] as Map<String, dynamic>),
       to: LocalizedText.fromJson(json['to'] as Map<String, dynamic>),
       minutes: json['minutes'] as int,
+      geometry: geometry,
     );
   }
 
@@ -29,6 +56,7 @@ class TripLeg {
   final LocalizedText from;
   final LocalizedText to;
   final int minutes;
+  final List<TripCoordinate>? geometry;
 
   Map<String, Object> toJson() => {
     'mode': mode.name,
@@ -36,7 +64,36 @@ class TripLeg {
     'from': from.values,
     'to': to.values,
     'minutes': minutes,
+    if (geometry != null)
+      'geometry': geometry!
+          .map((point) => [point.latitude, point.longitude])
+          .toList(),
   };
+}
+
+@immutable
+class TripCoordinate {
+  const TripCoordinate({required this.latitude, required this.longitude});
+
+  final double latitude;
+  final double longitude;
+
+  bool get isValid =>
+      latitude.isFinite &&
+      longitude.isFinite &&
+      latitude >= -90 &&
+      latitude <= 90 &&
+      longitude >= -180 &&
+      longitude <= 180;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TripCoordinate &&
+      other.latitude == latitude &&
+      other.longitude == longitude;
+
+  @override
+  int get hashCode => Object.hash(latitude, longitude);
 }
 
 @immutable
