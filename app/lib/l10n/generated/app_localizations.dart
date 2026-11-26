@@ -725,6 +725,18 @@ abstract class AppLocalizations {
   /// **'No stations of these transport types are available in this region.'**
   String get mapNoStations;
 
+  /// No description provided for @mapNoLineRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'No line routes are available for this city.'**
+  String get mapNoLineRoutes;
+
+  /// No description provided for @mapTilesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tiles could not load; stations and lines are still visible.'**
+  String get mapTilesError;
+
   /// No description provided for @mapOsmAttribution.
   ///
   /// In en, this message translates to:

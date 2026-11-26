@@ -224,6 +224,8 @@
     }
   },
   "mapNoStations": "No stations of these transport types are available in this region.",
+  "mapNoLineRoutes": "No line routes are available for this city.",
+  "mapTilesError": "Map tiles could not load; stations and lines are still visible.",
   "mapOsmAttribution": "Community-mapped OpenStreetMap data; not official",
   "mapSourceOfficial": "Official source",
   "mapSourceOpenData": "Open data",

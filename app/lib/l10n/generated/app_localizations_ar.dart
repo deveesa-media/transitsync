@@ -391,6 +391,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapNoStations => 'لا توجد محطات لهذا النوع في هذه المنطقة.';
 
   @override
+  String get mapNoLineRoutes => 'لا توجد مسارات خطوط لهذه المدينة.';
+
+  @override
+  String get mapTilesError =>
+      'تعذّر تحميل خلفية الخريطة؛ المحطات والخطوط ما زالت ظاهرة.';
+
+  @override
   String get mapOsmAttribution => 'خرائط مجتمعية من OpenStreetMap وليست رسمية';
 
   @override

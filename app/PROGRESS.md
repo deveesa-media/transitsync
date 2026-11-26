@@ -147,6 +147,22 @@
   Files: `lib/core/motion/`, both routers, related passenger/admin screens and
   widgets, and `test/motion_tokens_test.dart`.
 
+## Fixes — map and data quality
+
+- [x] Part 1 — traced the blank map background to a missing repeated-tile-error
+  fallback; the motion-system changes did not touch `TileLayer`. The OSM tile
+  URL and `userAgentPackageName` (`com.transitsync.app`) are valid for this app,
+  but the main Android manifest lacked `INTERNET`. Added the permission,
+  repeated-error counter, theme-colored map background fallback, a small
+  translated retry message above the map, and zoom-based marker sampling while
+  preserving polylines and station markers. Alexandria has 174 stations and
+  one train line record, but that line has no shape and there are no tram
+  routes, so no route geometry is drawn; no geometry was fabricated. Files:
+  `lib/passenger/screens/map_screen.dart`, `android/app/src/main/AndroidManifest.xml`,
+  `lib/l10n/app_*.arb`, generated localizations, and
+  `test/map_screen_test.dart`. Validation: `flutter analyze` passed with no
+  issues and the full `flutter test` suite passed (72 tests).
+
 ## AI data contract required from the AI team
 
 - Current files are only aggregate metrics/model comparisons and analysis
