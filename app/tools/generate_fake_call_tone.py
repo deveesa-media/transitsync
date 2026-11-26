@@ -5,29 +5,39 @@ from pathlib import Path
 
 
 SAMPLE_RATE = 22_050
-AMPLITUDE = 0.18
-PATTERN = ((660, 0.32), (0, 0.12), (880, 0.32), (0, 0.8))
+AMPLITUDE = 0.11
+FREQUENCIES = (440, 480)
+PULSE_SECONDS = 0.28
+PULSE_GAP_SECONDS = 0.18
+RING_PAUSE_SECONDS = 1.5
+FADE_SECONDS = 0.03
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "audio" / "fake_call_ringtone.wav"
 
 
 def create_samples():
     samples = []
-    fade_samples = int(SAMPLE_RATE * 0.012)
-    for frequency, duration in PATTERN:
-        count = round(SAMPLE_RATE * duration)
-        for index in range(count):
-            if frequency == 0:
-                samples.append(0)
-                continue
+    pulse_samples = round(SAMPLE_RATE * PULSE_SECONDS)
+    fade_samples = round(SAMPLE_RATE * FADE_SECONDS)
+    gap_samples = round(SAMPLE_RATE * PULSE_GAP_SECONDS)
+    pause_samples = round(SAMPLE_RATE * RING_PAUSE_SECONDS)
+
+    for pulse in range(2):
+        for index in range(pulse_samples):
             envelope = min(
                 1.0,
                 index / fade_samples,
-                (count - index - 1) / fade_samples,
+                (pulse_samples - index - 1) / fade_samples,
             )
-            sample = AMPLITUDE * envelope * math.sin(
-                2 * math.pi * frequency * index / SAMPLE_RATE
+            sample = AMPLITUDE * envelope * sum(
+                math.sin(2 * math.pi * frequency * index / SAMPLE_RATE)
+                for frequency in FREQUENCIES
             )
             samples.append(round(sample * 32767))
+
+        if pulse == 0:
+            samples.extend([0] * gap_samples)
+
+    samples.extend([0] * pause_samples)
     return samples
 
 
