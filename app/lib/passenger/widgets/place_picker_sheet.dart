@@ -12,6 +12,7 @@ import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
+import '../../core/widgets/station_name_label.dart';
 
 /// What the passenger picked: a place and the governorate it belongs to.
 class PlaceSelection {
@@ -260,8 +261,11 @@ class _StationStep extends ConsumerWidget {
                     leading: Icon(
                       onMetro ? Icons.directions_subway : Icons.place_outlined,
                     ),
-                    title: Text(
-                      station.name.of(lang),
+                    title: StationNameLabel(
+                      name: station.name.of(lang),
+                      englishOnly:
+                          lang == 'ar' &&
+                          !station.name.values.containsKey('ar'),
                       style: context.text.titleMedium,
                     ),
                     subtitle: onMetro

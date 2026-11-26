@@ -14,6 +14,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/data_source_badge.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
@@ -454,7 +455,14 @@ class SavedItemsScreen extends ConsumerWidget {
     return ListTile(
       key: ValueKey('station-$id'),
       leading: const Icon(Icons.train_outlined),
-      title: Text(station?.name.of(context.langCode) ?? id),
+      title: station == null
+          ? Text(id)
+          : StationNameLabel(
+              name: station.name.of(context.langCode),
+              englishOnly:
+                  context.langCode == 'ar' &&
+                  !station.name.values.containsKey('ar'),
+            ),
       subtitle: station == null
           ? null
           : DataSourceBadge(source: station.source.json),

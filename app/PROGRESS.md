@@ -162,6 +162,24 @@
   `lib/l10n/app_*.arb`, generated localizations, and
   `test/map_screen_test.dart`. Validation: `flutter analyze` passed with no
   issues and the full `flutter test` suite passed (72 tests).
+- [x] Part 2 — added `tools/audit_data.py`, which emits a JSON audit grouped by
+  city/source, including invalid-name details and exact-name duplicate
+  candidates. On the untouched 13,184-station dataset it found 8,557 missing
+  Arabic names, 8,616 stations with at least one invalid name field, and 3,394
+  duplicate-name candidate groups; only five Egyptian records lack `name_ar`.
+  Candidate groups are audit leads only and do not imply a merge. The app now
+  preserves missing translations rather than copying English into Arabic,
+  labels English-only names in Arabic, and displays a translated placeholder
+  for empty, numeric-only, `Unnamed`, symbol-only, or corrupted names. The
+  existing place picker and station picker search all available language
+  values; the station picker now includes bilingual search. No dataset fields
+  or `DATA_CONTRACT.md` entries changed. Files: `tools/audit_data.py`,
+  `lib/core/data/json_transit_repository.dart`,
+  `lib/core/widgets/{station_name_label.dart,async_view.dart}`,
+  passenger station-name views and pickers, `lib/l10n/app_*.arb`,
+  generated localizations, and `test/{transit_data_contract_test.dart,station_name_label_test.dart,station_picker_sheet_test.dart}`.
+  Validation: `flutter analyze` passed with no issues and full `flutter test`
+  passed (76 tests).
 
 ## AI data contract required from the AI team
 

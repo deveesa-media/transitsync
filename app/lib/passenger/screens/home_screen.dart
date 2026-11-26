@@ -14,6 +14,7 @@ import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/data_source_badge.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/logo_mark.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -373,8 +374,10 @@ class _FavoriteCards extends StatelessWidget {
             children: [
               const Icon(Icons.place_outlined),
               Expanded(
-                child: Text(
-                  station.name(context.langCode),
+                child: StationNameLabel(
+                  name: station.name(context.langCode),
+                  englishOnly:
+                      context.langCode == 'ar' && station.nameAr.isEmpty,
                   style: context.text.titleMedium,
                 ),
               ),

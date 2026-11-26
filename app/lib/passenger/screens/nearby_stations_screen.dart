@@ -21,6 +21,7 @@ import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
 
@@ -96,7 +97,9 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              l10n.arrivalNotification(station.name.of(context.langCode)),
+              l10n.arrivalNotification(
+                stationDisplayName(context, station.name.of(context.langCode)),
+              ),
             ),
           ),
         );
@@ -325,8 +328,11 @@ class _StationCard extends StatelessWidget {
                 ModeIcon(mode: mode, size: 36),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(
-                    station.name.of(context.langCode),
+                  child: StationNameLabel(
+                    name: station.name.of(context.langCode),
+                    englishOnly:
+                        context.langCode == 'ar' &&
+                        !station.name.values.containsKey('ar'),
                     style: context.text.titleMedium,
                   ),
                 ),
@@ -373,7 +379,12 @@ class _StationCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
                 child: Text(
-                  l10n.arrivalNotification(station.name.of(context.langCode)),
+                  l10n.arrivalNotification(
+                    stationDisplayName(
+                      context,
+                      station.name.of(context.langCode),
+                    ),
+                  ),
                   style: context.text.bodyMedium?.copyWith(
                     color: context.colors.primary,
                   ),

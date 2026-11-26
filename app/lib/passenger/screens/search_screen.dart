@@ -18,6 +18,7 @@ import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/data_source_badge.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
@@ -88,8 +89,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           RecentTrip(
             fromId: from.station.id,
             toId: to.station.id,
-            fromName: from.station.name.of(context.langCode),
-            toName: to.station.name.of(context.langCode),
+            fromName: stationDisplayName(
+              context,
+              from.station.name.of(context.langCode),
+            ),
+            toName: stationDisplayName(
+              context,
+              to.station.name.of(context.langCode),
+            ),
             usedAt: DateTime.now(),
           ),
         );
@@ -150,6 +157,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   icon: Icons.trip_origin,
                   value: from?.station.name.of(lang),
                   subtitle: from?.governorate.name.of(lang),
+                  englishOnly:
+                      lang == 'ar' &&
+                      from != null &&
+                      !from.station.name.values.containsKey('ar'),
                   source: from?.station.source.json,
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: true),
@@ -171,6 +182,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   icon: Icons.flag,
                   value: to?.station.name.of(lang),
                   subtitle: to?.governorate.name.of(lang),
+                  englishOnly:
+                      lang == 'ar' &&
+                      to != null &&
+                      !to.station.name.values.containsKey('ar'),
                   source: to?.station.source.json,
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: false),
@@ -227,6 +242,7 @@ class _PlaceField extends StatelessWidget {
     this.value,
     this.subtitle,
     this.source,
+    this.englishOnly = false,
   });
 
   final String label;
@@ -235,6 +251,7 @@ class _PlaceField extends StatelessWidget {
   final String? value;
   final String? subtitle;
   final String? source;
+  final bool englishOnly;
   final VoidCallback onTap;
 
   @override
@@ -260,11 +277,16 @@ class _PlaceField extends StatelessWidget {
                     style: context.text.bodyMedium?.copyWith(color: muted),
                   ),
                   Text(
-                    value ?? hint,
+                    hasValue ? stationDisplayName(context, value!) : hint,
                     style: context.text.titleMedium?.copyWith(
                       color: hasValue ? null : muted,
                     ),
                   ),
+                  if (hasValue && englishOnly)
+                    Text(
+                      context.l10n.stationEnglishOnly,
+                      style: context.text.labelSmall?.copyWith(color: muted),
+                    ),
                   if (subtitle != null)
                     Text(
                       subtitle!,

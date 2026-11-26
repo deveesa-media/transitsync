@@ -725,6 +725,18 @@ abstract class AppLocalizations {
   /// **'No stations of these transport types are available in this region.'**
   String get mapNoStations;
 
+  /// No description provided for @stationEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'English name only'**
+  String get stationEnglishOnly;
+
+  /// No description provided for @stationWithoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed station'**
+  String get stationWithoutName;
+
   /// No description provided for @mapNoLineRoutes.
   ///
   /// In en, this message translates to:

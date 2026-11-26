@@ -34,18 +34,30 @@ class _LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.md,
-          children: [
-            const SkeletonLoader(),
-            Text(context.l10n.loading, style: context.text.bodyLarge),
-          ],
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.hasBoundedHeight && constraints.maxHeight < 360) {
+          return Center(
+            child: Semantics(
+              label: context.l10n.loading,
+              child: const CircularProgressIndicator(),
+            ),
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.md,
+              children: [
+                const SkeletonLoader(),
+                Text(context.l10n.loading, style: context.text.bodyLarge),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

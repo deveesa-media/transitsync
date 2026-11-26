@@ -10,6 +10,7 @@ import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/data_source_badge.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/trip_result_card.dart';
 
@@ -27,12 +28,14 @@ class ResultsScreen extends ConsumerWidget {
       _ => const <Station>[],
     };
 
-    String nameOf(String id) {
-      for (final station in stations) {
-        if (station.id == id) return station.name.of(lang);
-      }
-      return id;
-    }
+    Station? stationOf(String id) =>
+        stations.where((station) => station.id == id).firstOrNull;
+
+    String nameOf(String id) =>
+        stationDisplayName(context, stationOf(id)?.name.of(lang) ?? id);
+
+    final fromStation = stationOf(query.fromId);
+    final toStation = stationOf(query.toId);
 
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.resultsTitle)),
@@ -63,29 +66,28 @@ class ResultsScreen extends ConsumerWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
                     children: [
-                      Text(
-                        nameOf(query.fromId),
+                      StationNameLabel(
+                        name: nameOf(query.fromId),
+                        englishOnly:
+                            lang == 'ar' &&
+                            fromStation != null &&
+                            !fromStation.name.values.containsKey('ar'),
                         style: context.text.titleLarge,
                       ),
                       DataSourceBadge(
-                        source:
-                            stations
-                                .where((station) => station.id == query.fromId)
-                                .firstOrNull
-                                ?.source
-                                .json ??
-                            'unknown',
+                        source: fromStation?.source.json ?? 'unknown',
                       ),
                       const Icon(Icons.arrow_forward),
-                      Text(nameOf(query.toId), style: context.text.titleLarge),
+                      StationNameLabel(
+                        name: nameOf(query.toId),
+                        englishOnly:
+                            lang == 'ar' &&
+                            toStation != null &&
+                            !toStation.name.values.containsKey('ar'),
+                        style: context.text.titleLarge,
+                      ),
                       DataSourceBadge(
-                        source:
-                            stations
-                                .where((station) => station.id == query.toId)
-                                .firstOrNull
-                                ?.source
-                                .json ??
-                            'unknown',
+                        source: toStation?.source.json ?? 'unknown',
                       ),
                     ],
                   ),
