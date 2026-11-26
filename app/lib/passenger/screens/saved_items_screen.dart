@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/models/local_transit_data.dart';
-import '../../core/models/network.dart';
 import '../../core/models/preferred_place.dart';
+import '../../core/models/transit_data.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/providers/local_transit_provider.dart';
-import '../../core/providers/transit_providers.dart';
+import '../../core/providers/transit_data_provider.dart';
 import '../../core/services/saved_route_codec.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -118,13 +118,10 @@ class SavedItemsScreen extends ConsumerWidget {
     final routes = ref.watch(savedRoutesProvider);
     final recent = ref.watch(recentTripsProvider);
     final favorites = ref.watch(favoritesProvider);
-    final stations = switch (ref.watch(stationsProvider)) {
+    final datasetState = ref.watch(transitDatasetProvider);
+    final dataset = switch (datasetState) {
       AsyncData(:final value) => value,
-      _ => const <Station>[],
-    };
-    final lines = switch (ref.watch(lineStatusProvider)) {
-      AsyncData(:final value) => value,
-      _ => const [],
+      _ => null,
     };
 
     return Scaffold(
@@ -171,6 +168,9 @@ class SavedItemsScreen extends ConsumerWidget {
                 itemBuilder: (context, index) {
                   final place = places[index];
                   final identity = 'saved-place-${place.id}';
+                  final unavailable =
+                      dataset != null &&
+                      dataset.station(place.place.stationId) == null;
                   return StaggeredReveal(
                     key: ValueKey(identity),
                     identity: identity,
@@ -186,7 +186,11 @@ class SavedItemsScreen extends ConsumerWidget {
                         spacing: AppSpacing.sm,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(place.place.nameFor(language)),
+                          Text(
+                            unavailable
+                                ? l10n.savedItemUnavailable
+                                : place.place.nameFor(language),
+                          ),
                           DataSourceBadge(source: place.place.source.json),
                         ],
                       ),
@@ -214,7 +218,7 @@ class SavedItemsScreen extends ConsumerWidget {
                       context,
                       ref,
                       favorites.stationIds.elementAt(index),
-                      stations,
+                      dataset,
                     ),
                   ),
                   key: ValueKey(
@@ -232,17 +236,21 @@ class SavedItemsScreen extends ConsumerWidget {
                       ),
                       leading: const Icon(Icons.route_outlined),
                       title: Text(
-                        lines
-                                .where(
-                                  (line) =>
-                                      line.code ==
-                                      favorites.lineIds.elementAt(index),
-                                )
-                                .firstOrNull
-                                ?.name
-                                .of(language) ??
-                            favorites.lineIds.elementAt(index),
+                        _favoriteLineName(
+                          dataset,
+                          favorites.lineIds.elementAt(index),
+                          language,
+                        ),
                       ),
+                      subtitle:
+                          dataset != null &&
+                              _favoriteLine(
+                                    dataset,
+                                    favorites.lineIds.elementAt(index),
+                                  ) ==
+                                  null
+                          ? Text(l10n.savedItemUnavailable)
+                          : null,
                       trailing: IconButton(
                         tooltip: l10n.deleteItem,
                         onPressed: () => ref
@@ -290,41 +298,42 @@ class SavedItemsScreen extends ConsumerWidget {
                       subtitle: Wrap(
                         spacing: AppSpacing.sm,
                         children: [
+                          if (dataset != null &&
+                              (dataset.station(recent[index].fromId) == null ||
+                                  dataset.station(recent[index].toId) == null))
+                            Text(l10n.savedItemUnavailable),
                           DataSourceBadge(
                             source:
-                                stations
-                                    .where(
-                                      (station) =>
-                                          station.id == recent[index].fromId,
-                                    )
-                                    .firstOrNull
+                                dataset
+                                    ?.station(recent[index].fromId)
                                     ?.source
                                     .json ??
                                 'unknown',
                           ),
                           DataSourceBadge(
                             source:
-                                stations
-                                    .where(
-                                      (station) =>
-                                          station.id == recent[index].toId,
-                                    )
-                                    .firstOrNull
+                                dataset
+                                    ?.station(recent[index].toId)
                                     ?.source
                                     .json ??
                                 'unknown',
                           ),
                         ],
                       ),
-                      onTap: () => context.push(
-                        Uri(
-                          path: '/results',
-                          queryParameters: {
-                            'from': recent[index].fromId,
-                            'to': recent[index].toId,
-                          },
-                        ).toString(),
-                      ),
+                      onTap:
+                          dataset != null &&
+                              (dataset.station(recent[index].fromId) == null ||
+                                  dataset.station(recent[index].toId) == null)
+                          ? null
+                          : () => context.push(
+                              Uri(
+                                path: '/results',
+                                queryParameters: {
+                                  'from': recent[index].fromId,
+                                  'to': recent[index].toId,
+                                },
+                              ).toString(),
+                            ),
                       trailing: IconButton(
                         tooltip: l10n.deleteItem,
                         onPressed: () => ref
@@ -382,6 +391,14 @@ class SavedItemsScreen extends ConsumerWidget {
     SavedRoute route,
   ) {
     final l10n = context.l10n;
+    final dataset = switch (ref.watch(transitDatasetProvider)) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    final unavailable =
+        dataset != null &&
+        (dataset.station(route.fromId) == null ||
+            dataset.station(route.toId) == null);
     return ListTile(
       key: ValueKey('route-${route.id}'),
       leading: const Icon(Icons.bookmark_outline),
@@ -394,6 +411,7 @@ class SavedItemsScreen extends ConsumerWidget {
             '${route.trip.totalMinutes} ${l10n.minUnit} · '
             '${formatClock(route.trip.departureMinuteOfDay)}',
           ),
+          if (unavailable) Text(l10n.savedItemUnavailable),
           DataSourceBadge(source: route.source),
         ],
       ),
@@ -449,22 +467,22 @@ class SavedItemsScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     String id,
-    List<Station> stations,
+    TransitDataset? dataset,
   ) {
-    final station = stations.where((item) => item.id == id).firstOrNull;
+    final station = dataset?.station(id);
     return ListTile(
       key: ValueKey('station-$id'),
       leading: const Icon(Icons.train_outlined),
       title: station == null
           ? Text(id)
           : StationNameLabel(
-              name: station.name.of(context.langCode),
-              englishOnly:
-                  context.langCode == 'ar' &&
-                  !station.name.values.containsKey('ar'),
+              name: station.name(context.langCode),
+              englishOnly: context.langCode == 'ar' && station.nameAr.isEmpty,
             ),
       subtitle: station == null
-          ? null
+          ? dataset == null
+                ? null
+                : Text(context.l10n.savedItemUnavailable)
           : DataSourceBadge(source: station.source.json),
       trailing: IconButton(
         tooltip: context.l10n.deleteItem,
@@ -473,6 +491,18 @@ class SavedItemsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  TransitLine? _favoriteLine(TransitDataset? dataset, String id) {
+    if (dataset == null) return null;
+    return dataset.line(id) ??
+        dataset.lines.where((line) => line.code == id).firstOrNull;
+  }
+
+  String _favoriteLineName(
+    TransitDataset? dataset,
+    String id,
+    String language,
+  ) => _favoriteLine(dataset, id)?.name(language) ?? id;
 }
 
 class _ImportSavedRouteDialog extends StatefulWidget {

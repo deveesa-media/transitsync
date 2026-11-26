@@ -10,6 +10,7 @@ import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/models/transit_data.dart';
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
+import '../../core/providers/settings_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -141,6 +142,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       (region) => region.startsWith('EG|'),
       orElse: () => regions.first,
     );
+    final savedRegion = ref.read(preferencesServiceProvider).lastMapRegion;
     final focusCandidate = dataset.stations
         .where((station) => station.id == widget.focusStationId)
         .firstOrNull;
@@ -151,10 +153,22 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ? _region!
         : focusRegion != null && regions.contains(focusRegion)
         ? focusRegion
+        : savedRegion != null && regions.contains(savedRegion)
+        ? savedRegion
         : defaultRegion;
     final parts = region.split('|');
     final country = parts.first;
     final city = parts.skip(1).join('|');
+    final stationCounts = <String, int>{
+      for (final item in regions)
+        item: dataset.stations
+            .where(
+              (station) =>
+                  station.country == item.split('|').first &&
+                  station.city == item.split('|').skip(1).join('|'),
+            )
+            .length,
+    };
     final regionStations = dataset.stations
         .where((station) => station.country == country && station.city == city)
         .toList();
@@ -209,32 +223,45 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               border: const OutlineInputBorder(),
               isDense: true,
             ),
-            items: regions
-                .map(
-                  (item) => DropdownMenuItem(
-                    value: item,
-                    child: Text(item.replaceFirst('|', ', ')),
+            items: regions.map((item) {
+              final cityName = item.split('|').skip(1).join('|');
+              final count = stationCounts[item] ?? 0;
+              return DropdownMenuItem(
+                value: item,
+                child: SizedBox(
+                  width: 240,
+                  child: Text(
+                    '$cityName · ${l10n.mapStationCount(count)}'
+                    '${count < 20 ? ' · ${l10n.mapLimitedCoverage}' : ''}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                )
-                .toList(),
-            onChanged: (value) => setState(() {
-              _region = value;
+                ),
+              );
+            }).toList(),
+            onChanged: (value) async {
               if (value == null) return;
-              final selectedRegion = value.split('|');
-              final availableTypes = dataset.stations
-                  .where(
-                    (station) =>
-                        station.country == selectedRegion.first &&
-                        station.city == selectedRegion.skip(1).join('|'),
-                  )
-                  .expand((station) => station.types)
-                  .toSet();
-              if (!_selectedTypes.any(availableTypes.contains)) {
-                _selectedTypes
-                  ..clear()
-                  ..addAll(availableTypes);
-              }
-            }),
+              setState(() {
+                _region = value;
+                final selectedRegion = value.split('|');
+                final availableTypes = dataset.stations
+                    .where(
+                      (station) =>
+                          station.country == selectedRegion.first &&
+                          station.city == selectedRegion.skip(1).join('|'),
+                    )
+                    .expand((station) => station.types)
+                    .toSet();
+                if (!_selectedTypes.any(availableTypes.contains)) {
+                  _selectedTypes
+                    ..clear()
+                    ..addAll(availableTypes);
+                }
+              });
+              await ref
+                  .read(preferencesServiceProvider)
+                  .setLastMapRegion(value);
+            },
           ),
         ),
         Padding(

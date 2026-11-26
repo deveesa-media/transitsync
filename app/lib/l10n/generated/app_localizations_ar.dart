@@ -372,7 +372,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapTitle => 'خريطة المواصلات';
 
   @override
-  String get mapRegion => 'المدينة والدولة';
+  String get mapRegion => 'المدينة';
 
   @override
   String get mapModes => 'أنواع النقل';
@@ -381,6 +381,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String mapStationCount(int count) {
     return '$count محطة';
   }
+
+  @override
+  String get mapLimitedCoverage => 'بيانات محدودة';
 
   @override
   String mapLineCount(int count) {
@@ -559,6 +562,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get savedItemsTitle => 'المحفوظات';
+
+  @override
+  String get savedItemUnavailable => 'غير متاح في بياناتنا الحالية';
 
   @override
   String get cancel => 'إلغاء';

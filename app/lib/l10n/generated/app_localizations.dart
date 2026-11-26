@@ -698,7 +698,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapRegion.
   ///
   /// In en, this message translates to:
-  /// **'City and country'**
+  /// **'City'**
   String get mapRegion;
 
   /// No description provided for @mapModes.
@@ -712,6 +712,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} stations'**
   String mapStationCount(int count);
+
+  /// No description provided for @mapLimitedCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited data'**
+  String get mapLimitedCoverage;
 
   /// No description provided for @mapLineCount.
   ///
@@ -1030,6 +1036,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get savedItemsTitle;
+
+  /// No description provided for @savedItemUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable in the current dataset'**
+  String get savedItemUnavailable;
 
   /// No description provided for @cancel.
   ///

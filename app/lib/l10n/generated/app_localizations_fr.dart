@@ -368,7 +368,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapTitle => 'Carte des transports';
 
   @override
-  String get mapRegion => 'Ville et pays';
+  String get mapRegion => 'Ville';
 
   @override
   String get mapModes => 'Types de transport';
@@ -377,6 +377,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String mapStationCount(int count) {
     return '$count stations';
   }
+
+  @override
+  String get mapLimitedCoverage => 'Données limitées';
 
   @override
   String mapLineCount(int count) {
@@ -561,6 +564,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get savedItemsTitle => 'Enregistrés';
+
+  @override
+  String get savedItemUnavailable => 'Indisponible dans les données actuelles';
 
   @override
   String get cancel => 'Annuler';
