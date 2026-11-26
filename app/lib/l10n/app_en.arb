@@ -122,7 +122,7 @@
   "email": "Email",
   "password": "Password",
   "fieldRequired": "This field is required",
-  "demoLoginNote": "Demo mode: any email and password will work. Real sign-in is handled by the backend.",
+  "demoLoginNote": "Administrator sign-in is unavailable because authentication is not connected.",
   "navOverview": "Overview",
   "navDemand": "Demand",
   "navLines": "Lines",
@@ -191,7 +191,7 @@
   "modeTrain": "Train",
   "reduceMotion": "Reduce motion",
   "reduceMotionHint": "Turns off animations",
-  "demoDataNote": "Demo data: times and crowding are simulated.",
+  "demoDataNote": "This journey has no verified live timetable or crowding information.",
   "chooseGovernorate": "Choose a governorate",
   "searchHint": "Search",
   "placesIn": "Places in {governorate}",
@@ -555,9 +555,9 @@
       "longitude": { "type": "String" }
     }
   },
-  "fakeCallButton": "Call me",
-  "fakeCallSetupTitle": "Set up your pretend call",
-  "fakeCallSetupHint": "Choose who calls and when. Everything stays on this device.",
+  "fakeCallButton": "Schedule a call",
+  "fakeCallSetupTitle": "Set up a scheduled call",
+  "fakeCallSetupHint": "Choose a caller label and delay. Settings stay on this device.",
   "fakeCallCallerName": "Caller name",
   "fakeCallDelay": "Delay in seconds",
   "fakeCallDelayRangeHint": "Choose from 1 to 3600 seconds.",
@@ -578,7 +578,7 @@
       "time": { "type": "String" }
     }
   },
-  "fakeCallBackgroundNotice": "Your pretend call timer ended while the app was in the background. No system notification was sent.",
+  "fakeCallBackgroundNotice": "The scheduled call timer ended while the app was in the background. No system notification was sent.",
   "fakeCallNameRequired": "Enter a caller name.",
   "fakeCallDelayInvalid": "Enter a delay from 1 to 3600 seconds.",
   "fakeCallSaveError": "Your call settings could not be saved on this device.",

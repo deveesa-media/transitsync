@@ -218,7 +218,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoLoginNote =>
-      'Demo mode: any email and password will work. Real sign-in is handled by the backend.';
+      'Administrator sign-in is unavailable because authentication is not connected.';
 
   @override
   String get navOverview => 'Overview';
@@ -343,7 +343,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reduceMotionHint => 'Turns off animations';
 
   @override
-  String get demoDataNote => 'Demo data: times and crowding are simulated.';
+  String get demoDataNote =>
+      'This journey has no verified live timetable or crowding information.';
 
   @override
   String get chooseGovernorate => 'Choose a governorate';
@@ -983,14 +984,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fakeCallButton => 'Call me';
+  String get fakeCallButton => 'Schedule a call';
 
   @override
-  String get fakeCallSetupTitle => 'Set up your pretend call';
+  String get fakeCallSetupTitle => 'Set up a scheduled call';
 
   @override
   String get fakeCallSetupHint =>
-      'Choose who calls and when. Everything stays on this device.';
+      'Choose a caller label and delay. Settings stay on this device.';
 
   @override
   String get fakeCallCallerName => 'Caller name';
@@ -1034,7 +1035,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fakeCallBackgroundNotice =>
-      'Your pretend call timer ended while the app was in the background. No system notification was sent.';
+      'The scheduled call timer ended while the app was in the background. No system notification was sent.';
 
   @override
   String get fakeCallNameRequired => 'Enter a caller name.';

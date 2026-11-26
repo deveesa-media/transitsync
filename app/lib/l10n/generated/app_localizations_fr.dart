@@ -218,7 +218,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoLoginNote =>
-      'Mode démo : n’importe quel e-mail et mot de passe fonctionne. La vraie connexion est gérée par le serveur.';
+      'La connexion administrateur est indisponible car le service d’authentification n’est pas connecté.';
 
   @override
   String get navOverview => 'Vue d’ensemble';
@@ -344,7 +344,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoDataNote =>
-      'Données de démonstration : horaires et affluence simulés.';
+      'Ce trajet ne dispose pas d’horaires ni d’informations d’affluence en direct vérifiés.';
 
   @override
   String get chooseGovernorate => 'Choisir un gouvernorat';
@@ -992,14 +992,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fakeCallButton => 'Appelle-moi';
+  String get fakeCallButton => 'Programmer un appel';
 
   @override
-  String get fakeCallSetupTitle => 'Préparer votre faux appel';
+  String get fakeCallSetupTitle => 'Configurer un appel programmé';
 
   @override
   String get fakeCallSetupHint =>
-      'Choisissez l’appelant et le délai. Tout reste sur cet appareil.';
+      'Choisissez le nom affiché et le délai. Les réglages restent sur cet appareil.';
 
   @override
   String get fakeCallCallerName => 'Nom de l’appelant';
@@ -1037,7 +1037,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fakeCallBackgroundNotice =>
-      'Le minuteur du faux appel s’est terminé en arrière-plan. Aucune notification système n’a été envoyée.';
+      'Le minuteur de l’appel programmé s’est terminé en arrière-plan. Aucune notification système n’a été envoyée.';
 
   @override
   String get fakeCallNameRequired => 'Saisissez un nom d’appelant.';

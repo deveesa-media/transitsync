@@ -86,7 +86,7 @@ void main() {
     final delayField = tester.widget<TextFormField>(
       find.byKey(const ValueKey('fake-call-delay')),
     );
-    expect(callerField.controller!.text, 'جهة اتصال');
+    expect(callerField.controller!.text, 'اتصال وارد');
     expect(delayField.controller!.text, '10');
 
     await tester.enterText(
@@ -148,7 +148,7 @@ void main() {
     await tester.pump();
     expect(
       find.text(
-        'Your pretend call timer ended while the app was in the background. '
+        'The scheduled call timer ended while the app was in the background. '
         'No system notification was sent.',
       ),
       findsOneWidget,

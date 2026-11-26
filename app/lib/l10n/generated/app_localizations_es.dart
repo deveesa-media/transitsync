@@ -216,7 +216,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoLoginNote =>
-      'Modo demo: cualquier correo y contraseña funcionan. El inicio de sesión real lo gestiona el servidor.';
+      'El acceso de administración no está disponible porque la autenticación no está conectada.';
 
   @override
   String get navOverview => 'Resumen';
@@ -342,7 +342,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoDataNote =>
-      'Datos de demostración: horarios y afluencia simulados.';
+      'Este trayecto no tiene horarios ni información de ocupación en tiempo real verificados.';
 
   @override
   String get chooseGovernorate => 'Elegir una gobernación';
@@ -992,14 +992,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get fakeCallButton => 'Llámame';
+  String get fakeCallButton => 'Programar llamada';
 
   @override
-  String get fakeCallSetupTitle => 'Configura tu llamada simulada';
+  String get fakeCallSetupTitle => 'Configurar una llamada programada';
 
   @override
   String get fakeCallSetupHint =>
-      'Elige quién llama y cuándo. Todo permanece en este dispositivo.';
+      'Elige el nombre de quien llama y el tiempo. Los ajustes permanecen en este dispositivo.';
 
   @override
   String get fakeCallCallerName => 'Nombre de quien llama';
@@ -1037,7 +1037,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fakeCallBackgroundNotice =>
-      'El temporizador de la llamada simulada terminó en segundo plano. No se envió ninguna notificación del sistema.';
+      'El temporizador de la llamada programada terminó en segundo plano. No se envió ninguna notificación del sistema.';
 
   @override
   String get fakeCallNameRequired => 'Escribe el nombre de quien llama.';

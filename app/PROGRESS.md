@@ -305,21 +305,23 @@
     `assets/data/DATA_CONTRACT.md`. No server code or new package was added.
   - [ ] Feature 2 — local meeting-point selection and ranking not started.
   - [x] Feature 3 — added an offline fake-call flow from Home with an editable
-    caller and 1–3600 second delay (defaults: “جهة اتصال”, 10 seconds), both saved
+    caller and 1–3600 second delay (defaults: “اتصال وارد”, 10 seconds), both saved
     locally in `PreferencesService`. The incoming-call screen uses neutral,
     theme-based UI, a repeated haptic and audio ringtone, answer/decline
     controls, and an elapsed call timer. Added `audioplayers` because Flutter's
     one-shot system alert sound cannot loop a bundled ringtone; the original
     WAV was generated locally by `tools/generate_fake_call_tone.py` rather than
     copied from a copyrighted source. Its original ring pattern is two
-    overlapping 440/480 Hz sine pulses with smooth 30 ms cosine fades and a
+    overlapping 440/480 Hz sine pulses with smooth 30 ms fades and a
     1.5-second
     pause. Audio errors are logged and do not stop vibration. All feature text
     is translated in Arabic, English, French, and Spanish. If the delay expires
     while the app is backgrounded, the app shows an in-app notice when resumed;
     no OS notification is sent and no notification package was added. Widget
     tests cover delay, persisted edits, incoming-call display, and ring-effect
-    lifecycle.
+    lifecycle. The default caller label and Arabic wording are neutral. The
+    admin sign-in remains unavailable until authentication is connected; no
+    sample credentials are accepted.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
   - [x] Feature 5 — added local trusted contacts with explicit, revocable
     consent and edit/delete controls. Trip details monitor sourced destination
