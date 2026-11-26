@@ -23,11 +23,11 @@ def create_samples():
 
     for pulse in range(2):
         for index in range(pulse_samples):
-            envelope = min(
-                1.0,
-                index / fade_samples,
-                (pulse_samples - index - 1) / fade_samples,
+            fade_in = 0.5 - 0.5 * math.cos(math.pi * index / fade_samples)
+            fade_out = 0.5 - 0.5 * math.cos(
+                math.pi * (pulse_samples - index - 1) / fade_samples
             )
+            envelope = min(1.0, fade_in, fade_out)
             sample = AMPLITUDE * envelope * sum(
                 math.sin(2 * math.pi * frequency * index / SAMPLE_RATE)
                 for frequency in FREQUENCIES
