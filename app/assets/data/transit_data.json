@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": "1.0.0",
     "dataset_id": "transitsync-transit-data",
-    "generated_at": "2026-11-26T01:06:37.512722+00:00",
-    "generator": "tools/clean_data.py --egypt-only",
+    "generated_at": "2026-11-26T01:51:36.198953+00:00",
+    "generator": "tools/fetch_osm_region.py",
     "sources": [
       {
         "id": "osm_eg-cairo",
