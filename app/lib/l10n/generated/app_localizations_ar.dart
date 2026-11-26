@@ -1223,6 +1223,126 @@ class AppLocalizationsAr extends AppLocalizations {
   String get safetyStationSources => 'مصادر بيانات المحطات';
 
   @override
+  String get feedbackTitle => 'تقييم رحلة حديثة';
+
+  @override
+  String get feedbackOpenForm => 'تقييم رحلة';
+
+  @override
+  String get feedbackAdminTitle => 'ملاحظات الركاب';
+
+  @override
+  String get feedbackIntro =>
+      'تُحفظ الملاحظة على هذا الجهاز أولًا، ولا تُرسل إلى الخادم حاليًا.';
+
+  @override
+  String get feedbackChooseTrip => 'اختيار رحلة من السجل';
+
+  @override
+  String get feedbackNoRecentTrips => 'لا توجد رحلات حديثة لتقييمها.';
+
+  @override
+  String get feedbackTripUnavailable => 'بيانات المحطة لهذه الرحلة غير متاحة.';
+
+  @override
+  String get feedbackRating => 'تقييم الرحلة من نجمة إلى خمس نجوم';
+
+  @override
+  String feedbackRatingLabel(int rating) {
+    return 'تقييم $rating من 5';
+  }
+
+  @override
+  String get feedbackDriverQuestion => 'هل كان السائق جيدًا؟';
+
+  @override
+  String get feedbackDriverGood => 'نعم';
+
+  @override
+  String get feedbackDriverNo => 'لا';
+
+  @override
+  String get feedbackDriverNotApplicable => 'لا ينطبق';
+
+  @override
+  String get feedbackIssueQuestion => 'هل توجد مشكلة؟';
+
+  @override
+  String get feedbackIssueCrowded => 'ازدحام';
+
+  @override
+  String get feedbackIssueReckless => 'قيادة متهورة';
+
+  @override
+  String get feedbackIssueAirConditioning => 'التكييف';
+
+  @override
+  String get feedbackIssueDarkStation => 'محطة مظلمة';
+
+  @override
+  String get feedbackIssueNewRoute => 'اقتراح خط جديد';
+
+  @override
+  String get feedbackAffectedStation => 'المحطة المرتبطة بالملاحظة';
+
+  @override
+  String get feedbackLineOptional => 'الخط (اختياري)';
+
+  @override
+  String get feedbackLineUnknown => 'غير محدد';
+
+  @override
+  String get feedbackNote => 'ملاحظة قصيرة (اختياري)';
+
+  @override
+  String get feedbackNoteHint => 'اكتب تفاصيل مختصرة دون معلومات شخصية.';
+
+  @override
+  String get feedbackSubmit => 'حفظ الملاحظة';
+
+  @override
+  String get feedbackLocalNotice =>
+      'تُحفظ الملاحظة محليًا على هذا الجهاز فقط إلى أن تتوفر خدمة الإرسال.';
+
+  @override
+  String get feedbackSavedWaiting => 'تم حفظ ملاحظتك وستُرسل عند توفر الخدمة.';
+
+  @override
+  String get feedbackSaveFailure => 'تعذّر حفظ الملاحظة على هذا الجهاز.';
+
+  @override
+  String get feedbackFilters => 'تصفية الملاحظات';
+
+  @override
+  String get feedbackFilterAll => 'الكل';
+
+  @override
+  String get feedbackFilterIssue => 'نوع المشكلة';
+
+  @override
+  String get feedbackFilterRegion => 'المنطقة';
+
+  @override
+  String get feedbackFilterLine => 'الخط';
+
+  @override
+  String get feedbackNoMatches => 'لا توجد ملاحظات تطابق عوامل التصفية.';
+
+  @override
+  String get feedbackNoMapCoordinates =>
+      'لا تتوفر إحداثيات محطات موثوقة لعرض هذه الملاحظات على الخريطة.';
+
+  @override
+  String feedbackAlertTitle(String issue, int count) {
+    return 'تكررت مشكلة $issue في $count ملاحظات';
+  }
+
+  @override
+  String feedbackAlertGroup(String region, String line) {
+    return 'المنطقة: $region · الخط: $line';
+  }
+
+  @override
   String get trustedContactsTitle => 'جهات اتصال موثوقة';
 
   @override

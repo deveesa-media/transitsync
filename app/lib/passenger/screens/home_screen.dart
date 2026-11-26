@@ -214,12 +214,12 @@ class HomeScreen extends ConsumerWidget {
                               ),
                           ],
                         ),
-                        OutlinedButton.icon(
-                          onPressed: () => context.push('/feedback'),
-                          icon: const Icon(Icons.rate_review_outlined),
-                          label: Text(l10n.feedbackOpenForm),
-                        ),
                       ),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/feedback'),
+                      icon: const Icon(Icons.rate_review_outlined),
+                      label: Text(l10n.feedbackOpenForm),
+                    ),
                   ],
                 ),
                 _Section(

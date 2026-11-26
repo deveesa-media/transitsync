@@ -1238,6 +1238,132 @@ class AppLocalizationsEs extends AppLocalizations {
   String get safetyStationSources => 'Fuentes de datos de estaciones';
 
   @override
+  String get feedbackTitle => 'Valorar un viaje reciente';
+
+  @override
+  String get feedbackOpenForm => 'Valorar un viaje';
+
+  @override
+  String get feedbackAdminTitle => 'Comentarios de pasajeros';
+
+  @override
+  String get feedbackIntro =>
+      'El comentario se guarda primero en este dispositivo y actualmente no se envía a ningún servidor.';
+
+  @override
+  String get feedbackChooseTrip => 'Elegir un viaje del historial';
+
+  @override
+  String get feedbackNoRecentTrips => 'No hay viajes recientes para valorar.';
+
+  @override
+  String get feedbackTripUnavailable =>
+      'Los datos de estaciones de este viaje no están disponibles.';
+
+  @override
+  String get feedbackRating => 'Valora el viaje de una a cinco estrellas';
+
+  @override
+  String feedbackRatingLabel(int rating) {
+    return 'Valoración: $rating de 5';
+  }
+
+  @override
+  String get feedbackDriverQuestion => '¿El conductor fue bueno?';
+
+  @override
+  String get feedbackDriverGood => 'Sí';
+
+  @override
+  String get feedbackDriverNo => 'No';
+
+  @override
+  String get feedbackDriverNotApplicable => 'No aplica';
+
+  @override
+  String get feedbackIssueQuestion => '¿Hubo algún problema?';
+
+  @override
+  String get feedbackIssueCrowded => 'Aglomeración';
+
+  @override
+  String get feedbackIssueReckless => 'Conducción imprudente';
+
+  @override
+  String get feedbackIssueAirConditioning => 'Aire acondicionado';
+
+  @override
+  String get feedbackIssueDarkStation => 'Estación oscura';
+
+  @override
+  String get feedbackIssueNewRoute => 'Sugerir una ruta nueva';
+
+  @override
+  String get feedbackAffectedStation =>
+      'Estación relacionada con el comentario';
+
+  @override
+  String get feedbackLineOptional => 'Línea (opcional)';
+
+  @override
+  String get feedbackLineUnknown => 'Sin especificar';
+
+  @override
+  String get feedbackNote => 'Nota breve (opcional)';
+
+  @override
+  String get feedbackNoteHint =>
+      'Añade detalles breves sin información personal.';
+
+  @override
+  String get feedbackSubmit => 'Guardar comentario';
+
+  @override
+  String get feedbackLocalNotice =>
+      'El comentario permanece en una cola local de este dispositivo hasta que se pueda enviar.';
+
+  @override
+  String get feedbackSavedWaiting =>
+      'Tu comentario se guardó y se enviará cuando el servicio esté disponible.';
+
+  @override
+  String get feedbackSaveFailure =>
+      'No se pudo guardar el comentario en este dispositivo.';
+
+  @override
+  String get feedbackFilters => 'Filtrar comentarios';
+
+  @override
+  String get feedbackFilterAll => 'Todos';
+
+  @override
+  String get feedbackFilterIssue => 'Problema';
+
+  @override
+  String get feedbackFilterRegion => 'Región';
+
+  @override
+  String get feedbackFilterLine => 'Línea';
+
+  @override
+  String get feedbackNoMatches =>
+      'Ningún comentario coincide con estos filtros.';
+
+  @override
+  String get feedbackNoMapCoordinates =>
+      'No hay coordenadas verificadas de estaciones para ubicar estos comentarios en el mapa.';
+
+  @override
+  String feedbackAlertTitle(String issue, int count) {
+    return '$issue repetido en $count comentarios';
+  }
+
+  @override
+  String feedbackAlertGroup(String region, String line) {
+    return 'Región: $region · Línea: $line';
+  }
+
+  @override
   String get trustedContactsTitle => 'Contactos de confianza';
 
   @override

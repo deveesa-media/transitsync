@@ -2159,6 +2159,228 @@ abstract class AppLocalizations {
   /// **'Station data sources'**
   String get safetyStationSources;
 
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate a recent trip'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackOpenForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate a trip'**
+  String get feedbackOpenForm;
+
+  /// No description provided for @feedbackAdminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger feedback'**
+  String get feedbackAdminTitle;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback is saved on this device first and is not currently sent to a server.'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackChooseTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a trip from your history'**
+  String get feedbackChooseTrip;
+
+  /// No description provided for @feedbackNoRecentTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no recent trips to rate.'**
+  String get feedbackNoRecentTrips;
+
+  /// No description provided for @feedbackTripUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Station data for this trip is unavailable.'**
+  String get feedbackTripUnavailable;
+
+  /// No description provided for @feedbackRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the trip from one to five stars'**
+  String get feedbackRating;
+
+  /// No description provided for @feedbackRatingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating: {rating} out of 5'**
+  String feedbackRatingLabel(int rating);
+
+  /// No description provided for @feedbackDriverQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Was the driver good?'**
+  String get feedbackDriverQuestion;
+
+  /// No description provided for @feedbackDriverGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get feedbackDriverGood;
+
+  /// No description provided for @feedbackDriverNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get feedbackDriverNo;
+
+  /// No description provided for @feedbackDriverNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applicable'**
+  String get feedbackDriverNotApplicable;
+
+  /// No description provided for @feedbackIssueQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Was there an issue?'**
+  String get feedbackIssueQuestion;
+
+  /// No description provided for @feedbackIssueCrowded.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowding'**
+  String get feedbackIssueCrowded;
+
+  /// No description provided for @feedbackIssueReckless.
+  ///
+  /// In en, this message translates to:
+  /// **'Reckless driving'**
+  String get feedbackIssueReckless;
+
+  /// No description provided for @feedbackIssueAirConditioning.
+  ///
+  /// In en, this message translates to:
+  /// **'Air conditioning'**
+  String get feedbackIssueAirConditioning;
+
+  /// No description provided for @feedbackIssueDarkStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark station'**
+  String get feedbackIssueDarkStation;
+
+  /// No description provided for @feedbackIssueNewRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a new route'**
+  String get feedbackIssueNewRoute;
+
+  /// No description provided for @feedbackAffectedStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Station related to the feedback'**
+  String get feedbackAffectedStation;
+
+  /// No description provided for @feedbackLineOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Line (optional)'**
+  String get feedbackLineOptional;
+
+  /// No description provided for @feedbackLineUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get feedbackLineUnknown;
+
+  /// No description provided for @feedbackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Short note (optional)'**
+  String get feedbackNote;
+
+  /// No description provided for @feedbackNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add brief details without personal information.'**
+  String get feedbackNoteHint;
+
+  /// No description provided for @feedbackSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save feedback'**
+  String get feedbackSubmit;
+
+  /// No description provided for @feedbackLocalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback stays in a local queue on this device until submission is available.'**
+  String get feedbackLocalNotice;
+
+  /// No description provided for @feedbackSavedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback was saved and will be sent when service is available.'**
+  String get feedbackSavedWaiting;
+
+  /// No description provided for @feedbackSaveFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback could not be saved on this device.'**
+  String get feedbackSaveFailure;
+
+  /// No description provided for @feedbackFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter feedback'**
+  String get feedbackFilters;
+
+  /// No description provided for @feedbackFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feedbackFilterAll;
+
+  /// No description provided for @feedbackFilterIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get feedbackFilterIssue;
+
+  /// No description provided for @feedbackFilterRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get feedbackFilterRegion;
+
+  /// No description provided for @feedbackFilterLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get feedbackFilterLine;
+
+  /// No description provided for @feedbackNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No feedback matches these filters.'**
+  String get feedbackNoMatches;
+
+  /// No description provided for @feedbackNoMapCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified station coordinates are not available to map this feedback.'**
+  String get feedbackNoMapCoordinates;
+
+  /// No description provided for @feedbackAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{issue} repeated in {count} reports'**
+  String feedbackAlertTitle(String issue, int count);
+
+  /// No description provided for @feedbackAlertGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: {region} · Line: {line}'**
+  String feedbackAlertGroup(String region, String line);
+
   /// No description provided for @trustedContactsTitle.
   ///
   /// In en, this message translates to:
