@@ -304,7 +304,15 @@
     driver ratings, and consent-based automatic safety notifications to
     `assets/data/DATA_CONTRACT.md`. No server code or new package was added.
   - [ ] Feature 2 — local meeting-point selection and ranking not started.
-  - [ ] Feature 3 — offline fake-call UI not started.
+  - [x] Feature 3 — added an offline fake-call flow from Home with an editable
+    caller and 1–3600 second delay (defaults: “ماما”, 10 seconds), both saved
+    locally in `PreferencesService`. The incoming-call screen uses neutral,
+    theme-based UI, system alert sound and haptics, answer/decline controls, and
+    an elapsed call timer. All feature text is translated in Arabic, English,
+    French, and Spanish. If the delay expires while the app is backgrounded,
+    the app shows an in-app notice when resumed; no OS notification is sent and
+    no notification package was added. A fake-timer widget test covers delay,
+    persisted edits, and incoming-call display.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
   - [ ] Feature 5 — safe-arrival geofence and user-confirmed WhatsApp not started.
   - [ ] Feature 6 — live-share consent UI and disconnected service not started.

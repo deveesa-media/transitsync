@@ -446,5 +446,22 @@
       "latitude": { "type": "String" },
       "longitude": { "type": "String" }
     }
-  }
+  },
+  "fakeCallButton": "Llámame",
+  "fakeCallSetupTitle": "Configura tu llamada simulada",
+  "fakeCallSetupHint": "Elige quién llama y cuándo. Todo permanece en este dispositivo.",
+  "fakeCallCallerName": "Nombre de quien llama",
+  "fakeCallDelay": "Demora en segundos",
+  "fakeCallDelayRangeHint": "Elige entre 1 y 3600 segundos.",
+  "fakeCallStart": "Iniciar cuenta atrás",
+  "fakeCallCountdown": "La llamada comienza en {seconds} segundo(s).",
+  "fakeCallIncoming": "Llamada entrante",
+  "fakeCallAnswer": "Responder",
+  "fakeCallDecline": "Rechazar",
+  "fakeCallEnd": "Finalizar llamada",
+  "fakeCallDuration": "Duración de la llamada: {time}",
+  "fakeCallBackgroundNotice": "El temporizador de la llamada simulada terminó en segundo plano. No se envió ninguna notificación del sistema.",
+  "fakeCallNameRequired": "Escribe el nombre de quien llama.",
+  "fakeCallDelayInvalid": "Escribe una demora de 1 a 3600 segundos.",
+  "fakeCallSaveError": "No se pudieron guardar los ajustes de llamada en este dispositivo."
 }

@@ -432,5 +432,22 @@
       "latitude": { "type": "String" },
       "longitude": { "type": "String" }
     }
-  }
+  },
+  "fakeCallButton": "كلميني",
+  "fakeCallSetupTitle": "جهّزي المكالمة الوهمية",
+  "fakeCallSetupHint": "اختاري المتصل وموعد المكالمة. تظل الإعدادات على هذا الجهاز.",
+  "fakeCallCallerName": "اسم المتصل",
+  "fakeCallDelay": "التأخير بالثواني",
+  "fakeCallDelayRangeHint": "اختاري من ثانية إلى 3600 ثانية.",
+  "fakeCallStart": "ابدئي العد التنازلي",
+  "fakeCallCountdown": "ستبدأ المكالمة خلال {seconds} ثانية.",
+  "fakeCallIncoming": "مكالمة واردة",
+  "fakeCallAnswer": "رد",
+  "fakeCallDecline": "رفض",
+  "fakeCallEnd": "إنهاء المكالمة",
+  "fakeCallDuration": "مدة المكالمة: {time}",
+  "fakeCallBackgroundNotice": "انتهى مؤقت المكالمة الوهمية والتطبيق في الخلفية. لم يُرسل أي إشعار للنظام.",
+  "fakeCallNameRequired": "اكتبي اسم المتصل.",
+  "fakeCallDelayInvalid": "أدخلي تأخيراً من ثانية إلى 3600 ثانية.",
+  "fakeCallSaveError": "تعذّر حفظ إعدادات المكالمة على هذا الجهاز."
 }

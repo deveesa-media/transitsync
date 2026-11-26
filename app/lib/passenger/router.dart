@@ -8,6 +8,7 @@ import '../core/providers/settings_provider.dart';
 import 'widgets/place_picker_sheet.dart';
 import 'screens/home_screen.dart';
 import 'screens/green_impact_screen.dart';
+import 'screens/fake_call_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/nearby_stations_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -116,6 +117,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
         path: '/impact',
         pageBuilder: (context, state) =>
             appPage(state: state, child: const GreenImpactScreen()),
+      ),
+      GoRoute(
+        path: '/fake-call',
+        pageBuilder: (context, state) =>
+            appPage(state: state, child: const FakeCallScreen()),
       ),
     ],
   );

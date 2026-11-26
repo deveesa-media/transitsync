@@ -553,5 +553,32 @@
       "latitude": { "type": "String" },
       "longitude": { "type": "String" }
     }
-  }
+  },
+  "fakeCallButton": "Call me",
+  "fakeCallSetupTitle": "Set up your pretend call",
+  "fakeCallSetupHint": "Choose who calls and when. Everything stays on this device.",
+  "fakeCallCallerName": "Caller name",
+  "fakeCallDelay": "Delay in seconds",
+  "fakeCallDelayRangeHint": "Choose from 1 to 3600 seconds.",
+  "fakeCallStart": "Start countdown",
+  "fakeCallCountdown": "Call starts in {seconds, plural, =1{1 second} other{{seconds} seconds}}.",
+  "@fakeCallCountdown": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "fakeCallIncoming": "Incoming call",
+  "fakeCallAnswer": "Answer",
+  "fakeCallDecline": "Decline",
+  "fakeCallEnd": "End call",
+  "fakeCallDuration": "Call duration: {time}",
+  "@fakeCallDuration": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "fakeCallBackgroundNotice": "Your pretend call timer ended while the app was in the background. No system notification was sent.",
+  "fakeCallNameRequired": "Enter a caller name.",
+  "fakeCallDelayInvalid": "Enter a delay from 1 to 3600 seconds.",
+  "fakeCallSaveError": "Your call settings could not be saved on this device."
 }

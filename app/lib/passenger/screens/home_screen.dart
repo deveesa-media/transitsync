@@ -112,6 +112,11 @@ class HomeScreen extends ConsumerWidget {
                   icon: const Icon(Icons.eco_outlined),
                   label: Text(l10n.carbonImpactTitle),
                 ),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/fake-call'),
+                  icon: const Icon(Icons.call_outlined),
+                  label: Text(l10n.fakeCallButton),
+                ),
                 _Section(
                   title: l10n.savedPlacesTitle,
                   trailing: _openSaved(context, l10n.savedItemsTitle),

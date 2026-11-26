@@ -987,4 +987,62 @@ class AppLocalizationsEs extends AppLocalizations {
   String helpAddStationMessage(String latitude, String longitude) {
     return 'Encontré una estación de transporte que falta cerca de estas coordenadas: $latitude, $longitude. Ayuda a añadirla a TransitSync.';
   }
+
+  @override
+  String get fakeCallButton => 'Llámame';
+
+  @override
+  String get fakeCallSetupTitle => 'Configura tu llamada simulada';
+
+  @override
+  String get fakeCallSetupHint =>
+      'Elige quién llama y cuándo. Todo permanece en este dispositivo.';
+
+  @override
+  String get fakeCallCallerName => 'Nombre de quien llama';
+
+  @override
+  String get fakeCallDelay => 'Demora en segundos';
+
+  @override
+  String get fakeCallDelayRangeHint => 'Elige entre 1 y 3600 segundos.';
+
+  @override
+  String get fakeCallStart => 'Iniciar cuenta atrás';
+
+  @override
+  String fakeCallCountdown(int seconds) {
+    return 'La llamada comienza en $seconds segundo(s).';
+  }
+
+  @override
+  String get fakeCallIncoming => 'Llamada entrante';
+
+  @override
+  String get fakeCallAnswer => 'Responder';
+
+  @override
+  String get fakeCallDecline => 'Rechazar';
+
+  @override
+  String get fakeCallEnd => 'Finalizar llamada';
+
+  @override
+  String fakeCallDuration(String time) {
+    return 'Duración de la llamada: $time';
+  }
+
+  @override
+  String get fakeCallBackgroundNotice =>
+      'El temporizador de la llamada simulada terminó en segundo plano. No se envió ninguna notificación del sistema.';
+
+  @override
+  String get fakeCallNameRequired => 'Escribe el nombre de quien llama.';
+
+  @override
+  String get fakeCallDelayInvalid => 'Escribe una demora de 1 a 3600 segundos.';
+
+  @override
+  String get fakeCallSaveError =>
+      'No se pudieron guardar los ajustes de llamada en este dispositivo.';
 }
