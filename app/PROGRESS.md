@@ -256,10 +256,11 @@
   no dataset changes. Whether `العزبة` exists in the live Minya OSM response is
   therefore unverified; no absence/presence claim or station data was
   fabricated.
-- [ ] The >10 km nearby-station warning and its UI tests are deferred until
-  Overpass access is available, as instructed to stop when network collection
-  is blocked. To retry from `app\` in PowerShell, run:
-  `python -B tools\fetch_osm_region.py --timeout 120`
+- [x] Added the translated >10 km nearby-station warning, manual station
+  selection, shareable missing-station report with current coordinates, and
+  widget tests. `tools/fetch_osm_region.py` now accepts repeatable `--endpoint`
+  values and retries built-in Overpass servers after a failure. Live OSM
+  collection remains unverified; no station records or dataset files changed.
   Review `azba_matches` and fetched station coordinates in its JSON output;
   only after verification, rerun with `--apply` to update the dataset and
   `source_config.json`.
@@ -279,6 +280,36 @@
 - Proactive saved-line crowd alerts remain deferred: the current transit data
   contract has no crowd/load field, and `JsonTransitRepository` returns no line
   statuses. Adding alerts without a sourced status feed would invent live data.
+
+  ## Phase 6 — local passenger features (started)
+
+  - [x] Feature 1 — added local carbon-impact estimates using only explicit trip
+    leg geometry. Distances are summed along provided route points; incomplete
+    geometry and unsupported transport modes show an unavailable state rather
+    than a straight-line or guessed value. Factors are named in
+    `lib/core/config/emission_factors.dart`: 2024 UK DESNZ factors (average
+    petrol car, local bus, national rail, London Underground) and EPA 2024's
+    average urban-tree uptake. These are marked approximate and not Egypt-specific.
+    Users explicitly record completed journeys locally, once per trip; merely
+    viewing a route does not change the cumulative total. Added a shared,
+    non-error `BackendPendingNotice` for the city-wide carbon card and future
+    server-dependent screens. The current dataset has zero timetable routes and
+    trip legs do not carry sourced geometry, so no current journey gets a
+    fabricated estimate.
+    Sources: DESNZ 2024 conversion factors
+    (https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024)
+    and EPA 2024 equivalencies methodology
+    (https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references).
+    Added proposed JSON/endpoints for city impact, live sharing, feedback,
+    driver ratings, and consent-based automatic safety notifications to
+    `assets/data/DATA_CONTRACT.md`. No server code or new package was added.
+  - [ ] Feature 2 — local meeting-point selection and ranking not started.
+  - [ ] Feature 3 — offline fake-call UI not started.
+  - [ ] Feature 4 — estimated safe-trip scoring not started.
+  - [ ] Feature 5 — safe-arrival geofence and user-confirmed WhatsApp not started.
+  - [ ] Feature 6 — live-share consent UI and disconnected service not started.
+  - [ ] Feature 7 — local feedback queue and admin view not started.
+  - [ ] Feature 8 — driver eligibility logic and backend-pending UI not started.
 
 ## Device checks
 

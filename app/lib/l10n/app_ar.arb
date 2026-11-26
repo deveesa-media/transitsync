@@ -375,5 +375,62 @@
   "pitchViewAi": "عرض تحليلات الذكاء الاصطناعي",
   "navPitch": "العرض التقديمي",
   "sourceUnknown": "المصدر غير متاح",
-  "navMore": "المزيد"
+  "navMore": "المزيد",
+  "carbonTitle": "أثري الأخضر",
+  "carbonEstimateDisclaimer": "تقدير تقريبي يستخدم هندسة المسار المتاحة ومعاملات منشورة لعام 2024؛ ولا يمثل قياسات خاصة بمصر.",
+  "carbonUnavailable": "لا يتوفر تقدير لأن هندسة المسار الكاملة أو معامل الانبعاث لوسيلة النقل غير متاح.",
+  "carbonSavings": "صافي الانبعاثات المتجنبة تقديريًا: {amount} كجم مكافئ CO2",
+  "@carbonSavings": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonAdded": "انبعاثات إضافية تقديريًا مقارنة بسيارة خاصة: {amount} كجم مكافئ CO2",
+  "@carbonAdded": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonTreeEquivalent": "ما يعادل امتصاص {count} سنة-شجرة حضرية من CO2 تقريبًا",
+  "@carbonTreeEquivalent": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "carbonRecordTitle": "تسجيل رحلة مكتملة؟",
+  "carbonRecordConfirmation": "هل تريد تسجيل هذا التقدير في «أثري الأخضر» على هذا الجهاز فقط؟ أكّد فقط إذا كنت قد أتممت الرحلة.",
+  "carbonRecordTrip": "أتممت هذه الرحلة",
+  "carbonRecordSuccess": "أُضيفت الرحلة إلى أثرك الأخضر على الجهاز.",
+  "carbonAlreadyRecorded": "تم تسجيل هذه الرحلة من قبل.",
+  "carbonRecordFailure": "تعذّر حفظ الرحلة محليًا. تحقّق من مساحة الجهاز وحاول مرة أخرى.",
+  "carbonLedgerError": "تعذّرت قراءة بيانات أثرك الأخضر المحلية.",
+  "carbonHowCalculated": "كيف نحسب التقدير؟",
+  "carbonFormula": "نجمع المسافة على طول هندسة كل مسار مقدّمة. التوفير التقديري = انبعاثات سيارة بنزين متوسطة تقل شخصًا واحدًا للمسافة نفسها − انبعاثات كل جزء من رحلة النقل. يُسند للمشي صفر من انبعاثات التشغيل. لا نعرض تقديرًا عند نقص الهندسة أو عدم توفر معامل لوسيلة النقل.",
+  "carbonFactorsSource": "المعاملات: معاملات الحكومة البريطانية DESNZ لعام 2024 (متوسط الأتوبيس المحلي والقطار الوطني ومترو لندن وسيارة البنزين المتوسطة)؛ وآلة حاسبة وكالة حماية البيئة الأمريكية EPA لعام 2024 (0.060 طن CO2 للشجرة الحضرية المتوسطة سنويًا). هذه مؤشرات تقريبية بريطانية/أمريكية وليست قياسات خاصة بمصر. النتائج تقديرية وليست جردًا للانبعاثات.",
+  "carbonImpactTitle": "أثري الأخضر",
+  "carbonTotal": "صافي الأثر التقديري المسجل: {amount} كجم مكافئ CO2",
+  "@carbonTotal": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "carbonImpactEmpty": "لم تُضف رحلات مكتملة بعد. سجّل الرحلة من تفاصيلها بعد إتمامها.",
+  "cityCarbonTitle": "الأثر الأخضر للمدينة",
+  "backendPendingNotice": "الميزة دي لسه متعملتش من ناحية الخادم، وفريق الباك إند هيعملها قريباً.",
+  "nearestStationOutOfRange": "أقرب محطة تبعد {distance} كم، أي أكثر من نطاق التغطية البالغ 10 كم. قد تكون بيانات المحطات غير مكتملة.",
+  "@nearestStationOutOfRange": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "chooseStationManually": "اختار محطة يدوياً",
+  "helpAddYourStation": "ساعدنا نضيف محطتك",
+  "helpAddStationTitle": "ساعد في إضافة محطة إلى TransitSync",
+  "helpAddStationMessage": "وجدت محطة مواصلات غير مدرجة قرب الإحداثيات التالية: {latitude}، {longitude}. يُرجى المساعدة في إضافتها إلى TransitSync.",
+  "@helpAddStationMessage": {
+    "placeholders": {
+      "latitude": { "type": "String" },
+      "longitude": { "type": "String" }
+    }
+  }
 }

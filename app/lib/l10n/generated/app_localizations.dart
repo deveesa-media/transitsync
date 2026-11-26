@@ -1576,6 +1576,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get navMore;
+
+  /// No description provided for @carbonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Green impact'**
+  String get carbonTitle;
+
+  /// No description provided for @carbonEstimateDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.'**
+  String get carbonEstimateDisclaimer;
+
+  /// No description provided for @carbonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimate is available because this trip is missing complete route geometry or a supported emission factor.'**
+  String get carbonUnavailable;
+
+  /// No description provided for @carbonSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated net avoided emissions: {amount} kg CO2e'**
+  String carbonSavings(String amount);
+
+  /// No description provided for @carbonAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated extra emissions versus a private car: {amount} kg CO2e'**
+  String carbonAdded(String amount);
+
+  /// No description provided for @carbonTreeEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'About {count} urban tree-years of CO2 uptake'**
+  String carbonTreeEquivalent(String count);
+
+  /// No description provided for @carbonRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record completed trip?'**
+  String get carbonRecordTitle;
+
+  /// No description provided for @carbonRecordConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this estimate in Green Impact on this device only? Continue only if you completed this trip.'**
+  String get carbonRecordConfirmation;
+
+  /// No description provided for @carbonRecordTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'I completed this trip'**
+  String get carbonRecordTrip;
+
+  /// No description provided for @carbonRecordSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip added to your on-device Green Impact.'**
+  String get carbonRecordSuccess;
+
+  /// No description provided for @carbonAlreadyRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip has already been recorded.'**
+  String get carbonAlreadyRecorded;
+
+  /// No description provided for @carbonRecordFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip could not be saved locally. Check device storage and try again.'**
+  String get carbonRecordFailure;
+
+  /// No description provided for @carbonLedgerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your local Green Impact data could not be read.'**
+  String get carbonLedgerError;
+
+  /// No description provided for @carbonHowCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'How we estimate'**
+  String get carbonHowCalculated;
+
+  /// No description provided for @carbonFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.'**
+  String get carbonFormula;
+
+  /// No description provided for @carbonFactorsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Factors: UK DESNZ 2024 greenhouse-gas conversion factors (average local bus, national rail, London Underground, and average petrol car); EPA 2024 Greenhouse Gas Equivalencies Calculator (0.060 t CO2 per average urban tree per year). These are approximate UK/US benchmarks, not Egypt-specific measurements. Results are estimates, not an emissions inventory.'**
+  String get carbonFactorsSource;
+
+  /// No description provided for @carbonImpactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Green Impact'**
+  String get carbonImpactTitle;
+
+  /// No description provided for @carbonTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded estimated net impact: {amount} kg CO2e'**
+  String carbonTotal(String amount);
+
+  /// No description provided for @carbonImpactEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed trips have been added yet. Record a trip from its details after you have taken it.'**
+  String get carbonImpactEmpty;
+
+  /// No description provided for @cityCarbonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'City-wide green impact'**
+  String get cityCarbonTitle;
+
+  /// No description provided for @backendPendingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature has not been implemented on the backend yet; the backend team is expected to add it soon.'**
+  String get backendPendingNotice;
+
+  /// No description provided for @nearestStationOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The nearest transit station is {distance} km away, beyond the 10 km coverage range. Station data may be incomplete.'**
+  String nearestStationOutOfRange(String distance);
+
+  /// No description provided for @chooseStationManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a station manually'**
+  String get chooseStationManually;
+
+  /// No description provided for @helpAddYourStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Help us add your station'**
+  String get helpAddYourStation;
+
+  /// No description provided for @helpAddStationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help add a station to TransitSync'**
+  String get helpAddStationTitle;
+
+  /// No description provided for @helpAddStationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I found a missing transit station near these coordinates: {latitude}, {longitude}. Please help add it to TransitSync.'**
+  String helpAddStationMessage(String latitude, String longitude);
 }
 
 class _AppLocalizationsDelegate

@@ -887,4 +887,104 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navMore => 'Plus';
+
+  @override
+  String get carbonTitle => 'Mon impact écologique';
+
+  @override
+  String get carbonEstimateDisclaimer =>
+      'Estimation approximative fondée sur la géométrie disponible et des facteurs publiés en 2024 ; elle n’est pas spécifique à l’Égypte.';
+
+  @override
+  String get carbonUnavailable =>
+      'Aucune estimation : la géométrie complète du trajet ou un facteur pour le mode de transport manque.';
+
+  @override
+  String carbonSavings(String amount) {
+    return 'Émissions nettes évitées estimées : $amount kg éq. CO2';
+  }
+
+  @override
+  String carbonAdded(String amount) {
+    return 'Émissions supplémentaires estimées par rapport à une voiture : $amount kg éq. CO2';
+  }
+
+  @override
+  String carbonTreeEquivalent(String count) {
+    return 'Environ $count années d’absorption de CO2 par un arbre urbain';
+  }
+
+  @override
+  String get carbonRecordTitle => 'Enregistrer un trajet effectué ?';
+
+  @override
+  String get carbonRecordConfirmation =>
+      'Enregistrer cette estimation dans Mon impact écologique sur cet appareil uniquement ? Confirmez seulement si vous avez effectué ce trajet.';
+
+  @override
+  String get carbonRecordTrip => 'J’ai effectué ce trajet';
+
+  @override
+  String get carbonRecordSuccess =>
+      'Trajet ajouté à votre impact écologique local.';
+
+  @override
+  String get carbonAlreadyRecorded => 'Ce trajet a déjà été enregistré.';
+
+  @override
+  String get carbonRecordFailure =>
+      'Impossible d’enregistrer le trajet localement. Vérifiez le stockage de l’appareil et réessayez.';
+
+  @override
+  String get carbonLedgerError =>
+      'Impossible de lire les données locales de votre impact écologique.';
+
+  @override
+  String get carbonHowCalculated => 'Méthode d’estimation';
+
+  @override
+  String get carbonFormula =>
+      'Nous additionnons les distances le long de la géométrie fournie pour chaque segment. Émissions évitées estimées = émissions d’une voiture essence moyenne occupée par une personne sur la même distance − émissions de chaque segment de transport. La marche est comptée à zéro émission opérationnelle. Aucune estimation n’est affichée si la géométrie ou un facteur pour un mode manque.';
+
+  @override
+  String get carbonFactorsSource =>
+      'Facteurs : facteurs britanniques DESNZ 2024 (bus local moyen, rail national, métro de Londres et voiture essence moyenne) ; calculateur EPA 2024 (0,060 t de CO2 par arbre urbain moyen et par an). Ce sont des références approximatives britanniques/américaines, non spécifiques à l’Égypte. Les résultats sont des estimations, pas un inventaire d’émissions.';
+
+  @override
+  String get carbonImpactTitle => 'Mon impact écologique';
+
+  @override
+  String carbonTotal(String amount) {
+    return 'Impact net estimé enregistré : $amount kg éq. CO2';
+  }
+
+  @override
+  String get carbonImpactEmpty =>
+      'Aucun trajet effectué n’a encore été ajouté. Enregistrez-le depuis ses détails après le trajet.';
+
+  @override
+  String get cityCarbonTitle => 'Impact écologique de la ville';
+
+  @override
+  String get backendPendingNotice =>
+      'Cette fonctionnalité n’est pas encore implémentée côté serveur ; l’équipe backend devrait l’ajouter bientôt.';
+
+  @override
+  String nearestStationOutOfRange(String distance) {
+    return 'La station de transport la plus proche est à $distance km, au-delà de la zone de couverture de 10 km. Les données des stations peuvent être incomplètes.';
+  }
+
+  @override
+  String get chooseStationManually => 'Choisir une station manuellement';
+
+  @override
+  String get helpAddYourStation => 'Aidez-nous à ajouter votre station';
+
+  @override
+  String get helpAddStationTitle => 'Aidez à ajouter une station à TransitSync';
+
+  @override
+  String helpAddStationMessage(String latitude, String longitude) {
+    return 'J\'ai trouvé une station de transport manquante près de ces coordonnées : $latitude, $longitude. Aidez à l\'ajouter à TransitSync.';
+  }
 }

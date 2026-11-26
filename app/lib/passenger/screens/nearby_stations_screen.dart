@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/motion/appear_builder.dart';
 import '../../core/motion/motion_icon_switcher.dart';
@@ -14,6 +15,7 @@ import '../../core/models/network.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/nearby_stations_provider.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/config/app_config.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/nearest_station_service.dart';
 import '../../core/theme/app_spacing.dart';
@@ -24,6 +26,8 @@ import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/place_picker_sheet.dart';
+import '../widgets/nearby_station_coverage_notice.dart';
+import '../widgets/station_picker_sheet.dart';
 
 class NearbyStationsScreen extends ConsumerStatefulWidget {
   const NearbyStationsScreen({super.key, this.allowTripSearch = true});
@@ -60,6 +64,28 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
     if (location != null && mounted) {
       ref.read(nearbyStationsProvider.notifier).setManualLocation(location);
     }
+  }
+
+  Future<void> _chooseStationManually() async {
+    final station = await showModalBottomSheet<Station>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => const StationPickerSheet(),
+    );
+    if (station != null && mounted) await _startTrip(station);
+  }
+
+  Future<void> _helpAddStation(LatLng position) async {
+    final l10n = context.l10n;
+    await SharePlus.instance.share(
+      ShareParams(
+        title: l10n.helpAddStationTitle,
+        text: l10n.helpAddStationMessage(
+          position.latitude.toStringAsFixed(5),
+          position.longitude.toStringAsFixed(5),
+        ),
+      ),
+    );
   }
 
   Future<void> _startTrip(Station station) async {
@@ -216,18 +242,31 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                       ),
                     );
                   }
+                  final position = nearby.position!;
+                  final showCoverageNotice =
+                      results.first.distanceMeters >
+                      AppConfig.nearbyStationCoverageWarningMeters;
                   return ListView.separated(
                     padding: const EdgeInsets.all(AppSpacing.md),
-                    itemCount: results.length,
+                    itemCount: results.length + (showCoverageNotice ? 1 : 0),
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: AppSpacing.sm),
                     itemBuilder: (context, index) {
-                      final result = results[index];
+                      if (showCoverageNotice && index == 0) {
+                        return NearbyStationCoverageNotice(
+                          distanceMeters: results.first.distanceMeters,
+                          onChooseManually: _chooseStationManually,
+                          onHelpAddStation: () =>
+                              unawaited(_helpAddStation(position)),
+                        );
+                      }
+                      final result =
+                          results[index - (showCoverageNotice ? 1 : 0)];
                       final identity = 'nearby-${result.station.id}';
                       return StaggeredReveal(
                         key: ValueKey(identity),
                         identity: identity,
-                        index: index,
+                        index: index - (showCoverageNotice ? 1 : 0),
                         child: _StationCard(
                           result: result,
                           isFavorite: ref

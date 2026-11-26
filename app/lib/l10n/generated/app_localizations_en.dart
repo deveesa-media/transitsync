@@ -878,4 +878,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
+
+  @override
+  String get carbonTitle => 'Green impact';
+
+  @override
+  String get carbonEstimateDisclaimer =>
+      'Approximate estimate using available route geometry and published 2024 factors; it is not Egypt-specific.';
+
+  @override
+  String get carbonUnavailable =>
+      'No estimate is available because this trip is missing complete route geometry or a supported emission factor.';
+
+  @override
+  String carbonSavings(String amount) {
+    return 'Estimated net avoided emissions: $amount kg CO2e';
+  }
+
+  @override
+  String carbonAdded(String amount) {
+    return 'Estimated extra emissions versus a private car: $amount kg CO2e';
+  }
+
+  @override
+  String carbonTreeEquivalent(String count) {
+    return 'About $count urban tree-years of CO2 uptake';
+  }
+
+  @override
+  String get carbonRecordTitle => 'Record completed trip?';
+
+  @override
+  String get carbonRecordConfirmation =>
+      'Record this estimate in Green Impact on this device only? Continue only if you completed this trip.';
+
+  @override
+  String get carbonRecordTrip => 'I completed this trip';
+
+  @override
+  String get carbonRecordSuccess =>
+      'Trip added to your on-device Green Impact.';
+
+  @override
+  String get carbonAlreadyRecorded => 'This trip has already been recorded.';
+
+  @override
+  String get carbonRecordFailure =>
+      'The trip could not be saved locally. Check device storage and try again.';
+
+  @override
+  String get carbonLedgerError =>
+      'Your local Green Impact data could not be read.';
+
+  @override
+  String get carbonHowCalculated => 'How we estimate';
+
+  @override
+  String get carbonFormula =>
+      'We sum the distance along each supplied route geometry. Estimated savings = (same-distance, one-occupant average petrol car emissions) − (emissions for each transit leg). Walking is assigned zero operational emissions. Missing geometry or unsupported modes mean no estimate is shown.';
+
+  @override
+  String get carbonFactorsSource =>
+      'Factors: UK DESNZ 2024 greenhouse-gas conversion factors (average local bus, national rail, London Underground, and average petrol car); EPA 2024 Greenhouse Gas Equivalencies Calculator (0.060 t CO2 per average urban tree per year). These are approximate UK/US benchmarks, not Egypt-specific measurements. Results are estimates, not an emissions inventory.';
+
+  @override
+  String get carbonImpactTitle => 'My Green Impact';
+
+  @override
+  String carbonTotal(String amount) {
+    return 'Recorded estimated net impact: $amount kg CO2e';
+  }
+
+  @override
+  String get carbonImpactEmpty =>
+      'No completed trips have been added yet. Record a trip from its details after you have taken it.';
+
+  @override
+  String get cityCarbonTitle => 'City-wide green impact';
+
+  @override
+  String get backendPendingNotice =>
+      'This feature has not been implemented on the backend yet; the backend team is expected to add it soon.';
+
+  @override
+  String nearestStationOutOfRange(String distance) {
+    return 'The nearest transit station is $distance km away, beyond the 10 km coverage range. Station data may be incomplete.';
+  }
+
+  @override
+  String get chooseStationManually => 'Choose a station manually';
+
+  @override
+  String get helpAddYourStation => 'Help us add your station';
+
+  @override
+  String get helpAddStationTitle => 'Help add a station to TransitSync';
+
+  @override
+  String helpAddStationMessage(String latitude, String longitude) {
+    return 'I found a missing transit station near these coordinates: $latitude, $longitude. Please help add it to TransitSync.';
+  }
 }
