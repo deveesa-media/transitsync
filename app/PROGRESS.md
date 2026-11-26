@@ -180,6 +180,20 @@
   generated localizations, and `test/{transit_data_contract_test.dart,station_name_label_test.dart,station_picker_sheet_test.dart}`.
   Validation: `flutter analyze` passed with no issues and full `flutter test`
   passed (76 tests).
+- [x] Part 3 — added `tools/clean_data.py` with an original backup at
+  `tools/backup/transit_data.original.json`. It merges only valid-name records
+  with a shared transport type and distance strictly below 50 m, prefers
+  `official` then `open_data` then `osm`, unions types, and remaps all line and
+  route station references. The reproducible cleanup changed stations from
+  13,184 to 10,096: 3,088 records merged across 2,487 groups, and 3,071 line
+  station references remapped; routes remain empty. A repeat dry-run reports
+  zero remaining matching groups. `DATA_CONTRACT.md` and the contract tests
+  now document/check the merge rule, metadata counts, retained references, and
+  sourced line shapes. JSON field names/schema were not changed. Files:
+  `tools/clean_data.py`, `tools/backup/transit_data.original.json`,
+  `assets/data/transit_data.json`, `assets/data/DATA_CONTRACT.md`, and
+  `test/transit_data_contract_test.dart`. Validation: `flutter analyze` passed
+  with no issues and full `flutter test` passed (78 tests).
 
 ## AI data contract required from the AI team
 

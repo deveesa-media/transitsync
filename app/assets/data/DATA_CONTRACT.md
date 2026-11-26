@@ -69,6 +69,14 @@ Files in this folder
 
 An interchange is **one** station record. Lines point to it.
 
+For data cleanup, records with the same normalized, usable name, at least one
+shared transport type, and coordinates less than 50 metres apart are merged.
+Records with different transport types are not merged. The retained ID and
+record prefer `official`, then `open_data`, then `osm`; available names and
+`types` are preserved, and all line/route station references are remapped.
+Sourced line shapes remain unchanged, so their endpoints may be within 50
+metres of the retained station coordinates.
+
 ## 5. `lines[]`
 
 | field | type | required | notes |
@@ -116,7 +124,7 @@ The current file has no real record that satisfies all these fields. Its `routes
   "generator": "free text",
   "sources": [ { "id": "...", "name": "...", "publisher": "...", "url": "...",
                  "license": "...", "type": "open_data", "retrieved_at": "2026-11-23", "notes": "..." } ],
-  "counts": { "stations": 13184, "lines": 747, "routes": 0 }
+  "counts": { "stations": 10096, "lines": 747, "routes": 0 }
 }
 ```
 
@@ -174,11 +182,13 @@ Both tools **merge** into `assets/data/transit_data.json` (they replace only wha
 
 ## 11. What this version contains
 
-The committed file reports `generated_at` in `meta`; its current counts are **13,184 stations, 747 lines, and 0 routes**:
+The committed file reports `generated_at` in `meta`; its current counts are
+**10,096 stations, 747 lines, and 0 routes**:
 
-- **Egypt:** 4,497 stations and 8 lines: 61 Cairo Metro stations and 3 GTFS lines from Transport for Cairo (Line 1: 35 stations; Line 2: 20; partial Line 3: 9), plus OSM community-mapped data. Other OSM coverage is uneven and is not an official inventory.
-- **Other countries:** 8,687 OSM stations and lines in nine countries. OSM is community-contributed data under ODbL, not official operator data.
+- **Egypt:** 3,210 stations and 8 lines: 61 Cairo Metro stations and 3 GTFS lines from Transport for Cairo (Line 1: 35 stations; Line 2: 20; partial Line 3: 9), plus OSM community-mapped data. Other OSM coverage is uneven and is not an official inventory.
+- **Other countries:** 6,886 OSM stations across nine countries. OSM is community-contributed data under ODbL, not official operator data.
 - **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Source entries with no retained records can remain after a merge; they do not increase the data counts.
+- **Duplicate cleanup:** 3,088 station records were merged across 2,487 groups, with 3,071 line station references remapped. The original source file is preserved at `tools/backup/transit_data.original.json`; `tools/clean_data.py` prints the full merge report and can repeat the transformation.
 - **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
 - The sample station above is from the file. No real complete `routes[]` example is available yet.
 
