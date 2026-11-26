@@ -227,6 +227,24 @@
   rows (9 train, 10 bus) and no lines; the records currently use Cairo/Geofabrik
   source references, not `osm_eg-minya`. This replaces the earlier assumption
   that only one Minya station exists.
+  Lowest-coverage city labels (all currently have 0 lines):
+
+  | City | Stations | Type counts |
+  |---|---:|---|
+  | North Sinai | 1 | bus 1 |
+  | Shubra El-Kheima | 2 | metro 2 |
+  | New Valley | 4 | train 2, bus 2 |
+  | Beheira | 6 | train 5, bus 1 |
+  | Fayoum | 10 | train 6, bus 4 |
+  | Beni Suef | 12 | train 10, bus 2 |
+  | Port Said | 12 | train 8, bus 3, ferry 1 |
+  | Ismailia | 13 | train 11, bus 2 |
+  | Monufia | 16 | train 13, bus 3 |
+  | Sohag | 18 | train 6, bus 11, ferry 1 |
+  | Assiut | 19 | train 6, bus 13 |
+  | Gharbia | 19 | train 12, bus 7 |
+  | Kafr El-Sheikh | 19 | train 13, bus 6 |
+  | Minya | 19 | train 9, bus 10 |
 - [x] Added `tools/fetch_osm_region.py` with one Overpass POST per run, a
   90-second client timeout, explicit TransitSync User-Agent, station/route tag
   parsing, ODbL source metadata, a default report-only mode, and an opt-in
