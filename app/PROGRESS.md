@@ -307,12 +307,16 @@
   - [x] Feature 3 — added an offline fake-call flow from Home with an editable
     caller and 1–3600 second delay (defaults: “ماما”, 10 seconds), both saved
     locally in `PreferencesService`. The incoming-call screen uses neutral,
-    theme-based UI, system alert sound and haptics, answer/decline controls, and
-    an elapsed call timer. All feature text is translated in Arabic, English,
-    French, and Spanish. If the delay expires while the app is backgrounded,
-    the app shows an in-app notice when resumed; no OS notification is sent and
-    no notification package was added. A fake-timer widget test covers delay,
-    persisted edits, and incoming-call display.
+    theme-based UI, a repeated haptic and audio ringtone, answer/decline
+    controls, and an elapsed call timer. Added `audioplayers` because Flutter's
+    one-shot system alert sound cannot loop a bundled ringtone; the original
+    WAV was generated locally by `tools/generate_fake_call_tone.py` rather than
+    copied from a copyrighted source. Audio errors are logged and do not stop
+    vibration. All feature text is translated in Arabic, English, French, and
+    Spanish. If the delay expires while the app is backgrounded, the app shows
+    an in-app notice when resumed; no OS notification is sent and no
+    notification package was added. Widget tests cover delay, persisted edits,
+    incoming-call display, and ring-effect lifecycle.
   - [ ] Feature 4 — estimated safe-trip scoring not started.
   - [ ] Feature 5 — safe-arrival geofence and user-confirmed WhatsApp not started.
   - [ ] Feature 6 — live-share consent UI and disconnected service not started.

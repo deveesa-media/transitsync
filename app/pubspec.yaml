@@ -48,6 +48,7 @@ dependencies:
   geolocator: ^14.1.2
   connectivity_plus: ^7.3.1
   share_plus: ^13.3.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,7 @@ flutter:
     - assets/data/peak_hours_by_route.csv
     - assets/data/route_ranking.csv
     - assets/data/source_config.json
+    - assets/audio/fake_call_ringtone.wav
 
 flutter_launcher_icons:
   android: true

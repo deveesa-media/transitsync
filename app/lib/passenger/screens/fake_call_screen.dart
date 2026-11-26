@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/motion/motion.dart';
 import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/settings_provider.dart';
+import '../../core/services/fake_call_ringer.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
@@ -24,8 +25,10 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
     with WidgetsBindingObserver {
   late final TextEditingController _callerController;
   late final TextEditingController _delayController;
+  late final FakeCallRinger _ringer;
   final _formKey = GlobalKey<FormState>();
   Timer? _countdownTimer;
+  Timer? _ringVibrationTimer;
   Timer? _callTimer;
   _FakeCallPhase _phase = _FakeCallPhase.setup;
   int _remainingSeconds = 0;
@@ -33,12 +36,14 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
   bool _missedInBackground = false;
   bool _backgroundNoticeVisible = false;
   bool _wentToBackground = false;
+  bool _isRinging = false;
   String? _saveError;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _ringer = ref.read(fakeCallRingerProvider);
     final preferences = ref.read(preferencesServiceProvider);
     _callerController = TextEditingController(text: preferences.fakeCallName);
     _delayController = TextEditingController(
@@ -50,6 +55,7 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _countdownTimer?.cancel();
+    _stopRinging();
     _callTimer?.cancel();
     _callerController.dispose();
     _delayController.dispose();
@@ -118,8 +124,49 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
       return;
     }
     setState(() => _phase = _FakeCallPhase.incoming);
-    unawaited(HapticFeedback.vibrate());
-    unawaited(SystemSound.play(SystemSoundType.alert));
+    _startRinging();
+  }
+
+  void _startRinging() {
+    if (_isRinging) return;
+    _isRinging = true;
+    unawaited(_vibrateSafely());
+    unawaited(_playRingtoneSafely());
+    _ringVibrationTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      unawaited(_vibrateSafely());
+    });
+  }
+
+  void _stopRinging() {
+    if (!_isRinging && _ringVibrationTimer == null) return;
+    _isRinging = false;
+    _ringVibrationTimer?.cancel();
+    _ringVibrationTimer = null;
+    unawaited(_stopRingtoneSafely());
+  }
+
+  Future<void> _vibrateSafely() async {
+    try {
+      await _ringer.vibrate();
+    } on Exception catch (error, stack) {
+      logFakeCallRingerFailure('vibration', error, stack);
+    }
+  }
+
+  Future<void> _playRingtoneSafely() async {
+    try {
+      await _ringer.startLoop();
+    } on Exception catch (error, stack) {
+      logFakeCallRingerFailure('ringtone', error, stack);
+    }
+  }
+
+  Future<void> _stopRingtoneSafely() async {
+    try {
+      await _ringer.stop();
+    } on Exception catch (error, stack) {
+      logFakeCallRingerFailure('stopping ringtone', error, stack);
+    }
   }
 
   void _cancelCountdown() {
@@ -132,6 +179,7 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
   }
 
   void _answerCall() {
+    _stopRinging();
     setState(() {
       _phase = _FakeCallPhase.active;
       _elapsedSeconds = 0;
@@ -143,6 +191,7 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
   }
 
   void _closeCall() {
+    _stopRinging();
     _callTimer?.cancel();
     _callTimer = null;
     Navigator.of(context).maybePop();
