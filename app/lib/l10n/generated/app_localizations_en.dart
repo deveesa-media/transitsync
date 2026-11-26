@@ -1233,6 +1233,130 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safetyStationSources => 'Station data sources';
 
   @override
+  String get feedbackTitle => 'Rate a recent trip';
+
+  @override
+  String get feedbackOpenForm => 'Rate a trip';
+
+  @override
+  String get feedbackAdminTitle => 'Passenger feedback';
+
+  @override
+  String get feedbackIntro =>
+      'Feedback is saved on this device first and is not currently sent to a server.';
+
+  @override
+  String get feedbackChooseTrip => 'Choose a trip from your history';
+
+  @override
+  String get feedbackNoRecentTrips => 'There are no recent trips to rate.';
+
+  @override
+  String get feedbackTripUnavailable =>
+      'Station data for this trip is unavailable.';
+
+  @override
+  String get feedbackRating => 'Rate the trip from one to five stars';
+
+  @override
+  String feedbackRatingLabel(int rating) {
+    return 'Rating: $rating out of 5';
+  }
+
+  @override
+  String get feedbackDriverQuestion => 'Was the driver good?';
+
+  @override
+  String get feedbackDriverGood => 'Yes';
+
+  @override
+  String get feedbackDriverNo => 'No';
+
+  @override
+  String get feedbackDriverNotApplicable => 'Not applicable';
+
+  @override
+  String get feedbackIssueQuestion => 'Was there an issue?';
+
+  @override
+  String get feedbackIssueCrowded => 'Crowding';
+
+  @override
+  String get feedbackIssueReckless => 'Reckless driving';
+
+  @override
+  String get feedbackIssueAirConditioning => 'Air conditioning';
+
+  @override
+  String get feedbackIssueDarkStation => 'Dark station';
+
+  @override
+  String get feedbackIssueNewRoute => 'Suggest a new route';
+
+  @override
+  String get feedbackAffectedStation => 'Station related to the feedback';
+
+  @override
+  String get feedbackLineOptional => 'Line (optional)';
+
+  @override
+  String get feedbackLineUnknown => 'Not specified';
+
+  @override
+  String get feedbackNote => 'Short note (optional)';
+
+  @override
+  String get feedbackNoteHint =>
+      'Add brief details without personal information.';
+
+  @override
+  String get feedbackSubmit => 'Save feedback';
+
+  @override
+  String get feedbackLocalNotice =>
+      'Feedback stays in a local queue on this device until submission is available.';
+
+  @override
+  String get feedbackSavedWaiting =>
+      'Your feedback was saved and will be sent when service is available.';
+
+  @override
+  String get feedbackSaveFailure =>
+      'Feedback could not be saved on this device.';
+
+  @override
+  String get feedbackFilters => 'Filter feedback';
+
+  @override
+  String get feedbackFilterAll => 'All';
+
+  @override
+  String get feedbackFilterIssue => 'Issue';
+
+  @override
+  String get feedbackFilterRegion => 'Region';
+
+  @override
+  String get feedbackFilterLine => 'Line';
+
+  @override
+  String get feedbackNoMatches => 'No feedback matches these filters.';
+
+  @override
+  String get feedbackNoMapCoordinates =>
+      'Verified station coordinates are not available to map this feedback.';
+
+  @override
+  String feedbackAlertTitle(String issue, int count) {
+    return '$issue repeated in $count reports';
+  }
+
+  @override
+  String feedbackAlertGroup(String region, String line) {
+    return 'Region: $region · Line: $line';
+  }
+
+  @override
   String get trustedContactsTitle => 'Trusted contacts';
 
   @override
