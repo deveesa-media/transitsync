@@ -27,64 +27,68 @@ class SplashOverlay extends ConsumerStatefulWidget {
 
 class _SplashOverlayState extends ConsumerState<SplashOverlay>
     with SingleTickerProviderStateMixin {
+  static const _minimumDuration = Duration(milliseconds: 2600);
+  static const _reducedMotionDuration = Duration(milliseconds: 400);
   static const _maximumWait = Duration(seconds: 6);
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2600),
+    duration: _minimumDuration,
   );
   Timer? _maximumWaitTimer;
-  Timer? _reducedMotionTimer;
+  Timer? _minimumDurationTimer;
   bool _started = false;
   bool _dataReady = false;
-  bool _animationDone = false;
+  bool _minimumDurationElapsed = false;
   bool _leaving = false;
   bool _gone = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _maximumWaitTimer = Timer(_maximumWait, () => _tryLeave(force: true));
-  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (reduceMotion(context)) {
+    final reduced = reduceMotion(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _startSplash(reduced: reduced);
+    });
+  }
+
+  void _startSplash({required bool reduced}) {
+    final minimumDuration = reduced ? _reducedMotionDuration : _minimumDuration;
+    _minimumDurationTimer = Timer(minimumDuration, () {
+      if (!mounted) return;
+      _minimumDurationElapsed = true;
+      _tryLeave();
+    });
+    _maximumWaitTimer = Timer(_maximumWait, () {
+      if (!mounted) return;
+      _dataReady = true;
+      _tryLeave();
+    });
+    if (reduced) {
       _controller.value = 1;
-      _reducedMotionTimer = Timer(
-        const Duration(milliseconds: 700),
-        _finishAnimation,
-      );
     } else {
-      _controller.forward().whenComplete(_finishAnimation);
+      _controller.forward();
     }
   }
 
-  void _finishAnimation() {
-    if (!mounted) return;
-    _animationDone = true;
-    _tryLeave();
-  }
-
-  void _tryLeave({bool force = false}) {
+  void _tryLeave() {
     if (!mounted || _leaving) return;
-    if (!force && (!_dataReady || !_animationDone)) return;
+    if (!_dataReady || !_minimumDurationElapsed) return;
+    _maximumWaitTimer?.cancel();
+    _minimumDurationTimer?.cancel();
     setState(() => _leaving = true);
   }
 
   void _skipAnimation() {
-    _reducedMotionTimer?.cancel();
-    _controller.stop();
-    _animationDone = true;
-    _tryLeave();
+    _controller.value = 1;
   }
 
   @override
   void dispose() {
     _maximumWaitTimer?.cancel();
-    _reducedMotionTimer?.cancel();
+    _minimumDurationTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

@@ -133,6 +133,12 @@
   route structures to `FormatException`. Files: `lib/passenger/screens/saved_items_screen.dart`,
   `lib/core/services/saved_route_codec.dart`, `lib/l10n/app_*.arb`,
   generated localizations, and `test/saved_route_import_test.dart`.
+- [x] Part 2 — made the splash start after its first rendered frame and wait
+  for both startup readiness (or the six-second fallback) and the 2.6-second
+  minimum animation. Reduced-motion mode shows a static splash for 400 ms;
+  dismissal fades out, and tapping only completes the animation without
+  bypassing readiness or the minimum. Files: `lib/core/motion/splash_overlay.dart`
+  and `test/splash_overlay_test.dart`.
 
 ## AI data contract required from the AI team
 
