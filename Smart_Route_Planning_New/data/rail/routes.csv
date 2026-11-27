@@ -1,0 +1,6 @@
+route_id,route_short_name,route_long_name,route_desc,operational_status,data_source_id
+ENR_CAIRO_ALEX,ENR Cairo-Alex,Cairo - Alexandria Railway,Mainline Delta corridor via Banha Tanta Damanhur Sidi Gaber,operational,enr_published_timetables
+ENR_CAIRO_ASWAN,ENR Cairo-Aswan,Cairo - Upper Egypt - Aswan Railway,Upper Egypt corridor via Giza Beni Suef Minya Asyut Sohag Luxor Aswan,operational,enr_published_timetables
+ENR_CAIRO_MANSOURA,ENR Cairo-Mansoura,Cairo - Al-Mansura Railway,Delta regional express corridor to Mansoura,operational,enr_published_timetables
+ENR_ADLY_SUEZ,ENR Adly Mansour-Suez,Adly Mansour - Suez Railway,Eastern desert corridor connecting Adly Mansour Central Hub to Suez,operational,enr_published_timetables
+ENR_CAIRO_SHIBIN,ENR Cairo-Shibin,Cairo - Shibin Al-Qanater Suburban Rail,Northern Greater Cairo commuter rail corridor,operational,enr_published_timetables
