@@ -1,0 +1,3 @@
+route_id,short_name,long_name,operational_status,end_to_end_minutes,dwell_seconds,description
+MONO_EAST,East Nile Monorail,Cairo Stadium - New Administrative Capital Monorail,operational,65,25,22-station automated monorail line (~56.5 km); Phase 1 opened May 2026 and full line June 27 2026.
+MONO_WEST,West Nile Monorail,Wadi El-Nil (Mohandessin) - 6th of October Monorail,testing,42,25,13-station line (~42-43.8 km); undergoing trial operations without passengers as of Nov 2026.
