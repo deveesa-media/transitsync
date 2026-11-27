@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "source_id": "enr_osm_stations",
+      "name": "Egyptian National Railways (ENR) Station Coordinates via OpenStreetMap",
+      "publisher": "OpenStreetMap contributors / HOTOSM",
+      "url": "https://www.openstreetmap.org/",
+      "retrieval_date": "2026-11-27",
+      "license": "ODbL 1.0",
+      "verification_level": "osm_geographic_reference",
+      "is_estimated": false,
+      "notes": "Exact WGS84 coordinates extracted from OSM railway=station nodes/ways in Egypt."
+    },
+    {
+      "source_id": "enr_published_timetables",
+      "name": "Published Egyptian National Railways Mainline & Regional Departures",
+      "publisher": "Egyptian National Railways (enr.gov.eg) / EgyTrains timetable cross-reference",
+      "url": "https://enr.gov.eg/",
+      "retrieval_date": "2026-11-27",
+      "license": "Public Timetable Reference (Attribution)",
+      "verification_level": "published_timetable",
+      "is_estimated": false,
+      "notes": "Verified published train numbers (2025, 901, 905, 902, 912, 2024, 980, 2006, 1902, 981, 983, 965, 949, 4603, 4605, 4602, 4604, 325, 327) on core corridors. Not a complete national GTFS feed."
+    }
+  ]
+}
