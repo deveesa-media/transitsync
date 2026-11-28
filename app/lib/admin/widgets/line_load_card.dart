@@ -21,7 +21,9 @@ class LineLoadCard extends StatelessWidget {
     final transit = context.transit;
     final crowdColor = line.crowd.color(transit);
     final delayed = line.health == LineHealth.delayed;
-    final healthColor = delayed ? transit.crowdHigh : transit.crowdLow;
+    final healthColor = delayed
+        ? context.colors.onSurface
+        : context.colors.primary;
 
     return BorderedCard(
       child: Column(
@@ -36,11 +38,15 @@ class LineLoadCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(line.code, style: AppNumbers.display(context, size: 28)),
+                    Text(
+                      line.code,
+                      style: AppNumbers.display(context, size: 28),
+                    ),
                     Text(
                       line.name.of(context.langCode),
-                      style: context.text.bodyMedium
-                          ?.copyWith(color: context.colors.onSurfaceVariant),
+                      style: context.text.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -55,8 +61,9 @@ class LineLoadCard extends StatelessWidget {
                   ),
                   Text(
                     delayed ? l10n.healthDelayed : l10n.healthNormal,
-                    style: context.text.bodyMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
+                    style: context.text.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
@@ -76,7 +83,9 @@ class LineLoadCard extends StatelessWidget {
               ),
               Text(
                 l10n.loadPercent(line.loadPercent),
-                style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                style: context.text.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
@@ -86,7 +95,10 @@ class LineLoadCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               CrowdBadge(level: line.crowd),
-              Text(l10n.vehiclesCount(line.vehicles), style: context.text.bodyLarge),
+              Text(
+                l10n.vehiclesCount(line.vehicles),
+                style: context.text.bodyLarge,
+              ),
             ],
           ),
         ],

@@ -1,11 +1,92 @@
 {
+  "mapStationPromptTitle": "Tu estación cercana",
+  "mapStationPromptSubtitle": "Toca para elegir una estación",
+  "stationBusName": "Parada de autobús",
+  "stationTramName": "Parada de tranvía",
+  "stationMetroName": "Estación de metro",
+  "optionTileMissingTitle": "Falta el título",
   "@@locale": "es",
+  "homeFromPrompt": "¿Desde dónde?",
+  "homeToPrompt": "¿Hacia dónde?",
+  "homeLinesTitle": "Tus líneas",
+  "homeNearestTitle": "Estación más cercana",
+  "homeNoLinesAvailable": "No hay líneas de transporte disponibles.",
+  "settingsMyPlaces": "Mis lugares",
+  "settingsPlacesCount": "{count} lugares",
+  "@settingsPlacesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mapRegionEgypt": "Egipto",
+  "mapFilterMetro": "Metro",
+  "mapFilterTrain": "Tren",
+  "mapFilterMonorail": "Monorraíl",
+  "mapFilterElectricTrain": "Tren eléctrico",
+  "mapFilterBrt": "BRT",
+  "mapPartialStationsNotice": "{count} estaciones disponibles — pronto habrá más.",
+  "@mapPartialStationsNotice": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "mapFilterTram": "Tranvía",
+  "mapNoStationsForType": "No hay estaciones de {mode} en {city}.",
+  "@mapNoStationsForType": {
+    "placeholders": {
+      "mode": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "mapLegend": "Leyenda del mapa",
+  "mapZoomIn": "Acercar",
+  "mapZoomOut": "Alejar",
+  "mapFullscreen": "Pantalla completa",
+  "mapExitFullscreen": "Salir de pantalla completa",
   "appName": "TransitSync",
   "loading": "Cargando…",
   "errorTitle": "Algo salió mal",
   "errorBody": "Revisa tu conexión a internet e inténtalo de nuevo.",
   "retry": "Reintentar",
   "homeGreeting": "¿A dónde vas hoy?",
+  "navigationHome": "Inicio",
+  "navigationMap": "Mapa",
+  "navigationPlanTrip": "Planificar",
+  "navigationProfile": "Perfil",
+  "moreTitle": "Más",
+  "mapTilesOfflineCache": "Sin conexión: las teselas guardadas aparecerán cuando estén disponibles.",
+  "mapAutoCacheDescription": "El mapa se guarda automáticamente mientras lo recorres y estará disponible sin conexión en las zonas que ya hayas visitado.",
+  "mapAutoCacheEnabled": "El guardado automático del mapa está activado.",
+  "mapAutoCacheUnavailable": "El guardado automático sin conexión no está disponible en esta plataforma.",
+  "mapClearSaved": "Borrar el mapa guardado",
+  "mapCacheCleared": "Se borraron las teselas guardadas.",
+  "mapCacheClearFailed": "No se pudieron borrar las teselas guardadas.",
+  "mapDownloadArea": "Descargar mapa de la zona",
+  "mapDownloadMinya": "Descargar el mapa de Minya para usarlo sin conexión",
+  "mapOfflineMapStatusTitle": "Estado del mapa sin conexión",
+  "mapOfflineMapStatus": "Mapa sin conexión: {tiles} teselas guardadas · {megabytes} MB",
+  "@mapOfflineMapStatus": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadEstimate": "Estimación: {tiles} teselas, unos {megabytes} MB (20 KB por tesela).",
+  "@mapDownloadEstimate": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadProgress": "{percent}% · {tiles} teselas intentadas",
+  "@mapDownloadProgress": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "tiles": { "type": "int" }
+    }
+  },
+  "mapDownloadCancel": "Cancelar",
+  "mapDownloadProviderUnavailable": "Descargas no disponibles. Configura un proveedor que permita almacenar y descargar; no se pueden descargar masivamente las teselas públicas de OSM.",
+  "mapDownloadFailed": "No se pudo descargar el mapa. Comprueba la conexión e inténtalo de nuevo.",
+  "mapDownloadCompleted": "El mapa de la zona está listo para usarse sin conexión.",
   "whereTo": "Planificar un viaje",
   "settings": "Ajustes",
   "fromLabel": "Desde",
@@ -89,13 +170,14 @@
   "improvedBy": "{percent} % mejor",
   "simulatedNote": "Los resultados vienen de una red simulada, no de datos reales.",
   "modeTrain": "Tren",
-  "reduceMotion": "Reducir movimiento",
-  "reduceMotionHint": "Desactiva las animaciones",
   "demoDataNote": "Este trayecto no tiene horarios ni información de ocupación en tiempo real verificados.",
   "chooseGovernorate": "Elegir una gobernación",
   "searchHint": "Buscar",
+  "stationSearchHint": "Buscar una estación",
+  "chooseCityHint": "Elegir una ciudad",
   "placesIn": "Lugares en {governorate}",
   "noDataForGovernorate": "Aún no hay datos de transporte para esta gobernación.",
+  "noData": "Sin datos",
   "exploreMap": "Explorar el mapa",
   "mapTitle": "Mapa de transporte",
   "mapRegion": "Ciudad",
@@ -122,7 +204,70 @@
   "stationWithoutName": "Estación sin nombre",
   "mapNoLineRoutes": "No hay rutas de líneas disponibles para esta ciudad.",
   "mapTilesError": "No se pudieron cargar los mosaicos; las estaciones y líneas siguen visibles.",
-  "mapOsmAttribution": "Datos comunitarios de OpenStreetMap; no oficiales",
+  "mapMeetingPointFirstPrompt": "Elige el primer punto en el mapa.",
+  "mapMeetingPointSecondPrompt": "Elige el segundo punto en el mapa.",
+  "mapMeetingPointError": "No se pudo encontrar una estación de encuentro.",
+  "mapMeetingPointDistanceFirst": "Distancia desde el primer punto: {distance}",
+  "@mapMeetingPointDistanceFirst": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapMeetingPointDistanceSecond": "Distancia desde el segundo punto: {distance}",
+  "@mapMeetingPointDistanceSecond": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceKilometers": "{distance} km",
+  "@mapDistanceKilometers": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceMeters": "{distance} m",
+  "@mapDistanceMeters": {
+    "placeholders": { "distance": { "type": "int" } }
+  },
+  "mapStartTrip": "Iniciar viaje",
+  "mapMeetingPointButton": "Quedar en una estación",
+  "mapOfflineNotice": "Modo sin conexión: las estaciones están disponibles.",
+  "mapOfflineRoadNotice": "Modo sin conexión: las estaciones están disponibles; el mapa de calles puede no estarlo.",
+  "mapReload": "Recargar mapa",
+  "mapUnavailable": "Los mapas no están disponibles en este dispositivo.",
+  "mapLoadFailure": "No se pudo cargar el mapa. Comprueba la conexión e inténtalo de nuevo.",
+  "mapPickerSearchHint": "Busca un lugar o una estación...",
+  "mapPickerSearchFailure": "No se pudo buscar la dirección.",
+  "mapPickerResolvingAddress": "Buscando la dirección...",
+  "mapPickerConfirm": "Confirmar lugar",
+  "editPlace": "Editar lugar",
+  "placeNameExample": "Por ejemplo: gimnasio, casa de la abuela, clase",
+  "placeOnMap": "Ubicación en el mapa",
+  "placeChooseOnMap": "Toca para elegir una ubicación",
+  "placeNameRequired": "Escribe el nombre del lugar.",
+  "placeNameLength": "El nombre debe tener entre {min} y {max} caracteres.",
+  "@placeNameLength": {
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "placeSelectOnMap": "Elige primero el lugar en el mapa.",
+  "placeOutsideEgypt": "Elige una ubicación dentro de Egipto.",
+  "placeNotFound": "No se encontró el lugar.",
+  "placeSaved": "Se guardó {name}.",
+  "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
+  "placeDeleteTitle": "¿Eliminar lugar?",
+  "placeDeleteConfirmation": "¿Seguro que quieres eliminar {name}?",
+  "@placeDeleteConfirmation": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "placesFixedTitle": "Lugares fijos",
+  "emptyCustomPlacesTitle": "Aún no tienes lugares personalizados",
+  "emptyCustomPlacesHint": "Añade tu gimnasio, clase u otro lugar.",
+  "savedPlacesLimit": "Puedes guardar hasta {count} lugares personalizados.",
+  "@savedPlacesLimit": { "placeholders": { "count": { "type": "int" } } },
+  "nearbyLocationRequired": "Activa la ubicación para encontrar estaciones cercanas.",
+  "nearbyDistanceUnavailable": "La distancia no está disponible hasta activar la ubicación.",
+  "preferencesLoadError": "No se pudieron cargar los ajustes: {error}",
+  "@preferencesLoadError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "mapOsmAttribution": "Datos aportados por la comunidad de OpenStreetMap · © colaboradores de OpenStreetMap; no oficiales",
   "mapSourceOfficial": "Fuente oficial",
   "mapSourceOpenData": "Datos abiertos",
   "mapSourceOsm": "OpenStreetMap · comunidad",
@@ -440,14 +585,11 @@
   },
   "chooseStationManually": "Elegir una estación manualmente",
   "helpAddYourStation": "Ayúdanos a añadir tu estación",
-  "helpAddStationTitle": "Ayuda a añadir una estación a TransitSync",
-  "helpAddStationMessage": "Encontré una estación de transporte que falta cerca de estas coordenadas: {latitude}, {longitude}. Ayuda a añadirla a TransitSync.",
-  "@helpAddStationMessage": {
-    "placeholders": {
-      "latitude": { "type": "String" },
-      "longitude": { "type": "String" }
-    }
-  },
+  "helpAddStationOpenFailed": "No se pudo abrir OpenStreetMap. Inténtalo de nuevo más tarde.",
+  "fakeCallMenuTitle": "Llamada falsa",
+  "fakeCallMenuSubtitle": "Toca para iniciar una llamada falsa",
+  "fakeCallEmergencyButton": "Llamada falsa de emergencia",
+  "safetyTitle": "Seguridad",
   "fakeCallButton": "Programar llamada",
   "fakeCallSetupTitle": "Configurar una llamada programada",
   "fakeCallSetupHint": "Elige el nombre de quien llama y el tiempo. Los ajustes permanecen en este dispositivo.",
@@ -463,6 +605,7 @@
   "fakeCallDuration": "Duración de la llamada: {time}",
   "fakeCallBackgroundNotice": "El temporizador de la llamada programada terminó en segundo plano. No se envió ninguna notificación del sistema.",
   "fakeCallNameRequired": "Escribe el nombre de quien llama.",
+  "fakeCallDefaultName": "Llamada entrante",
   "fakeCallDelayInvalid": "Escribe una demora de 1 a 3600 segundos.",
   "fakeCallSaveError": "No se pudieron guardar los ajustes de llamada en este dispositivo.",
   "meetingPointTitle": "Punto de encuentro",
@@ -555,7 +698,9 @@
   "safetyUnlit": "Indicado como no iluminado en los datos",
   "safetyStationSources": "Fuentes de datos de estaciones",
   "feedbackTitle": "Valorar un viaje reciente",
+  "feedbackMenuTitle": "Comentarios",
   "feedbackOpenForm": "Valorar un viaje",
+  "feedbackLatestTrip": "Último viaje",
   "feedbackAdminTitle": "Comentarios de pasajeros",
   "feedbackIntro": "El comentario se guarda primero en este dispositivo y actualmente no se envía a ningún servidor.",
   "feedbackChooseTrip": "Elegir un viaje del historial",
@@ -616,7 +761,7 @@
   "trustedContactsConsentDescription": "Si aceptas, los nombres y números se guardarán en este dispositivo para abrir WhatsApp. No se envía ningún mensaje automáticamente. Puedes retirar el consentimiento para borrar los datos guardados.",
   "trustedContactsConsentAgree": "Acepto",
   "trustedContactsAdd": "Añadir contacto",
-  "trustedContactsEmpty": "No hay contactos guardados.",
+  "trustedContactsEmpty": "Aún no hay contactos.",
   "trustedContactsRevoke": "Retirar consentimiento y borrar datos",
   "trustedContactsRevokeTitle": "¿Retirar el consentimiento?",
   "trustedContactsRevokeConfirmation": "Se borrarán todos los contactos guardados en este dispositivo.",

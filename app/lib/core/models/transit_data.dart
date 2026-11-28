@@ -28,6 +28,9 @@ enum DataSource {
 enum TransportType {
   metro('metro'),
   train('train'),
+  monorail('monorail'),
+  electricTrain('electric_train'),
+  brt('brt'),
   tram('tram'),
   bus('bus'),
   microbus('microbus'),

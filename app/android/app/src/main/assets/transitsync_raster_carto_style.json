@@ -1,0 +1,20 @@
+{
+  "version": 8,
+  "sources": {
+    "background": {
+      "type": "raster",
+      "tiles": ["https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 19,
+      "attribution": "© OpenStreetMap contributors © CARTO"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "raster",
+      "source": "background"
+    }
+  ]
+}

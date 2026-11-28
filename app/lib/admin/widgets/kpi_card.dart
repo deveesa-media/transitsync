@@ -44,8 +44,9 @@ class KpiCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    style: context.text.bodyLarge
-                        ?.copyWith(color: context.colors.onSurfaceVariant),
+                    style: context.text.bodyLarge?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],

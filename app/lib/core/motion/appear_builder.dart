@@ -2,11 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'motion.dart';
 import 'motion_tokens.dart';
 
 /// Plays a 0 -> 1 animation once, after an optional [delay], and rebuilds
-/// with the eased value. With "reduce motion" it jumps straight to 1.
+/// with the eased value.
 class AppearBuilder extends StatefulWidget {
   const AppearBuilder({
     super.key,
@@ -52,9 +51,7 @@ class _AppearBuilderState extends State<AppearBuilder>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (reduceMotion(context)) {
-      _controller.value = 1;
-    } else if (widget.delay == Duration.zero) {
+    if (widget.delay == Duration.zero) {
       _controller.forward();
     } else {
       _timer = Timer(widget.delay, () {

@@ -53,15 +53,13 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                         selected: line.code == selected.code,
                         showCheckmark: true,
                         selectedColor: context.colors.primary,
-                        backgroundColor: context.colors.surface,
+                        backgroundColor: Theme.of(context).cardColor,
                         side: BorderSide(
                           color: context.transit.outline,
                           width: 2,
                         ),
                         labelStyle: context.text.titleMedium?.copyWith(
-                          color: line.code == selected.code
-                              ? context.colors.onPrimary
-                              : null,
+                          color: context.colors.onSurface,
                         ),
                         onSelected: (_) =>
                             setState(() => _selectedCode = line.code),

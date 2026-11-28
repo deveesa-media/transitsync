@@ -11,6 +11,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../widgets/admin_page.dart';
@@ -108,6 +109,11 @@ class _AiDashboardScreenState extends ConsumerState<AiDashboardScreen> {
                             ChoiceChip(
                               label: Text(_periodLabel(context, period)),
                               selected: period == selectedPeriod,
+                              labelStyle: context.text.bodyMedium?.copyWith(
+                                color: period == selectedPeriod
+                                    ? context.colors.onPrimary
+                                    : context.colors.onSurfaceVariant,
+                              ),
                               onSelected: (_) =>
                                   setState(() => _selectedPeriod = period),
                             ),
@@ -142,21 +148,31 @@ class _AiDashboardScreenState extends ConsumerState<AiDashboardScreen> {
                         source: results.metrics.dataSource,
                       ),
                       if (routes.isNotEmpty)
-                        DropdownButtonFormField<String>(
-                          initialValue: selectedRoute,
-                          decoration: InputDecoration(
-                            labelText: l10n.aiRouteFilter,
-                            border: const OutlineInputBorder(),
+                        AppFieldShadow(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: selectedRoute,
+                            iconEnabledColor: context.colors.onSurface,
+                            style: context.text.bodyMedium?.copyWith(
+                              color: context.colors.onSurface,
+                            ),
+                            decoration: InputDecoration(
+                              labelText: l10n.aiRouteFilter,
+                            ),
+                            items: [
+                              for (final route in routes)
+                                DropdownMenuItem(
+                                  value: route,
+                                  child: Text(
+                                    route,
+                                    style: context.text.bodyMedium?.copyWith(
+                                      color: context.colors.onSurface,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                            onChanged: (route) =>
+                                setState(() => _selectedRoute = route),
                           ),
-                          items: [
-                            for (final route in routes)
-                              DropdownMenuItem(
-                                value: route,
-                                child: Text(route),
-                              ),
-                          ],
-                          onChanged: (route) =>
-                              setState(() => _selectedRoute = route),
                         ),
                       if (peakHours != null)
                         for (

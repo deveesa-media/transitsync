@@ -19,6 +19,7 @@ class GreenImpactScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.carbonImpactTitle)),
       body: SafeArea(
+        top: false,
         child: ContentWidth(
           child: AsyncView(
             value: ref.watch(carbonImpactProvider),

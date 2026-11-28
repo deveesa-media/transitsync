@@ -19,7 +19,7 @@ class RideFeedback extends StatelessWidget {
           Text(l10n.feedbackTitle, style: context.text.titleLarge),
           Text(l10n.feedbackIntro, style: context.text.bodyMedium),
           OutlinedButton.icon(
-            onPressed: () => context.push('/feedback'),
+            onPressed: () => context.push('/settings/feedback'),
             icon: const Icon(Icons.rate_review_outlined),
             label: Text(l10n.feedbackOpenForm),
           ),

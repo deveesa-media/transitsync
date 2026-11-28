@@ -27,7 +27,9 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [stationsProvider.overrideWith((ref) async => stations)],
+        overrides: [
+          localNearbyStationsProvider.overrideWith((ref) async => stations),
+        ],
         child: MaterialApp(
           theme: AppTheme.light,
           locale: const Locale('ar'),

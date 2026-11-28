@@ -43,16 +43,18 @@ dependencies:
     sdk: flutter
   intl: any
   http: ^1.6.0
-  flutter_map: 8.3.2
-  latlong2: 0.10.1
+  latlong2: 0.9.1
   geolocator: ^14.1.2
   connectivity_plus: ^7.3.1
   share_plus: ^13.3.1
   audioplayers: ^6.8.1
   url_launcher: ^6.3.3
+  maplibre: 0.2.0
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -73,8 +75,11 @@ flutter:
   generate: true
 
   assets:
+    - assets/fonts/
+    - assets/images/logo.png
     - assets/images/transitsync_logo.png
     - assets/data/transit_data.json
+    - assets/data/stations.json
     - assets/data/ai_metrics.json
     - assets/data/model_comparison.csv
     - assets/data/peak_hours_by_route.csv
@@ -85,4 +90,5 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/images/transitsync_logo.png"
+  image_path: "assets/images/logo.png"
+  adaptive_icon_background: "#0E3A44"

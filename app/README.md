@@ -118,8 +118,7 @@ departure or arrival times are estimated. See `docs/data-sources.md`.
 
 - Opening animation: `core/motion/splash_overlay.dart` (an overlay, so it never touches navigation).
 - Screen transitions: `appPage()`. Lists enter one by one: `Reveal`. Numbers count up: `CountUp`.
-- Everything checks one flag, `MediaQuery.disableAnimationsOf(context)`. It is true when the phone's
-  "remove animations" setting is on, or when the user turns on **Reduce motion** in Settings.
+- Animations always run and use `MotionTokens` for consistent timing.
 - No extra package is needed for animation.
 
 ## Add a language

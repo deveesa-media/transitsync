@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/json_transit_repository.dart';
 import '../data/transit_repository.dart';
 import '../models/analytics.dart';
+import '../models/enums.dart';
 import '../models/governorate.dart';
 import '../models/network.dart';
 import '../models/trip.dart';
@@ -20,6 +21,20 @@ final governoratesProvider = FutureProvider<List<Governorate>>(
 final stationsProvider = FutureProvider<List<Station>>(
   (ref) => ref.watch(transitRepositoryProvider).getStations(),
 );
+
+final localNearbyStationsProvider = FutureProvider<List<Station>>((ref) async {
+  final dataset = await ref.watch(localTransitDatasetProvider.future);
+  final repository = JsonTransitRepository(dataset: dataset);
+  final stations = await repository.getStations();
+  const supportedModes = {
+    TransitMode.metro,
+    TransitMode.train,
+    TransitMode.tram,
+  };
+  return stations
+      .where((station) => station.modes.any(supportedModes.contains))
+      .toList(growable: false);
+});
 
 final tripSearchProvider = FutureProvider.autoDispose
     .family<List<Trip>, TripQuery>(

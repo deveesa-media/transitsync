@@ -50,7 +50,7 @@ class ComparisonBar extends StatelessWidget {
             ),
             child: TweenAnimationBuilder<double>(
               tween: Tween<double>(begin: 0, end: fraction),
-              duration: motion(context, MotionTokens.comparisonBar),
+              duration: motion(MotionTokens.comparisonBar),
               curve: MotionTokens.standardCurve,
               builder: (context, animated, _) => FractionallySizedBox(
                 alignment: AlignmentDirectional.centerStart,

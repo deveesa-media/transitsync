@@ -1,0 +1,12 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/app_theme.dart' show AppColors;
+
+export '../../theme/app_theme.dart'
+    show AppColors, AppTextStyles, TransitColors;
+
+abstract final class SplashColors {
+  static const splashBackground = AppColors.tealColor;
+  static const splashAccent = AppColors.primary;
+  static const splashText = Color(0xFFFFFFFF);
+}

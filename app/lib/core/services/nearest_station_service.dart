@@ -11,12 +11,14 @@ class NearestStation {
     required this.distanceMeters,
     required this.walkingMinutes,
     required this.exceedsWalkingLimit,
+    this.locationAvailable = true,
   });
 
   final Station station;
   final double distanceMeters;
   final int walkingMinutes;
   final bool exceedsWalkingLimit;
+  final bool locationAvailable;
 }
 
 class NearestStationService {
@@ -30,7 +32,7 @@ class NearestStationService {
     required double walkingSpeedKmh,
     required int maxWalkingDistanceMeters,
     TransitMode? mode,
-    int limit = 8,
+    int limit = 20,
   }) {
     _validateCoordinate(origin.latitude, origin.longitude);
     if (!walkingSpeedKmh.isFinite || walkingSpeedKmh <= 0) {

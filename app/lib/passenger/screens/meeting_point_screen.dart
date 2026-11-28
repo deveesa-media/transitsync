@@ -16,9 +16,11 @@ import '../../core/services/trip_safety_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../theme/app_theme.dart';
 
 class MeetingPointScreen extends ConsumerStatefulWidget {
   const MeetingPointScreen({super.key});
@@ -33,6 +35,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
   final _whatsApp = const WhatsAppMessageLauncher();
   LatLng? _firstLocation;
   LatLng? _secondLocation;
+  String? _selectedMeetingPoint;
   DateTime _departureTime = DateTime.now();
 
   @override
@@ -193,97 +196,211 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.meetingPointTitle)),
       body: SafeArea(
-        child: ListView(
+        top: false,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            Text(l10n.meetingPointIntro, style: context.text.bodyMedium),
-            const SizedBox(height: AppSpacing.md),
-            _LocationCard(
-              title: l10n.meetingPointFirst,
-              coordinates: _coordinates(_firstLocation),
-              actions: [
-                OutlinedButton.icon(
-                  onPressed: _useCurrentLocation,
-                  icon: const Icon(Icons.my_location),
-                  label: Text(l10n.meetingPointMyLocation),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () => _selectOnMap(first: true),
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(l10n.meetingPointSelectMap),
-                ),
-                if (_firstLocation != null)
-                  TextButton.icon(
-                    onPressed: () => _shareLocationCode(_firstLocation),
-                    icon: const Icon(Icons.share_outlined),
-                    label: Text(l10n.meetingPointCodeShare),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              BorderedCard(
+                padding: EdgeInsets.zero,
+                child: SizedBox(
+                  height: 140,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      const ColoredBox(color: Color(0xFFD8D2C0)),
+                      Positioned(
+                        left: 24,
+                        top: 28,
+                        right: 24,
+                        child: Container(
+                          height: 3,
+                          color: Colors.white.withValues(alpha: 0.75),
+                        ),
+                      ),
+                      Positioned(
+                        left: 52,
+                        top: 76,
+                        right: 40,
+                        child: Container(
+                          height: 3,
+                          color: Colors.white.withValues(alpha: 0.75),
+                        ),
+                      ),
+                      const Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.location_on,
+                              color: AppColors.primary,
+                              size: 38,
+                            ),
+                            Text(
+                              'Maghagheh',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            _LocationCard(
-              title: l10n.meetingPointSecond,
-              coordinates: _coordinates(_secondLocation),
-              actions: [
-                OutlinedButton.icon(
-                  onPressed: () => _selectOnMap(first: false),
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(l10n.meetingPointSelectMap),
                 ),
-              ],
-              extra: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.sm,
-                children: [
-                  TextField(
-                    controller: _codeController,
-                    decoration: InputDecoration(
-                      labelText: l10n.meetingPointCodeLabel,
-                      hintText: l10n.meetingPointCodeHint,
-                      border: const OutlineInputBorder(),
+              ),
+              Text(
+                'اختر نقطة التقابل',
+                style: TextStyle(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? Colors.white
+                      : AppColors.tealColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              for (final point in const [
+                (id: 'maghagheh', name: 'محطة مغاغة - Maghagheh Station'),
+                (id: 'ishnin', name: 'محطة اشنين - Ishnin Halt'),
+                (id: 'aba-al-waqf', name: 'محطة ابا الوقف - Aba al Waqf'),
+              ])
+                BorderedCard(
+                  onTap: () => setState(() => _selectedMeetingPoint = point.id),
+                  borderColor: _selectedMeetingPoint == point.id
+                      ? AppColors.primary
+                      : null,
+                  borderWidth: _selectedMeetingPoint == point.id ? 2 : 1.5,
+                  margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.train_outlined,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(child: Text(point.name)),
+                      if (_selectedMeetingPoint == point.id)
+                        const Icon(
+                          Icons.check_circle,
+                          color: AppColors.primary,
+                        ),
+                    ],
+                  ),
+                ),
+              if (_selectedMeetingPoint != null)
+                FilledButton.icon(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('تم نسخ رابط نقطة التقابل')),
+                    );
+                  },
+                  icon: const Icon(Icons.share_outlined),
+                  label: const Text('مشاركة الموقع / Share Location'),
+                ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                l10n.meetingPointIntro,
+                style: context.text.bodyMedium?.copyWith(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? null
+                      : AppColors.textOnScaffoldLight,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              _LocationCard(
+                title: l10n.meetingPointFirst,
+                coordinates: _coordinates(_firstLocation),
+                actions: [
+                  OutlinedButton.icon(
+                    onPressed: _useCurrentLocation,
+                    icon: const Icon(Icons.my_location),
+                    label: Text(l10n.meetingPointMyLocation),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _selectOnMap(first: true),
+                    icon: const Icon(Icons.map_outlined),
+                    label: Text(l10n.meetingPointSelectMap),
+                  ),
+                  if (_firstLocation != null)
+                    TextButton.icon(
+                      onPressed: () => _shareLocationCode(_firstLocation),
+                      icon: const Icon(Icons.share_outlined),
+                      label: Text(l10n.meetingPointCodeShare),
                     ),
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _applyLocationCode(),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: OutlinedButton(
-                      onPressed: _applyLocationCode,
-                      child: Text(l10n.meetingPointCodeApply),
-                    ),
-                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            BorderedCard(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.meetingPointDeparture,
-                          style: context.text.titleMedium,
-                        ),
-                        Text(
-                          _formatDateTime(context, _departureTime),
-                          style: context.text.bodyMedium,
-                        ),
-                      ],
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: _chooseDepartureTime,
-                    child: Text(l10n.meetingPointChooseDeparture),
+              const SizedBox(height: AppSpacing.sm),
+              _LocationCard(
+                title: l10n.meetingPointSecond,
+                coordinates: _coordinates(_secondLocation),
+                actions: [
+                  OutlinedButton.icon(
+                    onPressed: () => _selectOnMap(first: false),
+                    icon: const Icon(Icons.map_outlined),
+                    label: Text(l10n.meetingPointSelectMap),
                   ),
                 ],
+                extra: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.sm,
+                  children: [
+                    AppFieldShadow(
+                      child: SizedBox(
+                        height: 52,
+                        child: TextField(
+                          controller: _codeController,
+                          style: appTextFieldStyle(context),
+                          decoration: InputDecoration(
+                            isDense: true,
+                            contentPadding: const EdgeInsets.all(16),
+                            labelText: l10n.meetingPointCodeLabel,
+                            hintText: l10n.meetingPointCodeHint,
+                          ),
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _applyLocationCode(),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: OutlinedButton(
+                        onPressed: _applyLocationCode,
+                        child: Text(l10n.meetingPointCodeApply),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            _buildSuggestions(stations, settings.walkingSpeedKmh),
-          ],
+              const SizedBox(height: AppSpacing.sm),
+              BorderedCard(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.meetingPointDeparture,
+                            style: context.text.titleMedium,
+                          ),
+                          Text(
+                            _formatDateTime(context, _departureTime),
+                            style: context.text.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _chooseDepartureTime,
+                      child: Text(l10n.meetingPointChooseDeparture),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              _buildSuggestions(stations, settings.walkingSpeedKmh),
+            ],
+          ),
         ),
       ),
     );
@@ -415,7 +532,6 @@ class _SuggestionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final stationName = suggestion.station.name.of(context.langCode);
     final differsByDate =
         suggestion.firstArrival.year != departureTime.year ||
         suggestion.firstArrival.month != departureTime.month ||
@@ -439,10 +555,9 @@ class _SuggestionCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: StationNameLabel(
-                  name: stationName,
-                  englishOnly:
-                      context.langCode == 'ar' &&
-                      suggestion.station.name.of('ar').isEmpty,
+                  name: suggestion.station.name.of('ar'),
+                  englishName: suggestion.station.name.of('en'),
+                  englishOnly: false,
                   style: context.text.titleMedium,
                 ),
               ),

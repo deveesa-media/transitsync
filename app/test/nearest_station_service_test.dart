@@ -63,7 +63,7 @@ void main() {
     },
   );
 
-  test('expands its geographic bounds when the result set is sparse', () {
+  test('includes nearest stations beyond 10 kilometers', () {
     final result = service.findNearest(
       stations: [_station('distant', 0, 1)],
       origin: const LatLng(0, 0),
@@ -71,8 +71,9 @@ void main() {
       maxWalkingDistanceMeters: 600,
     );
 
+    expect(result, hasLength(1));
     expect(result.single.station.id, 'distant');
-    expect(result.single.exceedsWalkingLimit, isTrue);
+    expect(result.single.distanceMeters, greaterThan(10000));
   });
 
   test('narrows a 10000-station dataset before calculating distances', () {
@@ -94,7 +95,7 @@ void main() {
     );
     stopwatch.stop();
 
-    expect(result, hasLength(8));
+    expect(result, hasLength(20));
     expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
   });
 }

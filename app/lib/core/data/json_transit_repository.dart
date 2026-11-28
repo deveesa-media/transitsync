@@ -11,16 +11,17 @@ import 'transit_repository.dart';
 /// Loads typed source data through ApiService and exposes Egyptian stations.
 /// Trips remain empty until the dataset contains complete timetable records.
 class JsonTransitRepository implements TransitRepository {
-  JsonTransitRepository({ApiService? apiService})
+  JsonTransitRepository({ApiService? apiService, this.dataset})
     : _apiService = apiService ?? ApiService();
 
   final ApiService _apiService;
+  final TransitDataset? dataset;
   List<Governorate>? _governorates;
   List<Station>? _stations;
 
   Future<void> _load() async {
     if (_stations != null) return;
-    final data = await _apiService.fetchDataset();
+    final data = dataset ?? await _apiService.fetchDataset();
 
     final govMap = <String, Governorate>{};
     final stationMap = <String, Station>{};
@@ -31,14 +32,18 @@ class JsonTransitRepository implements TransitRepository {
       final city = m.city.trim();
       if (city.isEmpty) continue;
 
-      // 2. Only the 27 Egyptian governorates. Unknown city = skip.
-      final govId = _cityToGovId(city);
-      if (govId == 'unknown') continue;
-
-      final id = m.id.trim();
       final nameEn = m.nameEn.trim();
       final nameAr = m.nameAr.trim();
       if (nameEn.isEmpty && nameAr.isEmpty) continue;
+
+      // 2. Only the 27 Egyptian governorates. Unknown city = skip.
+      final isMaghaghaStation =
+          nameAr == 'مغاغة' ||
+          const {'maghagha', 'maghagheh'}.contains(nameEn.toLowerCase());
+      final govId = isMaghaghaStation ? 'minya' : _cityToGovId(city);
+      if (govId == 'unknown') continue;
+
+      final id = m.id.trim();
 
       // Governorate from real data
       govMap.putIfAbsent(govId, () {

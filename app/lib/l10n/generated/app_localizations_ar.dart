@@ -10,6 +10,93 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get mapStationPromptTitle => 'محطتك القريبة';
+
+  @override
+  String get mapStationPromptSubtitle => 'اضغط لاختيار محطة';
+
+  @override
+  String get stationBusName => 'محطة أتوبيس';
+
+  @override
+  String get stationTramName => 'محطة ترام';
+
+  @override
+  String get stationMetroName => 'محطة مترو';
+
+  @override
+  String get optionTileMissingTitle => 'عنصر بدون اسم';
+
+  @override
+  String get homeFromPrompt => 'من فين؟';
+
+  @override
+  String get homeToPrompt => 'لفين؟';
+
+  @override
+  String get homeLinesTitle => 'خطوطك';
+
+  @override
+  String get homeNearestTitle => 'أقرب محطة ليك';
+
+  @override
+  String get homeNoLinesAvailable => 'لا توجد خطوط متاحة حالياً';
+
+  @override
+  String get settingsMyPlaces => 'أماكني';
+
+  @override
+  String settingsPlacesCount(int count) {
+    return '$count أماكن';
+  }
+
+  @override
+  String get mapRegionEgypt => 'مصر';
+
+  @override
+  String get mapFilterMetro => 'مترو';
+
+  @override
+  String get mapFilterTrain => 'قطار';
+
+  @override
+  String get mapFilterMonorail => 'مونوريل';
+
+  @override
+  String get mapFilterElectricTrain => 'قطار كهربائي';
+
+  @override
+  String get mapFilterBrt => 'ترددي';
+
+  @override
+  String mapPartialStationsNotice(int count) {
+    return '$count محطات متاحة - باقي المحطات قريبًا.';
+  }
+
+  @override
+  String get mapFilterTram => 'ترام';
+
+  @override
+  String mapNoStationsForType(String mode, String city) {
+    return 'لا توجد محطات $mode في $city.';
+  }
+
+  @override
+  String get mapLegend => 'دليل الألوان';
+
+  @override
+  String get mapZoomIn => 'تكبير الخريطة';
+
+  @override
+  String get mapZoomOut => 'تصغير الخريطة';
+
+  @override
+  String get mapFullscreen => 'ملء الشاشة';
+
+  @override
+  String get mapExitFullscreen => 'إنهاء ملء الشاشة';
+
+  @override
   String get appName => 'TransitSync';
 
   @override
@@ -26,6 +113,84 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeGreeting => 'إلى أين تريد الذهاب اليوم؟';
+
+  @override
+  String get navigationHome => 'الرئيسية';
+
+  @override
+  String get navigationMap => 'الخريطة';
+
+  @override
+  String get navigationPlanTrip => 'خطط لرحلتك';
+
+  @override
+  String get navigationProfile => 'الملف';
+
+  @override
+  String get moreTitle => 'المزيد';
+
+  @override
+  String get mapTilesOfflineCache =>
+      'وضع بدون نت - الخريطة المحفوظة والمحطات شغالة.';
+
+  @override
+  String get mapAutoCacheDescription =>
+      'الخريطة بتتحفظ تلقائي وانت بتتصفح، وهتشتغل من غير نت في الأماكن اللي فتحتها قبل كده';
+
+  @override
+  String get mapAutoCacheEnabled => 'تم تفعيل الحفظ التلقائي';
+
+  @override
+  String get mapAutoCacheUnavailable =>
+      'الحفظ التلقائي للخريطة غير متاح على هذا النظام.';
+
+  @override
+  String get mapClearSaved => 'مسح الخريطة المحفوظة';
+
+  @override
+  String get mapCacheCleared => 'تم مسح الخريطة المحفوظة.';
+
+  @override
+  String get mapCacheClearFailed => 'تعذر مسح الخريطة المحفوظة.';
+
+  @override
+  String get mapDownloadArea => 'حمّل خريطة المنطقة';
+
+  @override
+  String get mapDownloadMinya => 'تحميل خريطة المنيا للاستخدام بدون نت';
+
+  @override
+  String get mapOfflineMapStatusTitle => 'حالة الخريطة بدون نت';
+
+  @override
+  String mapOfflineMapStatus(int tiles, String megabytes) {
+    return 'حالة الخريطة بدون نت: $tiles مربعات محفوظة، $megabytes م.ب';
+  }
+
+  @override
+  String mapDownloadEstimate(int tiles, String megabytes) {
+    return 'تقديري: $tiles مربعاً، نحو $megabytes ميغابايت (20 كيلوبايت لكل مربع).';
+  }
+
+  @override
+  String mapDownloadProgress(int percent, int tiles) {
+    return 'تمت محاولة $tiles مربعاً · $percent٪';
+  }
+
+  @override
+  String get mapDownloadCancel => 'إلغاء';
+
+  @override
+  String get mapDownloadProviderUnavailable =>
+      'التنزيل غير متاح. اضبط مزود مربعات خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات OSM العامة بالجملة.';
+
+  @override
+  String get mapDownloadFailed =>
+      'تعذر تنزيل الخريطة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get mapDownloadCompleted =>
+      'أصبحت خريطة المنطقة متاحة للاستخدام دون اتصال.';
 
   @override
   String get whereTo => 'خطط لرحلتك';
@@ -342,12 +507,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get modeTrain => 'القطار';
 
   @override
-  String get reduceMotion => 'تقليل الحركة';
-
-  @override
-  String get reduceMotionHint => 'يوقف الحركات والأنيميشن';
-
-  @override
   String get demoDataNote =>
       'لا يتضمن هذا المسار مواعيد أو بيانات ازدحام مباشرة موثقة.';
 
@@ -358,6 +517,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchHint => 'ابحث';
 
   @override
+  String get stationSearchHint => 'ابحث عن محطة';
+
+  @override
+  String get chooseCityHint => 'اختر مدينة';
+
+  @override
   String placesIn(String governorate) {
     return 'الأماكن في $governorate';
   }
@@ -365,6 +530,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noDataForGovernorate =>
       'لا توجد بيانات مواصلات لهذه المحافظة بعد.';
+
+  @override
+  String get noData => 'لا توجد بيانات';
 
   @override
   String get exploreMap => 'استكشف الخريطة';
@@ -408,7 +576,140 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تحميل خلفية الخريطة؛ المحطات والخطوط ما زالت ظاهرة.';
 
   @override
-  String get mapOsmAttribution => 'خرائط مجتمعية من OpenStreetMap وليست رسمية';
+  String get mapMeetingPointFirstPrompt => 'اختار النقطة الأولى على الخريطة.';
+
+  @override
+  String get mapMeetingPointSecondPrompt => 'اختار النقطة الثانية على الخريطة.';
+
+  @override
+  String get mapMeetingPointError => 'تعذّر تحديد محطة تقابل.';
+
+  @override
+  String mapMeetingPointDistanceFirst(String distance) {
+    return 'المسافة من النقطة الأولى: $distance';
+  }
+
+  @override
+  String mapMeetingPointDistanceSecond(String distance) {
+    return 'المسافة من النقطة الثانية: $distance';
+  }
+
+  @override
+  String mapDistanceKilometers(String distance) {
+    return '$distance كم';
+  }
+
+  @override
+  String mapDistanceMeters(int distance) {
+    return '$distance م';
+  }
+
+  @override
+  String get mapStartTrip => 'ابدأ الرحلة';
+
+  @override
+  String get mapMeetingPointButton => 'تقابل نقطتين';
+
+  @override
+  String get mapOfflineNotice => 'وضع بدون إنترنت - المحطات متاحة.';
+
+  @override
+  String get mapOfflineRoadNotice =>
+      'وضع بدون إنترنت - المحطات متاحة، وقد لا تتوفر خريطة الشوارع.';
+
+  @override
+  String get mapReload => 'إعادة تحميل الخريطة';
+
+  @override
+  String get mapUnavailable => 'الخريطة غير متاحة على هذا الجهاز.';
+
+  @override
+  String get mapLoadFailure =>
+      'تعذّر تحميل الخريطة. تحقق من الاتصال ثم أعد المحاولة.';
+
+  @override
+  String get mapPickerSearchHint => 'ابحث عن مكان أو محطة...';
+
+  @override
+  String get mapPickerSearchFailure => 'تعذّر البحث عن العنوان.';
+
+  @override
+  String get mapPickerResolvingAddress => 'جاري تحديد العنوان...';
+
+  @override
+  String get mapPickerConfirm => 'تأكيد المكان';
+
+  @override
+  String get editPlace => 'تعديل المكان';
+
+  @override
+  String get placeNameExample => 'مثال: الجيم، بيت جدتي، الدرس';
+
+  @override
+  String get placeOnMap => 'المكان على الخريطة';
+
+  @override
+  String get placeChooseOnMap => 'اضغط لاختيار المكان';
+
+  @override
+  String get placeNameRequired => 'اكتب اسم المكان.';
+
+  @override
+  String placeNameLength(int min, int max) {
+    return 'يجب أن يتراوح اسم المكان بين $min و$max حرفًا.';
+  }
+
+  @override
+  String get placeSelectOnMap => 'اختر المكان من الخريطة أولًا.';
+
+  @override
+  String get placeOutsideEgypt => 'اختر مكانًا داخل مصر.';
+
+  @override
+  String get placeNotFound => 'المكان غير موجود.';
+
+  @override
+  String placeSaved(String name) {
+    return 'تم حفظ $name.';
+  }
+
+  @override
+  String get placeDeleteTitle => 'حذف المكان؟';
+
+  @override
+  String placeDeleteConfirmation(String name) {
+    return 'متأكد من حذف $name؟';
+  }
+
+  @override
+  String get placesFixedTitle => 'أماكن ثابتة';
+
+  @override
+  String get emptyCustomPlacesTitle => 'لسه مفيش أماكن مخصصة';
+
+  @override
+  String get emptyCustomPlacesHint => 'ضيف الجيم، الدرس، بيت جدتك...';
+
+  @override
+  String savedPlacesLimit(int count) {
+    return 'وصلت للحد الأقصى، وهو $count أماكن.';
+  }
+
+  @override
+  String get nearbyLocationRequired => 'فعّل الموقع عشان نجيب أقرب محطة ليك.';
+
+  @override
+  String get nearbyDistanceUnavailable =>
+      'المسافة غير متاحة حتى يتم تفعيل الموقع.';
+
+  @override
+  String preferencesLoadError(String error) {
+    return 'تعذّر تحميل الإعدادات: $error';
+  }
+
+  @override
+  String get mapOsmAttribution =>
+      'خرائط مجتمعية من OpenStreetMap · © مساهمو OpenStreetMap وليست رسمية';
 
   @override
   String get mapSourceOfficial => 'مصدر رسمي';
@@ -598,7 +899,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyRecentTrips => 'ستظهر عمليات البحث الأخيرة هنا.';
 
   @override
-  String get emptyFavorites => 'لا توجد محطات أو خطوط مفضلة بعد.';
+  String get emptyFavorites => 'لا توجد محطات أو خطوط مفضلة بعد';
 
   @override
   String get saveRoute => 'حفظ الطريق';
@@ -976,12 +1277,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpAddYourStation => 'ساعدنا نضيف محطتك';
 
   @override
-  String get helpAddStationTitle => 'ساعد في إضافة محطة إلى TransitSync';
+  String get helpAddStationOpenFailed =>
+      'تعذر فتح OpenStreetMap. حاول مرة أخرى لاحقاً.';
 
   @override
-  String helpAddStationMessage(String latitude, String longitude) {
-    return 'وجدت محطة مواصلات غير مدرجة قرب الإحداثيات التالية: $latitude، $longitude. يُرجى المساعدة في إضافتها إلى TransitSync.';
-  }
+  String get fakeCallMenuTitle => 'مكالمة وهمية';
+
+  @override
+  String get fakeCallMenuSubtitle => 'اضغط للاتصال الوهمي';
+
+  @override
+  String get fakeCallEmergencyButton => 'مكالمة وهمية للطوارئ';
+
+  @override
+  String get safetyTitle => 'الأمان';
 
   @override
   String get fakeCallButton => 'مكالمة مساعدة';
@@ -1033,6 +1342,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fakeCallNameRequired => 'اسم المتصل مطلوب.';
+
+  @override
+  String get fakeCallDefaultName => 'اتصال وارد';
 
   @override
   String get fakeCallDelayInvalid =>
@@ -1226,7 +1538,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackTitle => 'تقييم رحلة حديثة';
 
   @override
+  String get feedbackMenuTitle => 'الملاحظات';
+
+  @override
   String get feedbackOpenForm => 'تقييم رحلة';
+
+  @override
+  String get feedbackLatestTrip => 'آخر رحلة';
 
   @override
   String get feedbackAdminTitle => 'ملاحظات الركاب';
@@ -1371,7 +1689,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trustedContactsAdd => 'إضافة جهة اتصال';
 
   @override
-  String get trustedContactsEmpty => 'لا توجد جهات اتصال محفوظة.';
+  String get trustedContactsEmpty => 'لا توجد جهات اتصال بعد.';
 
   @override
   String get trustedContactsRevoke => 'سحب الموافقة وحذف البيانات';

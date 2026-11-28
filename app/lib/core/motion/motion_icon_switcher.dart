@@ -19,7 +19,7 @@ class MotionIconSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: motion(context, MotionTokens.fast),
+    duration: motion(MotionTokens.fast),
     switchInCurve: MotionTokens.standardCurve,
     switchOutCurve: MotionTokens.standardCurve,
     transitionBuilder: (child, animation) =>

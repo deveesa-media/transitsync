@@ -86,7 +86,7 @@ void main() {
     final delayField = tester.widget<TextFormField>(
       find.byKey(const ValueKey('fake-call-delay')),
     );
-    expect(callerField.controller!.text, 'اتصال وارد');
+    expect(callerField.controller!.text, 'Incoming call');
     expect(delayField.controller!.text, '10');
 
     await tester.enterText(
@@ -104,10 +104,10 @@ void main() {
 
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Call starts in 1 second.'), findsOneWidget);
-    expect(find.text('Incoming call'), findsNothing);
+    expect(find.text('Answer'), findsNothing);
 
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Incoming call'), findsOneWidget);
+    expect(find.text('Answer'), findsOneWidget);
     expect(find.text('Auntie'), findsOneWidget);
     expect(find.text('Answer'), findsOneWidget);
     expect(find.text('Decline'), findsOneWidget);
@@ -140,7 +140,7 @@ void main() {
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Incoming call'), findsNothing);
+    expect(find.text('Answer'), findsNothing);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);

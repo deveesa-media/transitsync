@@ -6,31 +6,30 @@ import '../models/preferred_place.dart';
 import '../providers/settings_provider.dart';
 import '../providers/transit_data_provider.dart';
 import '../services/preferences_service.dart';
-import '../theme/app_spacing.dart';
 import '../utils/context_extensions.dart';
-import 'bordered_card.dart';
+import '../../theme/app_theme.dart';
+import '../widgets/language_picker_options.dart';
 import 'option_tile.dart';
 import 'trusted_contacts_settings.dart';
 
-/// Theme, language and text size. Used by the passenger settings screen and
-/// by the admin settings dialog.
+/// Passenger theme, language, and accessibility settings.
 class SettingsPanel extends ConsumerWidget {
   const SettingsPanel({
     super.key,
     this.onPickPlace,
     this.showTrustedContacts = false,
+    this.onCard = false,
+    this.appearanceSectionKey,
+    this.languageSectionKey,
+    this.trustedContactsKey,
   });
 
   final ValueChanged<bool>? onPickPlace;
   final bool showTrustedContacts;
-
-  /// Languages are always shown in their own language.
-  static const _languages = <({String code, String name})>[
-    (code: 'ar', name: 'العربية'),
-    (code: 'en', name: 'English'),
-    (code: 'fr', name: 'Français'),
-    (code: 'es', name: 'Español'),
-  ];
+  final bool onCard;
+  final Key? appearanceSectionKey;
+  final Key? languageSectionKey;
+  final Key? trustedContactsKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,110 +52,125 @@ class SettingsPanel extends ConsumerWidget {
           : name;
     }
 
-    Widget title(String text) => Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Text(text, style: context.text.headlineSmall),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final sectionTextColor = isDark ? Colors.white : AppColors.tealColor;
+    final helperTextColor = isDark
+        ? AppColors.mutedOnScaffoldDark
+        : AppColors.mutedOnCard;
+
+    Widget section(String title, List<Widget> children, {Key? key}) => Column(
+      key: key,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          title,
+          style: context.text.titleLarge?.copyWith(
+            color: sectionTextColor,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        for (var index = 0; index < children.length; index++) ...[
+          if (index > 0) const SizedBox(height: 12),
+          children[index],
+        ],
+      ],
     );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.sm,
+      spacing: 12,
       children: [
-        title(l10n.appearance),
-        OptionTile(
-          label: l10n.themeSystem,
-          icon: Icons.brightness_auto,
-          selected: settings.themeMode == ThemeMode.system,
-          onTap: () => notifier.setThemeMode(ThemeMode.system),
-        ),
-        OptionTile(
-          label: l10n.themeLight,
-          icon: Icons.light_mode,
-          selected: settings.themeMode == ThemeMode.light,
-          onTap: () => notifier.setThemeMode(ThemeMode.light),
-        ),
-        OptionTile(
-          label: l10n.themeDark,
-          icon: Icons.dark_mode,
-          selected: settings.themeMode == ThemeMode.dark,
-          onTap: () => notifier.setThemeMode(ThemeMode.dark),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        title(l10n.language),
-        OptionTile(
-          label: l10n.languageSystem,
-          icon: Icons.phone_android,
-          selected: currentLanguage == null,
-          onTap: () => notifier.setLocale(null),
-        ),
-        for (final language in _languages)
+        section(l10n.appearance, [
           OptionTile(
-            label: language.name,
-            icon: Icons.translate,
-            selected: currentLanguage == language.code,
-            onTap: () => notifier.setLocale(Locale(language.code)),
+            label: l10n.themeSystem,
+            icon: Icons.brightness_auto,
+            selected: settings.themeMode == ThemeMode.system,
+            onTap: () => notifier.setThemeMode(ThemeMode.system),
           ),
-        const SizedBox(height: AppSpacing.sm),
-        title(l10n.settingsFontSize),
-        for (final scale in PreferencesService.allowedTextScales)
           OptionTile(
-            label: switch (scale) {
-              0.85 => l10n.textSizeSmall,
-              1 => l10n.textSizeNormal,
-              1.15 => l10n.textSizeLarge,
-              _ => l10n.textSizeVeryLarge,
-            },
-            selected: settings.textScale == scale,
-            onTap: () => notifier.setTextScale(scale),
+            label: l10n.themeLight,
+            icon: Icons.light_mode,
+            selected: settings.themeMode == ThemeMode.light,
+            onTap: () => notifier.setThemeMode(ThemeMode.light),
           ),
-        const SizedBox(height: AppSpacing.sm),
-        title(l10n.settingsWalking),
-        Text(l10n.walkingSpeedTitle, style: context.text.titleMedium),
-        for (final speed in PreferencesService.allowedWalkingSpeeds)
           OptionTile(
-            label:
-                '${switch (speed) {
-                  3.5 => l10n.paceSlow,
-                  5 => l10n.paceNormal,
-                  _ => l10n.paceFast,
-                }} · ${speed.toStringAsFixed(speed % 1 == 0 ? 0 : 1)} km/h',
-            selected: settings.walkingSpeedKmh == speed,
-            onTap: () => notifier.setWalkingSpeed(speed),
+            label: l10n.themeDark,
+            icon: Icons.dark_mode,
+            selected: settings.themeMode == ThemeMode.dark,
+            onTap: () => notifier.setThemeMode(ThemeMode.dark),
           ),
-        Text(l10n.maxWalkingDistanceTitle, style: context.text.titleMedium),
-        for (final distance in PreferencesService.allowedWalkingDistances)
-          OptionTile(
-            label: l10n.walkDistance(distance.toString()),
-            selected: settings.maxWalkingDistanceMeters == distance,
-            onTap: () => notifier.setMaxWalkingDistance(distance),
+        ], key: appearanceSectionKey),
+        section(l10n.language, [
+          LanguagePickerOptions(
+            systemLabel: l10n.languageSystem,
+            selectedLanguageCode: currentLanguage,
+            onChanged: notifier.setLocale,
           ),
-        Text(l10n.walkingTimeHint, style: context.text.bodySmall),
-        if (showTrustedContacts) const TrustedContactsSettings(),
+        ], key: languageSectionKey),
+        section(l10n.settingsFontSize, [
+          for (final scale in PreferencesService.allowedTextScales)
+            OptionTile(
+              label: switch (scale) {
+                0.85 => l10n.textSizeSmall,
+                1 => l10n.textSizeNormal,
+                1.15 => l10n.textSizeLarge,
+                _ => l10n.textSizeVeryLarge,
+              },
+              selected: settings.textScale == scale,
+              onTap: () => notifier.setTextScale(scale),
+            ),
+        ]),
+        section(l10n.settingsWalking, [
+          Text(
+            l10n.walkingSpeedTitle,
+            style: context.text.titleMedium?.copyWith(color: sectionTextColor),
+          ),
+          for (final speed in PreferencesService.allowedWalkingSpeeds)
+            OptionTile(
+              label:
+                  '${switch (speed) {
+                    3.5 => l10n.paceSlow,
+                    5 => l10n.paceNormal,
+                    _ => l10n.paceFast,
+                  }} · ${speed.toStringAsFixed(speed % 1 == 0 ? 0 : 1)} km/h',
+              selected: settings.walkingSpeedKmh == speed,
+              onTap: () => notifier.setWalkingSpeed(speed),
+            ),
+          Text(
+            l10n.maxWalkingDistanceTitle,
+            style: context.text.titleMedium?.copyWith(color: sectionTextColor),
+          ),
+          for (final distance in PreferencesService.allowedWalkingDistances)
+            OptionTile(
+              label: l10n.walkDistance(distance.toString()),
+              selected: settings.maxWalkingDistanceMeters == distance,
+              onTap: () => notifier.setMaxWalkingDistance(distance),
+            ),
+          Text(
+            l10n.walkingTimeHint,
+            style: context.text.bodySmall?.copyWith(color: helperTextColor),
+          ),
+        ]),
+        if (showTrustedContacts)
+          TrustedContactsSettings(key: trustedContactsKey),
         if (onPickPlace != null) ...[
-          const SizedBox(height: AppSpacing.sm),
-          title(l10n.onboardingPlacesTitle),
-          OptionTile(
-            label: savedPlaceLabel(settings.homePlace, l10n.homePlace),
-            icon: Icons.home_outlined,
-            selected: settings.homePlace != null,
-            onTap: () => onPickPlace!(true),
-          ),
-          OptionTile(
-            label: savedPlaceLabel(settings.workPlace, l10n.workPlace),
-            icon: Icons.work_outline,
-            selected: settings.workPlace != null,
-            onTap: () => onPickPlace!(false),
-          ),
+          section(l10n.onboardingPlacesTitle, [
+            OptionTile(
+              label: savedPlaceLabel(settings.homePlace, l10n.homePlace),
+              icon: Icons.home_outlined,
+              selected: settings.homePlace != null,
+              onTap: () => onPickPlace!(true),
+            ),
+            OptionTile(
+              label: savedPlaceLabel(settings.workPlace, l10n.workPlace),
+              icon: Icons.work_outline,
+              selected: settings.workPlace != null,
+              onTap: () => onPickPlace!(false),
+            ),
+          ]),
         ],
-        BorderedCard(
-          child: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.reduceMotion, style: context.text.titleMedium),
-            subtitle: Text(l10n.reduceMotionHint),
-            value: settings.reduceMotion,
-            onChanged: notifier.setReduceMotion,
-          ),
-        ),
         OutlinedButton.icon(
           onPressed: () async {
             await notifier.reopenOnboarding();

@@ -58,14 +58,14 @@ class _Step extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          SizedBox(
-            width: 48,
+          Flexible(
+            fit: FlexFit.loose,
             child: Column(
               children: [
                 Reveal(
                   delay: stepDelay,
                   offset: 0,
-                  child: ModeIcon(mode: leg.mode, size: 48),
+                  child: ModeIcon(mode: leg.mode, size: context.scaleIcon(48)),
                 ),
                 if (!isLast)
                   Expanded(

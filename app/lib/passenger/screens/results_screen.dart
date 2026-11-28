@@ -10,11 +10,13 @@ import '../../core/services/safety_scoring_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/backend_pending_notice.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../theme/app_theme.dart';
 import '../widgets/trip_result_card.dart';
 
 class ResultsScreen extends ConsumerWidget {
@@ -45,6 +47,7 @@ class ResultsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.resultsTitle)),
       body: SafeArea(
+        top: false,
         child: ContentWidth(
           child: AsyncView<List<Trip>>(
             value: ref.watch(tripSearchProvider(query)),
@@ -70,10 +73,14 @@ class ResultsScreen extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.xl),
                       child: Center(
-                        child: Text(
-                          l10n.noSchedulesAvailable,
-                          style: context.text.titleMedium,
-                          textAlign: TextAlign.center,
+                        child: BorderedCard(
+                          child: Text(
+                            l10n.noSchedulesAvailable,
+                            style: AppTextStyles.cardTitle(
+                              color: context.colors.onSurface,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
                     ),
@@ -116,7 +123,9 @@ class ResultsScreen extends ConsumerWidget {
                     spacing: 8,
                     children: [
                       StationNameLabel(
-                        name: nameOf(query.fromId),
+                        name:
+                            fromStation?.name.of('ar') ?? nameOf(query.fromId),
+                        englishName: fromStation?.name.of('en'),
                         englishOnly:
                             lang == 'ar' &&
                             fromStation != null &&
@@ -128,7 +137,8 @@ class ResultsScreen extends ConsumerWidget {
                       ),
                       const Icon(Icons.arrow_forward),
                       StationNameLabel(
-                        name: nameOf(query.toId),
+                        name: toStation?.name.of('ar') ?? nameOf(query.toId),
+                        englishName: toStation?.name.of('en'),
                         englishOnly:
                             lang == 'ar' &&
                             toStation != null &&

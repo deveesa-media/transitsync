@@ -12,9 +12,6 @@ class MotionTokens {
   static const comparisonBar = Duration(milliseconds: 900);
   static const demandChart = Duration(milliseconds: 1300);
   static const performanceCount = Duration(milliseconds: 1400);
-  static const splashMinimum = Duration(milliseconds: 2600);
-  static const reducedMotionSplash = Duration(milliseconds: 400);
-  static const splashTimeout = Duration(seconds: 6);
   static const staggerStep = Duration(milliseconds: 80);
   static const staggerLimit = 8;
 

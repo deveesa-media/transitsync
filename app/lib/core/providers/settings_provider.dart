@@ -21,7 +21,6 @@ class AppSettings {
     this.themeMode = ThemeMode.system,
     this.locale,
     this.textScale = 1,
-    this.reduceMotion = false,
     this.walkingSpeedKmh = 5,
     this.maxWalkingDistanceMeters = 600,
     this.onboardingDone = false,
@@ -34,7 +33,6 @@ class AppSettings {
   /// `null` means "follow the phone's language".
   final Locale? locale;
   final double textScale;
-  final bool reduceMotion;
   final double walkingSpeedKmh;
   final int maxWalkingDistanceMeters;
   final bool onboardingDone;
@@ -46,7 +44,6 @@ class AppSettings {
     Locale? locale,
     bool clearLocale = false,
     double? textScale,
-    bool? reduceMotion,
     double? walkingSpeedKmh,
     int? maxWalkingDistanceMeters,
     bool? onboardingDone,
@@ -59,7 +56,6 @@ class AppSettings {
       themeMode: themeMode ?? this.themeMode,
       locale: clearLocale ? null : (locale ?? this.locale),
       textScale: textScale ?? this.textScale,
-      reduceMotion: reduceMotion ?? this.reduceMotion,
       walkingSpeedKmh: walkingSpeedKmh ?? this.walkingSpeedKmh,
       maxWalkingDistanceMeters:
           maxWalkingDistanceMeters ?? this.maxWalkingDistanceMeters,
@@ -79,7 +75,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
       themeMode: _service.themeMode,
       locale: _service.localeCode == null ? null : Locale(_service.localeCode!),
       textScale: _service.textScale,
-      reduceMotion: _service.reduceMotion,
       walkingSpeedKmh: _service.walkingSpeedKmh,
       maxWalkingDistanceMeters: _service.maxWalkingDistanceMeters,
       onboardingDone: _service.onboardingDone,
@@ -101,11 +96,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setTextScale(double value) async {
     state = state.copyWith(textScale: value);
     await _service.setTextScale(value);
-  }
-
-  Future<void> setReduceMotion(bool value) async {
-    state = state.copyWith(reduceMotion: value);
-    await _service.setReduceMotion(value);
   }
 
   Future<void> setWalkingSpeed(double value) async {
@@ -147,5 +137,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
   }
 }
 
-final settingsProvider =
-    NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
+final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
+  SettingsNotifier.new,
+);

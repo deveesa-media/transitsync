@@ -4,8 +4,14 @@
 
 Files in this folder
 - `transit_data.json`: the data (this contract).
+- `stations.json`: the bundled local-only rail-mode station set used by Nearby and map markers.
 - `transit_data.schema.json`: machine-checkable schema.
 - `DATA_CONTRACT.md`: this file.
+
+`stations.json` preserves sourced station records and metadata from this
+contract, excludes ordinary bus and other non-rail stops, and adds map-specific
+OpenStreetMap monorail and BRT records. Maghagha train is pinned to
+`28.65, 30.84` for the Minya fallback location.
 
 ## 1. Rules (no exceptions)
 
@@ -51,7 +57,7 @@ Files in this folder
 | `country` | string | yes | ISO 3166-1 alpha-2, upper case; this dataset currently permits only `EG` |
 | `lat` | number | yes | -90 to 90 |
 | `lng` | number | yes | -180 to 180 |
-| `types` | string[] | yes | one or more of `metro, train, tram, bus, microbus, ferry` |
+| `types` | string[] | yes | one or more of `metro, train, monorail, electric_train, brt, tram, bus, microbus, ferry` |
 | `source` | string | yes | see section 3 |
 | `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
 | `lit` | boolean | no | station lighting status only when explicitly verified by the source; absent means unknown |
@@ -195,6 +201,26 @@ The committed file reports `generated_at` in `meta`; its current counts are
 - **Duplicate cleanup:** 3,088 station records were merged across 2,487 groups, with 3,071 line station references remapped. The original source file is preserved at `tools/backup/transit_data.original.json`; `tools/clean_data.py` prints the full merge report and can repeat the transformation.
 - **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
 - The sample station above is from the file. No real complete `routes[]` example is available yet.
+
+The local map snapshot contains 594 stations: 142 metro, 364 national-train,
+7 OSM-tagged monorail, 10 electric-train, 3 OSM-tagged BRT, and 68 tram
+records. The monorail and BRT records are partial OSM coverage, not complete
+inventories or route definitions; Cairo Metro Line 6 is not represented.
+Filters remain available for those modes, but these counts must not be presented
+as complete service coverage.
+
+### Map-only partial coverage provenance
+
+The 7 monorail and 3 BRT station markers in `stations.json` are mapped OSM
+objects from the **OpenStreetMap Egypt extract (Geofabrik)**, retrieved on
+**2026-11-24**. Source page:
+https://download.geofabrik.de/africa/egypt.html. OSM attribution and license:
+https://www.openstreetmap.org/copyright (ODbL 1.0). Their `source_ref` values
+identify the corresponding OSM node IDs. This is community-mapped data, not an
+official inventory; no additional stations are inferred from the planned
+networks. The current snapshot therefore discloses 7 monorail and 3 BRT
+stations, and does not include Cairo Metro Line 6 because no verified station
+inventory is present in the cited sources.
 
 ## 12. AI results and source configuration
 

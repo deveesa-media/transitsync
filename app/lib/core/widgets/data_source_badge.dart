@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';
 
 class DataSourceBadge extends StatelessWidget {
@@ -9,31 +10,30 @@ class DataSourceBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final foreground = context.colors.onPrimary;
     final label = switch (source) {
       'official' => context.l10n.mapSourceOfficial,
       'open_data' => context.l10n.mapSourceOpenData,
       'osm' => context.l10n.mapSourceOsm,
       'simulation' => context.l10n.simulationBadge,
       'synthetic' => context.l10n.simulationBadge,
+      'fastest' => context.l10n.fastestTag,
       'unknown' => context.l10n.sourceUnknown,
       _ => source,
     };
-    final scheme = Theme.of(context).colorScheme;
     return Semantics(
       label: label,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: scheme.tertiaryContainer,
-          borderRadius: BorderRadius.circular(8),
+          color: context.colors.primary,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.fromBorderSide(
+            BorderSide(color: context.colors.outline),
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text(
-            label,
-            style: context.text.labelSmall?.copyWith(
-              color: scheme.onTertiaryContainer,
-            ),
-          ),
+          child: Text(label, style: AppTextStyles.caption(color: foreground)),
         ),
       ),
     );

@@ -33,8 +33,12 @@ class TicketBorder extends ShapeBorder {
         ? rect.right - notchOffset
         : rect.left + notchOffset;
     final notches = Path()
-      ..addOval(Rect.fromCircle(center: Offset(dx, rect.top), radius: notchRadius))
-      ..addOval(Rect.fromCircle(center: Offset(dx, rect.bottom), radius: notchRadius));
+      ..addOval(
+        Rect.fromCircle(center: Offset(dx, rect.top), radius: notchRadius),
+      )
+      ..addOval(
+        Rect.fromCircle(center: Offset(dx, rect.bottom), radius: notchRadius),
+      );
     return Path.combine(PathOperation.difference, body, notches);
   }
 
@@ -50,11 +54,11 @@ class TicketBorder extends ShapeBorder {
 
   @override
   ShapeBorder scale(double t) => TicketBorder(
-        notchOffset: notchOffset * t,
-        side: side.scale(t),
-        radius: radius * t,
-        notchRadius: notchRadius * t,
-      );
+    notchOffset: notchOffset * t,
+    side: side.scale(t),
+    radius: radius * t,
+    notchRadius: notchRadius * t,
+  );
 }
 
 /// A trip shown as a ticket: a yellow "stub" with the big number, a dashed
@@ -91,7 +95,7 @@ class TicketCard extends StatelessWidget {
             child: Container(
               margin: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
-                color: colors.primary,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(10),
               ),
               padding: const EdgeInsets.all(AppSpacing.sm),
@@ -101,7 +105,7 @@ class TicketCard extends StatelessWidget {
           SizedBox(
             width: 2,
             child: CustomPaint(
-              painter: _DashedLinePainter(color: colors.onSurfaceVariant),
+              painter: _DashedLinePainter(color: colors.outline),
             ),
           ),
           Expanded(
@@ -117,13 +121,20 @@ class TicketCard extends StatelessWidget {
     return DecoratedBox(
       decoration: ShapeDecoration(
         shape: shape,
-        shadows: [BoxShadow(color: transit.hardShadow, offset: const Offset(4, 4))],
+        shadows: const [],
       ),
-      child: Material(
-        color: colors.surface,
-        shape: shape,
-        clipBehavior: Clip.antiAlias,
-        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+      child: DefaultTextStyle(
+        style: context.text.bodyMedium!.copyWith(
+          color: context.colors.onSurface,
+        ),
+        child: Material(
+          color: Theme.of(context).cardColor,
+          shape: shape,
+          clipBehavior: Clip.antiAlias,
+          child: onTap == null
+              ? content
+              : InkWell(onTap: onTap, child: content),
+        ),
       ),
     );
   }
