@@ -131,3 +131,9 @@ node_modules/
 *.zip
 *.pbf
 ai/models/*.pkl
+
+# .NET build and IDE output
+**/bin/
+**/obj/
+**/.vs/
+*.csproj.user
