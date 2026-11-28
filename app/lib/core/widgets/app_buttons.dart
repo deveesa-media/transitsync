@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_spacing.dart';
+import '../theme/app_button.dart';
 
-/// Full-width button, 64dp high, icon + word (never an icon alone).
+/// Full-width button with an icon and label.
 class BigButton extends StatelessWidget {
   const BigButton({
     super.key,
@@ -19,21 +19,9 @@ class BigButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = const Size.fromHeight(AppSizes.bigButton);
-    final text = Text(label, textAlign: TextAlign.center);
-    final iconWidget = Icon(icon, size: 28);
+    final child = Text(label, textAlign: TextAlign.center);
     return filled
-        ? FilledButton.icon(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(minimumSize: size),
-            icon: iconWidget,
-            label: text,
-          )
-        : OutlinedButton.icon(
-            onPressed: onPressed,
-            style: OutlinedButton.styleFrom(minimumSize: size),
-            icon: iconWidget,
-            label: text,
-          );
+        ? AppButton.primary(onPressed: onPressed, icon: icon, child: child)
+        : AppButton.secondary(onPressed: onPressed, icon: icon, child: child);
   }
 }

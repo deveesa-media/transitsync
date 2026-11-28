@@ -1018,7 +1018,7 @@
       "lat": 30.1628916,
       "lng": 31.4815312,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n314636753"
@@ -1662,7 +1662,7 @@
       "lat": 30.1751078,
       "lng": 31.7160316,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953943084"
@@ -1676,7 +1676,7 @@
       "lat": 30.1839755,
       "lng": 31.6526558,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953945552"
@@ -1690,7 +1690,7 @@
       "lat": 30.1665067,
       "lng": 31.7524959,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953945571"
@@ -1704,7 +1704,7 @@
       "lat": 30.0136538,
       "lng": 31.7248823,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953945678"
@@ -1718,7 +1718,7 @@
       "lat": 30.0759171,
       "lng": 31.7824741,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953945679"
@@ -1732,7 +1732,7 @@
       "lat": 30.1366817,
       "lng": 31.8067556,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8953945682"
@@ -1746,7 +1746,7 @@
       "lat": 30.1463787,
       "lng": 31.4212609,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n8954572010"
@@ -1914,7 +1914,7 @@
       "lat": 30.1730974,
       "lng": 31.5540781,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n9885252629"
@@ -1928,7 +1928,7 @@
       "lat": 30.1795005,
       "lng": 31.6058129,
       "types": [
-        "train"
+        "electric_train"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:n9885252632"
@@ -18946,7 +18946,7 @@
     {
       "id": "osm-node-2718667236",
       "name_ar": "الفنت",
-      "name_en": "الفنت",
+      "name_en": "Al Fant",
       "city": "Beni Suef",
       "country": "EG",
       "lat": 28.748032,
@@ -45099,7 +45099,7 @@
       "code": "LRT",
       "name_ar": "القطار الكهربائي الخفيف",
       "name_en": "Cairo Light Rail Transit",
-      "transport_type": "train",
+      "transport_type": "electric_train",
       "company": "RATP Dev",
       "city": "Cairo",
       "country": "EG",

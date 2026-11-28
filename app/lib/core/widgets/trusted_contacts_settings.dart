@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/trusted_contact.dart';
 import '../providers/settings_provider.dart';
-import '../theme/app_spacing.dart';
 import '../utils/context_extensions.dart';
+import '../../theme/app_theme.dart';
+import 'app_field_shadow.dart';
+import 'app_list_row.dart';
 import 'bordered_card.dart';
 
 class TrustedContactsSettings extends ConsumerStatefulWidget {
@@ -132,6 +134,9 @@ class _TrustedContactsSettingsState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final foreground = isDark ? AppColors.textOnCardDark : AppColors.textOnCard;
+    final subtitle = isDark ? AppColors.mutedOnCardDark : AppColors.mutedOnCard;
     final preferences = ref.watch(preferencesServiceProvider);
     final contacts = preferences.trustedContacts;
     final consent = preferences.trustedContactsConsent;
@@ -139,25 +144,28 @@ class _TrustedContactsSettingsState
     return BorderedCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.sm,
+        spacing: 12,
         children: [
-          Text(l10n.trustedContactsTitle, style: context.text.titleLarge),
-          Text(l10n.trustedContactsLocalNotice, style: context.text.bodyMedium),
           Text(
-            consent
-                ? l10n.trustedContactsConsentGranted
-                : l10n.trustedContactsConsentNeeded,
-            style: context.text.bodySmall,
+            l10n.trustedContactsTitle,
+            style: context.text.titleLarge?.copyWith(color: foreground),
+          ),
+          Text(
+            l10n.trustedContactsLocalNotice,
+            style: context.text.bodyMedium?.copyWith(color: subtitle),
           ),
           if (contacts.isEmpty)
-            Text(l10n.trustedContactsEmpty, style: context.text.bodyMedium)
+            Text(
+              l10n.trustedContactsEmpty,
+              style: context.text.bodyMedium?.copyWith(color: subtitle),
+            )
           else
             for (final contact in contacts)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(contact.name),
-                subtitle: Text(contact.phone),
-                leading: const Icon(Icons.person_outline),
+              AppListRow(
+                title: contact.name,
+                subtitle: contact.phone,
+                icon: Icons.person_outline,
+                showArrow: false,
                 trailing: Wrap(
                   children: [
                     IconButton(
@@ -173,7 +181,7 @@ class _TrustedContactsSettingsState
                   ],
                 ),
               ),
-          FilledButton.tonalIcon(
+          FilledButton.icon(
             onPressed: () => _addOrEdit(),
             icon: const Icon(Icons.person_add_alt_1),
             label: Text(l10n.trustedContactsAdd),
@@ -229,31 +237,61 @@ class _TrustedContactDialogState extends State<_TrustedContactDialog> {
       ),
       content: Form(
         key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              key: const ValueKey('trusted-contact-name'),
-              controller: _nameController,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(labelText: l10n.trustedContactsName),
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? l10n.trustedContactsNameRequired
-                  : null,
-            ),
-            TextFormField(
-              key: const ValueKey('trusted-contact-phone'),
-              controller: _phoneController,
-              keyboardType: TextInputType.phone,
-              decoration: InputDecoration(
-                labelText: l10n.trustedContactsPhone,
-                helperText: l10n.trustedContactsPhoneHint,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.trustedContactsName,
+                style: context.text.bodyMedium?.copyWith(
+                  color: context.colors.onSurface,
+                ),
               ),
-              validator: (value) => TrustedContact.isValidPhone(value ?? '')
-                  ? null
-                  : l10n.trustedContactsPhoneInvalid,
-            ),
-          ],
+              const SizedBox(height: 8),
+              AppFieldShadow(
+                child: TextFormField(
+                  key: const ValueKey('trusted-contact-name'),
+                  controller: _nameController,
+                  style: appTextFieldStyle(context),
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    contentPadding: EdgeInsets.all(16),
+                  ),
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? l10n.trustedContactsNameRequired
+                      : null,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.trustedContactsPhone,
+                style: context.text.bodyMedium?.copyWith(
+                  color: context.colors.onSurface,
+                ),
+              ),
+              const SizedBox(height: 8),
+              AppFieldShadow(
+                child: TextFormField(
+                  key: const ValueKey('trusted-contact-phone'),
+                  controller: _phoneController,
+                  style: appTextFieldStyle(context),
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.done,
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.all(16),
+                    helperText: l10n.trustedContactsPhoneHint,
+                  ),
+                  validator: (value) => TrustedContact.isValidPhone(value ?? '')
+                      ? null
+                      : l10n.trustedContactsPhoneInvalid,
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
       actions: [

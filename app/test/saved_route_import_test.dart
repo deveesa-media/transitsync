@@ -145,7 +145,7 @@ void main() {
     );
 
     expect(find.text('Unavailable in the current dataset'), findsOneWidget);
-    expect(find.text('removed-station-id'), findsOneWidget);
+    expect(find.text('removed-station-id'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

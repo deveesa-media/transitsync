@@ -10,6 +10,93 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get mapStationPromptTitle => 'Your nearby station';
+
+  @override
+  String get mapStationPromptSubtitle => 'Tap to choose a station';
+
+  @override
+  String get stationBusName => 'Bus station';
+
+  @override
+  String get stationTramName => 'Tram station';
+
+  @override
+  String get stationMetroName => 'Metro station';
+
+  @override
+  String get optionTileMissingTitle => 'Missing title';
+
+  @override
+  String get homeFromPrompt => 'From where?';
+
+  @override
+  String get homeToPrompt => 'To where?';
+
+  @override
+  String get homeLinesTitle => 'Your lines';
+
+  @override
+  String get homeNearestTitle => 'Nearest station';
+
+  @override
+  String get homeNoLinesAvailable => 'No transit lines are available.';
+
+  @override
+  String get settingsMyPlaces => 'My places';
+
+  @override
+  String settingsPlacesCount(int count) {
+    return '$count places';
+  }
+
+  @override
+  String get mapRegionEgypt => 'Egypt';
+
+  @override
+  String get mapFilterMetro => 'Metro';
+
+  @override
+  String get mapFilterTrain => 'Train';
+
+  @override
+  String get mapFilterMonorail => 'Monorail';
+
+  @override
+  String get mapFilterElectricTrain => 'Electric train';
+
+  @override
+  String get mapFilterBrt => 'BRT';
+
+  @override
+  String mapPartialStationsNotice(int count) {
+    return '$count stations available — more stations coming soon.';
+  }
+
+  @override
+  String get mapFilterTram => 'Tram';
+
+  @override
+  String mapNoStationsForType(String mode, String city) {
+    return 'No $mode stations in $city.';
+  }
+
+  @override
+  String get mapLegend => 'Map legend';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get mapFullscreen => 'Full screen';
+
+  @override
+  String get mapExitFullscreen => 'Exit full screen';
+
+  @override
   String get appName => 'TransitSync';
 
   @override
@@ -27,6 +114,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeGreeting => 'Where are you going today?';
+
+  @override
+  String get navigationHome => 'Home';
+
+  @override
+  String get navigationMap => 'Map';
+
+  @override
+  String get navigationPlanTrip => 'Plan trip';
+
+  @override
+  String get navigationProfile => 'Profile';
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get mapTilesOfflineCache =>
+      'Offline mode: the saved map and stations are available.';
+
+  @override
+  String get mapAutoCacheDescription =>
+      'The map is saved automatically as you browse and will work offline in places you have already viewed.';
+
+  @override
+  String get mapAutoCacheEnabled => 'Automatic map saving is enabled.';
+
+  @override
+  String get mapAutoCacheUnavailable =>
+      'Automatic offline map saving is unavailable on this platform.';
+
+  @override
+  String get mapClearSaved => 'Clear saved map';
+
+  @override
+  String get mapCacheCleared => 'Saved map tiles cleared.';
+
+  @override
+  String get mapCacheClearFailed => 'Could not clear the saved map tiles.';
+
+  @override
+  String get mapDownloadArea => 'Download map area';
+
+  @override
+  String get mapDownloadMinya => 'Download Minya map for offline use';
+
+  @override
+  String get mapOfflineMapStatusTitle => 'Offline map status';
+
+  @override
+  String mapOfflineMapStatus(int tiles, String megabytes) {
+    return 'Offline map: $tiles saved tiles · $megabytes MB';
+  }
+
+  @override
+  String mapDownloadEstimate(int tiles, String megabytes) {
+    return 'Estimated: $tiles tiles, about $megabytes MB (20 KB per tile).';
+  }
+
+  @override
+  String mapDownloadProgress(int percent, int tiles) {
+    return '$percent% · $tiles tiles attempted';
+  }
+
+  @override
+  String get mapDownloadCancel => 'Cancel';
+
+  @override
+  String get mapDownloadProviderUnavailable =>
+      'Downloads are unavailable. Configure a tile provider that permits storage and downloads; public OSM tiles cannot be bulk-downloaded.';
+
+  @override
+  String get mapDownloadFailed =>
+      'The map download failed. Check your connection and try again.';
+
+  @override
+  String get mapDownloadCompleted => 'The map area is ready for offline use.';
 
   @override
   String get whereTo => 'Plan a trip';
@@ -337,12 +501,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeTrain => 'Train';
 
   @override
-  String get reduceMotion => 'Reduce motion';
-
-  @override
-  String get reduceMotionHint => 'Turns off animations';
-
-  @override
   String get demoDataNote =>
       'This journey has no verified live timetable or crowding information.';
 
@@ -353,6 +511,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchHint => 'Search';
 
   @override
+  String get stationSearchHint => 'Search for a station';
+
+  @override
+  String get chooseCityHint => 'Choose a city';
+
+  @override
   String placesIn(String governorate) {
     return 'Places in $governorate';
   }
@@ -360,6 +524,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noDataForGovernorate =>
       'No transit data for this governorate yet.';
+
+  @override
+  String get noData => 'No data';
 
   @override
   String get exploreMap => 'Explore map';
@@ -404,8 +571,142 @@ class AppLocalizationsEn extends AppLocalizations {
       'Map tiles could not load; stations and lines are still visible.';
 
   @override
+  String get mapMeetingPointFirstPrompt => 'Choose the first point on the map.';
+
+  @override
+  String get mapMeetingPointSecondPrompt =>
+      'Choose the second point on the map.';
+
+  @override
+  String get mapMeetingPointError => 'Could not find a meeting station.';
+
+  @override
+  String mapMeetingPointDistanceFirst(String distance) {
+    return 'Distance from the first point: $distance';
+  }
+
+  @override
+  String mapMeetingPointDistanceSecond(String distance) {
+    return 'Distance from the second point: $distance';
+  }
+
+  @override
+  String mapDistanceKilometers(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String mapDistanceMeters(int distance) {
+    return '$distance m';
+  }
+
+  @override
+  String get mapStartTrip => 'Start trip';
+
+  @override
+  String get mapMeetingPointButton => 'Meet at a station';
+
+  @override
+  String get mapOfflineNotice => 'Offline mode - stations are available.';
+
+  @override
+  String get mapOfflineRoadNotice =>
+      'Offline mode - stations are available; street maps may be unavailable.';
+
+  @override
+  String get mapReload => 'Reload map';
+
+  @override
+  String get mapUnavailable => 'Maps are unavailable on this device.';
+
+  @override
+  String get mapLoadFailure =>
+      'The map could not load. Check your connection and retry.';
+
+  @override
+  String get mapPickerSearchHint => 'Search for a place or station...';
+
+  @override
+  String get mapPickerSearchFailure => 'Address search failed.';
+
+  @override
+  String get mapPickerResolvingAddress => 'Finding the address...';
+
+  @override
+  String get mapPickerConfirm => 'Confirm place';
+
+  @override
+  String get editPlace => 'Edit place';
+
+  @override
+  String get placeNameExample => 'e.g. Gym, Grandma\'s house, class';
+
+  @override
+  String get placeOnMap => 'Location on map';
+
+  @override
+  String get placeChooseOnMap => 'Tap to choose a location';
+
+  @override
+  String get placeNameRequired => 'Enter a place name.';
+
+  @override
+  String placeNameLength(int min, int max) {
+    return 'Place names must be between $min and $max characters.';
+  }
+
+  @override
+  String get placeSelectOnMap => 'Choose the place on the map first.';
+
+  @override
+  String get placeOutsideEgypt => 'Choose a location in Egypt.';
+
+  @override
+  String get placeNotFound => 'Place not found.';
+
+  @override
+  String placeSaved(String name) {
+    return 'Saved $name.';
+  }
+
+  @override
+  String get placeDeleteTitle => 'Delete place?';
+
+  @override
+  String placeDeleteConfirmation(String name) {
+    return 'Are you sure you want to delete $name?';
+  }
+
+  @override
+  String get placesFixedTitle => 'Fixed places';
+
+  @override
+  String get emptyCustomPlacesTitle => 'No custom places yet';
+
+  @override
+  String get emptyCustomPlacesHint => 'Add your gym, class, or another place.';
+
+  @override
+  String savedPlacesLimit(int count) {
+    return 'You can save up to $count custom places.';
+  }
+
+  @override
+  String get nearbyLocationRequired =>
+      'Enable location to find nearby stations.';
+
+  @override
+  String get nearbyDistanceUnavailable =>
+      'Distance is unavailable until location is enabled.';
+
+  @override
+  String preferencesLoadError(String error) {
+    return 'Could not load settings: $error';
+  }
+
+  @override
   String get mapOsmAttribution =>
-      'Community-mapped OpenStreetMap data; not official';
+      'Community-contributed OpenStreetMap data · © OpenStreetMap contributors; not official';
 
   @override
   String get mapSourceOfficial => 'Official source';
@@ -976,12 +1277,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpAddYourStation => 'Help us add your station';
 
   @override
-  String get helpAddStationTitle => 'Help add a station to TransitSync';
+  String get helpAddStationOpenFailed =>
+      'Couldn\'t open OpenStreetMap. Please try again later.';
 
   @override
-  String helpAddStationMessage(String latitude, String longitude) {
-    return 'I found a missing transit station near these coordinates: $latitude, $longitude. Please help add it to TransitSync.';
-  }
+  String get fakeCallMenuTitle => 'Fake Call';
+
+  @override
+  String get fakeCallMenuSubtitle => 'Tap to place a fake call';
+
+  @override
+  String get fakeCallEmergencyButton => 'Emergency fake call';
+
+  @override
+  String get safetyTitle => 'Safety';
 
   @override
   String get fakeCallButton => 'Schedule a call';
@@ -1039,6 +1348,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fakeCallNameRequired => 'Enter a caller name.';
+
+  @override
+  String get fakeCallDefaultName => 'Incoming call';
 
   @override
   String get fakeCallDelayInvalid => 'Enter a delay from 1 to 3600 seconds.';
@@ -1236,7 +1548,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackTitle => 'Rate a recent trip';
 
   @override
+  String get feedbackMenuTitle => 'Feedback';
+
+  @override
   String get feedbackOpenForm => 'Rate a trip';
+
+  @override
+  String get feedbackLatestTrip => 'Latest trip';
 
   @override
   String get feedbackAdminTitle => 'Passenger feedback';
@@ -1385,7 +1703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trustedContactsAdd => 'Add contact';
 
   @override
-  String get trustedContactsEmpty => 'No contacts are saved.';
+  String get trustedContactsEmpty => 'No contacts yet.';
 
   @override
   String get trustedContactsRevoke => 'Revoke consent and delete data';

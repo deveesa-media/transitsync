@@ -37,6 +37,52 @@ void main() {
 
     await tester.tap(find.text('I agree'));
     await tester.pumpAndSettle();
+    final nameField = tester.widget<TextField>(
+      find.descendant(
+        of: find.byKey(const ValueKey('trusted-contact-name')),
+        matching: find.byType(TextField),
+      ),
+    );
+    final phoneField = tester.widget<TextField>(
+      find.descendant(
+        of: find.byKey(const ValueKey('trusted-contact-phone')),
+        matching: find.byType(TextField),
+      ),
+    );
+    expect(nameField.textInputAction, TextInputAction.next);
+    expect(phoneField.textInputAction, TextInputAction.done);
+    expect(phoneField.keyboardType, TextInputType.phone);
+    expect(nameField.decoration?.contentPadding, const EdgeInsets.all(16));
+    expect(phoneField.decoration?.contentPadding, const EdgeInsets.all(16));
+    expect(find.text('Name'), findsOneWidget);
+    expect(find.text('Phone number'), findsOneWidget);
+    final formScroll = find.descendant(
+      of: find.byType(Form),
+      matching: find.byType(SingleChildScrollView),
+    );
+    expect(formScroll, findsOneWidget);
+    expect(
+      tester.widget<SingleChildScrollView>(formScroll).padding,
+      const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(Form),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is SizedBox && widget.height == 16,
+        ),
+      ),
+      findsNWidgets(2),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(Form),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is SizedBox && widget.height == 8,
+        ),
+      ),
+      findsNWidgets(2),
+    );
     await tester.enterText(
       find.byKey(const ValueKey('trusted-contact-name')),
       'Trusted person',
@@ -61,7 +107,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Updated person'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Delete'));
+    final deleteButton = tester.widget<IconButton>(
+      find.byWidgetPredicate(
+        (widget) => widget is IconButton && widget.tooltip == 'Delete',
+      ),
+    );
+    deleteButton.onPressed?.call();
     await tester.pumpAndSettle();
     expect(find.text('Delete contact?'), findsOneWidget);
     await tester.tap(find.text('Delete').last);

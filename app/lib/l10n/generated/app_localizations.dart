@@ -6,9 +6,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
 
 // ignore_for_file: type=lint
 
@@ -97,10 +99,174 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('de'),
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('it'),
   ];
+
+  /// No description provided for @mapStationPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nearby station'**
+  String get mapStationPromptTitle;
+
+  /// No description provided for @mapStationPromptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose a station'**
+  String get mapStationPromptSubtitle;
+
+  /// No description provided for @stationBusName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus station'**
+  String get stationBusName;
+
+  /// No description provided for @stationTramName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tram station'**
+  String get stationTramName;
+
+  /// No description provided for @stationMetroName.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro station'**
+  String get stationMetroName;
+
+  /// No description provided for @optionTileMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing title'**
+  String get optionTileMissingTitle;
+
+  /// No description provided for @homeFromPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'From where?'**
+  String get homeFromPrompt;
+
+  /// No description provided for @homeToPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'To where?'**
+  String get homeToPrompt;
+
+  /// No description provided for @homeLinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lines'**
+  String get homeLinesTitle;
+
+  /// No description provided for @homeNearestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest station'**
+  String get homeNearestTitle;
+
+  /// No description provided for @homeNoLinesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No transit lines are available.'**
+  String get homeNoLinesAvailable;
+
+  /// No description provided for @settingsMyPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'My places'**
+  String get settingsMyPlaces;
+
+  /// No description provided for @settingsPlacesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} places'**
+  String settingsPlacesCount(int count);
+
+  /// No description provided for @mapRegionEgypt.
+  ///
+  /// In en, this message translates to:
+  /// **'Egypt'**
+  String get mapRegionEgypt;
+
+  /// No description provided for @mapFilterMetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro'**
+  String get mapFilterMetro;
+
+  /// No description provided for @mapFilterTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get mapFilterTrain;
+
+  /// No description provided for @mapFilterMonorail.
+  ///
+  /// In en, this message translates to:
+  /// **'Monorail'**
+  String get mapFilterMonorail;
+
+  /// No description provided for @mapFilterElectricTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric train'**
+  String get mapFilterElectricTrain;
+
+  /// No description provided for @mapFilterBrt.
+  ///
+  /// In en, this message translates to:
+  /// **'BRT'**
+  String get mapFilterBrt;
+
+  /// No description provided for @mapPartialStationsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stations available — more stations coming soon.'**
+  String mapPartialStationsNotice(int count);
+
+  /// No description provided for @mapFilterTram.
+  ///
+  /// In en, this message translates to:
+  /// **'Tram'**
+  String get mapFilterTram;
+
+  /// No description provided for @mapNoStationsForType.
+  ///
+  /// In en, this message translates to:
+  /// **'No {mode} stations in {city}.'**
+  String mapNoStationsForType(String mode, String city);
+
+  /// No description provided for @mapLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Map legend'**
+  String get mapLegend;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// No description provided for @mapFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get mapFullscreen;
+
+  /// No description provided for @mapExitFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen'**
+  String get mapExitFullscreen;
 
   /// No description provided for @appName.
   ///
@@ -137,6 +303,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where are you going today?'**
   String get homeGreeting;
+
+  /// No description provided for @navigationHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navigationHome;
+
+  /// No description provided for @navigationMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get navigationMap;
+
+  /// No description provided for @navigationPlanTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trip'**
+  String get navigationPlanTrip;
+
+  /// No description provided for @navigationProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navigationProfile;
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreTitle;
+
+  /// No description provided for @mapTilesOfflineCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode: the saved map and stations are available.'**
+  String get mapTilesOfflineCache;
+
+  /// No description provided for @mapAutoCacheDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The map is saved automatically as you browse and will work offline in places you have already viewed.'**
+  String get mapAutoCacheDescription;
+
+  /// No description provided for @mapAutoCacheEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic map saving is enabled.'**
+  String get mapAutoCacheEnabled;
+
+  /// No description provided for @mapAutoCacheUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic offline map saving is unavailable on this platform.'**
+  String get mapAutoCacheUnavailable;
+
+  /// No description provided for @mapClearSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved map'**
+  String get mapClearSaved;
+
+  /// No description provided for @mapCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved map tiles cleared.'**
+  String get mapCacheCleared;
+
+  /// No description provided for @mapCacheClearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear the saved map tiles.'**
+  String get mapCacheClearFailed;
+
+  /// No description provided for @mapDownloadArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Download map area'**
+  String get mapDownloadArea;
+
+  /// No description provided for @mapDownloadMinya.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Minya map for offline use'**
+  String get mapDownloadMinya;
+
+  /// No description provided for @mapOfflineMapStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline map status'**
+  String get mapOfflineMapStatusTitle;
+
+  /// No description provided for @mapOfflineMapStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline map: {tiles} saved tiles · {megabytes} MB'**
+  String mapOfflineMapStatus(int tiles, String megabytes);
+
+  /// No description provided for @mapDownloadEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated: {tiles} tiles, about {megabytes} MB (20 KB per tile).'**
+  String mapDownloadEstimate(int tiles, String megabytes);
+
+  /// No description provided for @mapDownloadProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% · {tiles} tiles attempted'**
+  String mapDownloadProgress(int percent, int tiles);
+
+  /// No description provided for @mapDownloadCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mapDownloadCancel;
+
+  /// No description provided for @mapDownloadProviderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads are unavailable. Configure a tile provider that permits storage and downloads; public OSM tiles cannot be bulk-downloaded.'**
+  String get mapDownloadProviderUnavailable;
+
+  /// No description provided for @mapDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The map download failed. Check your connection and try again.'**
+  String get mapDownloadFailed;
+
+  /// No description provided for @mapDownloadCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The map area is ready for offline use.'**
+  String get mapDownloadCompleted;
 
   /// No description provided for @whereTo.
   ///
@@ -641,18 +939,6 @@ abstract class AppLocalizations {
   /// **'Train'**
   String get modeTrain;
 
-  /// No description provided for @reduceMotion.
-  ///
-  /// In en, this message translates to:
-  /// **'Reduce motion'**
-  String get reduceMotion;
-
-  /// No description provided for @reduceMotionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Turns off animations'**
-  String get reduceMotionHint;
-
   /// No description provided for @demoDataNote.
   ///
   /// In en, this message translates to:
@@ -671,6 +957,18 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get searchHint;
 
+  /// No description provided for @stationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a station'**
+  String get stationSearchHint;
+
+  /// No description provided for @chooseCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city'**
+  String get chooseCityHint;
+
   /// No description provided for @placesIn.
   ///
   /// In en, this message translates to:
@@ -682,6 +980,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No transit data for this governorate yet.'**
   String get noDataForGovernorate;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get noData;
 
   /// No description provided for @exploreMap.
   ///
@@ -755,10 +1059,232 @@ abstract class AppLocalizations {
   /// **'Map tiles could not load; stations and lines are still visible.'**
   String get mapTilesError;
 
+  /// No description provided for @mapMeetingPointFirstPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the first point on the map.'**
+  String get mapMeetingPointFirstPrompt;
+
+  /// No description provided for @mapMeetingPointSecondPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the second point on the map.'**
+  String get mapMeetingPointSecondPrompt;
+
+  /// No description provided for @mapMeetingPointError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find a meeting station.'**
+  String get mapMeetingPointError;
+
+  /// No description provided for @mapMeetingPointDistanceFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from the first point: {distance}'**
+  String mapMeetingPointDistanceFirst(String distance);
+
+  /// No description provided for @mapMeetingPointDistanceSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from the second point: {distance}'**
+  String mapMeetingPointDistanceSecond(String distance);
+
+  /// No description provided for @mapDistanceKilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} km'**
+  String mapDistanceKilometers(String distance);
+
+  /// No description provided for @mapDistanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} m'**
+  String mapDistanceMeters(int distance);
+
+  /// No description provided for @mapStartTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get mapStartTrip;
+
+  /// No description provided for @mapMeetingPointButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet at a station'**
+  String get mapMeetingPointButton;
+
+  /// No description provided for @mapOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode - stations are available.'**
+  String get mapOfflineNotice;
+
+  /// No description provided for @mapOfflineRoadNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode - stations are available; street maps may be unavailable.'**
+  String get mapOfflineRoadNotice;
+
+  /// No description provided for @mapReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload map'**
+  String get mapReload;
+
+  /// No description provided for @mapUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps are unavailable on this device.'**
+  String get mapUnavailable;
+
+  /// No description provided for @mapLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not load. Check your connection and retry.'**
+  String get mapLoadFailure;
+
+  /// No description provided for @mapPickerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place or station...'**
+  String get mapPickerSearchHint;
+
+  /// No description provided for @mapPickerSearchFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Address search failed.'**
+  String get mapPickerSearchFailure;
+
+  /// No description provided for @mapPickerResolvingAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the address...'**
+  String get mapPickerResolvingAddress;
+
+  /// No description provided for @mapPickerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm place'**
+  String get mapPickerConfirm;
+
+  /// No description provided for @editPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get editPlace;
+
+  /// No description provided for @placeNameExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Gym, Grandma\'s house, class'**
+  String get placeNameExample;
+
+  /// No description provided for @placeOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Location on map'**
+  String get placeOnMap;
+
+  /// No description provided for @placeChooseOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose a location'**
+  String get placeChooseOnMap;
+
+  /// No description provided for @placeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a place name.'**
+  String get placeNameRequired;
+
+  /// No description provided for @placeNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Place names must be between {min} and {max} characters.'**
+  String placeNameLength(int min, int max);
+
+  /// No description provided for @placeSelectOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the place on the map first.'**
+  String get placeSelectOnMap;
+
+  /// No description provided for @placeOutsideEgypt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location in Egypt.'**
+  String get placeOutsideEgypt;
+
+  /// No description provided for @placeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Place not found.'**
+  String get placeNotFound;
+
+  /// No description provided for @placeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {name}.'**
+  String placeSaved(String name);
+
+  /// No description provided for @placeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete place?'**
+  String get placeDeleteTitle;
+
+  /// No description provided for @placeDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {name}?'**
+  String placeDeleteConfirmation(String name);
+
+  /// No description provided for @placesFixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed places'**
+  String get placesFixedTitle;
+
+  /// No description provided for @emptyCustomPlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom places yet'**
+  String get emptyCustomPlacesTitle;
+
+  /// No description provided for @emptyCustomPlacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your gym, class, or another place.'**
+  String get emptyCustomPlacesHint;
+
+  /// No description provided for @savedPlacesLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save up to {count} custom places.'**
+  String savedPlacesLimit(int count);
+
+  /// No description provided for @nearbyLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable location to find nearby stations.'**
+  String get nearbyLocationRequired;
+
+  /// No description provided for @nearbyDistanceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance is unavailable until location is enabled.'**
+  String get nearbyDistanceUnavailable;
+
+  /// No description provided for @preferencesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load settings: {error}'**
+  String preferencesLoadError(String error);
+
   /// No description provided for @mapOsmAttribution.
   ///
   /// In en, this message translates to:
-  /// **'Community-mapped OpenStreetMap data; not official'**
+  /// **'Community-contributed OpenStreetMap data · © OpenStreetMap contributors; not official'**
   String get mapOsmAttribution;
 
   /// No description provided for @mapSourceOfficial.
@@ -1727,17 +2253,35 @@ abstract class AppLocalizations {
   /// **'Help us add your station'**
   String get helpAddYourStation;
 
-  /// No description provided for @helpAddStationTitle.
+  /// No description provided for @helpAddStationOpenFailed.
   ///
   /// In en, this message translates to:
-  /// **'Help add a station to TransitSync'**
-  String get helpAddStationTitle;
+  /// **'Couldn\'t open OpenStreetMap. Please try again later.'**
+  String get helpAddStationOpenFailed;
 
-  /// No description provided for @helpAddStationMessage.
+  /// No description provided for @fakeCallMenuTitle.
   ///
   /// In en, this message translates to:
-  /// **'I found a missing transit station near these coordinates: {latitude}, {longitude}. Please help add it to TransitSync.'**
-  String helpAddStationMessage(String latitude, String longitude);
+  /// **'Fake Call'**
+  String get fakeCallMenuTitle;
+
+  /// No description provided for @fakeCallMenuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to place a fake call'**
+  String get fakeCallMenuSubtitle;
+
+  /// No description provided for @fakeCallEmergencyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fake call'**
+  String get fakeCallEmergencyButton;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get safetyTitle;
 
   /// No description provided for @fakeCallButton.
   ///
@@ -1828,6 +2372,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a caller name.'**
   String get fakeCallNameRequired;
+
+  /// No description provided for @fakeCallDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get fakeCallDefaultName;
 
   /// No description provided for @fakeCallDelayInvalid.
   ///
@@ -2165,11 +2715,23 @@ abstract class AppLocalizations {
   /// **'Rate a recent trip'**
   String get feedbackTitle;
 
+  /// No description provided for @feedbackMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedbackMenuTitle;
+
   /// No description provided for @feedbackOpenForm.
   ///
   /// In en, this message translates to:
   /// **'Rate a trip'**
   String get feedbackOpenForm;
+
+  /// No description provided for @feedbackLatestTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest trip'**
+  String get feedbackLatestTrip;
 
   /// No description provided for @feedbackAdminTitle.
   ///
@@ -2432,7 +2994,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustedContactsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No contacts are saved.'**
+  /// **'No contacts yet.'**
   String get trustedContactsEmpty;
 
   /// No description provided for @trustedContactsRevoke.
@@ -2650,8 +3212,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2662,12 +3230,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
   }
 
   throw FlutterError(

@@ -52,6 +52,7 @@ class TripDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.tripTitle)),
       body: SafeArea(
+        top: false,
         child: ContentWidth(
           child: AsyncView<Trip?>(
             value: savedRoute == null
@@ -65,7 +66,15 @@ class TripDetailScreen extends ConsumerWidget {
                 return Padding(
                   padding: const EdgeInsets.all(AppSpacing.xl),
                   child: Center(
-                    child: Text(l10n.noTrips, style: context.text.titleMedium),
+                    child: BorderedCard(
+                      child: Text(
+                        l10n.noTrips,
+                        style: AppTextStyles.cardTitle(
+                          color: context.colors.onSurface,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   ),
                 );
               }

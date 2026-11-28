@@ -7,6 +7,9 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/app_field_shadow.dart';
+import '../../core/widgets/app_list_row.dart';
+import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/station_name_label.dart';
 
 /// Bottom sheet with every station in one simple list.
@@ -36,18 +39,21 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
             children: [
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                child: TextField(
-                  onChanged: (value) => setState(() => _query = value),
-                  decoration: appInputDecoration(
-                    context,
-                    context.l10n.searchHint,
-                  ).copyWith(prefixIcon: const Icon(Icons.search)),
+                child: AppFieldShadow(
+                  child: TextField(
+                    style: appTextFieldStyle(context),
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: appInputDecoration(
+                      context,
+                      context.l10n.stationSearchHint,
+                    ).copyWith(prefixIcon: const Icon(Icons.search)),
+                  ),
                 ),
               ),
               Expanded(
                 child: AsyncView<List<Station>>(
-                  value: ref.watch(stationsProvider),
-                  onRetry: () => ref.invalidate(stationsProvider),
+                  value: ref.watch(localNearbyStationsProvider),
+                  onRetry: () => ref.invalidate(localNearbyStationsProvider),
                   builder: (allStations) {
                     final stations =
                         allStations
@@ -64,21 +70,36 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                             (a, b) =>
                                 a.name.of(lang).compareTo(b.name.of(lang)),
                           );
+                    if (stations.isEmpty) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          child: BorderedCard(
+                            child: Text(
+                              context.l10n.mapNoStations,
+                              style: AppTextStyles.cardTitle(
+                                color: context.colors.onSurface,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
                     return ListView.separated(
                       itemCount: stations.length,
                       separatorBuilder: (context, index) => const Divider(),
                       itemBuilder: (context, index) {
                         final station = stations[index];
-                        return ListTile(
-                          minTileHeight: 64,
-                          leading: const Icon(Icons.place_outlined),
-                          title: StationNameLabel(
-                            name: station.name.of(lang),
-                            englishOnly:
-                                lang == 'ar' &&
-                                !station.name.values.containsKey('ar'),
-                            style: context.text.titleMedium,
-                          ),
+                        final name = station.name.of(lang);
+                        return AppListRow(
+                          title: stationDisplayName(context, name),
+                          subtitle:
+                              lang == 'ar' &&
+                                  !station.name.values.containsKey('ar')
+                              ? context.l10n.stationEnglishOnly
+                              : null,
+                          icon: Icons.place_outlined,
                           onTap: () => Navigator.of(context).pop(station),
                         );
                       },

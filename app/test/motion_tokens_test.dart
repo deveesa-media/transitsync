@@ -27,27 +27,27 @@ void main() {
     expect(find.byType(AppearBuilder), findsNWidgets(8));
   });
 
-  testWidgets('reduced motion renders reveal at its final value immediately', (
+  testWidgets('appear animations always run for their configured duration', (
     tester,
   ) async {
     var progress = 0.0;
     await tester.pumpWidget(
       MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: AppearBuilder(
-            duration: MotionTokens.slow,
-            builder: (context, value) {
-              progress = value;
-              return Text(value.toStringAsFixed(1));
-            },
-          ),
+        home: AppearBuilder(
+          duration: MotionTokens.slow,
+          builder: (context, value) {
+            progress = value;
+            return Text(value.toStringAsFixed(1));
+          },
         ),
       ),
     );
 
-    expect(progress, 1);
-    await tester.pump(MotionTokens.slow);
+    expect(progress, 0);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(progress, greaterThan(0));
+    expect(progress, lessThan(1));
+    await tester.pump(const Duration(milliseconds: 250));
     expect(progress, 1);
   });
 }

@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import '../motion/splash_overlay.dart';
+import '../providers/settings_provider.dart';
+import '../../theme/app_theme.dart';
+import '../widgets/offline_banner.dart';
+
+double transitTextScaleFactor(double systemScale, double preferenceScale) =>
+    (systemScale * preferenceScale).clamp(0.8, 1.3).toDouble();
+
+/// MaterialApp shared by both apps: theme, language, RTL/LTR, text scale,
+/// motion setting and the opening animation.
+class TransitMaterialApp extends ConsumerWidget {
+  const TransitMaterialApp({
+    super.key,
+    required this.router,
+    this.showSplash = true,
+  });
+
+  final GoRouter router;
+  final bool showSplash;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider);
+    return MaterialApp.router(
+      title: 'TransitSync',
+      debugShowCheckedModeBanner: false,
+      routerConfig: router,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme.copyWith(
+        scaffoldBackgroundColor: AppColors.scaffoldDark,
+      ),
+      themeMode: settings.themeMode,
+      locale: settings.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: const [
+        Locale('ar'),
+        Locale('en'),
+        Locale('fr'),
+        Locale('de'),
+        Locale('it'),
+      ],
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+
+        // The chosen scale is applied on top of the phone's text scale.
+        final system = media.textScaler.scale(1.0);
+        final factor = transitTextScaleFactor(system, settings.textScale);
+        final iconButtonStyle = Theme.of(context).iconButtonTheme.style
+            ?.copyWith(iconSize: WidgetStatePropertyAll(24 * factor));
+        const overlayStyle = SystemUiOverlayStyle(
+          statusBarColor: AppColors.tealColor,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: AppColors.tealColor,
+          systemNavigationBarDividerColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.light,
+          systemNavigationBarContrastEnforced: false,
+        );
+
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyle,
+          child: MediaQuery(
+            data: media.copyWith(textScaler: TextScaler.linear(factor)),
+            child: IconButtonTheme(
+              data: IconButtonThemeData(style: iconButtonStyle),
+              child: IconTheme(
+                data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(
+                      child: showSplash
+                          ? SplashOverlay(
+                              child: child ?? const SizedBox.shrink(),
+                            )
+                          : child ?? const SizedBox.shrink(),
+                    ),
+                    const OfflineBanner(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

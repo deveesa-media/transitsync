@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/motion/motion.dart';
 import '../../core/motion/motion_tokens.dart';
+import '../../core/localization/app_languages.dart';
 import '../../core/providers/location_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/location_service.dart';
@@ -11,8 +12,10 @@ import '../../core/services/preferences_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/content_width.dart';
+import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -24,13 +27,6 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   static const _steps = 6;
-  static const _languages = <({String code, String name})>[
-    (code: 'ar', name: 'العربية'),
-    (code: 'en', name: 'English'),
-    (code: 'fr', name: 'Français'),
-    (code: 'es', name: 'Español'),
-  ];
-
   final _pageController = PageController();
   int _step = 0;
   bool _requestingLocation = false;
@@ -78,27 +74,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     setState(() => _step++);
-    if (reduceMotion(context)) {
-      _pageController.jumpToPage(_step);
-    } else {
-      _pageController.animateToPage(
-        _step,
-        duration: MotionTokens.onboardingPage,
-        curve: MotionTokens.standardCurve,
-      );
-    }
+    _pageController.animateToPage(
+      _step,
+      duration: MotionTokens.onboardingPage,
+      curve: MotionTokens.standardCurve,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final pages = [
       _OnboardingPage(
         title: l10n.onboardingLanguageTitle,
         description: l10n.onboardingIntro,
         children: [
-          for (final language in _languages)
+          for (final language in appLanguages)
             OptionTile(
               label: language.name,
               selected:
@@ -123,10 +116,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               onTap: () =>
                   ref.read(settingsProvider.notifier).setTextScale(scale),
             ),
-          Card(
+          BorderedCard(
+            padding: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
-              child: Text(l10n.textPreview, style: context.text.bodyLarge),
+              child: Text(
+                l10n.textPreview,
+                style: context.text.bodyLarge?.copyWith(
+                  color: isDark
+                      ? AppColors.textOnCardDark
+                      : AppColors.textOnCard,
+                ),
+              ),
             ),
           ),
         ],
@@ -143,14 +144,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               onTap: () =>
                   ref.read(settingsProvider.notifier).setThemeMode(theme),
             ),
-          Card(
+          BorderedCard(
+            padding: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Row(
                 spacing: AppSpacing.md,
                 children: [
-                  Icon(Icons.train, color: context.colors.secondary),
-                  Expanded(child: Text(l10n.appName)),
+                  Icon(Icons.train, color: context.colors.primary),
+                  Expanded(
+                    child: Text(
+                      l10n.appName,
+                      style: context.text.bodyMedium?.copyWith(
+                        color: isDark
+                            ? AppColors.textOnCardDark
+                            : AppColors.textOnCard,
+                      ),
+                    ),
+                  ),
                   const Icon(Icons.check_circle_outline),
                 ],
               ),
@@ -162,7 +173,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         title: l10n.onboardingWalkingTitle,
         description: l10n.walkingTimeHint,
         children: [
-          Text(l10n.walkingSpeedTitle, style: context.text.titleMedium),
+          Text(
+            l10n.walkingSpeedTitle,
+            style: context.text.titleMedium?.copyWith(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? context.colors.onSurface
+                  : AppColors.tealColor,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           for (final speed in PreferencesService.allowedWalkingSpeeds)
             OptionTile(
               label:
@@ -172,7 +192,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               onTap: () =>
                   ref.read(settingsProvider.notifier).setWalkingSpeed(speed),
             ),
-          Text(l10n.maxWalkingDistanceTitle, style: context.text.titleMedium),
+          Text(
+            l10n.maxWalkingDistanceTitle,
+            style: context.text.titleMedium?.copyWith(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? context.colors.onSurface
+                  : AppColors.tealColor,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           for (final distance in PreferencesService.allowedWalkingDistances)
             OptionTile(
               label: l10n.walkDistance(distance.toString()),
@@ -218,7 +247,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           if (_locationResult != null)
             Text(
               _locationMessage(l10n, _locationResult!),
-              style: context.text.bodyMedium,
+              style: context.text.bodyMedium?.copyWith(
+                color: isDark
+                    ? AppColors.mutedOnScaffoldDark
+                    : AppColors.textOnScaffoldLight,
+              ),
               textAlign: TextAlign.center,
             ),
           OutlinedButton(
@@ -230,8 +263,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ];
 
     return Scaffold(
+      backgroundColor: isDark ? AppColors.scaffoldDark : null,
       appBar: TransitAppBar(title: Text(l10n.onboardingTitle)),
       body: SafeArea(
+        top: false,
         child: ContentWidth(
           child: Column(
             children: [
@@ -253,7 +288,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       label: l10n.stepNumber(index + 1),
                       selected: index == _step,
                       child: AnimatedContainer(
-                        duration: motion(context, MotionTokens.fast),
+                        duration: motion(MotionTokens.fast),
                         width: index == _step ? 24 : 10,
                         height: 10,
                         decoration: BoxDecoration(
@@ -277,9 +312,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 child: Row(
                   spacing: AppSpacing.sm,
                   children: [
-                    TextButton(
-                      onPressed: () => _finish(useDefaults: true),
-                      child: Text(l10n.onboardingSkip),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => _finish(useDefaults: true),
+                        child: Text(l10n.onboardingSkip),
+                      ),
                     ),
                     const Spacer(),
                     FilledButton(
@@ -356,8 +393,22 @@ class _OnboardingPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
         children: [
-          Text(title, style: context.text.headlineMedium),
-          Text(description, style: context.text.bodyLarge),
+          Text(
+            title,
+            style: context.text.headlineMedium?.copyWith(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? context.colors.onSurface
+                  : AppColors.tealColor,
+            ),
+          ),
+          Text(
+            description,
+            style: context.text.bodyLarge?.copyWith(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.mutedOnScaffoldDark
+                  : AppColors.textOnScaffoldLight,
+            ),
+          ),
           ...children,
         ],
       ),

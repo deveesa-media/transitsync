@@ -17,6 +17,7 @@ import '../../core/services/trip_safety_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/app_field_shadow.dart';
 
 class SafeTripCheckInCard extends ConsumerStatefulWidget {
   const SafeTripCheckInCard({
@@ -240,20 +241,25 @@ class _SafeTripCheckInCardState extends ConsumerState<SafeTripCheckInCard> {
             ),
           ),
           if (contacts.isNotEmpty)
-            DropdownButtonFormField<String>(
-              initialValue: selectedPhone,
-              decoration: InputDecoration(labelText: l10n.safeTripRecipient),
-              items: [
-                DropdownMenuItem(value: '', child: Text(l10n.safeTripNoNumber)),
-                for (final contact in contacts)
+            AppFieldShadow(
+              child: DropdownButtonFormField<String>(
+                initialValue: selectedPhone,
+                decoration: InputDecoration(labelText: l10n.safeTripRecipient),
+                items: [
                   DropdownMenuItem(
-                    value: contact.phone,
-                    child: Text('${contact.name} · ${contact.phone}'),
+                    value: '',
+                    child: Text(l10n.safeTripNoNumber),
                   ),
-              ],
-              onChanged: _isTracking || _arrived || _delayed
-                  ? null
-                  : (phone) => setState(() => _selectedPhone = phone),
+                  for (final contact in contacts)
+                    DropdownMenuItem(
+                      value: contact.phone,
+                      child: Text('${contact.name} · ${contact.phone}'),
+                    ),
+                ],
+                onChanged: _isTracking || _arrived || _delayed
+                    ? null
+                    : (phone) => setState(() => _selectedPhone = phone),
+              ),
             )
           else
             Text(l10n.safeTripNoNumber, style: context.text.bodySmall),

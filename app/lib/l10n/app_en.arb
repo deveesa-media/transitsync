@@ -1,11 +1,92 @@
 {
+  "mapStationPromptTitle": "Your nearby station",
+  "mapStationPromptSubtitle": "Tap to choose a station",
+  "stationBusName": "Bus station",
+  "stationTramName": "Tram station",
+  "stationMetroName": "Metro station",
+  "optionTileMissingTitle": "Missing title",
   "@@locale": "en",
+  "homeFromPrompt": "From where?",
+  "homeToPrompt": "To where?",
+  "homeLinesTitle": "Your lines",
+  "homeNearestTitle": "Nearest station",
+  "homeNoLinesAvailable": "No transit lines are available.",
+  "settingsMyPlaces": "My places",
+  "settingsPlacesCount": "{count} places",
+  "@settingsPlacesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mapRegionEgypt": "Egypt",
+  "mapFilterMetro": "Metro",
+  "mapFilterTrain": "Train",
+  "mapFilterMonorail": "Monorail",
+  "mapFilterElectricTrain": "Electric train",
+  "mapFilterBrt": "BRT",
+  "mapPartialStationsNotice": "{count} stations available — more stations coming soon.",
+  "@mapPartialStationsNotice": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "mapFilterTram": "Tram",
+  "mapNoStationsForType": "No {mode} stations in {city}.",
+  "@mapNoStationsForType": {
+    "placeholders": {
+      "mode": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "mapLegend": "Map legend",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
+  "mapFullscreen": "Full screen",
+  "mapExitFullscreen": "Exit full screen",
   "appName": "TransitSync",
   "loading": "Loading…",
   "errorTitle": "Something went wrong",
   "errorBody": "Please check your internet connection and try again.",
   "retry": "Try again",
   "homeGreeting": "Where are you going today?",
+  "navigationHome": "Home",
+  "navigationMap": "Map",
+  "navigationPlanTrip": "Plan trip",
+  "navigationProfile": "Profile",
+  "moreTitle": "More",
+  "mapTilesOfflineCache": "Offline mode: the saved map and stations are available.",
+  "mapAutoCacheDescription": "The map is saved automatically as you browse and will work offline in places you have already viewed.",
+  "mapAutoCacheEnabled": "Automatic map saving is enabled.",
+  "mapAutoCacheUnavailable": "Automatic offline map saving is unavailable on this platform.",
+  "mapClearSaved": "Clear saved map",
+  "mapCacheCleared": "Saved map tiles cleared.",
+  "mapCacheClearFailed": "Could not clear the saved map tiles.",
+  "mapDownloadArea": "Download map area",
+  "mapDownloadMinya": "Download Minya map for offline use",
+  "mapOfflineMapStatusTitle": "Offline map status",
+  "mapOfflineMapStatus": "Offline map: {tiles} saved tiles · {megabytes} MB",
+  "@mapOfflineMapStatus": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadEstimate": "Estimated: {tiles} tiles, about {megabytes} MB (20 KB per tile).",
+  "@mapDownloadEstimate": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadProgress": "{percent}% · {tiles} tiles attempted",
+  "@mapDownloadProgress": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "tiles": { "type": "int" }
+    }
+  },
+  "mapDownloadCancel": "Cancel",
+  "mapDownloadProviderUnavailable": "Downloads are unavailable. Configure a tile provider that permits storage and downloads; public OSM tiles cannot be bulk-downloaded.",
+  "mapDownloadFailed": "The map download failed. Check your connection and try again.",
+  "mapDownloadCompleted": "The map area is ready for offline use.",
   "whereTo": "Plan a trip",
   "settings": "Settings",
   "fromLabel": "From",
@@ -189,11 +270,11 @@
   },
   "simulatedNote": "Results come from a simulated network, not live data.",
   "modeTrain": "Train",
-  "reduceMotion": "Reduce motion",
-  "reduceMotionHint": "Turns off animations",
   "demoDataNote": "This journey has no verified live timetable or crowding information.",
   "chooseGovernorate": "Choose a governorate",
   "searchHint": "Search",
+  "stationSearchHint": "Search for a station",
+  "chooseCityHint": "Choose a city",
   "placesIn": "Places in {governorate}",
   "@placesIn": {
     "placeholders": {
@@ -203,6 +284,7 @@
     }
   },
   "noDataForGovernorate": "No transit data for this governorate yet.",
+  "noData": "No data",
   "exploreMap": "Explore map",
   "mapTitle": "Transit map",
   "mapRegion": "City",
@@ -229,7 +311,70 @@
   "stationWithoutName": "Unnamed station",
   "mapNoLineRoutes": "No line routes are available for this city.",
   "mapTilesError": "Map tiles could not load; stations and lines are still visible.",
-  "mapOsmAttribution": "Community-mapped OpenStreetMap data; not official",
+  "mapMeetingPointFirstPrompt": "Choose the first point on the map.",
+  "mapMeetingPointSecondPrompt": "Choose the second point on the map.",
+  "mapMeetingPointError": "Could not find a meeting station.",
+  "mapMeetingPointDistanceFirst": "Distance from the first point: {distance}",
+  "@mapMeetingPointDistanceFirst": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapMeetingPointDistanceSecond": "Distance from the second point: {distance}",
+  "@mapMeetingPointDistanceSecond": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceKilometers": "{distance} km",
+  "@mapDistanceKilometers": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceMeters": "{distance} m",
+  "@mapDistanceMeters": {
+    "placeholders": { "distance": { "type": "int" } }
+  },
+  "mapStartTrip": "Start trip",
+  "mapMeetingPointButton": "Meet at a station",
+  "mapOfflineNotice": "Offline mode - stations are available.",
+  "mapOfflineRoadNotice": "Offline mode - stations are available; street maps may be unavailable.",
+  "mapReload": "Reload map",
+  "mapUnavailable": "Maps are unavailable on this device.",
+  "mapLoadFailure": "The map could not load. Check your connection and retry.",
+  "mapPickerSearchHint": "Search for a place or station...",
+  "mapPickerSearchFailure": "Address search failed.",
+  "mapPickerResolvingAddress": "Finding the address...",
+  "mapPickerConfirm": "Confirm place",
+  "editPlace": "Edit place",
+  "placeNameExample": "e.g. Gym, Grandma's house, class",
+  "placeOnMap": "Location on map",
+  "placeChooseOnMap": "Tap to choose a location",
+  "placeNameRequired": "Enter a place name.",
+  "placeNameLength": "Place names must be between {min} and {max} characters.",
+  "@placeNameLength": {
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "placeSelectOnMap": "Choose the place on the map first.",
+  "placeOutsideEgypt": "Choose a location in Egypt.",
+  "placeNotFound": "Place not found.",
+  "placeSaved": "Saved {name}.",
+  "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
+  "placeDeleteTitle": "Delete place?",
+  "placeDeleteConfirmation": "Are you sure you want to delete {name}?",
+  "@placeDeleteConfirmation": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "placesFixedTitle": "Fixed places",
+  "emptyCustomPlacesTitle": "No custom places yet",
+  "emptyCustomPlacesHint": "Add your gym, class, or another place.",
+  "savedPlacesLimit": "You can save up to {count} custom places.",
+  "@savedPlacesLimit": { "placeholders": { "count": { "type": "int" } } },
+  "nearbyLocationRequired": "Enable location to find nearby stations.",
+  "nearbyDistanceUnavailable": "Distance is unavailable until location is enabled.",
+  "preferencesLoadError": "Could not load settings: {error}",
+  "@preferencesLoadError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "mapOsmAttribution": "Community-contributed OpenStreetMap data · © OpenStreetMap contributors; not official",
   "mapSourceOfficial": "Official source",
   "mapSourceOpenData": "Open data",
   "mapSourceOsm": "OpenStreetMap · community",
@@ -547,14 +692,11 @@
   },
   "chooseStationManually": "Choose a station manually",
   "helpAddYourStation": "Help us add your station",
-  "helpAddStationTitle": "Help add a station to TransitSync",
-  "helpAddStationMessage": "I found a missing transit station near these coordinates: {latitude}, {longitude}. Please help add it to TransitSync.",
-  "@helpAddStationMessage": {
-    "placeholders": {
-      "latitude": { "type": "String" },
-      "longitude": { "type": "String" }
-    }
-  },
+  "helpAddStationOpenFailed": "Couldn't open OpenStreetMap. Please try again later.",
+  "fakeCallMenuTitle": "Fake Call",
+  "fakeCallMenuSubtitle": "Tap to place a fake call",
+  "fakeCallEmergencyButton": "Emergency fake call",
+  "safetyTitle": "Safety",
   "fakeCallButton": "Schedule a call",
   "fakeCallSetupTitle": "Set up a scheduled call",
   "fakeCallSetupHint": "Choose a caller label and delay. Settings stay on this device.",
@@ -580,6 +722,7 @@
   },
   "fakeCallBackgroundNotice": "The scheduled call timer ended while the app was in the background. No system notification was sent.",
   "fakeCallNameRequired": "Enter a caller name.",
+  "fakeCallDefaultName": "Incoming call",
   "fakeCallDelayInvalid": "Enter a delay from 1 to 3600 seconds.",
   "fakeCallSaveError": "Your call settings could not be saved on this device.",
   "meetingPointTitle": "Meeting point",
@@ -672,7 +815,9 @@
   "safetyUnlit": "Reported as unlit in the data",
   "safetyStationSources": "Station data sources",
   "feedbackTitle": "Rate a recent trip",
+  "feedbackMenuTitle": "Feedback",
   "feedbackOpenForm": "Rate a trip",
+  "feedbackLatestTrip": "Latest trip",
   "feedbackAdminTitle": "Passenger feedback",
   "feedbackIntro": "Feedback is saved on this device first and is not currently sent to a server.",
   "feedbackChooseTrip": "Choose a trip from your history",
@@ -733,7 +878,7 @@
   "trustedContactsConsentDescription": "If you agree, names and numbers are stored on this device for opening WhatsApp. No message is sent automatically. You can revoke consent to delete the saved data.",
   "trustedContactsConsentAgree": "I agree",
   "trustedContactsAdd": "Add contact",
-  "trustedContactsEmpty": "No contacts are saved.",
+  "trustedContactsEmpty": "No contacts yet.",
   "trustedContactsRevoke": "Revoke consent and delete data",
   "trustedContactsRevokeTitle": "Revoke consent?",
   "trustedContactsRevokeConfirmation": "All trusted contacts saved on this device will be deleted.",

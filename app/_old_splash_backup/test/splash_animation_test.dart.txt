@@ -1,0 +1,234 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:app/core/motion/splash_overlay.dart';
+import 'package:app/core/providers/startup_provider.dart';
+import 'package:app/core/theme/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _captureKey = ValueKey<String>('splash_capture');
+
+Widget _splashApp(Completer<void> readiness) {
+  return ProviderScope(
+    overrides: [
+      startupReadinessProvider.overrideWith((ref) => readiness.future),
+    ],
+    child: RepaintBoundary(
+      key: _captureKey,
+      child: const MaterialApp(
+        home: SplashOverlay(child: ColoredBox(color: Colors.white)),
+      ),
+    ),
+  );
+}
+
+void _expectSplashComposition(WidgetTester tester) {
+  expect(find.image(const AssetImage('assets/images/logo.png')), findsNothing);
+  expect(find.text('TransitSync'), findsOneWidget);
+
+  final animationArea = find.byWidgetPredicate(
+    (widget) => widget is SizedBox && widget.height == 260,
+  );
+  expect(animationArea, findsOneWidget);
+  expect(tester.getSize(animationArea).height, 260);
+
+  final train = find.byKey(const ValueKey<String>('splash_train'));
+  expect(train, findsOneWidget);
+  final trainContainer = find.descendant(
+    of: train,
+    matching: find.byType(Container),
+  );
+  expect(trainContainer, findsOneWidget);
+  expect(tester.getSize(train), const Size(60, 60));
+}
+
+Color _pixelAt(ByteData bytes, ui.Image image, Size logicalSize, Offset point) {
+  final x = (point.dx * image.width / logicalSize.width)
+      .round()
+      .clamp(0, image.width - 1)
+      .toInt();
+  final y = (point.dy * image.height / logicalSize.height)
+      .round()
+      .clamp(0, image.height - 1)
+      .toInt();
+  final offset = (y * image.width + x) * 4;
+  return Color.fromARGB(
+    bytes.getUint8(offset + 3),
+    bytes.getUint8(offset),
+    bytes.getUint8(offset + 1),
+    bytes.getUint8(offset + 2),
+  );
+}
+
+void _expectPixelNear(Color actual, Color expected) {
+  expect(actual.red, closeTo(expected.red, 20));
+  expect(actual.green, closeTo(expected.green, 20));
+  expect(actual.blue, closeTo(expected.blue, 20));
+}
+
+Future<void> _expectTwoEndpointDots(WidgetTester tester) async {
+  final captureFinder = find.byKey(_captureKey);
+  final animationArea = find.byWidgetPredicate(
+    (widget) => widget is SizedBox && widget.height == 260,
+  );
+  final boundary = tester.renderObject<RenderRepaintBoundary>(captureFinder);
+  final image = await tester.runAsync(() => boundary.toImage());
+  expect(image, isNotNull);
+
+  final capturedImage = image!;
+  try {
+    final bytes = await tester.runAsync(
+      () => capturedImage.toByteData(format: ui.ImageByteFormat.rawRgba),
+    );
+    expect(bytes, isNotNull);
+
+    final areaOrigin =
+        tester.getTopLeft(animationArea) - tester.getTopLeft(captureFinder);
+    final logicalSize = boundary.size;
+    final imageBytes = bytes!;
+    final splashArea = areaOrigin;
+
+    _expectPixelNear(
+      _pixelAt(
+        imageBytes,
+        capturedImage,
+        logicalSize,
+        splashArea + const Offset(18, 200),
+      ),
+      SplashColors.splashBackground,
+    );
+    _expectPixelNear(
+      _pixelAt(
+        imageBytes,
+        capturedImage,
+        logicalSize,
+        splashArea + const Offset(18, 172),
+      ),
+      SplashColors.splashAccent,
+    );
+    _expectPixelNear(
+      _pixelAt(
+        imageBytes,
+        capturedImage,
+        logicalSize,
+        splashArea + const Offset(282, 20),
+      ),
+      SplashColors.splashBackground,
+    );
+    _expectPixelNear(
+      _pixelAt(
+        imageBytes,
+        capturedImage,
+        logicalSize,
+        splashArea + const Offset(254, 20),
+      ),
+      SplashColors.splashAccent,
+    );
+    _expectPixelNear(
+      _pixelAt(
+        imageBytes,
+        capturedImage,
+        logicalSize,
+        splashArea + const Offset(150, 120),
+      ),
+      SplashColors.splashAccent,
+    );
+  } finally {
+    capturedImage.dispose();
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('animation area, endpoint dots, and train use requested sizes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_splashApp(readiness));
+    await tester.pump();
+
+    _expectSplashComposition(tester);
+    final train = find.byKey(const ValueKey<String>('splash_train'));
+    expect(tester.getSize(train), const Size(60, 60));
+    final route = find.byKey(const ValueKey<String>('splash_route'));
+    expect(tester.getSize(route), const Size(300, 260));
+
+    await tester.pump(const Duration(milliseconds: 500));
+    await _expectTwoEndpointDots(tester);
+
+    readiness.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('splash contains no logo image', (tester) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_splashApp(readiness));
+    await tester.pump();
+
+    _expectSplashComposition(tester);
+
+    readiness.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('splash uses the app teal background and requested palette', (
+    tester,
+  ) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_splashApp(readiness));
+    await tester.pump();
+
+    expect(
+      tester.widget<Material>(find.byType(Material)).color,
+      SplashColors.splashBackground,
+    );
+    expect(SplashColors.splashBackground, AppColors.tealColor);
+    expect(SplashColors.splashAccent, const Color(0xFFE85D04));
+    expect(SplashColors.splashText, const Color(0xFFFFFFFF));
+    expect(
+      tester.widget<Text>(find.text('TransitSync')).style?.color,
+      SplashColors.splashText,
+    );
+    expect(tester.widget<Text>(find.text('TransitSync')).style?.fontSize, 32);
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.byKey(const ValueKey<String>('splash_name')),
+          )
+          .opacity,
+      0,
+    );
+    expect(find.text('Smart Mobility in Egypt'), findsNothing);
+    expect(
+      find.image(const AssetImage('assets/images/logo.png')),
+      findsNothing,
+    );
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.byKey(const ValueKey<String>('splash_name')),
+          )
+          .opacity,
+      1,
+    );
+
+    readiness.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+  });
+}

@@ -14,9 +14,10 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/backend_pending_notice.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
-import '../../l10n/generated/app_localizations.dart';
+import '../../theme/app_theme.dart';
 
 class FeedbackScreen extends ConsumerStatefulWidget {
   const FeedbackScreen({super.key});
@@ -33,6 +34,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   int? _rating;
   DriverFeedback? _driverFeedback;
   FeedbackIssue? _issue;
+
+  @override
+  void initState() {
+    super.initState();
+    final recentTrips = ref.read(recentTripsProvider);
+    if (recentTrips.isNotEmpty) {
+      _selectedTripIndex = 0;
+      _selectedStationId = recentTrips.first.fromId;
+    }
+  }
 
   @override
   void dispose() {
@@ -58,7 +69,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     required Station? toStation,
   }) async {
     final station = [
-      if (fromStation != null) fromStation,
+      ?fromStation,
       if (toStation != null && toStation.id != fromStation?.id) toStation,
     ].where((item) => item.id == _selectedStationId).firstOrNull;
     final rating = _rating;
@@ -115,9 +126,8 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -132,37 +142,47 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       AsyncData(:final value) => value,
       _ => null,
     };
-    final selectedTrip = _selectedTripIndex == null ||
-            _selectedTripIndex! >= recentTrips.length
+    final selectedTrip =
+        _selectedTripIndex == null || _selectedTripIndex! >= recentTrips.length
         ? null
         : recentTrips[_selectedTripIndex!];
     final fromStation = selectedTrip == null
         ? null
-        : stations.where((station) => station.id == selectedTrip.fromId).firstOrNull;
+        : stations
+              .where((station) => station.id == selectedTrip.fromId)
+              .firstOrNull;
     final toStation = selectedTrip == null
         ? null
-        : stations.where((station) => station.id == selectedTrip.toId).firstOrNull;
+        : stations
+              .where((station) => station.id == selectedTrip.toId)
+              .firstOrNull;
     final stationChoices = [
-      if (fromStation != null) fromStation,
+      ?fromStation,
       if (toStation != null && toStation.id != fromStation?.id) toStation,
     ];
-    final selectedNetworkStation = transitDataset?.station(_selectedStationId ?? '');
-    final lines = selectedNetworkStation == null
-        ? const <TransitLine>[]
-        : transitDataset!.lines
-              .where(
-                (line) =>
-                    line.city == selectedNetworkStation.city &&
-                    line.stationIds.contains(selectedNetworkStation.id),
-              )
-              .toList()
-          ..sort((first, second) => first.name(context.langCode).compareTo(
-            second.name(context.langCode),
-          ));
+    final selectedNetworkStation = transitDataset?.station(
+      _selectedStationId ?? '',
+    );
+    final lines =
+        selectedNetworkStation == null
+              ? <TransitLine>[]
+              : transitDataset!.lines
+                    .where(
+                      (line) =>
+                          line.city == selectedNetworkStation.city &&
+                          line.stationIds.contains(selectedNetworkStation.id),
+                    )
+                    .toList()
+          ..sort(
+            (first, second) => first
+                .name(context.langCode)
+                .compareTo(second.name(context.langCode)),
+          );
 
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.feedbackTitle)),
       body: SafeArea(
+        top: false,
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
@@ -170,28 +190,39 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             const SizedBox(height: AppSpacing.md),
             Text(l10n.feedbackChooseTrip, style: context.text.titleLarge),
             if (recentTrips.isEmpty)
-              BorderedCard(child: Text(l10n.feedbackNoRecentTrips))
+              _buildNoTripRating(l10n)
             else
               for (var index = 0; index < recentTrips.length; index++)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: BorderedCard(
                     onTap: () => _selectTrip(index, recentTrips[index]),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppSpacing.sm,
                       children: [
-                        Icon(
-                          _selectedTripIndex == index
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_unchecked,
-                          color: context.colors.primary,
-                        ),
-                        Expanded(
-                          child: Text(
-                            '${recentTrips[index].fromName} → '
-                            '${recentTrips[index].toName}',
-                            style: context.text.titleMedium,
+                        if (index == 0)
+                          Text(
+                            l10n.feedbackLatestTrip,
+                            style: context.text.bodySmall,
                           ),
+                        Row(
+                          spacing: AppSpacing.sm,
+                          children: [
+                            Icon(
+                              _selectedTripIndex == index
+                                  ? Icons.radio_button_checked
+                                  : Icons.radio_button_unchecked,
+                              color: context.colors.primary,
+                            ),
+                            Expanded(
+                              child: Text(
+                                '${recentTrips[index].fromName} → '
+                                '${recentTrips[index].toName}',
+                                style: context.text.titleMedium,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -218,6 +249,64 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     );
   }
 
+  Widget _buildNoTripRating(AppLocalizations l10n) {
+    return BorderedCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          Text(l10n.feedbackNoRecentTrips, style: context.text.bodyMedium),
+          Text(l10n.feedbackRating, style: context.text.titleMedium),
+          _buildRatingStars(l10n),
+          AppFieldShadow(
+            child: TextField(
+              controller: _noteController,
+              style: appTextFieldStyle(context),
+              maxLength: 280,
+              maxLines: 3,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l10n.feedbackNote,
+                hintText: l10n.feedbackNoteHint,
+              ),
+            ),
+          ),
+          FilledButton.icon(
+            onPressed: null,
+            icon: const Icon(Icons.save_outlined),
+            label: Text(l10n.feedbackSubmit),
+          ),
+          Text(
+            l10n.feedbackLocalNotice,
+            style: context.text.bodySmall?.copyWith(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? null
+                  : AppColors.textOnScaffoldLight,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRatingStars(AppLocalizations l10n) {
+    return Wrap(
+      spacing: AppSpacing.xs,
+      children: [
+        for (var value = 1; value <= 5; value++)
+          IconButton(
+            tooltip: l10n.feedbackRatingLabel(value),
+            onPressed: () => setState(() => _rating = value),
+            icon: Icon(
+              value <= (_rating ?? 0) ? Icons.star : Icons.star_border,
+              color: context.colors.primary,
+              size: 32,
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _buildForm({
     required List<Station> stationChoices,
     required List<TransitLine> lines,
@@ -238,21 +327,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       spacing: AppSpacing.md,
       children: [
         Text(l10n.feedbackRating, style: context.text.titleLarge),
-        Wrap(
-          alignment: WrapAlignment.start,
-          children: [
-            for (var value = 1; value <= 5; value++)
-              IconButton(
-                tooltip: l10n.feedbackRatingLabel(value),
-                onPressed: () => setState(() => _rating = value),
-                icon: Icon(
-                  value <= (_rating ?? 0) ? Icons.star : Icons.star_border,
-                  color: context.colors.tertiary,
-                  size: 32,
-                ),
-              ),
-          ],
-        ),
+        _buildRatingStars(l10n),
         Text(l10n.feedbackDriverQuestion, style: context.text.titleMedium),
         Wrap(
           spacing: AppSpacing.sm,
@@ -278,57 +353,56 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
               ),
           ],
         ),
-        DropdownButtonFormField<String>(
-          initialValue: _selectedStationId,
-          decoration: InputDecoration(
-            labelText: l10n.feedbackAffectedStation,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final station in stationChoices)
-              DropdownMenuItem(
-                value: station.id,
-                child: StationNameLabel(
-                  name: station.name.of(context.langCode),
-                  englishOnly:
-                      context.langCode == 'ar' &&
-                      !station.name.values.containsKey('ar'),
+        AppFieldShadow(
+          child: DropdownButtonFormField<String>(
+            initialValue: _selectedStationId,
+            decoration: InputDecoration(labelText: l10n.feedbackAffectedStation),
+            items: [
+              for (final station in stationChoices)
+                DropdownMenuItem(
+                  value: station.id,
+                  child: StationNameLabel(
+                    name: station.name.of('ar'),
+                    englishName: station.name.of('en'),
+                    englishOnly: false,
+                  ),
                 ),
-              ),
-          ],
-          onChanged: (value) => setState(() {
-            _selectedStationId = value;
-            _selectedLineId = null;
-          }),
-        ),
-        DropdownButtonFormField<String?>(
-          initialValue: _selectedLineId,
-          decoration: InputDecoration(
-            labelText: l10n.feedbackLineOptional,
-            border: const OutlineInputBorder(),
+            ],
+            onChanged: (value) => setState(() {
+              _selectedStationId = value;
+              _selectedLineId = null;
+            }),
           ),
-          items: [
-            DropdownMenuItem(
-              value: null,
-              child: Text(l10n.feedbackLineUnknown),
-            ),
-            for (final line in lines)
-              DropdownMenuItem(
-                value: line.id,
-                child: Text(line.name(context.langCode)),
-              ),
-          ],
-          onChanged: (value) => setState(() => _selectedLineId = value),
         ),
-        TextField(
-          controller: _noteController,
-          maxLength: 280,
-          maxLines: 3,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            labelText: l10n.feedbackNote,
-            hintText: l10n.feedbackNoteHint,
-            border: const OutlineInputBorder(),
+        AppFieldShadow(
+          child: DropdownButtonFormField<String?>(
+            initialValue: _selectedLineId,
+            decoration: InputDecoration(labelText: l10n.feedbackLineOptional),
+            items: [
+              DropdownMenuItem(
+                value: null,
+                child: Text(l10n.feedbackLineUnknown),
+              ),
+              for (final line in lines)
+                DropdownMenuItem(
+                  value: line.id,
+                  child: Text(line.name(context.langCode)),
+                ),
+            ],
+            onChanged: (value) => setState(() => _selectedLineId = value),
+          ),
+        ),
+        AppFieldShadow(
+          child: TextField(
+            controller: _noteController,
+            style: appTextFieldStyle(context),
+            maxLength: 280,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l10n.feedbackNote,
+              hintText: l10n.feedbackNoteHint,
+            ),
           ),
         ),
         FilledButton.icon(
@@ -336,7 +410,14 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           icon: const Icon(Icons.save_outlined),
           label: Text(l10n.feedbackSubmit),
         ),
-        Text(l10n.feedbackLocalNotice, style: context.text.bodySmall),
+        Text(
+          l10n.feedbackLocalNotice,
+          style: context.text.bodySmall?.copyWith(
+            color: Theme.of(context).brightness == Brightness.dark
+                ? null
+                : AppColors.textOnScaffoldLight,
+          ),
+        ),
       ],
     );
   }

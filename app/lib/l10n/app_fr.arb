@@ -1,11 +1,92 @@
 {
+  "mapStationPromptTitle": "Votre station à proximité",
+  "mapStationPromptSubtitle": "Touchez pour choisir une station",
+  "stationBusName": "Arrêt de bus",
+  "stationTramName": "Arrêt de tramway",
+  "stationMetroName": "Station de métro",
+  "optionTileMissingTitle": "Titre manquant",
   "@@locale": "fr",
+  "homeFromPrompt": "Depuis où ?",
+  "homeToPrompt": "Vers où ?",
+  "homeLinesTitle": "Vos lignes",
+  "homeNearestTitle": "Station la plus proche",
+  "homeNoLinesAvailable": "Aucune ligne de transport n’est disponible.",
+  "settingsMyPlaces": "Mes lieux",
+  "settingsPlacesCount": "{count} lieux",
+  "@settingsPlacesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mapRegionEgypt": "Égypte",
+  "mapFilterMetro": "Métro",
+  "mapFilterTrain": "Train",
+  "mapFilterMonorail": "Monorail",
+  "mapFilterElectricTrain": "Train électrique",
+  "mapFilterBrt": "BRT",
+  "mapPartialStationsNotice": "{count} stations disponibles — d’autres stations bientôt.",
+  "@mapPartialStationsNotice": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "mapFilterTram": "Tramway",
+  "mapNoStationsForType": "Aucune station {mode} à {city}.",
+  "@mapNoStationsForType": {
+    "placeholders": {
+      "mode": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "mapLegend": "Légende de la carte",
+  "mapZoomIn": "Zoom avant",
+  "mapZoomOut": "Zoom arrière",
+  "mapFullscreen": "Plein écran",
+  "mapExitFullscreen": "Quitter le plein écran",
   "appName": "TransitSync",
   "loading": "Chargement…",
   "errorTitle": "Un problème est survenu",
   "errorBody": "Vérifiez votre connexion internet et réessayez.",
   "retry": "Réessayer",
   "homeGreeting": "Où allez-vous aujourd’hui ?",
+  "navigationHome": "Accueil",
+  "navigationMap": "Carte",
+  "navigationPlanTrip": "Planifier",
+  "navigationProfile": "Profil",
+  "moreTitle": "Plus",
+  "mapTilesOfflineCache": "Hors ligne : les tuiles enregistrées s’affichent si elles sont disponibles.",
+  "mapAutoCacheDescription": "La carte est enregistrée automatiquement pendant la consultation et reste disponible hors ligne dans les zones déjà visitées.",
+  "mapAutoCacheEnabled": "L’enregistrement automatique de la carte est activé.",
+  "mapAutoCacheUnavailable": "L’enregistrement automatique hors ligne n’est pas disponible sur cette plateforme.",
+  "mapClearSaved": "Effacer la carte enregistrée",
+  "mapCacheCleared": "Les tuiles enregistrées ont été effacées.",
+  "mapCacheClearFailed": "Impossible d’effacer les tuiles enregistrées.",
+  "mapDownloadArea": "Télécharger la carte de la zone",
+  "mapDownloadMinya": "Télécharger la carte de Minya pour une utilisation hors ligne",
+  "mapOfflineMapStatusTitle": "État de la carte hors ligne",
+  "mapOfflineMapStatus": "Carte hors ligne : {tiles} tuiles enregistrées · {megabytes} Mo",
+  "@mapOfflineMapStatus": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadEstimate": "Estimation : {tiles} tuiles, environ {megabytes} Mo (20 Ko par tuile).",
+  "@mapDownloadEstimate": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadProgress": "{percent} % · {tiles} tuiles traitées",
+  "@mapDownloadProgress": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "tiles": { "type": "int" }
+    }
+  },
+  "mapDownloadCancel": "Annuler",
+  "mapDownloadProviderUnavailable": "Téléchargement indisponible. Configurez un fournisseur autorisant le stockage et le téléchargement ; les tuiles OSM publiques ne peuvent pas être téléchargées en masse.",
+  "mapDownloadFailed": "Échec du téléchargement. Vérifiez la connexion et réessayez.",
+  "mapDownloadCompleted": "La carte de la zone est prête à être utilisée hors ligne.",
   "whereTo": "Planifier un trajet",
   "settings": "Réglages",
   "fromLabel": "De",
@@ -89,13 +170,14 @@
   "improvedBy": "{percent} % mieux",
   "simulatedNote": "Les résultats viennent d’un réseau simulé, pas de données réelles.",
   "modeTrain": "Train",
-  "reduceMotion": "Réduire les animations",
-  "reduceMotionHint": "Désactive les animations",
   "demoDataNote": "Ce trajet ne dispose pas d’horaires ni d’informations d’affluence en direct vérifiés.",
   "chooseGovernorate": "Choisir un gouvernorat",
   "searchHint": "Rechercher",
+  "stationSearchHint": "Rechercher une station",
+  "chooseCityHint": "Choisir une ville",
   "placesIn": "Lieux : {governorate}",
   "noDataForGovernorate": "Pas encore de données de transport pour ce gouvernorat.",
+  "noData": "Aucune donnée",
   "exploreMap": "Explorer la carte",
   "mapTitle": "Carte des transports",
   "mapRegion": "Ville",
@@ -122,7 +204,70 @@
   "stationWithoutName": "Station sans nom",
   "mapNoLineRoutes": "Aucun itinéraire de ligne n’est disponible pour cette ville.",
   "mapTilesError": "Les tuiles n’ont pas pu charger ; les stations et lignes restent visibles.",
-  "mapOsmAttribution": "Données communautaires OpenStreetMap, non officielles",
+  "mapMeetingPointFirstPrompt": "Choisissez le premier point sur la carte.",
+  "mapMeetingPointSecondPrompt": "Choisissez le deuxième point sur la carte.",
+  "mapMeetingPointError": "Aucune station de rencontre n’a été trouvée.",
+  "mapMeetingPointDistanceFirst": "Distance depuis le premier point : {distance}",
+  "@mapMeetingPointDistanceFirst": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapMeetingPointDistanceSecond": "Distance depuis le deuxième point : {distance}",
+  "@mapMeetingPointDistanceSecond": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceKilometers": "{distance} km",
+  "@mapDistanceKilometers": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceMeters": "{distance} m",
+  "@mapDistanceMeters": {
+    "placeholders": { "distance": { "type": "int" } }
+  },
+  "mapStartTrip": "Démarrer le trajet",
+  "mapMeetingPointButton": "Se retrouver à une station",
+  "mapOfflineNotice": "Mode hors ligne - les stations restent disponibles.",
+  "mapOfflineRoadNotice": "Mode hors ligne - les stations restent disponibles ; la carte des rues peut être indisponible.",
+  "mapReload": "Recharger la carte",
+  "mapUnavailable": "Les cartes ne sont pas disponibles sur cet appareil.",
+  "mapLoadFailure": "La carte n’a pas pu charger. Vérifiez la connexion puis réessayez.",
+  "mapPickerSearchHint": "Rechercher un lieu ou une station...",
+  "mapPickerSearchFailure": "La recherche d’adresse a échoué.",
+  "mapPickerResolvingAddress": "Recherche de l’adresse...",
+  "mapPickerConfirm": "Confirmer le lieu",
+  "editPlace": "Modifier le lieu",
+  "placeNameExample": "Ex. : salle de sport, grand-mère, cours",
+  "placeOnMap": "Emplacement sur la carte",
+  "placeChooseOnMap": "Touchez pour choisir un emplacement",
+  "placeNameRequired": "Saisissez un nom de lieu.",
+  "placeNameLength": "Le nom doit contenir entre {min} et {max} caractères.",
+  "@placeNameLength": {
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "placeSelectOnMap": "Choisissez d’abord le lieu sur la carte.",
+  "placeOutsideEgypt": "Choisissez un emplacement en Égypte.",
+  "placeNotFound": "Lieu introuvable.",
+  "placeSaved": "{name} a été enregistré.",
+  "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
+  "placeDeleteTitle": "Supprimer le lieu ?",
+  "placeDeleteConfirmation": "Voulez-vous vraiment supprimer {name} ?",
+  "@placeDeleteConfirmation": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "placesFixedTitle": "Lieux fixes",
+  "emptyCustomPlacesTitle": "Aucun lieu personnalisé pour l’instant",
+  "emptyCustomPlacesHint": "Ajoutez votre salle de sport, un cours ou un autre lieu.",
+  "savedPlacesLimit": "Vous pouvez enregistrer jusqu’à {count} lieux personnalisés.",
+  "@savedPlacesLimit": { "placeholders": { "count": { "type": "int" } } },
+  "nearbyLocationRequired": "Activez la localisation pour trouver les stations proches.",
+  "nearbyDistanceUnavailable": "La distance est indisponible tant que la localisation est désactivée.",
+  "preferencesLoadError": "Impossible de charger les paramètres : {error}",
+  "@preferencesLoadError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "mapOsmAttribution": "Données OpenStreetMap fournies par la communauté · © contributeurs OpenStreetMap ; non officielles",
   "mapSourceOfficial": "Source officielle",
   "mapSourceOpenData": "Données ouvertes",
   "mapSourceOsm": "OpenStreetMap · communauté",
@@ -440,14 +585,11 @@
   },
   "chooseStationManually": "Choisir une station manuellement",
   "helpAddYourStation": "Aidez-nous à ajouter votre station",
-  "helpAddStationTitle": "Aidez à ajouter une station à TransitSync",
-  "helpAddStationMessage": "J'ai trouvé une station de transport manquante près de ces coordonnées : {latitude}, {longitude}. Aidez à l'ajouter à TransitSync.",
-  "@helpAddStationMessage": {
-    "placeholders": {
-      "latitude": { "type": "String" },
-      "longitude": { "type": "String" }
-    }
-  },
+  "helpAddStationOpenFailed": "Impossible d’ouvrir OpenStreetMap. Réessayez plus tard.",
+  "fakeCallMenuTitle": "Faux appel",
+  "fakeCallMenuSubtitle": "Touchez pour lancer un faux appel",
+  "fakeCallEmergencyButton": "Faux appel d’urgence",
+  "safetyTitle": "Sécurité",
   "fakeCallButton": "Programmer un appel",
   "fakeCallSetupTitle": "Configurer un appel programmé",
   "fakeCallSetupHint": "Choisissez le nom affiché et le délai. Les réglages restent sur cet appareil.",
@@ -463,6 +605,7 @@
   "fakeCallDuration": "Durée de l’appel : {time}",
   "fakeCallBackgroundNotice": "Le minuteur de l’appel programmé s’est terminé en arrière-plan. Aucune notification système n’a été envoyée.",
   "fakeCallNameRequired": "Saisissez un nom d’appelant.",
+  "fakeCallDefaultName": "Appel entrant",
   "fakeCallDelayInvalid": "Saisissez un délai de 1 à 3600 secondes.",
   "fakeCallSaveError": "Impossible d’enregistrer les réglages de l’appel sur cet appareil.",
   "meetingPointTitle": "Point de rencontre",
@@ -555,7 +698,9 @@
   "safetyUnlit": "Indiqué comme non éclairé dans les données",
   "safetyStationSources": "Sources des données des stations",
   "feedbackTitle": "Évaluer un trajet récent",
+  "feedbackMenuTitle": "Commentaires",
   "feedbackOpenForm": "Évaluer un trajet",
+  "feedbackLatestTrip": "Dernier trajet",
   "feedbackAdminTitle": "Avis des passagers",
   "feedbackIntro": "L’avis est d’abord enregistré sur cet appareil et n’est pas envoyé à un serveur actuellement.",
   "feedbackChooseTrip": "Choisir un trajet de l’historique",
@@ -616,7 +761,7 @@
   "trustedContactsConsentDescription": "Si vous acceptez, les noms et numéros seront enregistrés sur cet appareil pour ouvrir WhatsApp. Aucun message n’est envoyé automatiquement. Vous pouvez retirer votre consentement pour supprimer les données enregistrées.",
   "trustedContactsConsentAgree": "J’accepte",
   "trustedContactsAdd": "Ajouter un contact",
-  "trustedContactsEmpty": "Aucun contact enregistré.",
+  "trustedContactsEmpty": "Aucun contact pour le moment.",
   "trustedContactsRevoke": "Retirer le consentement et supprimer les données",
   "trustedContactsRevokeTitle": "Retirer le consentement ?",
   "trustedContactsRevokeConfirmation": "Tous les contacts enregistrés sur cet appareil seront supprimés.",

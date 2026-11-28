@@ -16,6 +16,21 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    afterEvaluate {
+        if (
+            name == "objectbox_flutter_libs" ||
+            name == "jni" ||
+            name == "maplibre"
+        ) {
+            val androidExtension = extensions.findByName("android")
+                ?: error("Android extension was not configured for $name.")
+            androidExtension.withGroovyBuilder {
+                "compileSdkVersion"(36)
+            }
+        }
+    }
+}
+subprojects {
     project.evaluationDependsOn(":app")
 }
 

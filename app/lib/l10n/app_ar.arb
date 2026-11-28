@@ -1,11 +1,92 @@
 {
+  "mapStationPromptTitle": "محطتك القريبة",
+  "mapStationPromptSubtitle": "اضغط لاختيار محطة",
+  "stationBusName": "محطة أتوبيس",
+  "stationTramName": "محطة ترام",
+  "stationMetroName": "محطة مترو",
+  "optionTileMissingTitle": "عنصر بدون اسم",
   "@@locale": "ar",
+  "homeFromPrompt": "من فين؟",
+  "homeToPrompt": "لفين؟",
+  "homeLinesTitle": "خطوطك",
+  "homeNearestTitle": "أقرب محطة ليك",
+  "homeNoLinesAvailable": "لا توجد خطوط متاحة حالياً",
+  "settingsMyPlaces": "أماكني",
+  "settingsPlacesCount": "{count} أماكن",
+  "@settingsPlacesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mapRegionEgypt": "مصر",
+  "mapFilterMetro": "مترو",
+  "mapFilterTrain": "قطار",
+  "mapFilterMonorail": "مونوريل",
+  "mapFilterElectricTrain": "قطار كهربائي",
+  "mapFilterBrt": "ترددي",
+  "mapPartialStationsNotice": "{count} محطات متاحة - باقي المحطات قريبًا.",
+  "@mapPartialStationsNotice": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "mapFilterTram": "ترام",
+  "mapNoStationsForType": "لا توجد محطات {mode} في {city}.",
+  "@mapNoStationsForType": {
+    "placeholders": {
+      "mode": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "mapLegend": "دليل الألوان",
+  "mapZoomIn": "تكبير الخريطة",
+  "mapZoomOut": "تصغير الخريطة",
+  "mapFullscreen": "ملء الشاشة",
+  "mapExitFullscreen": "إنهاء ملء الشاشة",
   "appName": "TransitSync",
   "loading": "جارٍ التحميل…",
   "errorTitle": "حدث خطأ ما",
   "errorBody": "تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.",
   "retry": "حاول مرة أخرى",
   "homeGreeting": "إلى أين تريد الذهاب اليوم؟",
+  "navigationHome": "الرئيسية",
+  "navigationMap": "الخريطة",
+  "navigationPlanTrip": "خطط لرحلتك",
+  "navigationProfile": "الملف",
+  "moreTitle": "المزيد",
+  "mapTilesOfflineCache": "وضع بدون نت - الخريطة المحفوظة والمحطات شغالة.",
+  "mapAutoCacheDescription": "الخريطة بتتحفظ تلقائي وانت بتتصفح، وهتشتغل من غير نت في الأماكن اللي فتحتها قبل كده",
+  "mapAutoCacheEnabled": "تم تفعيل الحفظ التلقائي",
+  "mapAutoCacheUnavailable": "الحفظ التلقائي للخريطة غير متاح على هذا النظام.",
+  "mapClearSaved": "مسح الخريطة المحفوظة",
+  "mapCacheCleared": "تم مسح الخريطة المحفوظة.",
+  "mapCacheClearFailed": "تعذر مسح الخريطة المحفوظة.",
+  "mapDownloadArea": "حمّل خريطة المنطقة",
+  "mapDownloadMinya": "تحميل خريطة المنيا للاستخدام بدون نت",
+  "mapOfflineMapStatusTitle": "حالة الخريطة بدون نت",
+  "mapOfflineMapStatus": "حالة الخريطة بدون نت: {tiles} مربعات محفوظة، {megabytes} م.ب",
+  "@mapOfflineMapStatus": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadEstimate": "تقديري: {tiles} مربعاً، نحو {megabytes} ميغابايت (20 كيلوبايت لكل مربع).",
+  "@mapDownloadEstimate": {
+    "placeholders": {
+      "tiles": { "type": "int" },
+      "megabytes": { "type": "String" }
+    }
+  },
+  "mapDownloadProgress": "تمت محاولة {tiles} مربعاً · {percent}٪",
+  "@mapDownloadProgress": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "tiles": { "type": "int" }
+    }
+  },
+  "mapDownloadCancel": "إلغاء",
+  "mapDownloadProviderUnavailable": "التنزيل غير متاح. اضبط مزود مربعات خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات OSM العامة بالجملة.",
+  "mapDownloadFailed": "تعذر تنزيل الخريطة. تحقق من الاتصال وحاول مرة أخرى.",
+  "mapDownloadCompleted": "أصبحت خريطة المنطقة متاحة للاستخدام دون اتصال.",
   "whereTo": "خطط لرحلتك",
   "settings": "الإعدادات",
   "fromLabel": "من",
@@ -89,13 +170,14 @@
   "improvedBy": "أفضل بنسبة {percent}%",
   "simulatedNote": "النتائج من شبكة محاكاة وليست بيانات حية.",
   "modeTrain": "القطار",
-  "reduceMotion": "تقليل الحركة",
-  "reduceMotionHint": "يوقف الحركات والأنيميشن",
   "demoDataNote": "لا يتضمن هذا المسار مواعيد أو بيانات ازدحام مباشرة موثقة.",
   "chooseGovernorate": "اختر المحافظة",
   "searchHint": "ابحث",
+  "stationSearchHint": "ابحث عن محطة",
+  "chooseCityHint": "اختر مدينة",
   "placesIn": "الأماكن في {governorate}",
   "noDataForGovernorate": "لا توجد بيانات مواصلات لهذه المحافظة بعد.",
+  "noData": "لا توجد بيانات",
   "exploreMap": "استكشف الخريطة",
   "mapTitle": "خريطة المواصلات",
   "mapRegion": "المدينة",
@@ -108,7 +190,70 @@
   "stationWithoutName": "محطة بدون اسم",
   "mapNoLineRoutes": "لا توجد مسارات خطوط لهذه المدينة.",
   "mapTilesError": "تعذّر تحميل خلفية الخريطة؛ المحطات والخطوط ما زالت ظاهرة.",
-  "mapOsmAttribution": "خرائط مجتمعية من OpenStreetMap وليست رسمية",
+  "mapMeetingPointFirstPrompt": "اختار النقطة الأولى على الخريطة.",
+  "mapMeetingPointSecondPrompt": "اختار النقطة الثانية على الخريطة.",
+  "mapMeetingPointError": "تعذّر تحديد محطة تقابل.",
+  "mapMeetingPointDistanceFirst": "المسافة من النقطة الأولى: {distance}",
+  "@mapMeetingPointDistanceFirst": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapMeetingPointDistanceSecond": "المسافة من النقطة الثانية: {distance}",
+  "@mapMeetingPointDistanceSecond": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceKilometers": "{distance} كم",
+  "@mapDistanceKilometers": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "mapDistanceMeters": "{distance} م",
+  "@mapDistanceMeters": {
+    "placeholders": { "distance": { "type": "int" } }
+  },
+  "mapStartTrip": "ابدأ الرحلة",
+  "mapMeetingPointButton": "تقابل نقطتين",
+  "mapOfflineNotice": "وضع بدون إنترنت - المحطات متاحة.",
+  "mapOfflineRoadNotice": "وضع بدون إنترنت - المحطات متاحة، وقد لا تتوفر خريطة الشوارع.",
+  "mapReload": "إعادة تحميل الخريطة",
+  "mapUnavailable": "الخريطة غير متاحة على هذا الجهاز.",
+  "mapLoadFailure": "تعذّر تحميل الخريطة. تحقق من الاتصال ثم أعد المحاولة.",
+  "mapPickerSearchHint": "ابحث عن مكان أو محطة...",
+  "mapPickerSearchFailure": "تعذّر البحث عن العنوان.",
+  "mapPickerResolvingAddress": "جاري تحديد العنوان...",
+  "mapPickerConfirm": "تأكيد المكان",
+  "editPlace": "تعديل المكان",
+  "placeNameExample": "مثال: الجيم، بيت جدتي، الدرس",
+  "placeOnMap": "المكان على الخريطة",
+  "placeChooseOnMap": "اضغط لاختيار المكان",
+  "placeNameRequired": "اكتب اسم المكان.",
+  "placeNameLength": "يجب أن يتراوح اسم المكان بين {min} و{max} حرفًا.",
+  "@placeNameLength": {
+    "placeholders": {
+      "min": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "placeSelectOnMap": "اختر المكان من الخريطة أولًا.",
+  "placeOutsideEgypt": "اختر مكانًا داخل مصر.",
+  "placeNotFound": "المكان غير موجود.",
+  "placeSaved": "تم حفظ {name}.",
+  "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
+  "placeDeleteTitle": "حذف المكان؟",
+  "placeDeleteConfirmation": "متأكد من حذف {name}؟",
+  "@placeDeleteConfirmation": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "placesFixedTitle": "أماكن ثابتة",
+  "emptyCustomPlacesTitle": "لسه مفيش أماكن مخصصة",
+  "emptyCustomPlacesHint": "ضيف الجيم، الدرس، بيت جدتك...",
+  "savedPlacesLimit": "وصلت للحد الأقصى، وهو {count} أماكن.",
+  "@savedPlacesLimit": { "placeholders": { "count": { "type": "int" } } },
+  "nearbyLocationRequired": "فعّل الموقع عشان نجيب أقرب محطة ليك.",
+  "nearbyDistanceUnavailable": "المسافة غير متاحة حتى يتم تفعيل الموقع.",
+  "preferencesLoadError": "تعذّر تحميل الإعدادات: {error}",
+  "@preferencesLoadError": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "mapOsmAttribution": "خرائط مجتمعية من OpenStreetMap · © مساهمو OpenStreetMap وليست رسمية",
   "mapSourceOfficial": "مصدر رسمي",
   "mapSourceOpenData": "بيانات مفتوحة",
   "mapSourceOsm": "OpenStreetMap · مجتمعي",
@@ -173,7 +318,7 @@
   "emptySavedPlaces": "لا توجد أماكن محفوظة بعد.",
   "emptySavedRoutes": "لا توجد طرق محفوظة بعد.",
   "emptyRecentTrips": "ستظهر عمليات البحث الأخيرة هنا.",
-  "emptyFavorites": "لا توجد محطات أو خطوط مفضلة بعد.",
+  "emptyFavorites": "لا توجد محطات أو خطوط مفضلة بعد",
   "saveRoute": "حفظ الطريق",
   "routeSaved": "تم حفظ الطريق للاستخدام دون اتصال.",
   "clearRecentTrips": "مسح الرحلات الأخيرة",
@@ -426,14 +571,11 @@
   },
   "chooseStationManually": "اختار محطة يدوياً",
   "helpAddYourStation": "ساعدنا نضيف محطتك",
-  "helpAddStationTitle": "ساعد في إضافة محطة إلى TransitSync",
-  "helpAddStationMessage": "وجدت محطة مواصلات غير مدرجة قرب الإحداثيات التالية: {latitude}، {longitude}. يُرجى المساعدة في إضافتها إلى TransitSync.",
-  "@helpAddStationMessage": {
-    "placeholders": {
-      "latitude": { "type": "String" },
-      "longitude": { "type": "String" }
-    }
-  },
+  "helpAddStationOpenFailed": "تعذر فتح OpenStreetMap. حاول مرة أخرى لاحقاً.",
+  "fakeCallMenuTitle": "مكالمة وهمية",
+  "fakeCallMenuSubtitle": "اضغط للاتصال الوهمي",
+  "fakeCallEmergencyButton": "مكالمة وهمية للطوارئ",
+  "safetyTitle": "الأمان",
   "fakeCallButton": "مكالمة مساعدة",
   "fakeCallSetupTitle": "إعداد مكالمة مجدولة",
   "fakeCallSetupHint": "اختيار اسم المتصل ووقت المكالمة. تُحفظ الإعدادات على هذا الجهاز.",
@@ -449,6 +591,7 @@
   "fakeCallDuration": "مدة المكالمة: {time}",
   "fakeCallBackgroundNotice": "انتهى مؤقت المكالمة المحددة أثناء وجود التطبيق في الخلفية. لم يُرسل أي إشعار للنظام.",
   "fakeCallNameRequired": "اسم المتصل مطلوب.",
+  "fakeCallDefaultName": "اتصال وارد",
   "fakeCallDelayInvalid": "يرجى إدخال مدة من ثانية واحدة إلى 3600 ثانية.",
   "fakeCallSaveError": "تعذّر حفظ إعدادات المكالمة على هذا الجهاز.",
   "meetingPointTitle": "نقطة التقابل",
@@ -541,7 +684,9 @@
   "safetyUnlit": "مذكور أنها غير مضاءة في البيانات",
   "safetyStationSources": "مصادر بيانات المحطات",
   "feedbackTitle": "تقييم رحلة حديثة",
+  "feedbackMenuTitle": "الملاحظات",
   "feedbackOpenForm": "تقييم رحلة",
+  "feedbackLatestTrip": "آخر رحلة",
   "feedbackAdminTitle": "ملاحظات الركاب",
   "feedbackIntro": "تُحفظ الملاحظة على هذا الجهاز أولًا، ولا تُرسل إلى الخادم حاليًا.",
   "feedbackChooseTrip": "اختيار رحلة من السجل",
@@ -602,7 +747,7 @@
   "trustedContactsConsentDescription": "بالموافقة، يُحفظ الاسم والرقم على هذا الجهاز لاستخدامهما عند فتح واتساب. لا تُرسل رسالة تلقائيًا، ويمكن سحب الموافقة لحذف البيانات.",
   "trustedContactsConsentAgree": "أوافق",
   "trustedContactsAdd": "إضافة جهة اتصال",
-  "trustedContactsEmpty": "لا توجد جهات اتصال محفوظة.",
+  "trustedContactsEmpty": "لا توجد جهات اتصال بعد.",
   "trustedContactsRevoke": "سحب الموافقة وحذف البيانات",
   "trustedContactsRevokeTitle": "سحب الموافقة؟",
   "trustedContactsRevokeConfirmation": "سيؤدي ذلك إلى حذف كل جهات الاتصال المحفوظة على هذا الجهاز.",

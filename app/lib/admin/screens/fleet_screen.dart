@@ -118,7 +118,7 @@ class _FleetRow extends StatelessWidget {
             label: l10n.fleetNow,
             value: item.current.toDouble(),
             max: maxValue,
-            color: context.colors.onSurfaceVariant,
+            color: AppColors.subtext,
             valueText: '${item.current}',
           ),
           ComparisonBar(

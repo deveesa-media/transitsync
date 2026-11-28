@@ -1,5 +1,6 @@
 import 'package:app/core/models/preferred_place.dart';
 import 'package:app/core/providers/settings_provider.dart';
+import 'package:app/core/services/preferences_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,7 @@ void main() {
         ),
       );
       await notifier.completeOnboarding();
+      expect(prefs.getBool('hasSeenOnboarding'), isTrue);
 
       final restored = ProviderContainer(
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
@@ -73,4 +75,16 @@ void main() {
       expect(defaults.homePlace, isNull);
     },
   );
+
+  test('legacy onboarding completion still skips the first-run flow', () async {
+    SharedPreferences.setMockInitialValues({'settings.onboardingDone': true});
+    final preferences = await SharedPreferences.getInstance();
+    final service = PreferencesService(preferences);
+
+    expect(service.onboardingDone, isTrue);
+    await service.setOnboardingDone(false);
+
+    expect(preferences.getBool('hasSeenOnboarding'), isFalse);
+    expect(service.onboardingDone, isFalse);
+  });
 }

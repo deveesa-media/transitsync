@@ -1,8 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/motion/appear_builder.dart';
 import '../../core/motion/motion_icon_switcher.dart';
@@ -18,13 +19,18 @@ import '../../core/providers/transit_providers.dart';
 import '../../core/config/app_config.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/nearest_station_service.dart';
+import '../../core/services/open_street_map_note.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_button.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
+import '../../core/widgets/app_list_row.dart';
+import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 import '../widgets/nearby_station_coverage_notice.dart';
 import '../widgets/station_picker_sheet.dart';
@@ -44,9 +50,6 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
     TransitMode.metro,
     TransitMode.train,
     TransitMode.tram,
-    TransitMode.bus,
-    TransitMode.microbus,
-    TransitMode.ferry,
   ];
 
   @override
@@ -70,22 +73,29 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
     final station = await showModalBottomSheet<Station>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => const StationPickerSheet(),
+      builder: (sheetContext) =>
+          appSurfaceContent(sheetContext, const StationPickerSheet()),
     );
     if (station != null && mounted) await _startTrip(station);
   }
 
   Future<void> _helpAddStation(LatLng position) async {
-    final l10n = context.l10n;
-    await SharePlus.instance.share(
-      ShareParams(
-        title: l10n.helpAddStationTitle,
-        text: l10n.helpAddStationMessage(
-          position.latitude.toStringAsFixed(5),
-          position.longitude.toStringAsFixed(5),
-        ),
-      ),
-    );
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        openStreetMapNoteUri(position),
+        mode: LaunchMode.externalApplication,
+      );
+    } on PlatformException {
+      opened = false;
+    } on MissingPluginException {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.helpAddStationOpenFailed)),
+      );
+    }
   }
 
   Future<void> _startTrip(Station station) async {
@@ -145,16 +155,12 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
         ],
       ),
       body: SafeArea(
+        top: false,
         child: Column(
           children: [
             if (nearby.isLoadingLocation) const LinearProgressIndicator(),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                0,
-              ),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -171,142 +177,173 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                     ),
                   if (nearby.position == null)
                     Text(
-                      l10n.manualLocationHint,
+                      l10n.nearbyLocationRequired,
                       style: context.text.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 6),
-                          child: FilterChip(
-                            label: Text(l10n.modeAll),
+                  SizedBox(
+                    height: 52,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        spacing: 8,
+                        children: [
+                          _NearbyModeChip(
+                            label: l10n.modeAll,
+                            icon: Icons.select_all,
                             selected: nearby.modeFilter == null,
-                            onSelected: (_) => ref
+                            onTap: () => ref
                                 .read(nearbyStationsProvider.notifier)
                                 .setModeFilter(null),
                           ),
-                        ),
-                        for (final mode in _filterModes)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 6),
-                            child: FilterChip(
-                              label: Text(mode.label(l10n)),
+                          for (final mode in _filterModes)
+                            _NearbyModeChip(
+                              label: mode.label(l10n),
+                              icon: _modeIcon(mode),
                               selected: nearby.modeFilter == mode,
-                              onSelected: (selected) => ref
+                              onTap: () => ref
                                   .read(nearbyStationsProvider.notifier)
-                                  .setModeFilter(selected ? mode : null),
+                                  .setModeFilter(
+                                    nearby.modeFilter == mode ? null : mode,
+                                  ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   if (nearby.position == null)
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      child: OutlinedButton.icon(
+                      child: AppButton.secondary(
                         onPressed: _chooseManualLocation,
-                        icon: const Icon(Icons.map_outlined),
-                        label: Text(l10n.manualLocationTitle),
+                        icon: Icons.map_outlined,
+                        child: Text(l10n.manualLocationTitle),
                       ),
                     ),
                 ],
               ),
             ),
             Expanded(
-              child: AsyncView<List<NearestStation>>(
-                value: ref.watch(nearestStationsProvider),
-                onRetry: () {
-                  ref.invalidate(stationsProvider);
-                  ref.invalidate(nearestStationsProvider);
-                },
-                builder: (results) {
-                  if (nearby.position == null) {
-                    return Center(
-                      child: Text(
-                        _locationIssueText(context, nearby.locationIssue),
-                        textAlign: TextAlign.center,
-                      ),
-                    );
-                  }
-                  if (results.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        child: Text(
-                          l10n.noNearbyStations,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    );
-                  }
-                  final position = nearby.position!;
-                  final showCoverageNotice =
-                      results.first.distanceMeters >
-                      AppConfig.nearbyStationCoverageWarningMeters;
-                  return ListView.separated(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    itemCount: results.length + (showCoverageNotice ? 1 : 0),
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: AppSpacing.sm),
-                    itemBuilder: (context, index) {
-                      if (showCoverageNotice && index == 0) {
-                        return NearbyStationCoverageNotice(
-                          distanceMeters: results.first.distanceMeters,
-                          onChooseManually: _chooseStationManually,
-                          onHelpAddStation: () =>
-                              unawaited(_helpAddStation(position)),
-                        );
-                      }
-                      final result =
-                          results[index - (showCoverageNotice ? 1 : 0)];
-                      final identity = 'nearby-${result.station.id}';
-                      return StaggeredReveal(
-                        key: ValueKey(identity),
-                        identity: identity,
-                        index: index - (showCoverageNotice ? 1 : 0),
-                        child: _StationCard(
-                          result: result,
-                          isFavorite: ref
-                              .watch(favoritesProvider)
-                              .stationIds
-                              .contains(result.station.id),
-                          isWalkingTo:
-                              nearby.walkingStation?.id == result.station.id,
-                          hasArrived:
-                              nearby.arrivedStationId == result.station.id,
-                          onShowMap: () => unawaited(
-                            context.push(
-                              Uri(
-                                path: '/map',
-                                queryParameters: {'station': result.station.id},
-                              ).toString(),
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+                  Expanded(
+                    child: AsyncView<List<NearestStation>>(
+                      value: ref.watch(nearestStationsProvider),
+                      onRetry: () {
+                        ref.invalidate(stationsProvider);
+                        ref.invalidate(nearestStationsProvider);
+                      },
+                      builder: (results) {
+                        if (results.isEmpty) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.lg),
+                              child: BorderedCard(
+                                child: Text(
+                                  l10n.noNearbyStations,
+                                  style: AppTextStyles.cardTitle(
+                                    color: context.colors.onSurface,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
                             ),
-                          ),
-                          onStartTrip: () =>
-                              unawaited(_startTrip(result.station)),
-                          allowTripSearch: widget.allowTripSearch,
-                          onToggleFavorite: () => ref
-                              .read(favoritesProvider.notifier)
-                              .toggleStation(result.station.id),
-                          onToggleWalking: () {
-                            final notifier = ref.read(
-                              nearbyStationsProvider.notifier,
-                            );
-                            if (nearby.walkingStation?.id ==
-                                result.station.id) {
-                              notifier.stopWalking();
-                            } else {
-                              unawaited(notifier.startWalking(result.station));
+                          );
+                        }
+                        final position = nearby.position;
+                        final showLocationNotice = position == null;
+                        final showCoverageNotice =
+                            position != null &&
+                            results.first.distanceMeters >
+                                AppConfig.nearbyStationCoverageWarningMeters;
+                        final noticeCount =
+                            (showLocationNotice || showCoverageNotice) ? 1 : 0;
+                        return ListView.separated(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
+                          itemCount: results.length + noticeCount,
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 8),
+                          itemBuilder: (context, index) {
+                            if (noticeCount == 1 && index == 0) {
+                              if (showLocationNotice) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.sm,
+                                  ),
+                                  child: BorderedCard(
+                                    child: Text(
+                                      context.l10n.nearbyLocationRequired,
+                                      textAlign: TextAlign.center,
+                                      style: AppTextStyles.cardBody(
+                                        color: context.colors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }
+                              return NearbyStationCoverageNotice(
+                                distanceMeters: results.first.distanceMeters,
+                                onChooseManually: _chooseStationManually,
+                                onHelpAddStation: () =>
+                                    unawaited(_helpAddStation(position)),
+                              );
                             }
+                            final result = results[index - noticeCount];
+                            final identity = 'nearby-${result.station.id}';
+                            return StaggeredReveal(
+                              key: ValueKey(identity),
+                              identity: identity,
+                              index: index - noticeCount,
+                              child: _StationCard(
+                                result: result,
+                                isFavorite: ref
+                                    .watch(favoritesProvider)
+                                    .stationIds
+                                    .contains(result.station.id),
+                                isWalkingTo:
+                                    nearby.walkingStation?.id ==
+                                    result.station.id,
+                                hasArrived:
+                                    nearby.arrivedStationId ==
+                                    result.station.id,
+                                onShowMap: () => unawaited(
+                                  context.push(
+                                    Uri(
+                                      path: '/map',
+                                      queryParameters: {
+                                        'station': result.station.id,
+                                      },
+                                    ).toString(),
+                                  ),
+                                ),
+                                onStartTrip: () =>
+                                    unawaited(_startTrip(result.station)),
+                                allowTripSearch: widget.allowTripSearch,
+                                onToggleFavorite: () => ref
+                                    .read(favoritesProvider.notifier)
+                                    .toggleStation(result.station.id),
+                                onToggleWalking: () {
+                                  final notifier = ref.read(
+                                    nearbyStationsProvider.notifier,
+                                  );
+                                  if (nearby.walkingStation?.id ==
+                                      result.station.id) {
+                                    notifier.stopWalking();
+                                  } else {
+                                    unawaited(
+                                      notifier.startWalking(result.station),
+                                    );
+                                  }
+                                },
+                              ),
+                            );
                           },
-                        ),
-                      );
-                    },
-                  );
-                },
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -318,11 +355,45 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
   String _locationIssueText(BuildContext context, LocationIssue? issue) {
     final l10n = context.l10n;
     return switch (issue) {
-      LocationIssue.permissionDenied => l10n.locationDenied,
+      LocationIssue.permissionDenied => l10n.nearbyLocationRequired,
       LocationIssue.serviceDisabled => l10n.locationServicesDisabled,
       LocationIssue.positionUnavailable => l10n.locationPositionUnavailable,
       null => l10n.manualLocationHint,
     };
+  }
+}
+
+IconData _modeIcon(TransitMode mode) => switch (mode) {
+  TransitMode.metro => Icons.directions_subway,
+  TransitMode.train => Icons.train_outlined,
+  TransitMode.tram => Icons.tram,
+  TransitMode.bus => Icons.directions_bus_outlined,
+  TransitMode.microbus => Icons.airport_shuttle_outlined,
+  TransitMode.ferry => Icons.directions_boat_outlined,
+  TransitMode.walk => Icons.directions_walk,
+};
+
+class _NearbyModeChip extends StatelessWidget {
+  const _NearbyModeChip({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppButton.chip(
+      onPressed: onTap,
+      selected: selected,
+      icon: selected ? Icons.check : icon,
+      child: Text(label, maxLines: 1),
+    );
   }
 }
 
@@ -356,109 +427,110 @@ class _StationCard extends StatelessWidget {
     final mode = station.modes.isEmpty
         ? TransitMode.metro
         : station.modes.first;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                ModeIcon(mode: mode, size: 36),
-                const SizedBox(width: AppSpacing.sm),
+    final modeNames = station.modes.map((item) => item.label(l10n)).join(' · ');
+    final subtitle = [
+      if (modeNames.isNotEmpty) modeNames,
+      if (result.locationAvailable) ...[
+        l10n.distanceEstimate(result.distanceMeters.round()),
+        l10n.walkingDuration(result.walkingMinutes),
+      ] else
+        l10n.nearbyDistanceUnavailable,
+    ].join(' · ');
+    return AppListRow(
+      title: stationDisplayName(context, station.name.of(context.langCode)),
+      titleContent: StationNameLabel(
+        name: station.name.values['ar'] ?? station.name.of(context.langCode),
+        englishName: station.name.values['en'],
+        englishOnly: !station.name.values.containsKey('ar'),
+        style: AppTextStyles.listRowTitle(color: context.colors.onSurface),
+        maxLines: 2,
+      ),
+      subtitle: subtitle,
+      icon: _modeIcon(mode),
+      onTap: onShowMap,
+      showArrow: false,
+      trailing: IconButton(
+        tooltip: l10n.favoritesTitle,
+        onPressed: onToggleFavorite,
+        style: IconButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          foregroundColor: context.colors.onSurface,
+          fixedSize: const Size(48, 48),
+          minimumSize: const Size(48, 48),
+          maximumSize: const Size(48, 48),
+          padding: EdgeInsets.zero,
+          side: BorderSide.none,
+          shape: const CircleBorder(),
+          elevation: 0,
+        ),
+        icon: MotionIconSwitcher(
+          icon: isFavorite ? Icons.star : Icons.star_border,
+          state: isFavorite,
+          size: 20,
+        ),
+      ),
+      details: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.xs,
+        children: [
+          DataSourceBadge(source: station.source.json),
+          if (result.exceedsWalkingLimit)
+            Text(
+              l10n.outsideWalkingRange,
+              style: AppTextStyles.caption(
+                color: context.colors.onSurfaceVariant,
+              ),
+            ),
+          if (hasArrived)
+            Text(
+              l10n.arrivalNotification(
+                stationDisplayName(context, station.name.of(context.langCode)),
+              ),
+              style: AppTextStyles.cardBody(color: context.colors.onSurface),
+            ),
+          AppButton.secondary(
+            onPressed: onShowMap,
+            icon: Icons.map_outlined,
+            child: Text(l10n.showStationOnMap),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              if (allowTripSearch) ...[
                 Expanded(
-                  child: StationNameLabel(
-                    name: station.name.of(context.langCode),
-                    englishOnly:
-                        context.langCode == 'ar' &&
-                        !station.name.values.containsKey('ar'),
-                    style: context.text.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.favoritesTitle,
-                  onPressed: onToggleFavorite,
-                  icon: MotionIconSwitcher(
-                    icon: isFavorite ? Icons.star : Icons.star_border,
-                    state: isFavorite,
-                  ),
-                ),
-              ],
-            ),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                DataSourceBadge(source: station.source.json),
-                for (final stationMode in station.modes)
-                  Text(stationMode.label(l10n)),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.distanceEstimate(result.distanceMeters.round()),
-              style: context.text.bodyMedium,
-            ),
-            Text(
-              l10n.walkingDuration(result.walkingMinutes),
-              style: context.text.bodyMedium,
-            ),
-            if (result.exceedsWalkingLimit)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  l10n.outsideWalkingRange,
-                  style: context.text.bodySmall?.copyWith(
-                    color: context.colors.error,
-                  ),
-                ),
-              ),
-            if (hasArrived)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  l10n.arrivalNotification(
-                    stationDisplayName(
-                      context,
-                      station.name.of(context.langCode),
-                    ),
-                  ),
-                  style: context.text.bodyMedium?.copyWith(
-                    color: context.colors.primary,
-                  ),
-                ),
-              ),
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              children: [
-                TextButton.icon(
-                  onPressed: onShowMap,
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(l10n.showStationOnMap),
-                ),
-                if (allowTripSearch)
-                  TextButton.icon(
+                  child: AppButton.primary(
                     onPressed: onStartTrip,
-                    icon: const Icon(Icons.route_outlined),
-                    label: Text(l10n.startTripFromStation),
+                    icon: Icons.route_outlined,
+                    child: Text(l10n.startTripFromStation),
                   ),
-                OutlinedButton.icon(
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: AppButton.secondary(
                   onPressed: onToggleWalking,
-                  icon: Icon(
-                    isWalkingTo
-                        ? Icons.stop_circle_outlined
-                        : Icons.directions_walk,
-                  ),
-                  label: Text(
+                  icon: isWalkingTo
+                      ? Icons.stop_circle_outlined
+                      : Icons.directions_walk,
+                  child: Text(
                     isWalkingTo ? l10n.stopWalking : l10n.startWalking,
                   ),
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
+
+  IconData _modeIcon(TransitMode mode) => switch (mode) {
+    TransitMode.metro => Icons.directions_subway,
+    TransitMode.train => Icons.train_outlined,
+    TransitMode.tram => Icons.tram,
+    TransitMode.bus => Icons.directions_bus_outlined,
+    TransitMode.microbus => Icons.airport_shuttle_outlined,
+    TransitMode.ferry => Icons.directions_boat_outlined,
+    TransitMode.walk => Icons.directions_walk,
+  };
 }

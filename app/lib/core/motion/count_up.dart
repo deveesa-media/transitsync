@@ -21,7 +21,7 @@ class CountUpBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: value),
-      duration: motion(context, duration),
+      duration: motion(duration),
       curve: MotionTokens.standardCurve,
       builder: (context, current, _) => builder(context, current),
     );

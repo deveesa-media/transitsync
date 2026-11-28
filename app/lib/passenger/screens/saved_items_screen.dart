@@ -13,9 +13,12 @@ import '../../core/services/saved_route_codec.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
+import '../../core/widgets/app_list_row.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../core/widgets/app_field_shadow.dart';
+import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 
 class SavedItemsScreen extends ConsumerWidget {
@@ -27,11 +30,14 @@ class SavedItemsScreen extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(context.l10n.placeName),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: context.l10n.placeName),
+        content: AppFieldShadow(
+          child: TextField(
+            controller: controller,
+            style: appTextFieldStyle(context),
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: context.l10n.placeName),
+          ),
         ),
         actions: [
           TextButton(
@@ -55,7 +61,8 @@ class SavedItemsScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => const PlacePickerSheet(),
+      builder: (sheetContext) =>
+          appSurfaceContent(sheetContext, const PlacePickerSheet()),
     );
     if (selection == null || !context.mounted) return;
     final name = await _askName(context);
@@ -127,6 +134,7 @@ class SavedItemsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.savedItemsTitle)),
       body: SafeArea(
+        top: false,
         child: CustomScrollView(
           slivers: [
             SliverPadding(
@@ -142,7 +150,9 @@ class SavedItemsScreen extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         l10n.savedPlacesTitle,
-                        style: context.text.titleLarge,
+                        style: context.text.titleLarge?.copyWith(
+                          color: _savedHeadingColor(context),
+                        ),
                       ),
                     ),
                     IconButton.filledTonal(
@@ -157,7 +167,17 @@ class SavedItemsScreen extends ConsumerWidget {
             if (places.isEmpty)
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                sliver: SliverToBoxAdapter(child: Text(l10n.emptySavedPlaces)),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    l10n.emptySavedPlaces,
+                    style: TextStyle(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppColors.mutedOnCardDark
+                          : AppColors.mutedOnCard,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
               )
             else
               SliverReorderableList(
@@ -175,22 +195,21 @@ class SavedItemsScreen extends ConsumerWidget {
                     key: ValueKey(identity),
                     identity: identity,
                     index: index,
-                    child: ListTile(
+                    child: AppListRow(
                       key: ValueKey(place.id),
                       leading: ReorderableDragStartListener(
                         index: index,
                         child: const Icon(Icons.drag_handle),
                       ),
-                      title: Text(place.name),
-                      subtitle: Wrap(
+                      icon: Icons.drag_handle,
+                      title: place.name,
+                      subtitle: unavailable
+                          ? l10n.savedItemUnavailable
+                          : place.place.nameFor(language),
+                      details: Wrap(
                         spacing: AppSpacing.sm,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(
-                            unavailable
-                                ? l10n.savedItemUnavailable
-                                : place.place.nameFor(language),
-                          ),
                           DataSourceBadge(source: place.place.source.json),
                         ],
                       ),
@@ -207,7 +226,7 @@ class SavedItemsScreen extends ConsumerWidget {
               ),
             _section(context, l10n.favoritesTitle),
             if (favorites.stationIds.isEmpty && favorites.lineIds.isEmpty)
-              _empty(l10n.emptyFavorites)
+              _empty(context, l10n.emptyFavorites)
             else ...[
               for (var index = 0; index < favorites.stationIds.length; index++)
                 _sliver(
@@ -230,17 +249,15 @@ class SavedItemsScreen extends ConsumerWidget {
                   _staggered(
                     'favorite-line-${favorites.lineIds.elementAt(index)}',
                     index,
-                    ListTile(
+                    AppListRow(
                       key: ValueKey(
                         'line-${favorites.lineIds.elementAt(index)}',
                       ),
-                      leading: const Icon(Icons.route_outlined),
-                      title: Text(
-                        _favoriteLineName(
-                          dataset,
-                          favorites.lineIds.elementAt(index),
-                          language,
-                        ),
+                      icon: Icons.route_outlined,
+                      title: _favoriteLineName(
+                        dataset,
+                        favorites.lineIds.elementAt(index),
+                        language,
                       ),
                       subtitle:
                           dataset != null &&
@@ -249,7 +266,7 @@ class SavedItemsScreen extends ConsumerWidget {
                                     favorites.lineIds.elementAt(index),
                                   ) ==
                                   null
-                          ? Text(l10n.savedItemUnavailable)
+                          ? l10n.savedItemUnavailable
                           : null,
                       trailing: IconButton(
                         tooltip: l10n.deleteItem,
@@ -267,7 +284,7 @@ class SavedItemsScreen extends ConsumerWidget {
             ],
             _savedRoutesHeading(context, ref),
             if (routes.isEmpty)
-              _empty(l10n.emptySavedRoutes)
+              _empty(context, l10n.emptySavedRoutes)
             else
               for (var index = 0; index < routes.length; index++)
                 _sliver(
@@ -280,22 +297,21 @@ class SavedItemsScreen extends ConsumerWidget {
                 ),
             _section(context, l10n.recentTripsTitle),
             if (recent.isEmpty)
-              _empty(l10n.emptyRecentTrips)
+              _empty(context, l10n.emptyRecentTrips)
             else ...[
               for (var index = 0; index < recent.length; index++)
                 _sliver(
                   _staggered(
                     'recent-${recent[index].fromId}-${recent[index].toId}',
                     index,
-                    ListTile(
+                    AppListRow(
                       key: ValueKey(
                         'recent-${recent[index].fromId}-${recent[index].toId}',
                       ),
-                      leading: const Icon(Icons.history),
-                      title: Text(
-                        '${recent[index].fromName} → ${recent[index].toName}',
-                      ),
-                      subtitle: Wrap(
+                      icon: Icons.history,
+                      title:
+                          '${recent[index].fromName} → ${recent[index].toName}',
+                      details: Wrap(
                         spacing: AppSpacing.sm,
                         children: [
                           if (dataset != null &&
@@ -327,7 +343,7 @@ class SavedItemsScreen extends ConsumerWidget {
                           ? null
                           : () => context.push(
                               Uri(
-                                path: '/results',
+                                path: '/search/results',
                                 queryParameters: {
                                   'from': recent[index].fromId,
                                   'to': recent[index].toId,
@@ -373,7 +389,12 @@ class SavedItemsScreen extends ConsumerWidget {
         AppSpacing.lg,
         AppSpacing.sm,
       ),
-      child: Text(title, style: context.text.titleMedium),
+      child: Text(
+        title,
+        style: context.text.titleMedium?.copyWith(
+          color: _savedHeadingColor(context),
+        ),
+      ),
     ),
   );
 
@@ -399,24 +420,23 @@ class SavedItemsScreen extends ConsumerWidget {
         dataset != null &&
         (dataset.station(route.fromId) == null ||
             dataset.station(route.toId) == null);
-    return ListTile(
+    return AppListRow(
       key: ValueKey('route-${route.id}'),
-      leading: const Icon(Icons.bookmark_outline),
-      title: Text('${route.fromName} → ${route.toName}'),
-      subtitle: Wrap(
+      icon: Icons.bookmark_outline,
+      title: '${route.fromName} → ${route.toName}',
+      subtitle:
+          '${route.trip.totalMinutes} ${l10n.minUnit} · '
+          '${formatClock(route.trip.departureMinuteOfDay)}',
+      details: Wrap(
         spacing: AppSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(
-            '${route.trip.totalMinutes} ${l10n.minUnit} · '
-            '${formatClock(route.trip.departureMinuteOfDay)}',
-          ),
           if (unavailable) Text(l10n.savedItemUnavailable),
           DataSourceBadge(source: route.source),
         ],
       ),
       onTap: () => context.push(
-        '/trip/${Uri.encodeComponent(route.trip.id)}',
+        '/search/trip/${Uri.encodeComponent(route.trip.id)}',
         extra: route,
       ),
       trailing: IconButton(
@@ -442,7 +462,9 @@ class SavedItemsScreen extends ConsumerWidget {
               Expanded(
                 child: Text(
                   context.l10n.savedRoutesTitle,
-                  style: context.text.titleMedium,
+                  style: context.text.titleMedium?.copyWith(
+                    color: _savedHeadingColor(context),
+                  ),
                 ),
               ),
               TextButton.icon(
@@ -455,9 +477,19 @@ class SavedItemsScreen extends ConsumerWidget {
         ),
       );
 
-  Widget _empty(String message) => SliverPadding(
+  Widget _empty(BuildContext context, String message) => SliverPadding(
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-    sliver: SliverToBoxAdapter(child: Text(message)),
+    sliver: SliverToBoxAdapter(
+      child: Text(
+        message,
+        style: TextStyle(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppColors.mutedOnCardDark
+              : AppColors.mutedOnCard,
+          fontSize: 14,
+        ),
+      ),
+    ),
   );
 
   Widget _sliver(Widget child, {Key? key}) =>
@@ -470,19 +502,14 @@ class SavedItemsScreen extends ConsumerWidget {
     TransitDataset? dataset,
   ) {
     final station = dataset?.station(id);
-    return ListTile(
+    return AppListRow(
       key: ValueKey('station-$id'),
-      leading: const Icon(Icons.train_outlined),
+      icon: Icons.train_outlined,
       title: station == null
-          ? Text(id)
-          : StationNameLabel(
-              name: station.name(context.langCode),
-              englishOnly: context.langCode == 'ar' && station.nameAr.isEmpty,
-            ),
-      subtitle: station == null
-          ? dataset == null
-                ? null
-                : Text(context.l10n.savedItemUnavailable)
+          ? context.l10n.savedItemUnavailable
+          : stationDisplayName(context, station.name(context.langCode)),
+      details: station == null
+          ? null
           : DataSourceBadge(source: station.source.json),
       trailing: IconButton(
         tooltip: context.l10n.deleteItem,
@@ -491,6 +518,11 @@ class SavedItemsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Color _savedHeadingColor(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? Colors.white
+      : AppColors.tealColor;
 
   TransitLine? _favoriteLine(TransitDataset? dataset, String id) {
     if (dataset == null) return null;
@@ -557,21 +589,23 @@ class _ImportSavedRouteDialogState extends State<_ImportSavedRouteDialog> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          key: const ValueKey('saved-route-code-field'),
-          controller: _controller,
-          autofocus: true,
-          minLines: 2,
-          maxLines: 5,
-          onChanged: (_) {
-            if (_errorMessage != null) {
-              setState(() => _errorMessage = null);
-            }
-          },
-          decoration: InputDecoration(
-            hintText: context.l10n.routeCodeHint,
-            errorText: _errorMessage,
-            border: const OutlineInputBorder(),
+        AppFieldShadow(
+          child: TextField(
+            key: const ValueKey('saved-route-code-field'),
+            controller: _controller,
+            style: appTextFieldStyle(context),
+            autofocus: true,
+            minLines: 2,
+            maxLines: 5,
+            onChanged: (_) {
+              if (_errorMessage != null) {
+                setState(() => _errorMessage = null);
+              }
+            },
+            decoration: InputDecoration(
+              hintText: context.l10n.routeCodeHint,
+              errorText: _errorMessage,
+            ),
           ),
         ),
         Align(

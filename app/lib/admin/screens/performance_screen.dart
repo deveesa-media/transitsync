@@ -148,7 +148,7 @@ class _MetricCard extends StatelessWidget {
             label: l10n.perfTraditional,
             value: metric.traditional,
             max: maxValue,
-            color: context.colors.onSurfaceVariant,
+            color: AppColors.subtext,
             valueText: _fmt(metric.traditional),
           ),
           ComparisonBar(

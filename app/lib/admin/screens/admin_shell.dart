@@ -2,38 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/motion/motion_tokens.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/content_width.dart';
 import '../../core/widgets/logo_mark.dart';
-import '../../core/widgets/settings_panel.dart';
+import '../../theme/app_theme.dart';
+import '../admin_strings.dart';
 import '../auth_provider.dart';
+import 'admin_settings_screen.dart';
 
-/// Frame around every admin page: top bar + side rail (wide) or bottom bar.
+/// Passenger-style header and bottom navigation around each admin page.
 class AdminShell extends ConsumerWidget {
   const AdminShell({super.key, required this.location, required this.child});
 
   final String location;
   final Widget child;
 
-  static const _paths = [
-    '/overview',
-    '/demand',
-    '/lines',
-    '/fleet',
-    '/performance',
-    '/ai',
-    '/pitch',
-  ];
-  static const _icons = [
-    Icons.dashboard_outlined,
-    Icons.show_chart,
-    Icons.alt_route,
-    Icons.directions_bus_outlined,
-    Icons.compare_arrows,
-    Icons.auto_awesome_outlined,
-    Icons.slideshow_outlined,
-  ];
-
+  static const _paths = ['/overview', '/stations', '/users'];
   void _openSettings(BuildContext context) {
     showDialog<void>(
       context: context,
@@ -42,30 +28,8 @@ class AdminShell extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: 480),
           child: const SingleChildScrollView(
             padding: EdgeInsets.all(AppSpacing.lg),
-            child: SettingsPanel(),
+            child: AdminSettingsScreen(),
           ),
-        ),
-      ),
-    );
-  }
-
-  void _openMore(BuildContext context, List<String> labels) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var index = 4; index < _paths.length; index++)
-              ListTile(
-                leading: Icon(_icons[index]),
-                title: Text(labels[index]),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  context.go(_paths[index]);
-                },
-              ),
-          ],
         ),
       ),
     );
@@ -73,111 +37,181 @@ class AdminShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final labels = [
-      l10n.navOverview,
-      l10n.navDemand,
-      l10n.navLines,
-      l10n.navFleet,
-      l10n.navPerformance,
-      l10n.aiDashboardTitle,
-      l10n.navPitch,
-    ];
+    final strings = AdminStrings.of(context);
+    final theme = Theme.of(context);
+    final labels = [strings.overview, strings.stations, strings.users];
     var index = _paths.indexWhere((path) => location.startsWith(path));
-    if (index < 0 &&
-        const [
-          '/transparency',
-          '/comparison',
-          '/nearby',
-          '/map',
-        ].any(location.startsWith)) {
-      index = _paths.indexOf('/ai');
-    }
     if (index < 0) index = 0;
-    final bottomIndex = index < 4 ? index : 4;
 
-    final width = MediaQuery.sizeOf(context).width;
-    final wide = width >= 800;
-    final extended = width >= 1150;
     void goTo(int i) => context.go(_paths[i]);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: context.colors.surface,
-        surfaceTintColor: Colors.transparent,
-        shape: Border(
-          bottom: BorderSide(color: context.transit.outline, width: 2),
-        ),
-        title: Row(
-          spacing: AppSpacing.md,
-          children: [
-            const LogoMark(showName: false),
-            Flexible(
-              child: Text(
-                l10n.adminTitle,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.titleLarge,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: l10n.settings,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => _openSettings(context),
-          ),
-          IconButton(
-            tooltip: l10n.signOut,
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(adminAuthProvider.notifier).signOut(),
-          ),
-        ],
-      ),
-      body: wide
-          ? Row(
+    return Directionality(
+      textDirection: strings.isArabic ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: theme.scaffoldBackgroundColor,
+        extendBody: true,
+        body: SafeArea(
+          bottom: false,
+          child: ContentWidth(
+            maxWidth: 640,
+            child: Column(
               children: [
-                NavigationRail(
-                  extended: extended,
-                  labelType: extended ? null : NavigationRailLabelType.all,
-                  selectedIndex: index,
-                  onDestinationSelected: goTo,
-                  destinations: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 0),
+                  child: Row(
+                    children: [
+                      const LogoMark(showName: false, size: 40),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              strings.title,
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurface,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: context.l10n.settings,
+                        onPressed: () => _openSettings(context),
+                        icon: const Icon(Icons.settings_outlined),
+                      ),
+                      IconButton(
+                        tooltip: context.l10n.signOut,
+                        onPressed: () =>
+                            ref.read(adminAuthProvider.notifier).signOut(),
+                        icon: const Icon(Icons.logout),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(child: child),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: ColoredBox(
+          color: AppColors.navBar,
+          child: SafeArea(
+            top: false,
+            child: SizedBox(
+              key: const ValueKey('admin-navigation-bar'),
+              height: 72,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                child: Row(
+                  children: [
                     for (var i = 0; i < _paths.length; i++)
-                      NavigationRailDestination(
-                        icon: Icon(_icons[i]),
-                        label: Text(labels[i]),
+                      _AdminNavigationItem(
+                        label: labels[i],
+                        icon: [
+                          Icons.dashboard_outlined,
+                          Icons.alt_route,
+                          Icons.people_outline,
+                        ][i],
+                        selected: index == i,
+                        onTap: () => goTo(i),
                       ),
                   ],
                 ),
-                const VerticalDivider(width: 2),
-                Expanded(child: child),
-              ],
-            )
-          : child,
-      bottomNavigationBar: wide
-          ? null
-          : NavigationBar(
-              selectedIndex: bottomIndex,
-              onDestinationSelected: (selected) {
-                if (selected == 4) {
-                  _openMore(context, labels);
-                } else {
-                  goTo(selected);
-                }
-              },
-              destinations: [
-                for (var i = 0; i < 4; i++)
-                  NavigationDestination(
-                    icon: Icon(_icons[i]),
-                    label: labels[i],
-                  ),
-                NavigationDestination(
-                  icon: const Icon(Icons.more_horiz),
-                  label: l10n.navMore,
-                ),
-              ],
+              ),
             ),
+          ),
+        ),
+      ),
     );
   }
+}
+
+class _AdminNavigationItem extends StatelessWidget {
+  const _AdminNavigationItem({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    flex: selected ? 3 : 2,
+    child: Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(20),
+            child: AnimatedContainer(
+              duration: MotionTokens.fast,
+              curve: MotionTokens.standardCurve,
+              padding: selected
+                  ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+                  : const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              decoration: selected
+                  ? BoxDecoration(
+                      color: AppColors.navSelected,
+                      borderRadius: BorderRadius.circular(20),
+                    )
+                  : null,
+              child: selected
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          icon,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          size: 22,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.navLabel(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(icon, color: AppColors.navUnselected, size: 22),
+                        const SizedBox(height: 2),
+                        Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.navLabel(
+                            color: AppColors.navUnselected,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

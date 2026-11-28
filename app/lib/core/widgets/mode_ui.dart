@@ -46,10 +46,7 @@ class ModeIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = mode.color(context.transit);
-    final onBackground =
-        ThemeData.estimateBrightnessForColor(background) == Brightness.dark
-        ? Colors.white
-        : const Color(0xFF1C1B1F);
+    final onBackground = context.colors.onPrimary;
     return Container(
       width: size,
       height: size,

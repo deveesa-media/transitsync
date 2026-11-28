@@ -78,7 +78,11 @@ class NearbyStationsNotifier extends Notifier<NearbyStationsState> {
   }
 
   Future<void> locate() async {
-    state = state.copyWith(isLoadingLocation: true, clearLocationIssue: true);
+    state = state.copyWith(
+      isLoadingLocation: true,
+      clearPosition: true,
+      clearLocationIssue: true,
+    );
     try {
       final position = await _location.currentLocation();
       state = state.copyWith(
@@ -184,11 +188,50 @@ final nearestStationsProvider = Provider<AsyncValue<List<NearestStation>>>((
 ) {
   final nearby = ref.watch(nearbyStationsProvider);
   final settings = ref.watch(settingsProvider);
-  final stationList = ref.watch(stationsProvider);
+  final stationList = ref.watch(localNearbyStationsProvider);
   final service = ref.watch(nearestStationServiceProvider);
   return stationList.whenData((stations) {
     final position = nearby.position;
-    if (position == null) return const <NearestStation>[];
+    if (position == null) {
+      const preferredGovernorate = 'minya';
+      final languageCode = settings.locale?.languageCode ?? 'en';
+      final fallbackStations =
+          stations
+              .where(
+                (station) =>
+                    nearby.modeFilter == null ||
+                    station.modes.contains(nearby.modeFilter),
+              )
+              .toList()
+            ..sort((first, second) {
+              final firstPreferred = first.governorateId == preferredGovernorate
+                  ? 0
+                  : 1;
+              final secondPreferred =
+                  second.governorateId == preferredGovernorate ? 0 : 1;
+              final preferredOrder = firstPreferred.compareTo(secondPreferred);
+              if (preferredOrder != 0) return preferredOrder;
+              final governorateOrder = first.governorateId.compareTo(
+                second.governorateId,
+              );
+              if (governorateOrder != 0) return governorateOrder;
+              return first.name
+                  .of(languageCode)
+                  .compareTo(second.name.of(languageCode));
+            });
+      return fallbackStations
+          .take(AppConfig.nearestStationLimit)
+          .map(
+            (station) => NearestStation(
+              station: station,
+              distanceMeters: 0,
+              walkingMinutes: 0,
+              exceedsWalkingLimit: false,
+              locationAvailable: false,
+            ),
+          )
+          .toList();
+    }
     return service.findNearest(
       stations: stations,
       origin: position,

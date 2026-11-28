@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/theme/app_button.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/bordered_card.dart';
+import '../../theme/app_theme.dart';
 
 class NearbyStationCoverageNotice extends StatelessWidget {
   const NearbyStationCoverageNotice({
@@ -23,31 +26,51 @@ class NearbyStationCoverageNotice extends StatelessWidget {
     }
 
     final l10n = context.l10n;
-    return Card(
-      color: context.colors.errorContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
+    return BorderedCard(
+      padding: EdgeInsets.zero,
+      child: IntrinsicHeight(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.nearestStationOutOfRange(
-                (distanceMeters / 1000).toStringAsFixed(1),
+            Container(width: 4, color: AppColors.primary),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.mapLimitedCoverage,
+                      style: AppTextStyles.cardTitle(
+                        color: context.colors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.nearestStationOutOfRange(
+                        (distanceMeters / 1000).toStringAsFixed(1),
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.cardBody(
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    AppButton.secondary(
+                      onPressed: onChooseManually,
+                      icon: Icons.search,
+                      child: Text(l10n.chooseStationManually),
+                    ),
+                    const SizedBox(height: 12),
+                    AppButton.primary(
+                      onPressed: onHelpAddStation,
+                      icon: Icons.add_location_alt_outlined,
+                      child: Text(l10n.helpAddYourStation),
+                    ),
+                  ],
+                ),
               ),
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onErrorContainer,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            OutlinedButton.icon(
-              onPressed: onChooseManually,
-              icon: const Icon(Icons.search),
-              label: Text(l10n.chooseStationManually),
-            ),
-            TextButton.icon(
-              onPressed: onHelpAddStation,
-              icon: const Icon(Icons.add_location_alt_outlined),
-              label: Text(l10n.helpAddYourStation),
             ),
           ],
         ),

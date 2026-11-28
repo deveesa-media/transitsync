@@ -13,7 +13,7 @@
   },
   "definitions": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$", "maxLength": 120 },
-    "transport_type": { "enum": ["metro", "train", "tram", "bus", "microbus", "ferry"] },
+    "transport_type": { "enum": ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "microbus", "ferry"] },
     "source": { "enum": ["official", "open_data", "osm"] },
     "clock": { "type": "string", "pattern": "^(?:[0-3][0-9]|4[0-7]):[0-5][0-9]$" },
     "meta": {

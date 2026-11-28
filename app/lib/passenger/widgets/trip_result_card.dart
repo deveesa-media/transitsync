@@ -4,18 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/trip.dart';
-import '../../core/motion/count_up.dart';
 import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/services/safety_scoring_service.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/crowd_badge.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/mode_ui.dart';
-import '../../core/widgets/ticket_card.dart';
+import '../../core/widgets/app_list_row.dart';
 
 /// One trip option, drawn as a ticket.
 class TripResultCard extends ConsumerWidget {
@@ -39,8 +37,7 @@ class TripResultCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final muted = colors.onSurfaceVariant;
+    final muted = context.colors.onSurfaceVariant;
 
     final savedRoutes = ref.watch(savedRoutesProvider);
     final isSaved = savedRoutes.any(
@@ -70,7 +67,7 @@ class TripResultCard extends ConsumerWidget {
     }
 
     final tripPath = Uri(
-      path: '/trip/${Uri.encodeComponent(trip.id)}',
+      path: '/search/trip/${Uri.encodeComponent(trip.id)}',
       queryParameters: {
         'from': query.fromId,
         'to': query.toId,
@@ -78,55 +75,25 @@ class TripResultCard extends ConsumerWidget {
         'toName': toName,
       },
     ).toString();
-    return TicketCard(
+    return AppListRow(
+      title: l10n.waitMinutes(trip.waitMinutes),
+      subtitle:
+          '${l10n.transfersCount(trip.transfers)} · '
+          '${l10n.departsAt(formatClock(trip.departureMinuteOfDay))}',
+      icon: Icons.route_outlined,
       onTap: () => context.push(tripPath),
-      stub: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 4,
-        children: [
-          CountUp(
-            value: trip.totalMinutes.toDouble(),
-            style: AppNumbers.display(
-              context,
-              size: 44,
-              color: colors.onPrimary,
-            ),
-          ),
-          Text(
-            l10n.minUnit,
-            style: context.text.titleMedium?.copyWith(color: colors.onPrimary),
-          ),
-        ],
-      ),
-      body: Column(
+      details: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 6,
         children: [
-          if (safetyScore != null) _SafetyScoreSummary(result: safetyScore!),
-          if (isFastest)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-              decoration: BoxDecoration(
-                color: colors.onSurface,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                l10n.fastestTag,
-                style: context.text.bodyMedium?.copyWith(
-                  color: colors.surface,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+          Text(
+            '${trip.totalMinutes} ${l10n.minUnit}',
+            style: context.text.titleMedium?.copyWith(
+              color: context.colors.onSurface,
             ),
-          Text(
-            l10n.waitMinutes(trip.waitMinutes),
-            style: context.text.titleMedium,
           ),
-          Text(
-            '${l10n.transfersCount(trip.transfers)} · '
-            '${l10n.departsAt(formatClock(trip.departureMinuteOfDay))}',
-            style: context.text.bodyMedium?.copyWith(color: muted),
-          ),
+          if (safetyScore != null) _SafetyScoreSummary(result: safetyScore!),
+          if (isFastest) const DataSourceBadge(source: 'fastest'),
           Row(
             spacing: 6,
             children: [
@@ -135,16 +102,17 @@ class TripResultCard extends ConsumerWidget {
                 size: 18,
                 color: muted,
               ),
-              Text(
-                trip.isLive ? l10n.statusLive : l10n.statusScheduled,
-                style: context.text.bodyMedium?.copyWith(color: muted),
+              Expanded(
+                child: Text(
+                  trip.isLive ? l10n.statusLive : l10n.statusScheduled,
+                  style: context.text.bodyMedium?.copyWith(color: muted),
+                ),
               ),
             ],
           ),
           CrowdBadge(level: trip.crowd, source: trip.crowdSource),
-          const SizedBox(height: AppSpacing.xs),
-          Row(
-            spacing: 6,
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
               for (final mode in trip.modes) ModeIcon(mode: mode, size: 30),
             ],
@@ -229,7 +197,10 @@ class _SafetyScoreSummary extends StatelessWidget {
           Row(
             spacing: AppSpacing.xs,
             children: [
-              Icon(Icons.shield_outlined, color: context.colors.secondary),
+              Icon(
+                Icons.shield_outlined,
+                color: context.colors.onSurfaceVariant,
+              ),
               Expanded(
                 child: Text(
                   result.score == null

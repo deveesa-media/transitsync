@@ -10,7 +10,7 @@ abstract final class AppConfig {
     'API_BASE_URL',
     defaultValue: '',
   );
-  static const int nearestStationLimit = 8;
+  static const int nearestStationLimit = 20;
   static const int nearbyStationCoverageWarningMeters = 10000;
   static const int meetingPointSuggestionLimit = 3;
   static const double safetyWalkingDistanceWeight = 0.30;

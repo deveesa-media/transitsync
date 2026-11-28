@@ -13,10 +13,10 @@ class PreferencesService {
   static const _localeKey = 'settings.locale';
   static const _legacyLargeTextKey = 'settings.largeText';
   static const _textScaleKey = 'settings.textScale';
-  static const _reduceMotionKey = 'settings.reduceMotion';
   static const _walkingSpeedKey = 'settings.walkingSpeedKmh';
   static const _maxWalkKey = 'settings.maxWalkingDistanceMeters';
-  static const _onboardingKey = 'settings.onboardingDone';
+  static const _onboardingKey = 'hasSeenOnboarding';
+  static const _legacyOnboardingKey = 'settings.onboardingDone';
   static const _homePlaceKey = 'settings.homePlace';
   static const _workPlaceKey = 'settings.workPlace';
   static const _lastMapRegionKey = 'map.lastRegion';
@@ -29,7 +29,7 @@ class PreferencesService {
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
   static const allowedWalkingDistances = <int>[300, 600, 1000, 1500];
   static const defaultFakeCallDelaySeconds = 10;
-  static const defaultFakeCallName = 'اتصال وارد';
+  static const defaultFakeCallName = 'Incoming call';
 
   final SharedPreferences _prefs;
 
@@ -45,7 +45,6 @@ class PreferencesService {
     return _prefs.getBool(_legacyLargeTextKey) == true ? 1.15 : 1;
   }
 
-  bool get reduceMotion => _prefs.getBool(_reduceMotionKey) ?? false;
   double get walkingSpeedKmh {
     final saved = _prefs.getDouble(_walkingSpeedKey);
     return allowedWalkingSpeeds.contains(saved) ? saved! : 5;
@@ -56,7 +55,10 @@ class PreferencesService {
     return allowedWalkingDistances.contains(saved) ? saved! : 600;
   }
 
-  bool get onboardingDone => _prefs.getBool(_onboardingKey) ?? false;
+  bool get onboardingDone =>
+      _prefs.getBool(_onboardingKey) ??
+      _prefs.getBool(_legacyOnboardingKey) ??
+      false;
   PreferredPlace? get homePlace => _readPlace(_homePlaceKey);
   PreferredPlace? get workPlace => _readPlace(_workPlaceKey);
   String? get lastMapRegion => _prefs.getString(_lastMapRegionKey);
@@ -68,8 +70,12 @@ class PreferencesService {
   }
 
   String get fakeCallName {
+    return savedFakeCallName ?? defaultFakeCallName;
+  }
+
+  String? get savedFakeCallName {
     final saved = _prefs.getString(_fakeCallNameKey);
-    return saved == null || saved.trim().isEmpty ? defaultFakeCallName : saved;
+    return saved == null || saved.trim().isEmpty ? null : saved;
   }
 
   bool get trustedContactsConsent =>
@@ -103,9 +109,6 @@ class PreferencesService {
     }
     return _save(_prefs.setDouble(_textScaleKey, value), _textScaleKey);
   }
-
-  Future<void> setReduceMotion(bool value) =>
-      _save(_prefs.setBool(_reduceMotionKey, value), _reduceMotionKey);
 
   Future<void> setWalkingSpeed(double value) {
     if (!allowedWalkingSpeeds.contains(value)) {
@@ -231,7 +234,6 @@ class PreferencesService {
     await setThemeMode(ThemeMode.system);
     await setLocale(null);
     await setTextScale(1);
-    await setReduceMotion(false);
     await setWalkingSpeed(5);
     await setMaxWalkingDistance(600);
     await setHomePlace(null);

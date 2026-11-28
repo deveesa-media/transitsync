@@ -9,8 +9,10 @@ import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/fake_call_ringer.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_button.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/app_field_shadow.dart';
 
 enum _FakeCallPhase { setup, countdown, incoming, active }
 
@@ -38,17 +40,28 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
   bool _wentToBackground = false;
   bool _isRinging = false;
   String? _saveError;
+  bool _callerNameInitialized = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _ringer = ref.read(fakeCallRingerProvider);
+    _callerController = TextEditingController();
     final preferences = ref.read(preferencesServiceProvider);
-    _callerController = TextEditingController(text: preferences.fakeCallName);
     _delayController = TextEditingController(
       text: preferences.fakeCallDelaySeconds.toString(),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_callerNameInitialized) return;
+    final preferences = ref.read(preferencesServiceProvider);
+    _callerController.text =
+        preferences.savedFakeCallName ?? context.l10n.fakeCallDefaultName;
+    _callerNameInitialized = true;
   }
 
   @override
@@ -230,7 +243,7 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
                       minHeight: constraints.maxHeight,
                     ),
                     child: AnimatedSwitcher(
-                      duration: motion(context, MotionTokens.normal),
+                      duration: motion(MotionTokens.normal),
                       switchInCurve: MotionTokens.standardCurve,
                       child: KeyedSubtree(key: ValueKey(_phase), child: child),
                     ),
@@ -251,39 +264,86 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.lg,
         children: [
-          Icon(Icons.call_outlined, size: 64, color: context.colors.secondary),
+          Center(
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: const BoxDecoration(
+                color: AppColors.primary,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.call_outlined,
+                size: 32,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : AppColors.text,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(
             l10n.fakeCallSetupTitle,
             textAlign: TextAlign.center,
-            style: context.text.headlineSmall,
+            style: context.text.headlineSmall?.copyWith(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: context.colors.onSurface,
+            ),
           ),
-          Text(l10n.fakeCallSetupHint, textAlign: TextAlign.center),
-          TextFormField(
-            key: const ValueKey('fake-call-name'),
-            controller: _callerController,
-            textCapitalization: TextCapitalization.words,
-            decoration: appInputDecoration(context, l10n.fakeCallCallerName),
-            validator: (value) => value == null || value.trim().isEmpty
-                ? l10n.fakeCallNameRequired
-                : null,
+          const SizedBox(height: 8),
+          Text(
+            l10n.fakeCallSetupHint,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.listRowSubtitle(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.hintDark
+                  : AppColors.hintLight,
+            ),
           ),
-          TextFormField(
-            key: const ValueKey('fake-call-delay'),
-            controller: _delayController,
-            keyboardType: TextInputType.number,
-            decoration: appInputDecoration(
-              context,
-              l10n.fakeCallDelay,
-            ).copyWith(helperText: l10n.fakeCallDelayRangeHint),
-            validator: (value) {
-              final seconds = int.tryParse(value?.trim() ?? '');
-              return seconds == null || seconds < 1 || seconds > 3600
-                  ? l10n.fakeCallDelayInvalid
-                  : null;
-            },
+          const SizedBox(height: 20),
+          AppFieldShadow(
+            child: TextFormField(
+              key: const ValueKey('fake-call-name'),
+              controller: _callerController,
+              style: appTextFieldStyle(context),
+              textCapitalization: TextCapitalization.words,
+              decoration: _callInputDecoration(
+                context,
+                l10n.fakeCallCallerName,
+              ),
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? l10n.fakeCallNameRequired
+                  : null,
+            ),
           ),
+          const SizedBox(height: 12),
+          AppFieldShadow(
+            child: TextFormField(
+              key: const ValueKey('fake-call-delay'),
+              controller: _delayController,
+              style: appTextFieldStyle(context),
+              keyboardType: TextInputType.number,
+              decoration: _callInputDecoration(context, l10n.fakeCallDelay),
+              validator: (value) {
+                final seconds = int.tryParse(value?.trim() ?? '');
+                return seconds == null || seconds < 1 || seconds > 3600
+                    ? l10n.fakeCallDelayInvalid
+                    : null;
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.fakeCallDelayRangeHint,
+            style: AppTextStyles.listRowSubtitle(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.hintDark
+                  : AppColors.hintLight,
+            ),
+          ),
+          const SizedBox(height: 12),
           if (_saveError != null)
             Text(
               _saveError!,
@@ -291,13 +351,27 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
                 color: context.colors.error,
               ),
             ),
-          FilledButton.icon(
+          if (_saveError != null) const SizedBox(height: 12),
+          const SizedBox(height: 12),
+          AppButton.primary(
             onPressed: _startCountdown,
-            icon: const Icon(Icons.schedule),
-            label: Text(l10n.fakeCallStart),
+            icon: Icons.schedule,
+            child: Text(l10n.fakeCallStart),
           ),
         ],
       ),
+    );
+  }
+
+  InputDecoration _callInputDecoration(BuildContext context, String label) {
+    final background = Theme.of(context).scaffoldBackgroundColor;
+    return appInputDecoration(context, label).copyWith(
+      floatingLabelBehavior: FloatingLabelBehavior.auto,
+      floatingLabelStyle: TextStyle(
+        color: AppColors.primary,
+        backgroundColor: background,
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
     );
   }
 
@@ -315,7 +389,10 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
           style: context.text.headlineSmall,
           key: const ValueKey('fake-call-countdown-label'),
         ),
-        OutlinedButton(onPressed: _cancelCountdown, child: Text(l10n.cancel)),
+        AppButton.secondary(
+          onPressed: _cancelCountdown,
+          child: Text(l10n.cancel),
+        ),
       ],
     );
   }
@@ -350,21 +427,17 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
           spacing: AppSpacing.md,
           children: [
             Expanded(
-              child: FilledButton.icon(
+              child: AppButton.primary(
                 onPressed: _answerCall,
-                icon: const Icon(Icons.call),
-                label: Text(l10n.fakeCallAnswer),
+                icon: Icons.call,
+                child: Text(l10n.fakeCallAnswer),
               ),
             ),
             Expanded(
-              child: FilledButton.icon(
+              child: AppButton.dark(
                 onPressed: _closeCall,
-                style: FilledButton.styleFrom(
-                  backgroundColor: scheme.error,
-                  foregroundColor: scheme.onError,
-                ),
-                icon: const Icon(Icons.call_end),
-                label: Text(l10n.fakeCallDecline),
+                icon: Icons.call_end,
+                child: Text(l10n.fakeCallDecline),
               ),
             ),
           ],
@@ -398,14 +471,10 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
           textAlign: TextAlign.center,
           style: context.text.titleLarge,
         ),
-        FilledButton.icon(
+        AppButton.primary(
           onPressed: _closeCall,
-          style: FilledButton.styleFrom(
-            backgroundColor: context.colors.error,
-            foregroundColor: context.colors.onError,
-          ),
-          icon: const Icon(Icons.call_end),
-          label: Text(l10n.fakeCallEnd),
+          icon: Icons.call_end,
+          child: Text(l10n.fakeCallEnd),
         ),
       ],
     );

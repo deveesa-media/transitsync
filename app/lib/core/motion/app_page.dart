@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'motion.dart';
 import 'motion_tokens.dart';
 
 /// Screen transition: fade + slide in from the reading direction.
-/// Instant when "reduce motion" is on.
 CustomTransitionPage<void> appPage({
   required GoRouterState state,
   required Widget child,
@@ -16,7 +14,6 @@ CustomTransitionPage<void> appPage({
     transitionDuration: MotionTokens.normal,
     reverseTransitionDuration: MotionTokens.normal,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      if (reduceMotion(context)) return child;
       final curved = CurvedAnimation(
         parent: animation,
         curve: MotionTokens.standardCurve,

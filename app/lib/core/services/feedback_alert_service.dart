@@ -52,7 +52,6 @@ class FeedbackAlertService {
         ..sort((first, second) => first.createdAt.compareTo(second.createdAt));
       while (remaining.isNotEmpty) {
         final anchor = remaining.removeAt(0);
-        final anchorLocation = stationLocations[anchor.stationId]!;
         final cluster = [anchor];
         for (final candidate in [...remaining]) {
           final candidateLocation = stationLocations[candidate.stationId]!;

@@ -10,6 +10,94 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get mapStationPromptTitle => 'Votre station à proximité';
+
+  @override
+  String get mapStationPromptSubtitle => 'Touchez pour choisir une station';
+
+  @override
+  String get stationBusName => 'Arrêt de bus';
+
+  @override
+  String get stationTramName => 'Arrêt de tramway';
+
+  @override
+  String get stationMetroName => 'Station de métro';
+
+  @override
+  String get optionTileMissingTitle => 'Titre manquant';
+
+  @override
+  String get homeFromPrompt => 'Depuis où ?';
+
+  @override
+  String get homeToPrompt => 'Vers où ?';
+
+  @override
+  String get homeLinesTitle => 'Vos lignes';
+
+  @override
+  String get homeNearestTitle => 'Station la plus proche';
+
+  @override
+  String get homeNoLinesAvailable =>
+      'Aucune ligne de transport n’est disponible.';
+
+  @override
+  String get settingsMyPlaces => 'Mes lieux';
+
+  @override
+  String settingsPlacesCount(int count) {
+    return '$count lieux';
+  }
+
+  @override
+  String get mapRegionEgypt => 'Égypte';
+
+  @override
+  String get mapFilterMetro => 'Métro';
+
+  @override
+  String get mapFilterTrain => 'Train';
+
+  @override
+  String get mapFilterMonorail => 'Monorail';
+
+  @override
+  String get mapFilterElectricTrain => 'Train électrique';
+
+  @override
+  String get mapFilterBrt => 'BRT';
+
+  @override
+  String mapPartialStationsNotice(int count) {
+    return '$count stations disponibles — d’autres stations bientôt.';
+  }
+
+  @override
+  String get mapFilterTram => 'Tramway';
+
+  @override
+  String mapNoStationsForType(String mode, String city) {
+    return 'Aucune station $mode à $city.';
+  }
+
+  @override
+  String get mapLegend => 'Légende de la carte';
+
+  @override
+  String get mapZoomIn => 'Zoom avant';
+
+  @override
+  String get mapZoomOut => 'Zoom arrière';
+
+  @override
+  String get mapFullscreen => 'Plein écran';
+
+  @override
+  String get mapExitFullscreen => 'Quitter le plein écran';
+
+  @override
   String get appName => 'TransitSync';
 
   @override
@@ -26,6 +114,87 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeGreeting => 'Où allez-vous aujourd’hui ?';
+
+  @override
+  String get navigationHome => 'Accueil';
+
+  @override
+  String get navigationMap => 'Carte';
+
+  @override
+  String get navigationPlanTrip => 'Planifier';
+
+  @override
+  String get navigationProfile => 'Profil';
+
+  @override
+  String get moreTitle => 'Plus';
+
+  @override
+  String get mapTilesOfflineCache =>
+      'Hors ligne : les tuiles enregistrées s’affichent si elles sont disponibles.';
+
+  @override
+  String get mapAutoCacheDescription =>
+      'La carte est enregistrée automatiquement pendant la consultation et reste disponible hors ligne dans les zones déjà visitées.';
+
+  @override
+  String get mapAutoCacheEnabled =>
+      'L’enregistrement automatique de la carte est activé.';
+
+  @override
+  String get mapAutoCacheUnavailable =>
+      'L’enregistrement automatique hors ligne n’est pas disponible sur cette plateforme.';
+
+  @override
+  String get mapClearSaved => 'Effacer la carte enregistrée';
+
+  @override
+  String get mapCacheCleared => 'Les tuiles enregistrées ont été effacées.';
+
+  @override
+  String get mapCacheClearFailed =>
+      'Impossible d’effacer les tuiles enregistrées.';
+
+  @override
+  String get mapDownloadArea => 'Télécharger la carte de la zone';
+
+  @override
+  String get mapDownloadMinya =>
+      'Télécharger la carte de Minya pour une utilisation hors ligne';
+
+  @override
+  String get mapOfflineMapStatusTitle => 'État de la carte hors ligne';
+
+  @override
+  String mapOfflineMapStatus(int tiles, String megabytes) {
+    return 'Carte hors ligne : $tiles tuiles enregistrées · $megabytes Mo';
+  }
+
+  @override
+  String mapDownloadEstimate(int tiles, String megabytes) {
+    return 'Estimation : $tiles tuiles, environ $megabytes Mo (20 Ko par tuile).';
+  }
+
+  @override
+  String mapDownloadProgress(int percent, int tiles) {
+    return '$percent % · $tiles tuiles traitées';
+  }
+
+  @override
+  String get mapDownloadCancel => 'Annuler';
+
+  @override
+  String get mapDownloadProviderUnavailable =>
+      'Téléchargement indisponible. Configurez un fournisseur autorisant le stockage et le téléchargement ; les tuiles OSM publiques ne peuvent pas être téléchargées en masse.';
+
+  @override
+  String get mapDownloadFailed =>
+      'Échec du téléchargement. Vérifiez la connexion et réessayez.';
+
+  @override
+  String get mapDownloadCompleted =>
+      'La carte de la zone est prête à être utilisée hors ligne.';
 
   @override
   String get whereTo => 'Planifier un trajet';
@@ -337,12 +506,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modeTrain => 'Train';
 
   @override
-  String get reduceMotion => 'Réduire les animations';
-
-  @override
-  String get reduceMotionHint => 'Désactive les animations';
-
-  @override
   String get demoDataNote =>
       'Ce trajet ne dispose pas d’horaires ni d’informations d’affluence en direct vérifiés.';
 
@@ -353,6 +516,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchHint => 'Rechercher';
 
   @override
+  String get stationSearchHint => 'Rechercher une station';
+
+  @override
+  String get chooseCityHint => 'Choisir une ville';
+
+  @override
   String placesIn(String governorate) {
     return 'Lieux : $governorate';
   }
@@ -360,6 +529,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get noDataForGovernorate =>
       'Pas encore de données de transport pour ce gouvernorat.';
+
+  @override
+  String get noData => 'Aucune donnée';
 
   @override
   String get exploreMap => 'Explorer la carte';
@@ -405,8 +577,147 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les tuiles n’ont pas pu charger ; les stations et lignes restent visibles.';
 
   @override
+  String get mapMeetingPointFirstPrompt =>
+      'Choisissez le premier point sur la carte.';
+
+  @override
+  String get mapMeetingPointSecondPrompt =>
+      'Choisissez le deuxième point sur la carte.';
+
+  @override
+  String get mapMeetingPointError =>
+      'Aucune station de rencontre n’a été trouvée.';
+
+  @override
+  String mapMeetingPointDistanceFirst(String distance) {
+    return 'Distance depuis le premier point : $distance';
+  }
+
+  @override
+  String mapMeetingPointDistanceSecond(String distance) {
+    return 'Distance depuis le deuxième point : $distance';
+  }
+
+  @override
+  String mapDistanceKilometers(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String mapDistanceMeters(int distance) {
+    return '$distance m';
+  }
+
+  @override
+  String get mapStartTrip => 'Démarrer le trajet';
+
+  @override
+  String get mapMeetingPointButton => 'Se retrouver à une station';
+
+  @override
+  String get mapOfflineNotice =>
+      'Mode hors ligne - les stations restent disponibles.';
+
+  @override
+  String get mapOfflineRoadNotice =>
+      'Mode hors ligne - les stations restent disponibles ; la carte des rues peut être indisponible.';
+
+  @override
+  String get mapReload => 'Recharger la carte';
+
+  @override
+  String get mapUnavailable =>
+      'Les cartes ne sont pas disponibles sur cet appareil.';
+
+  @override
+  String get mapLoadFailure =>
+      'La carte n’a pas pu charger. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String get mapPickerSearchHint => 'Rechercher un lieu ou une station...';
+
+  @override
+  String get mapPickerSearchFailure => 'La recherche d’adresse a échoué.';
+
+  @override
+  String get mapPickerResolvingAddress => 'Recherche de l’adresse...';
+
+  @override
+  String get mapPickerConfirm => 'Confirmer le lieu';
+
+  @override
+  String get editPlace => 'Modifier le lieu';
+
+  @override
+  String get placeNameExample => 'Ex. : salle de sport, grand-mère, cours';
+
+  @override
+  String get placeOnMap => 'Emplacement sur la carte';
+
+  @override
+  String get placeChooseOnMap => 'Touchez pour choisir un emplacement';
+
+  @override
+  String get placeNameRequired => 'Saisissez un nom de lieu.';
+
+  @override
+  String placeNameLength(int min, int max) {
+    return 'Le nom doit contenir entre $min et $max caractères.';
+  }
+
+  @override
+  String get placeSelectOnMap => 'Choisissez d’abord le lieu sur la carte.';
+
+  @override
+  String get placeOutsideEgypt => 'Choisissez un emplacement en Égypte.';
+
+  @override
+  String get placeNotFound => 'Lieu introuvable.';
+
+  @override
+  String placeSaved(String name) {
+    return '$name a été enregistré.';
+  }
+
+  @override
+  String get placeDeleteTitle => 'Supprimer le lieu ?';
+
+  @override
+  String placeDeleteConfirmation(String name) {
+    return 'Voulez-vous vraiment supprimer $name ?';
+  }
+
+  @override
+  String get placesFixedTitle => 'Lieux fixes';
+
+  @override
+  String get emptyCustomPlacesTitle => 'Aucun lieu personnalisé pour l’instant';
+
+  @override
+  String get emptyCustomPlacesHint =>
+      'Ajoutez votre salle de sport, un cours ou un autre lieu.';
+
+  @override
+  String savedPlacesLimit(int count) {
+    return 'Vous pouvez enregistrer jusqu’à $count lieux personnalisés.';
+  }
+
+  @override
+  String get nearbyLocationRequired =>
+      'Activez la localisation pour trouver les stations proches.';
+
+  @override
+  String get nearbyDistanceUnavailable =>
+      'La distance est indisponible tant que la localisation est désactivée.';
+
+  @override
+  String preferencesLoadError(String error) {
+    return 'Impossible de charger les paramètres : $error';
+  }
+
+  @override
   String get mapOsmAttribution =>
-      'Données communautaires OpenStreetMap, non officielles';
+      'Données OpenStreetMap fournies par la communauté · © contributeurs OpenStreetMap ; non officielles';
 
   @override
   String get mapSourceOfficial => 'Source officielle';
@@ -984,12 +1295,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpAddYourStation => 'Aidez-nous à ajouter votre station';
 
   @override
-  String get helpAddStationTitle => 'Aidez à ajouter une station à TransitSync';
+  String get helpAddStationOpenFailed =>
+      'Impossible d’ouvrir OpenStreetMap. Réessayez plus tard.';
 
   @override
-  String helpAddStationMessage(String latitude, String longitude) {
-    return 'J\'ai trouvé une station de transport manquante près de ces coordonnées : $latitude, $longitude. Aidez à l\'ajouter à TransitSync.';
-  }
+  String get fakeCallMenuTitle => 'Faux appel';
+
+  @override
+  String get fakeCallMenuSubtitle => 'Touchez pour lancer un faux appel';
+
+  @override
+  String get fakeCallEmergencyButton => 'Faux appel d’urgence';
+
+  @override
+  String get safetyTitle => 'Sécurité';
 
   @override
   String get fakeCallButton => 'Programmer un appel';
@@ -1041,6 +1360,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fakeCallNameRequired => 'Saisissez un nom d’appelant.';
+
+  @override
+  String get fakeCallDefaultName => 'Appel entrant';
 
   @override
   String get fakeCallDelayInvalid => 'Saisissez un délai de 1 à 3600 secondes.';
@@ -1240,7 +1562,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedbackTitle => 'Évaluer un trajet récent';
 
   @override
+  String get feedbackMenuTitle => 'Commentaires';
+
+  @override
   String get feedbackOpenForm => 'Évaluer un trajet';
+
+  @override
+  String get feedbackLatestTrip => 'Dernier trajet';
 
   @override
   String get feedbackAdminTitle => 'Avis des passagers';
@@ -1390,7 +1718,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trustedContactsAdd => 'Ajouter un contact';
 
   @override
-  String get trustedContactsEmpty => 'Aucun contact enregistré.';
+  String get trustedContactsEmpty => 'Aucun contact pour le moment.';
 
   @override
   String get trustedContactsRevoke =>

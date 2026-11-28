@@ -584,6 +584,17 @@ void main() {
       expect(stations.every((station) => station.latitude.isFinite), isTrue);
     });
 
+    test('Maghagha is assigned to its Minya governorate', () async {
+      final repository = JsonTransitRepository(
+        apiService: ApiService(source: _StringSource(body)),
+      );
+      final maghagha = (await repository.getStations()).singleWhere(
+        (station) => station.name.of('ar') == 'مغاغة',
+      );
+
+      expect(maghagha.governorateId, 'minya');
+    });
+
     test('repository does not pretend an English name is Arabic', () async {
       final fixture = jsonDecode(body) as Map<String, dynamic>;
       final stationRecords = (fixture['stations'] as List<dynamic>)

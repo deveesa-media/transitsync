@@ -42,4 +42,24 @@ void main() {
     expect(find.text('محطة بدون اسم'), findsOneWidget);
     expect(find.text('الاسم بالإنجليزية فقط'), findsNothing);
   });
+
+  testWidgets('transport type codes become localized station labels', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: StationNameLabel(name: 'stationBus', englishOnly: true),
+        ),
+      ),
+    );
+
+    expect(find.text('محطة أتوبيس'), findsOneWidget);
+    expect(find.text('stationBus'), findsNothing);
+    expect(find.text('الاسم بالإنجليزية فقط'), findsNothing);
+  });
 }

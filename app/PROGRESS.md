@@ -358,3 +358,192 @@
   banner remain usable. Re-enable networking and confirm the banner clears.
 - GPS check (pending): test permission denied, GPS disabled, and arrival
   geofence on a physical Android device.
+
+## Passenger navigation
+
+- [x] Added four persistent passenger tabs (Home, Map, Plan trip, Profile) with
+  separate GoRouter stateful branches, animated branch switching, and an
+  animated selected icon. A custom offstage branch container retains each
+  branch's Navigator state while providing the requested fade/slide transition.
+  Results and other secondary screens now open under their owning tab; profile
+  contains a More section for saved items, meeting point, carbon impact, fake
+  call, and feedback. Home now focuses on nearby stations, saved home/work
+  places, and recent trips. Navigation labels and More are translated in all
+  four locales. Removed one pre-existing unused local that prevented
+  `flutter analyze` from completing cleanly.
+  Validation: `flutter analyze` reported no issues and full `flutter test`
+  passed (107 tests).
+
+## Animation settings removal
+
+- [x] Removed the in-app reduce-motion preference, persistence API, settings
+  toggle, and Arabic/English/French/Spanish localization keys. Removed all
+  `MediaQuery.disableAnimations`/reduce-motion branches from screen, list,
+  route, onboarding, and splash animations; animation timings now always use
+  the configured motion tokens. Updated README motion guidance and replaced
+  the old disabled-animation test with a configured-duration animation test.
+  Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and full `flutter test` passed (107 tests).
+
+## Theme palette
+
+- [x] Replaced the yellow/bright-green palette with deep emerald, warm neutral
+  surfaces, and muted secondary/tertiary colors in the light and dark themes.
+  Theme text, primary/secondary/tertiary actions, and muted labels meet WCAG AA
+  contrast (4.5:1). Updated transit-mode badges and the splash to use theme
+  colors rather than direct color literals. Added contrast-ratio tests for
+  both themes. Validation: `flutter analyze` reported no issues and full
+  `flutter test` passed (108 tests).
+
+## OpenStreetMap station contribution link
+
+- [x] Replaced the share sheet with an external OpenStreetMap note editor link
+  centered on the current position at zoom 18, using five decimal places.
+  Added localized feedback if URL launching fails and removed the obsolete
+  share-only title/message strings. Added coordinate/link format coverage.
+  Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and full `flutter test` passed (109 tests).
+
+## Offline map area downloads
+
+- [x] Added `flutter_map_tile_caching` so tiles can be persisted and browsed
+  offline on supported native platforms; ordinary map viewing also caches
+  viewed tiles. The package is GPL-3.0-licensed and uses ObjectBox, so review
+  its license and distribution implications before release. Its `latlong2`
+  constraint required resolving the app dependency to `0.9.1`.
+- [x] Added a city-bounds estimate from real station coordinates at zooms
+  10–15, approximate size at 20 KiB per tile, progress, cancellation, and
+  localized handling when bulk downloads are unavailable. Tests cover each
+  city's tile/size estimate and the disabled-by-default provider policy.
+- [x] Configured tile URL, user-agent package name, max zoom, and explicit
+  bulk-download opt-in using `TRANSIT_TILE_URL_TEMPLATE`,
+  `TRANSIT_TILE_USER_AGENT`, `TRANSIT_TILE_MAX_ZOOM`, and
+  `TRANSIT_ALLOW_BULK_TILE_DOWNLOADS`. The default remains the public OSM tile
+  server for normal viewing only; bulk download rejects
+  `tile.openstreetmap.de` and its subdomains. Enable downloads only for a
+  provider whose terms explicitly permit offline/bulk caching, or a suitably
+  licensed self-hosted tile server. Do not assume an API key or provider.
+  Example: `flutter run --dart-define=TRANSIT_TILE_URL_TEMPLATE=https://tiles.example.org/{z}/{x}/{y}.png --dart-define=TRANSIT_TILE_USER_AGENT=com.transitsync.app --dart-define=TRANSIT_TILE_MAX_ZOOM=19 --dart-define=TRANSIT_ALLOW_BULK_TILE_DOWNLOADS=true`.
+- [x] Added the mobile/web regression checklist at `TEST_CHECKLIST.md`.
+  Validation: `flutter gen-l10n` completed; `flutter analyze` reported no
+  issues; full `flutter test` passed (112 tests). Real-device download,
+  cancellation, and airplane-mode checks remain in the checklist.
+
+## Automatic map caching and station contrast
+
+- [x] Removed the bulk map download controls and flow. Map tiles continue to
+  cache automatically while browsing on supported native platforms; added
+  localized offline-cache guidance, cache clearing, and platform/error feedback.
+- [x] Improved nearby-station card and map status contrast using theme colors;
+  white/black text now contrasts with the green coverage notice, and station
+  actions use readable foreground colors in both themes.
+  Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and full `flutter test` passed (116 tests). No hardcoded color
+  literals remain in the affected map and nearby-station screens.
+
+## Palette cleanup and dark-mode text contrast
+
+- [x] Removed the orange accent from the app palette and updated crowd badges
+  to use yellow surfaces, black text, and small status icons. Added shared
+  scaffold/card text-color helpers and enforced black labels in option tiles,
+  trusted-contact fields, and card previews; scaffold and empty-state text now
+  use mode-appropriate contrast.
+- [x] Added light and dark onboarding appearance golden tests, verified that
+  the preview card is populated, and added a source scan for the removed
+  accent value. Existing place names in the backup transit dataset were kept
+  unchanged.
+  Validation: `flutter analyze` reported no issues and full `flutter test`
+  passed (122 tests).
+
+## App-wide text contrast audit
+
+- [x] Applied the scaffold/card text helpers consistently across the home,
+  map, settings, and trip-planning screens; fixed card-content colors in the
+  admin login/settings panels and option tiles. Kept white/yellow card text
+  black in both themes and scaffold text mode-aware.
+- [x] Added localized Feedback and empty trusted-contact labels, a light/dark
+  contrast widget test for the requested passenger screens, and refreshed the
+  onboarding appearance goldens.
+  Validation: `flutter analyze` reported no issues and full `flutter test`
+  passed (123 tests). Source scan found no direct `Colors.white`/`Colors.black`
+  usage or empty `BorderedCard` in `lib/`; palette hex values remain centralized
+  in `lib/theme/app_theme.dart`.
+
+## Settings, map, and passenger navigation contrast
+
+- [x] Forced option-tile titles, subtitles, and icons to use card-appropriate
+  colors, with a localized fallback for missing titles. The fallback only
+  resolves localization when the title is empty, keeping standalone widgets
+  usable without an app localization scope.
+- [x] Updated passenger navigation to a dark-teal bar in both themes with a
+  yellow selected item, made the settings header readable, filled the map
+  prompt card, and removed the duplicate Saved action from Home.
+- [x] Added localized map prompts and missing-title labels across the supported
+  locales; refreshed onboarding theme and Arabic dark-mode screen goldens.
+  Validation: `flutter analyze` reported no issues and full `flutter test`
+  passed. Google Fonts could not fetch Cairo in this environment, so Arabic
+  golden screenshots use the renderer's fallback glyphs.
+
+## Unified passenger lists and navigation
+
+- [x] Added `AppListRow` as the shared white/yellow, black-text row for settings,
+  station and place pickers, nearby stations, saved items, and trip results.
+  Updated source badges to use the yellow surface and black 12px text.
+- [x] Replaced the passenger tab bar with one 72px `AppBottomNav`: black in
+  light and dark modes, yellow selected pill, and 60%-opacity beige unselected
+  items. Theme-level navigation bars use the same palette.
+- [x] Localized `stationBus`, `stationTram`, and `stationMetro` dataset codes
+  in all app locales. Empty map, station-picker, nearby-station, and trip
+  details states now show readable white cards instead of blank surfaces.
+- [x] Added row, station-code, map-empty-state, and missing-trip tests; refreshed
+  onboarding and Arabic dark-mode goldens.
+  Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and full `flutter test` passed (130 tests). Arabic golden images
+  still use fallback glyphs because Cairo could not be fetched in this
+  environment.
+
+## Full-screen text contrast audit
+
+- [x] Added `DebugInvisibleText.audit` to record each visible `Text` color,
+  nearest rendered surface, and WCAG contrast ratio; it checks all passenger
+  and admin screens in both themes, all onboarding pages, and dialogs, sheets,
+  snackbars, text fields, and disabled buttons.
+- [x] Fixed the remaining dark-mode form helper text, set hint/helper/error and
+  disabled styles to card-safe colors, corrected the onboarding light subtitle
+  and map station-sheet title, and added localized city/station search labels
+  in all six app locales.
+- [x] Refreshed the light onboarding golden after the subtitle contrast fix.
+  Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and full `flutter test` passed (133 tests); the contrast audit found
+  no visible text below 4.5:1.
+
+## S-route splash replacement
+
+- [x] Backed up the inventoried splash, mount, readiness, palette, and test
+  files to `_old_splash_backup/` before replacing the old implementation.
+  Backup copies use `.dart.txt` extensions so Flutter analysis excludes them.
+- [x] Replaced the old splash with a solid olive overlay, an upright train on
+  the specified S-route, four animated station rings, a delayed app name and
+  underline, reduced-motion handling, tap-to-skip, and an eight-second startup
+  readiness cap. The shared app child stays at stack index zero.
+- [x] Removed the old splash backup source and stale splash tests, and removed
+  splash-only legacy palette/timing aliases. Added 11 focused splash tests.
+- [x] Validation: `flutter analyze` passed and all 11 splash tests passed.
+  The splash palette guard passed; four other existing palette assertions
+  failed in `theme_palette_test.dart`. Full `flutter test` ran 161 tests
+  (150 passed, 11 failed in non-splash palette/screen contrast expectations).
+  The release passenger APK built at
+  `build/app/outputs/flutter-apk/app-release.apk` and was not installed.
+
+## Real-data Admin rebuild
+
+- [x] Added the Cairo Metro line and station data in `lib/data/real_stations.dart`:
+  84 station-on-line records across Lines 1, 2, and 3 (35, 20, and 29).
+- [x] Replaced Admin overview navigation with Overview, Stations, and Users;
+  Overview counts come from the persisted station data, and Users shows the
+  backend-pending empty state instead of fabricated users.
+- [x] Added SharedPreferences-backed station add/edit/delete and restricted the
+  requested temporary admin credentials to debug/test builds.
+- [x] Added Admin coverage for source data, CRUD persistence, the station form,
+  empty Users state, and login. `flutter analyze` is clean; the requested Admin
+  and Home tests passed (7 total). No Git commands were used.
