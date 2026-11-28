@@ -1,6 +1,0 @@
-route_id,direction_id,start_time,end_time,headway_secs,service_days,notes
-MONO_EAST,,06:00:00,07:00:00,480,1111111,Early morning estimated headway (8 min) within published 06:00-18:00 hours
-MONO_EAST,,07:00:00,10:00:00,300,1111111,Morning peak estimated headway (5 min)
-MONO_EAST,,10:00:00,14:00:00,480,1111111,Midday estimated headway (8 min)
-MONO_EAST,,14:00:00,17:00:00,300,1111111,Afternoon peak estimated headway (5 min)
-MONO_EAST,,17:00:00,18:00:00,480,1111111,Closing hour estimated headway (8 min)
