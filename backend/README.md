@@ -48,8 +48,9 @@ $env:ASPNETCORE_ENVIRONMENT = 'Development'
 dotnet run --project backend\TransitSync.Api\TransitSync.Api.csproj --urls http://localhost:5180
 ```
 
-Swagger UI is available at `http://localhost:5180/swagger`. Development CORS
-allows the local Flutter Web origins listed in `appsettings.Development.json`.
+Swagger UI is available at `/swagger` in every environment, including production.
+Development CORS allows the local Flutter Web origins listed in
+`appsettings.Development.json`.
 Production browser origins are denied until explicit `Cors:AllowedOrigins`
 values are configured.
 
