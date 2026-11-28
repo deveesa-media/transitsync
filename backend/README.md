@@ -18,11 +18,21 @@ Restore the EF command-line tool and apply migrations:
 ```powershell
 Push-Location backend
 dotnet tool restore
-dotnet dotnet-ef database update `
+dotnet ef database update `
   --project TransitSync.Infrastructure\TransitSync.Infrastructure.csproj `
   --startup-project TransitSync.Api\TransitSync.Api.csproj
 Pop-Location
 ```
+
+In Visual Studio's **Package Manager Console** (not a regular PowerShell
+terminal), run:
+
+```powershell
+Update-Database -Context TransitSyncDbContext -Project TransitSync.Infrastructure -StartupProject TransitSync.Api
+```
+
+The design-time factory loads the API's Development User Secrets, including
+`ConnectionStrings:TransitSync`.
 
 Import the canonical Flutter dataset. The importer also applies pending EF
 migrations and validates the full strict JSON contract before writing rows:
