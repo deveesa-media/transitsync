@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "source_id": "garblt_brt_osm",
+      "name": "Cairo Ring Road BRT Network (GARBLT / ECBRT & OpenStreetMap)",
+      "publisher": "General Authority for Roads, Bridges & Land Transport (GARBLT) / OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/",
+      "retrieval_date": "2026-11-27",
+      "license": "ODbL 1.0 (OSM coordinates) / Official Ministry of Transport station list",
+      "verification_level": "osm_geographic_reference",
+      "is_estimated": false,
+      "notes": "30 operational Phase 1 & Phase 2 Ring Road BRT stations (Alexandria Agricultural Rd to Sun Capital, Phase 2 opened Sept 26, 2026) mapped to verified OSM Ring Road busway/junction/bus_station coordinates."
+    },
+    {
+      "source_id": "ecbrt_service_model",
+      "name": "Egyptian Company for BRT Published Operating Span & Modeled Travel Profile",
+      "publisher": "Egyptian Company for BRT / Egyptian State Information Service (sis.gov.eg)",
+      "url": "https://www.sis.gov.eg/",
+      "retrieval_date": "2026-11-27",
+      "license": "Public Operational Notice (Estimated Travel/Headway Model)",
+      "verification_level": "published_frequency_estimate",
+      "is_estimated": true,
+      "notes": "Operating hours 05:00-23:00 daily, headway ranges (1.5-5 min peak, ~10 min off-peak), and tiered fares (5-35 EGP) are published; inter-station segment durations are estimated from Ring Road coordinates at 35 km/h commercial speed."
+    }
+  ]
+}

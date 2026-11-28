@@ -1,0 +1,31 @@
+stop_id,route_id,stop_sequence,stop_name,stop_name_ar,stop_lat,stop_lon,phase,operational_status,osm_id,coord_precision,data_source_id
+BRT_ALEX_AG,BRT_RING,1,Alexandria Agricultural Road BRT,الإسكندرية الزراعي,30.149146,31.229829,Phase 1,operational,way/1569285457,osm_verified,garblt_brt_osm
+BRT_SHARQAWIYA,BRT_RING,2,Al-Sharqawiya BRT,العقيد أحمد عبد الرحيم - الشرقاوية,30.149754,31.237270,Phase 1,operational,way/1542881720,osm_verified,garblt_brt_osm
+BRT_SHOUBRA_BENHA,BRT_RING,3,Shoubra - Benha BRT,شبرا - بنها,30.149726,31.253715,Phase 1,operational,node/6287544418,osm_verified,garblt_brt_osm
+BRT_BAHTIM,BRT_RING,4,Bahtim BRT,بهتيم,30.157626,31.281262,Phase 1,operational,way/1542883781,osm_verified,garblt_brt_osm
+BRT_MOSTOROD,BRT_RING,5,Mostorod BRT,مسطرد,30.163441,31.303573,Phase 1,operational,way/1529169065,osm_verified,garblt_brt_osm
+BRT_KHOSOS,BRT_RING,6,El-Khosos BRT,الخصوص,30.163147,31.323193,Phase 1,operational,node/6114263986,osm_verified,garblt_brt_osm
+BRT_EL_MARG,BRT_RING,7,El-Marg BRT,المرج,30.163466,31.341414,Phase 1,operational,way/1449611100,osm_verified,garblt_brt_osm
+BRT_MOHAMED_NAGUIB,BRT_RING,8,Mohamed Naguib BRT,محمد نجيب,30.165548,31.358491,Phase 1,operational,node/6287628210,osm_verified,garblt_brt_osm
+BRT_ZAKAT,BRT_RING,9,Zakat Foundation BRT,مؤسسة الزكاة,30.165650,31.383202,Phase 1,operational,node/1852996137,osm_verified,garblt_brt_osm
+BRT_ORABI,BRT_RING,10,Orabi Ring Road BRT,عرابي,30.161768,31.406277,Phase 1,operational,node/7737518372,osm_verified,garblt_brt_osm
+BRT_EL_SALAM,BRT_RING,11,El-Salam BRT,السلام,30.155056,31.408369,Phase 1,operational,node/8167396339,osm_verified,garblt_brt_osm
+BRT_ADLY_MANSOUR,BRT_RING,12,Adly Mansour BRT,عدلي منصور الترددي,30.148125,31.419936,Phase 1,operational,way/1442096117,osm_verified,garblt_brt_osm
+BRT_SUEZ_RD,BRT_RING,13,Suez Road BRT,طريق السويس,30.079447,31.435350,Phase 1,operational,node/13764445479,osm_verified,garblt_brt_osm
+BRT_POLICE_ACADEMY,BRT_RING,14,Police Academy BRT,أكاديمية الشرطة,30.038638,31.402876,Phase 1,operational,node/6596145931,osm_verified,garblt_brt_osm
+BRT_MARSHAL_TANTAWI,BRT_RING,15,El-Mosher Tantawy BRT,المشير طنطاوي الترددي,30.014777,31.400594,Phase 2,operational,node/13764384338,osm_verified,garblt_brt_osm
+BRT_GOLF,BRT_RING,16,Golf New Cairo BRT,الجولف,29.993173,31.384232,Phase 2,operational,node/9353173624,osm_verified,garblt_brt_osm
+BRT_AIN_SOKHNA,BRT_RING,17,Ain Sokhna Road BRT,طريق السخنة,29.982576,31.366125,Phase 2,operational,node/6451966570,osm_verified,garblt_brt_osm
+BRT_ZAHRAA_MAADI,BRT_RING,18,Zahraa El-Maadi BRT,زهراء المعادي,29.981314,31.347168,Phase 2,operational,node/6454738686,osm_verified,garblt_brt_osm
+BRT_CARREFOUR_MAADI,BRT_RING,19,Maadi Carrefour BRT,كارفور المعادي,29.983843,31.316448,Phase 2,operational,way/1536109514,osm_verified,garblt_brt_osm
+BRT_MOKATTAM,BRT_RING,20,Mokattam BRT,المقطم / الهضبة الوسطى,29.987796,31.303762,Phase 2,operational,node/5056418651,osm_verified,garblt_brt_osm
+BRT_AUTOSTRAD,BRT_RING,21,Autostrad BRT,الأوتوستراد,29.985390,31.288532,Phase 2,operational,node/583587542,osm_verified,garblt_brt_osm
+BRT_AL_JAZAIR,BRT_RING,22,Al-Jazair Street BRT,شارع الجزائر,29.990446,31.266502,Phase 2,operational,node/13947191439,osm_verified,garblt_brt_osm
+BRT_AL_IMAMAYN,BRT_RING,23,Al-Imamayn BRT,الإمامين,29.992245,31.251612,Phase 2,operational,way/1531391094,osm_verified,garblt_brt_osm
+BRT_EL_ZAHRAA,BRT_RING,24,El-Zahraa BRT,الزهراء الترددي,29.991734,31.234257,Phase 2,operational,node/6470193753,osm_verified,garblt_brt_osm
+BRT_BAHR_EL_AZAM,BRT_RING,25,El-Bahr El-Azam BRT,البحر الأعظم,29.986404,31.213937,Phase 2,operational,node/5070576421,osm_verified,garblt_brt_osm
+BRT_OMRANEYA,BRT_RING,26,Omraneya BRT,العمرانية,29.985136,31.206284,Phase 2,operational,node/13939596847,osm_verified,garblt_brt_osm
+BRT_TALBEYA,BRT_RING,27,Talbeya BRT,الطالبية,29.986638,31.188599,Phase 2,operational,node/13941592036,osm_verified,garblt_brt_osm
+BRT_MARIOUTEYA,BRT_RING,28,Mariouteya BRT,المريوطية,29.977478,31.164022,Phase 2,operational,node/3663141003,osm_verified,garblt_brt_osm
+BRT_MANSOURIYA,BRT_RING,29,Mansouriya BRT,المنصورية,29.974258,31.145098,Phase 2,operational,node/1165707887,osm_verified,garblt_brt_osm
+BRT_SUN_CAPITAL,BRT_RING,30,Sun Capital BRT,صن كابيتال,29.964140,31.109545,Phase 2,operational,way/538994541,osm_verified,garblt_brt_osm
