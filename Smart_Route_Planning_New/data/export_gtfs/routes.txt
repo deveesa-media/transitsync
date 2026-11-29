@@ -1,0 +1,11 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,mode,operational_status,data_source_id
+BRT_RING,ECBRT,Ring Road BRT,Cairo Ring Road BRT (Alexandria Agricultural Rd - Sun Capital),Dedicated electric BRT corridor along Greater Cairo Ring Road (~75 km Phases 1 & 2; 05:00-23:00 daily).,700,BRT,operational,garblt_brt_osm
+ENR_ADLY_SUEZ,ENR,ENR Adly Mansour-Suez,Adly Mansour - Suez Railway,Eastern desert corridor connecting Adly Mansour Central Hub to Suez,2,Rail,operational,enr_published_timetables
+ENR_CAIRO_ALEX,ENR,ENR Cairo-Alex,Cairo - Alexandria Railway,Mainline Delta corridor via Banha Tanta Damanhur Sidi Gaber,2,Rail,operational,enr_published_timetables
+ENR_CAIRO_ASWAN,ENR,ENR Cairo-Aswan,Cairo - Upper Egypt - Aswan Railway,Upper Egypt corridor via Giza Beni Suef Minya Asyut Sohag Luxor Aswan,2,Rail,operational,enr_published_timetables
+ENR_CAIRO_MANSOURA,ENR,ENR Cairo-Mansoura,Cairo - Al-Mansura Railway,Delta regional express corridor to Mansoura,2,Rail,operational,enr_published_timetables
+ENR_CAIRO_SHIBIN,ENR,ENR Cairo-Shibin,Cairo - Shibin Al-Qanater Suburban Rail,Northern Greater Cairo commuter rail corridor,2,Rail,operational,enr_published_timetables
+L1,NAT,M1,Metro Line 1,Helwan - El Marg,1,Metro,operational,cairo_metro_gtfs
+L2,NAT,M2,Metro Line 2,Shobra El Kheima - El Mounib,1,Metro,operational,cairo_metro_gtfs
+MONO_EAST,NAT,East Nile Monorail,Cairo Stadium - New Administrative Capital Monorail,22-station automated monorail line (~56.5 km); Phase 1 opened May 2026 and full line June 27 2026.,12,Monorail,operational,nat_monorail_osm
+MONO_WEST,NAT,West Nile Monorail,Wadi El-Nil (Mohandessin) - 6th of October Monorail,13-station line (~42-43.8 km); undergoing trial operations without passengers as of Nov 2026.,12,Monorail,testing,nat_monorail_osm

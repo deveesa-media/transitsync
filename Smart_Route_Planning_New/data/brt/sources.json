@@ -9,6 +9,7 @@
       "license": "ODbL 1.0 (OSM coordinates) / Official Ministry of Transport station list",
       "verification_level": "osm_geographic_reference",
       "is_estimated": false,
+      "is_synthetic": false,
       "notes": "30 operational Phase 1 & Phase 2 Ring Road BRT stations (Alexandria Agricultural Rd to Sun Capital, Phase 2 opened Sept 26, 2026) mapped to verified OSM Ring Road busway/junction/bus_station coordinates."
     },
     {
@@ -20,6 +21,7 @@
       "license": "Public Operational Notice (Estimated Travel/Headway Model)",
       "verification_level": "published_frequency_estimate",
       "is_estimated": true,
+      "is_synthetic": false,
       "notes": "Operating hours 05:00-23:00 daily, headway ranges (1.5-5 min peak, ~10 min off-peak), and tiered fares (5-35 EGP) are published; inter-station segment durations are estimated from Ring Road coordinates at 35 km/h commercial speed."
     }
   ]

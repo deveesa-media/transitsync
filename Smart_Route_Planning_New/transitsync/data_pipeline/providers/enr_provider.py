@@ -58,6 +58,7 @@ class ENRProvider(TransitDataProvider):
                     license=item["license"],
                     verification_level=VerificationLevel(item["verification_level"]),
                     is_estimated=bool(item.get("is_estimated", False)),
+                    is_synthetic=bool(item.get("is_synthetic", False)),
                     notes=item.get("notes", ""),
                 )
             )
@@ -66,6 +67,11 @@ class ENRProvider(TransitDataProvider):
     def load(self, service_date: str) -> ModeDataset:
         data_sources = self._load_sources()
         default_source_id = data_sources[0].source_id if data_sources else "enr_published"
+        schedule_source_obj = next(
+            (ds for ds in data_sources if "timetable" in ds.source_id),
+            data_sources[0] if data_sources else None,
+        )
+        schedule_is_synthetic = bool(schedule_source_obj.is_synthetic) if schedule_source_obj else False
 
         stations_path = self.rail_dir / "stations.csv"
         routes_path = self.rail_dir / "routes.csv"
@@ -201,6 +207,7 @@ class ENRProvider(TransitDataProvider):
                         ),
                         data_source_id=route_obj.data_source_id or default_source_id,
                         is_estimated=bool(dep_est or arr_est),
+                        is_synthetic=schedule_is_synthetic,
                         operational_status=OperationalStatus.OPERATIONAL.value,
                         service_label=service_label,
                     )
@@ -212,6 +219,7 @@ class ENRProvider(TransitDataProvider):
             mode=self.mode,
             service_date=service_date,
             is_estimated=False,
+            is_synthetic=schedule_is_synthetic,
             schedule_source="published_timetable",
             notes="Published ENR mainline departures on core corridors; not an exhaustive national GTFS feed.",
         )

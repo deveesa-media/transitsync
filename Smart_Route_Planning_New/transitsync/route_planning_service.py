@@ -433,6 +433,9 @@ class RoutePlanningService:
                 "service_date": ctx.service_date,
                 "is_historical_default": ctx.is_historical_default,
                 "is_realtime": False,
+                "source_id": "cairo_metro_gtfs",
+                "is_estimated": False,
+                "is_synthetic": False,
                 "schedule_source": schedule_source,
                 "active_services": ctx.parser.active_services,
                 "calendar_coverage": {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from collections import defaultdict
 from dataclasses import dataclass
@@ -35,6 +36,7 @@ class Connection:
     schedule_source: str = "scheduled"
     data_source_id: Optional[str] = None
     is_estimated: bool = False
+    is_synthetic: bool = False
     operational_status: str = "operational"
     service_label: Optional[str] = None
 
@@ -92,6 +94,7 @@ class GTFSParser:
         self.station_to_stop_ids: Dict[str, List[str]] = {}
         self.fare_attributes: Dict[str, dict] = {}
         self.fare_rules: Dict[Tuple[str, str], str] = {}
+        self._source_meta = self._load_source_meta()
 
         self.schedule_manager: Optional[ScheduleManager] = None
         self.calendar_summary: Optional[CalendarSummary] = None
@@ -106,6 +109,15 @@ class GTFSParser:
             self.is_historical_default = True
         else:
             self.service_date = service_date
+
+    def _load_source_meta(self) -> Dict[str, object]:
+        sources_path = self.gtfs_dir / "sources.json"
+        if sources_path.exists():
+            raw = json.loads(sources_path.read_text(encoding="utf-8"))
+            sources = raw.get("sources", [])
+            if sources:
+                return sources[0]
+        return {}
 
     def _check_files(self) -> None:
         """Verify that required GTFS files exist."""
@@ -375,5 +387,8 @@ class GTFSParser:
                     arr_seq=arr_seq,
                     headsign=headsign,
                     schedule_source=schedule_source,
+                    data_source_id=self._source_meta.get("source_id"),
+                    is_estimated=bool(self._source_meta.get("is_estimated", False)),
+                    is_synthetic=bool(self._source_meta.get("is_synthetic", False)),
                 )
             )

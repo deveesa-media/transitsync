@@ -1,0 +1,5 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang
+NAT,Cairo Metro (NAT),https://cairometro.gov.eg/,Africa/Cairo,en
+ENR,Egyptian National Railways,https://enr.gov.eg/,Africa/Cairo,en
+NAT_MONO,Cairo Monorail (NAT),https://www.nat.gov.eg/,Africa/Cairo,en
+ECBRT,Cairo Ring Road BRT (ECBRT),https://www.sis.gov.eg/,Africa/Cairo,en

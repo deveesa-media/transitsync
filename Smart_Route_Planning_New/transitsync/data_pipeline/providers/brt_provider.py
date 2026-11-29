@@ -59,6 +59,7 @@ class BRTProvider(TransitDataProvider):
                 license=item["license"],
                 verification_level=VerificationLevel(item["verification_level"]),
                 is_estimated=bool(item.get("is_estimated", True)),
+                is_synthetic=bool(item.get("is_synthetic", False)),
                 notes=item.get("notes", ""),
             )
             for item in raw.get("sources", [])
@@ -67,6 +68,12 @@ class BRTProvider(TransitDataProvider):
     def load(self, service_date: str) -> ModeDataset:
         data_sources = self._load_sources()
         default_source_id = data_sources[0].source_id if data_sources else "garblt_brt"
+        schedule_source_obj = next(
+            (ds for ds in data_sources if ds.is_estimated or "service_model" in ds.source_id),
+            data_sources[0] if data_sources else None,
+        )
+        schedule_source_id = schedule_source_obj.source_id if schedule_source_obj else default_source_id
+        schedule_is_synthetic = bool(schedule_source_obj.is_synthetic) if schedule_source_obj else False
 
         routes_path = self.brt_dir / "routes.csv"
         stations_path = self.brt_dir / "stations.csv"
@@ -221,8 +228,9 @@ class BRTProvider(TransitDataProvider):
                                 arr_seq=arr_seq,
                                 headsign=headsign,
                                 schedule_source="published_service_span_estimated_travel",
-                                data_source_id=default_source_id,
+                                data_source_id=schedule_source_id,
                                 is_estimated=True,
+                                is_synthetic=schedule_is_synthetic,
                                 operational_status=OperationalStatus.OPERATIONAL.value,
                                 service_label=route_obj.short_name,
                             )
@@ -234,6 +242,7 @@ class BRTProvider(TransitDataProvider):
             mode=self.mode,
             service_date=service_date,
             is_estimated=True,
+            is_synthetic=schedule_is_synthetic,
             schedule_source="published_service_span_estimated_travel",
             notes="Cairo Ring Road BRT (Phases 1 & 2, 05:00-23:00); headways and segment times modeled from published ranges.",
         )

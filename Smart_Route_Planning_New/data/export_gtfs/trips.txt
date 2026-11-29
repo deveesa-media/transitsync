@@ -1,0 +1,1386 @@
+route_id,service_id,trip_id,trip_headsign,mode,schedule_source,data_source_id,is_estimated,is_synthetic
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@05:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@06:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@07:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@08:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@09:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@10:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@11:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@12:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@13:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@14:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@15:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@16:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@17:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:35:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:45:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@18:55:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:05:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:15:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:25:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@19:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@20:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@21:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:10:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:20:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:30:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:40:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@22:50:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D0@23:00:00,Sun Capital BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@05:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@06:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@07:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@08:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@09:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@10:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@11:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@12:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@13:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@14:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@15:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@16:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@17:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:35:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:45:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@18:55:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:05:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:15:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:25:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@19:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@20:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@21:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:10:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:20:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:30:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:40:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@22:50:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+BRT_RING,MULTIMODAL_DAILY,BRT_RING_D1@23:00:00,Alexandria Agricultural Road BRT,BRT,published_service_span_estimated_travel,ecbrt_service_model,1,0
+ENR_CAIRO_ASWAN,MULTIMODAL_DAILY,ENR_1902,Aswan,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ASWAN,MULTIMODAL_DAILY,ENR_2006,Aswan,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_2024,Cairo Ramses,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_2025,Alexandria,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_SHIBIN,MULTIMODAL_DAILY,ENR_325,Shibin Al-Qanater,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_SHIBIN,MULTIMODAL_DAILY,ENR_327,Shibin Al-Qanater,Rail,published_timetable,enr_published_timetables,0,0
+ENR_ADLY_SUEZ,MULTIMODAL_DAILY,ENR_4602,Adly Mansour,Rail,published_timetable,enr_published_timetables,0,0
+ENR_ADLY_SUEZ,MULTIMODAL_DAILY,ENR_4603,Al-Suez,Rail,published_timetable,enr_published_timetables,0,0
+ENR_ADLY_SUEZ,MULTIMODAL_DAILY,ENR_4604,Adly Mansour,Rail,published_timetable,enr_published_timetables,0,0
+ENR_ADLY_SUEZ,MULTIMODAL_DAILY,ENR_4605,Al-Suez,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_901,Alexandria,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_902,Cairo Ramses,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_905,Alexandria,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ALEX,MULTIMODAL_DAILY,ENR_912,Cairo Ramses,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_MANSOURA,MULTIMODAL_DAILY,ENR_949,Al-Mansura,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_MANSOURA,MULTIMODAL_DAILY,ENR_965,Al-Mansura,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ASWAN,MULTIMODAL_DAILY,ENR_980,Aswan,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ASWAN,MULTIMODAL_DAILY,ENR_981,Cairo Ramses,Rail,published_timetable,enr_published_timetables,0,0
+ENR_CAIRO_ASWAN,MULTIMODAL_DAILY,ENR_983,Cairo Ramses,Rail,published_timetable,enr_published_timetables,0,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:08:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:16:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:24:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:32:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:48:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@06:56:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@07:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@08:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@09:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:08:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:16:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:24:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:32:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:48:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@10:56:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:04:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:12:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:28:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:36:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:44:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@11:52:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:08:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:16:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:24:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:32:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:48:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@12:56:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:04:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:12:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:28:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:36:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:44:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@13:52:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@14:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@15:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:05:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:10:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:15:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:20:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:25:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:30:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:35:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:45:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:50:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@16:55:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:08:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:16:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:24:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:32:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:40:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:48:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@17:56:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D0@18:00:00,Justice City,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:08:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:16:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:24:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:32:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:48:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@06:56:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@07:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@08:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@09:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:08:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:16:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:24:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:32:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:48:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@10:56:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:04:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:12:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:28:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:36:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:44:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@11:52:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:08:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:16:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:24:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:32:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:48:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@12:56:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:04:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:12:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:28:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:36:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:44:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@13:52:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@14:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@15:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:05:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:10:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:15:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:20:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:25:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:30:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:35:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:45:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:50:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@16:55:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:08:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:16:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:24:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:32:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:40:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:48:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@17:56:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+MONO_EAST,MULTIMODAL_DAILY,MONO_EAST_D1@18:00:00,Cairo Stadium,Monorail,published_service_span_estimated_headway,nat_monorail_service_model,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@05:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@05:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@05:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@06:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:27:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:42:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@07:57:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:12:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:27:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:42:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@08:57:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:12:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:27:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:42:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@09:57:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@10:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@11:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@12:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@13:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@14:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@15:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@16:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@17:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@18:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@19:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:05:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:10:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:20:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:25:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:35:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:40:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:50:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@20:55:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:06:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:12:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:18:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:24:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:36:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:42:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:48:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@21:54:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:07:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:22:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:37:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@22:52:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:00:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:07:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:15:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:22:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:30:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:37:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:45:00,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_N_winter_vac@23:52:30,El Marg,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@05:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@05:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@05:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@05:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@06:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@07:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:42:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@08:57:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:12:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:27:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:42:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@09:57:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@10:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@11:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@12:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@13:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@14:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@15:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@16:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@17:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@18:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@19:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@20:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:05:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:10:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:20:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:25:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:35:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:40:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:50:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@21:55:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:07:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:22:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:37:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@22:52:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:00:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:07:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:15:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:22:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:30:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:37:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:45:00,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L1,MULTIMODAL_DAILY,T_L1_S_winter_vac@23:52:30,Helwan,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@05:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@05:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@05:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@06:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:07:30,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:22:30,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:37:30,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@07:52:30,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@08:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@09:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@10:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@11:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@12:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@13:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@14:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@15:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@16:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@17:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@18:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@19:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@20:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@21:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:05:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:10:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:15:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:20:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:25:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:35:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:40:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:45:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:50:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@22:55:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:06:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:12:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:18:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:24:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:30:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:36:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:42:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:48:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@23:54:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@24:00:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@24:07:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@24:14:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_N_winter_vac@24:22:00,Shobra El Kheima,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@05:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@05:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@05:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@06:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:07:30,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:22:30,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:37:30,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@07:52:30,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@08:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@09:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@10:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@11:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@12:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@13:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@14:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@15:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@16:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@17:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@18:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@19:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@20:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@21:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:05:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:10:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:15:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:20:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:25:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:35:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:40:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:45:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:50:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@22:55:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:06:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:12:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:18:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:24:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:30:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:36:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:42:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:48:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@23:54:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@24:00:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@24:07:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@24:14:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0
+L2,MULTIMODAL_DAILY,T_L2_S_winter_vac@24:22:00,El Mounib,Metro,static_gtfs_frequency_historical_aligned,cairo_metro_gtfs,1,0

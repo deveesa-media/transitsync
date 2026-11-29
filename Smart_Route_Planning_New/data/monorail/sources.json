@@ -9,6 +9,7 @@
       "license": "ODbL 1.0 (OSM geometry) / Official NAT station list",
       "verification_level": "osm_geographic_reference",
       "is_estimated": false,
+      "is_synthetic": false,
       "notes": "East Nile 22-station sequence and coordinates extracted from OSM Relations 13186211 and 20384125; West Nile 13-station coordinates extracted from OSM West Cairo Monorail elements (marked testing/non-operational)."
     },
     {
@@ -20,6 +21,7 @@
       "license": "Public Operational Notice (Estimated Schedule Model)",
       "verification_level": "published_frequency_estimate",
       "is_estimated": true,
+      "is_synthetic": false,
       "notes": "East Nile Monorail opened May 6, 2026 (Phase 1) and June 27, 2026 (Phase 2, full 22 stations). Operating hours 06:00-18:00 and ~65 min end-to-end runtime are published; per-station arrivals and headways (300s peak / 480s off-peak) are modeled estimates."
     }
   ]

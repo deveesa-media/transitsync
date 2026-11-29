@@ -1,0 +1,1295 @@
+{
+  "schema_version": "1.0",
+  "generated_for": "TransitSync Backend Integration Verification",
+  "cases": [
+    {
+      "case_id": "direct_metro_no_transfer",
+      "category": "no_transfer",
+      "description": "Direct Metro L1 trip from Helwan to Sadat with 0 transfers.",
+      "endpoint": "POST /journeys/search",
+      "request": {
+        "origin_id": "sideboard.axed.redouble",
+        "destination_id": "wedding.painter.apparatus",
+        "departure_time": "08:00:00",
+        "service_date": "2025-06-02",
+        "preference": "fastest",
+        "max_alternatives": 3
+      },
+      "expected_http_status": 200,
+      "expected_alternatives_count": 3,
+      "expected_alternatives": [
+        {
+          "rank": 1,
+          "preference": "Fastest",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:03:30",
+          "arrival_time": "08:48:39",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 2919,
+            "initial_waiting_sec": 210,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 210,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 48.65,
+            "initial_waiting_mins": 3.5,
+            "waiting_time_mins": 3.5,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:03:30",
+              "arrival_time": "08:48:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "preference": "Next Scheduled Departure",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:07:30",
+          "arrival_time": "08:52:39",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 3159,
+            "initial_waiting_sec": 450,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 450,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 52.65,
+            "initial_waiting_mins": 7.5,
+            "waiting_time_mins": 7.5,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:07:30",
+              "arrival_time": "08:52:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "preference": "Balanced / Later Departure",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:15:30",
+          "arrival_time": "09:00:39",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 3639,
+            "initial_waiting_sec": 930,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 930,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 60.65,
+            "initial_waiting_mins": 15.5,
+            "waiting_time_mins": 15.5,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:15:30",
+              "arrival_time": "09:00:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "metro_with_transfer_alternatives",
+      "category": "with_transfer",
+      "description": "Helwan (L1) to Shubra El-Kheima (L2) producing distinct transfer alternatives.",
+      "endpoint": "POST /journeys/search",
+      "request": {
+        "origin_name": "Helwan",
+        "destination_name": "Shubra El-Kheima",
+        "departure_time": "08:00:00",
+        "service_date": "2025-06-02",
+        "preference": "balanced",
+        "max_alternatives": 3
+      },
+      "expected_http_status": 200,
+      "expected_alternatives_count": 3,
+      "expected_alternatives": [
+        {
+          "rank": 1,
+          "preference": "Fastest",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:03:30",
+          "arrival_time": "09:11:00",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_4",
+            "price": 20.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 4260,
+            "initial_waiting_sec": 210,
+            "transfer_waiting_sec": 29,
+            "waiting_time_sec": 239,
+            "in_vehicle_sec": 3841,
+            "transfer_time_sec": 209,
+            "walking_sec": 180,
+            "walking_distance_m": 7.9,
+            "total_duration_mins": 71.0,
+            "initial_waiting_mins": 3.5,
+            "waiting_time_mins": 3.98,
+            "transfer_time_mins": 3.48,
+            "in_vehicle_mins": 64.02,
+            "walking_mins": 3.0,
+            "num_transfers": 1,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": [
+              "Sadat"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:03:30",
+              "arrival_time": "08:48:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "wedding.painter.apparatus",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "extent.shorter.remark",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:48:39",
+              "arrival_time": "08:51:39",
+              "duration_sec": 180,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "extent.shorter.remark",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "spruced.yards.formed",
+              "to_stop_name": "Shubra El-Kheima",
+              "departure_time": "08:52:08",
+              "arrival_time": "09:11:00",
+              "duration_sec": 1132,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "preference": "Alternative via different transfer (avoiding Sadat)",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:03:30",
+          "arrival_time": "09:11:00",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_4",
+            "price": 20.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 4260,
+            "initial_waiting_sec": 210,
+            "transfer_waiting_sec": 61,
+            "waiting_time_sec": 271,
+            "in_vehicle_sec": 3809,
+            "transfer_time_sec": 241,
+            "walking_sec": 180,
+            "walking_distance_m": 38.0,
+            "total_duration_mins": 71.0,
+            "initial_waiting_mins": 3.5,
+            "waiting_time_mins": 4.52,
+            "transfer_time_mins": 4.02,
+            "in_vehicle_mins": 63.48,
+            "walking_mins": 3.0,
+            "num_transfers": 1,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": [
+              "Al-Shohadaa"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "trusts.imperious.tarnished",
+              "to_stop_name": "Al-Shohadaa",
+              "departure_time": "08:03:30",
+              "arrival_time": "08:53:33",
+              "duration_sec": 3003,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "trusts.imperious.tarnished",
+              "from_stop_name": "Al-Shohadaa",
+              "to_stop_id": "fidelity.asking.cheek",
+              "to_stop_name": "Al-Shohadaa",
+              "departure_time": "08:53:33",
+              "arrival_time": "08:56:33",
+              "duration_sec": 180,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "fidelity.asking.cheek",
+              "from_stop_name": "Al-Shohadaa",
+              "to_stop_id": "spruced.yards.formed",
+              "to_stop_name": "Shubra El-Kheima",
+              "departure_time": "08:57:34",
+              "arrival_time": "09:11:00",
+              "duration_sec": 806,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "preference": "Next Scheduled Departure",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "08:07:30",
+          "arrival_time": "09:16:30",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_4",
+            "price": 20.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 4590,
+            "initial_waiting_sec": 450,
+            "transfer_waiting_sec": 119,
+            "waiting_time_sec": 569,
+            "in_vehicle_sec": 3841,
+            "transfer_time_sec": 299,
+            "walking_sec": 180,
+            "walking_distance_m": 7.9,
+            "total_duration_mins": 76.5,
+            "initial_waiting_mins": 7.5,
+            "waiting_time_mins": 9.48,
+            "transfer_time_mins": 4.98,
+            "in_vehicle_mins": 64.02,
+            "walking_mins": 3.0,
+            "num_transfers": 1,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": [
+              "Sadat"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:07:30",
+              "arrival_time": "08:52:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "wedding.painter.apparatus",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "extent.shorter.remark",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:52:39",
+              "arrival_time": "08:55:39",
+              "duration_sec": 180,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "extent.shorter.remark",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "spruced.yards.formed",
+              "to_stop_name": "Shubra El-Kheima",
+              "departure_time": "08:57:38",
+              "arrival_time": "09:16:30",
+              "duration_sec": 1132,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multimodal_metro_brt_monorail_transfer",
+      "category": "with_transfer_multimodal",
+      "description": "Sadat (Metro) to Arts and Culture City (Monorail) via BRT interchange with partial Metro fare.",
+      "endpoint": "POST /multimodal/journeys/search",
+      "request": {
+        "origin_name": "Sadat",
+        "destination_name": "Arts and Culture City",
+        "departure_time": "08:00:00",
+        "service_date": "2026-11-27",
+        "preference": "balanced",
+        "max_alternatives": 3,
+        "multimodal": true
+      },
+      "expected_http_status": 200,
+      "expected_alternatives_count": 3,
+      "expected_alternatives": [
+        {
+          "rank": 1,
+          "preference": "Fastest",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:09:29",
+          "arrival_time": "10:02:20",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_1",
+            "price": 8.0,
+            "currency": "EGP",
+            "scope": "partial",
+            "covered_modes": [
+              "Metro"
+            ],
+            "uncovered_modes": [
+              "BRT",
+              "Monorail"
+            ],
+            "note": "Covers Metro fare only; BRT, Monorail fares are not included in GTFS fare_rules."
+          },
+          "metrics": {
+            "total_duration_sec": 7340,
+            "initial_waiting_sec": 569,
+            "transfer_waiting_sec": 439,
+            "waiting_time_sec": 1008,
+            "in_vehicle_sec": 5252,
+            "transfer_time_sec": 1519,
+            "walking_sec": 1080,
+            "walking_distance_m": 1335.9,
+            "total_duration_mins": 122.33,
+            "initial_waiting_mins": 9.48,
+            "waiting_time_mins": 16.8,
+            "transfer_time_mins": 25.32,
+            "in_vehicle_mins": 87.53,
+            "walking_mins": 18.0,
+            "num_transfers": 2,
+            "modes_used": [
+              "Metro",
+              "BRT",
+              "Monorail"
+            ],
+            "transfer_stations": [
+              "El-Zahraa",
+              "El-Mosher Tantawy BRT"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "survived.badge.backtrack",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "quick.bathtubs.kiosk",
+              "to_stop_name": "El-Zahraa",
+              "departure_time": "08:09:29",
+              "arrival_time": "08:19:49",
+              "duration_sec": 620,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "quick.bathtubs.kiosk",
+              "from_stop_name": "El-Zahraa",
+              "to_stop_id": "BRT_EL_ZAHRAA",
+              "to_stop_name": "El-Zahraa BRT",
+              "departure_time": "08:19:49",
+              "arrival_time": "08:26:49",
+              "duration_sec": 420,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "BRT",
+              "route_id": "BRT_RING",
+              "from_stop_id": "BRT_EL_ZAHRAA",
+              "from_stop_name": "El-Zahraa BRT",
+              "to_stop_id": "BRT_MARSHAL_TANTAWI",
+              "to_stop_name": "El-Mosher Tantawy BRT",
+              "departure_time": "08:30:49",
+              "arrival_time": "09:07:16",
+              "duration_sec": 2187,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "ecbrt_service_model"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "BRT_MARSHAL_TANTAWI",
+              "from_stop_name": "El-Mosher Tantawy BRT",
+              "to_stop_id": "MONO_E_08",
+              "to_stop_name": "One Ninety",
+              "departure_time": "09:07:16",
+              "arrival_time": "09:18:16",
+              "duration_sec": 660,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Monorail",
+              "route_id": "MONO_EAST",
+              "from_stop_id": "MONO_E_08",
+              "from_stop_name": "One Ninety",
+              "to_stop_id": "MONO_E_19",
+              "to_stop_name": "Arts and Culture City",
+              "departure_time": "09:21:35",
+              "arrival_time": "10:02:20",
+              "duration_sec": 2445,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "nat_monorail_service_model"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "preference": "Alternative via different transfer (avoiding El-Zahraa)",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:04:52",
+          "arrival_time": "10:12:20",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_2",
+            "price": 10.0,
+            "currency": "EGP",
+            "scope": "partial",
+            "covered_modes": [
+              "Metro"
+            ],
+            "uncovered_modes": [
+              "BRT",
+              "Monorail"
+            ],
+            "note": "Covers Metro fare only; BRT, Monorail fares are not included in GTFS fare_rules."
+          },
+          "metrics": {
+            "total_duration_sec": 7940,
+            "initial_waiting_sec": 292,
+            "transfer_waiting_sec": 448,
+            "waiting_time_sec": 740,
+            "in_vehicle_sec": 6033,
+            "transfer_time_sec": 1615,
+            "walking_sec": 1167,
+            "walking_distance_m": 1454.8,
+            "total_duration_mins": 132.33,
+            "initial_waiting_mins": 4.87,
+            "waiting_time_mins": 12.33,
+            "transfer_time_mins": 26.92,
+            "in_vehicle_mins": 100.55,
+            "walking_mins": 19.45,
+            "num_transfers": 2,
+            "modes_used": [
+              "Metro",
+              "BRT",
+              "Monorail"
+            ],
+            "transfer_stations": [
+              "El-Mounib",
+              "El-Mosher Tantawy BRT"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "scooped.duet.rushed",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "amused.extremes.flagpole",
+              "to_stop_name": "El-Mounib",
+              "departure_time": "08:04:52",
+              "arrival_time": "08:24:01",
+              "duration_sec": 1149,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "amused.extremes.flagpole",
+              "from_stop_name": "El-Mounib",
+              "to_stop_id": "BRT_BAHR_EL_AZAM",
+              "to_stop_name": "El-Bahr El-Azam BRT",
+              "departure_time": "08:24:01",
+              "arrival_time": "08:32:28",
+              "duration_sec": 507,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "BRT",
+              "route_id": "BRT_RING",
+              "from_stop_id": "BRT_BAHR_EL_AZAM",
+              "from_stop_name": "El-Bahr El-Azam BRT",
+              "to_stop_id": "BRT_MARSHAL_TANTAWI",
+              "to_stop_name": "El-Mosher Tantawy BRT",
+              "departure_time": "08:36:37",
+              "arrival_time": "09:17:16",
+              "duration_sec": 2439,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "ecbrt_service_model"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "BRT_MARSHAL_TANTAWI",
+              "from_stop_name": "El-Mosher Tantawy BRT",
+              "to_stop_id": "MONO_E_08",
+              "to_stop_name": "One Ninety",
+              "departure_time": "09:17:16",
+              "arrival_time": "09:28:16",
+              "duration_sec": 660,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Monorail",
+              "route_id": "MONO_EAST",
+              "from_stop_id": "MONO_E_08",
+              "from_stop_name": "One Ninety",
+              "to_stop_id": "MONO_E_19",
+              "to_stop_name": "Arts and Culture City",
+              "departure_time": "09:31:35",
+              "arrival_time": "10:12:20",
+              "duration_sec": 2445,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "nat_monorail_service_model"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "preference": "Next Scheduled Departure",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:19:29",
+          "arrival_time": "10:12:20",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_1",
+            "price": 8.0,
+            "currency": "EGP",
+            "scope": "partial",
+            "covered_modes": [
+              "Metro"
+            ],
+            "uncovered_modes": [
+              "BRT",
+              "Monorail"
+            ],
+            "note": "Covers Metro fare only; BRT, Monorail fares are not included in GTFS fare_rules."
+          },
+          "metrics": {
+            "total_duration_sec": 7940,
+            "initial_waiting_sec": 1169,
+            "transfer_waiting_sec": 439,
+            "waiting_time_sec": 1608,
+            "in_vehicle_sec": 5252,
+            "transfer_time_sec": 1519,
+            "walking_sec": 1080,
+            "walking_distance_m": 1335.9,
+            "total_duration_mins": 132.33,
+            "initial_waiting_mins": 19.48,
+            "waiting_time_mins": 26.8,
+            "transfer_time_mins": 25.32,
+            "in_vehicle_mins": 87.53,
+            "walking_mins": 18.0,
+            "num_transfers": 2,
+            "modes_used": [
+              "Metro",
+              "BRT",
+              "Monorail"
+            ],
+            "transfer_stations": [
+              "El-Zahraa",
+              "El-Mosher Tantawy BRT"
+            ]
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "survived.badge.backtrack",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "quick.bathtubs.kiosk",
+              "to_stop_name": "El-Zahraa",
+              "departure_time": "08:19:29",
+              "arrival_time": "08:29:49",
+              "duration_sec": 620,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "quick.bathtubs.kiosk",
+              "from_stop_name": "El-Zahraa",
+              "to_stop_id": "BRT_EL_ZAHRAA",
+              "to_stop_name": "El-Zahraa BRT",
+              "departure_time": "08:29:49",
+              "arrival_time": "08:36:49",
+              "duration_sec": 420,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "BRT",
+              "route_id": "BRT_RING",
+              "from_stop_id": "BRT_EL_ZAHRAA",
+              "from_stop_name": "El-Zahraa BRT",
+              "to_stop_id": "BRT_MARSHAL_TANTAWI",
+              "to_stop_name": "El-Mosher Tantawy BRT",
+              "departure_time": "08:40:49",
+              "arrival_time": "09:17:16",
+              "duration_sec": 2187,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "ecbrt_service_model"
+            },
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": "BRT_MARSHAL_TANTAWI",
+              "from_stop_name": "El-Mosher Tantawy BRT",
+              "to_stop_id": "MONO_E_08",
+              "to_stop_name": "One Ninety",
+              "departure_time": "09:17:16",
+              "arrival_time": "09:28:16",
+              "duration_sec": 660,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Monorail",
+              "route_id": "MONO_EAST",
+              "from_stop_id": "MONO_E_08",
+              "from_stop_name": "One Ninety",
+              "to_stop_id": "MONO_E_19",
+              "to_stop_name": "Arts and Culture City",
+              "departure_time": "09:31:35",
+              "arrival_time": "10:12:20",
+              "duration_sec": 2445,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "nat_monorail_service_model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "metro_midnight_crossing",
+      "category": "midnight_crossing",
+      "description": "Late-night Helwan to Sadat departure crossing 24:00:00 (crosses_midnight=true).",
+      "endpoint": "POST /journeys/search",
+      "request": {
+        "origin_name": "Helwan",
+        "destination_name": "Sadat",
+        "departure_time": "23:45:00",
+        "service_date": "2025-06-02",
+        "preference": "fastest",
+        "max_alternatives": 3
+      },
+      "expected_http_status": 200,
+      "expected_alternatives_count": 3,
+      "expected_alternatives": [
+        {
+          "rank": 1,
+          "preference": "Fastest",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "23:45:00",
+          "arrival_time": "24:30:09",
+          "crosses_midnight": true,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 2709,
+            "initial_waiting_sec": 0,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 0,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 45.15,
+            "initial_waiting_mins": 0.0,
+            "waiting_time_mins": 0.0,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "23:45:00",
+              "arrival_time": "24:30:09",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "preference": "Next Scheduled Departure",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "23:52:30",
+          "arrival_time": "24:37:39",
+          "crosses_midnight": true,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 3159,
+            "initial_waiting_sec": 450,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 450,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 52.65,
+            "initial_waiting_mins": 7.5,
+            "waiting_time_mins": 7.5,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "23:52:30",
+              "arrival_time": "24:37:39",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "preference": "Balanced / Later Departure",
+          "is_realtime": false,
+          "has_estimated_legs": false,
+          "departure_time": "24:00:00",
+          "arrival_time": "24:45:09",
+          "crosses_midnight": true,
+          "fare": {
+            "fare_id": "M_3",
+            "price": 15.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 3609,
+            "initial_waiting_sec": 900,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 900,
+            "in_vehicle_sec": 2709,
+            "transfer_time_sec": 0,
+            "walking_sec": 0,
+            "walking_distance_m": 0.0,
+            "total_duration_mins": 60.15,
+            "initial_waiting_mins": 15.0,
+            "waiting_time_mins": 15.0,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 45.15,
+            "walking_mins": 0.0,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L1",
+              "from_stop_id": "sideboard.axed.redouble",
+              "from_stop_name": "Helwan",
+              "to_stop_id": "wedding.painter.apparatus",
+              "to_stop_name": "Sadat",
+              "departure_time": "24:00:00",
+              "arrival_time": "24:45:09",
+              "duration_sec": 2709,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "gps_coordinates_access_egress",
+      "category": "gps_walk",
+      "description": "Coordinate search near Sadat to Dokki verifying access and egress walking legs.",
+      "endpoint": "POST /multimodal/journeys/search",
+      "request": {
+        "origin_lat": 30.0415,
+        "origin_lon": 31.2357,
+        "destination_name": "Dokki",
+        "departure_time": "08:00:00",
+        "service_date": "2026-11-27",
+        "preference": "fastest",
+        "max_alternatives": 3,
+        "multimodal": true
+      },
+      "expected_http_status": 200,
+      "expected_alternatives_count": 3,
+      "expected_alternatives": [
+        {
+          "rank": 1,
+          "preference": "Fastest",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:04:52",
+          "arrival_time": "08:08:52",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_1",
+            "price": 8.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 532,
+            "initial_waiting_sec": 76,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 76,
+            "in_vehicle_sec": 240,
+            "transfer_time_sec": 0,
+            "walking_sec": 216,
+            "walking_distance_m": 269.2,
+            "total_duration_mins": 8.87,
+            "initial_waiting_mins": 1.27,
+            "waiting_time_mins": 1.27,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 4.0,
+            "walking_mins": 3.6,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": null,
+              "from_stop_name": "Origin Location",
+              "to_stop_id": "scooped.duet.rushed",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:00:00",
+              "arrival_time": "08:03:36",
+              "duration_sec": 216,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "scooped.duet.rushed",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "survived.birthing.timer",
+              "to_stop_name": "Dokki",
+              "departure_time": "08:04:52",
+              "arrival_time": "08:08:52",
+              "duration_sec": 240,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "preference": "Next Scheduled Departure",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:12:22",
+          "arrival_time": "08:16:22",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_1",
+            "price": 8.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 982,
+            "initial_waiting_sec": 526,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 526,
+            "in_vehicle_sec": 240,
+            "transfer_time_sec": 0,
+            "walking_sec": 216,
+            "walking_distance_m": 269.2,
+            "total_duration_mins": 16.37,
+            "initial_waiting_mins": 8.77,
+            "waiting_time_mins": 8.77,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 4.0,
+            "walking_mins": 3.6,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": null,
+              "from_stop_name": "Origin Location",
+              "to_stop_id": "scooped.duet.rushed",
+              "to_stop_name": "Sadat",
+              "departure_time": "08:00:00",
+              "arrival_time": "08:03:36",
+              "duration_sec": 216,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "scooped.duet.rushed",
+              "from_stop_name": "Sadat",
+              "to_stop_id": "survived.birthing.timer",
+              "to_stop_name": "Dokki",
+              "departure_time": "08:12:22",
+              "arrival_time": "08:16:22",
+              "duration_sec": 240,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "preference": "Balanced / Later Departure",
+          "is_realtime": false,
+          "has_estimated_legs": true,
+          "departure_time": "08:18:06",
+          "arrival_time": "08:23:52",
+          "crosses_midnight": false,
+          "fare": {
+            "fare_id": "M_1",
+            "price": 8.0,
+            "currency": "EGP"
+          },
+          "metrics": {
+            "total_duration_sec": 1432,
+            "initial_waiting_sec": 347,
+            "transfer_waiting_sec": 0,
+            "waiting_time_sec": 347,
+            "in_vehicle_sec": 346,
+            "transfer_time_sec": 0,
+            "walking_sec": 739,
+            "walking_distance_m": 922.8,
+            "total_duration_mins": 23.87,
+            "initial_waiting_mins": 5.78,
+            "waiting_time_mins": 5.78,
+            "transfer_time_mins": 0.0,
+            "in_vehicle_mins": 5.77,
+            "walking_mins": 12.32,
+            "num_transfers": 0,
+            "modes_used": [
+              "Metro"
+            ],
+            "transfer_stations": []
+          },
+          "legs": [
+            {
+              "type": "walk",
+              "mode": "Walk",
+              "route_id": null,
+              "from_stop_id": null,
+              "from_stop_name": "Origin Location",
+              "to_stop_id": "hindering.thatched.library",
+              "to_stop_name": "Mohamed Naguib",
+              "departure_time": "08:00:00",
+              "arrival_time": "08:12:19",
+              "duration_sec": 739,
+              "is_estimated": false,
+              "is_synthetic": false,
+              "data_source_id": null
+            },
+            {
+              "type": "transit",
+              "mode": "Metro",
+              "route_id": "L2",
+              "from_stop_id": "hindering.thatched.library",
+              "from_stop_name": "Mohamed Naguib",
+              "to_stop_id": "survived.birthing.timer",
+              "to_stop_name": "Dokki",
+              "departure_time": "08:18:06",
+              "arrival_time": "08:23:52",
+              "duration_sec": 346,
+              "is_estimated": true,
+              "is_synthetic": false,
+              "data_source_id": "cairo_metro_gtfs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "no_route_after_service_hours",
+      "category": "no_route",
+      "description": "Query after last daily Metro departure (25:30:00) returns no feasible route (HTTP 404).",
+      "endpoint": "POST /journeys/search",
+      "request": {
+        "origin_name": "Helwan",
+        "destination_name": "Sadat",
+        "departure_time": "25:30:00",
+        "service_date": "2025-06-02",
+        "preference": "fastest",
+        "max_alternatives": 3
+      },
+      "expected_http_status": 404,
+      "expected_alternatives_count": 0,
+      "expected_alternatives": []
+    },
+    {
+      "case_id": "no_route_impossible_mode_filter",
+      "category": "no_route",
+      "description": "Helwan (Metro) to Justice City (Monorail) restricted to Rail-only returns no route (HTTP 404).",
+      "endpoint": "POST /multimodal/journeys/search",
+      "request": {
+        "origin_name": "Helwan",
+        "destination_name": "Justice City",
+        "departure_time": "08:00:00",
+        "service_date": "2026-11-27",
+        "allowed_modes": [
+          "Rail"
+        ],
+        "multimodal": true
+      },
+      "expected_http_status": 404,
+      "expected_alternatives_count": 0,
+      "expected_alternatives": []
+    },
+    {
+      "case_id": "no_route_testing_station_rejected",
+      "category": "no_route",
+      "description": "West Nile Monorail station in 'testing' status is gated from passenger routing (HTTP 404).",
+      "endpoint": "POST /multimodal/journeys/search",
+      "request": {
+        "origin_name": "El Hosary Square",
+        "destination_name": "Sadat",
+        "departure_time": "08:00:00",
+        "service_date": "2026-11-27",
+        "multimodal": true
+      },
+      "expected_http_status": 404,
+      "expected_error": "Origin station 'El Hosary Square' (Monorail) is currently 'testing' and not open for passenger service.",
+      "expected_alternatives_count": 0,
+      "expected_alternatives": []
+    }
+  ]
+}

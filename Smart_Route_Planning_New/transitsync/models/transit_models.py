@@ -72,6 +72,7 @@ class DataSource:
     license: str
     verification_level: VerificationLevel
     is_estimated: bool = False
+    is_synthetic: bool = False
     notes: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
@@ -84,6 +85,7 @@ class DataSource:
             "license": self.license,
             "verification_level": self.verification_level.value,
             "is_estimated": self.is_estimated,
+            "is_synthetic": self.is_synthetic,
             "notes": self.notes,
         }
 
@@ -202,5 +204,6 @@ class Schedule:
     calendar_start: Optional[str] = None
     calendar_end: Optional[str] = None
     is_estimated: bool = False
+    is_synthetic: bool = False
     schedule_source: str = "static_gtfs_schedule"
     notes: str = ""
