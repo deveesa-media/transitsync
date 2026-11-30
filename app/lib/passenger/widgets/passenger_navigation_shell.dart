@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/motion/app_motion_scope.dart';
 import '../../core/motion/motion_tokens.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../theme/app_theme.dart';
@@ -97,6 +98,15 @@ class PassengerBranchContainer extends StatefulWidget {
 
 class _PassengerBranchContainerState extends State<PassengerBranchContainer> {
   final Set<int> _visitedBranches = {0};
+  int _homeVisit = 0;
+
+  @override
+  void didUpdateWidget(covariant PassengerBranchContainer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentIndex != 0 && widget.currentIndex == 0) {
+      _homeVisit++;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -111,11 +121,23 @@ class _PassengerBranchContainerState extends State<PassengerBranchContainer> {
                 offstage: index != widget.currentIndex,
                 child: TickerMode(
                   enabled: index == widget.currentIndex,
-                  child: AnimatedOpacity(
-                    opacity: index == widget.currentIndex ? 1 : 0,
-                    duration: MotionTokens.fast,
+                  child: AnimatedSlide(
+                    offset: index == widget.currentIndex
+                        ? Offset.zero
+                        : const Offset(0.02, 0),
+                    duration: MotionTokens.normal,
                     curve: MotionTokens.standardCurve,
-                    child: widget.children[index],
+                    child: AnimatedOpacity(
+                      opacity: index == widget.currentIndex ? 1 : 0,
+                      duration: MotionTokens.normal,
+                      curve: MotionTokens.standardCurve,
+                      child: index == 0
+                          ? KeyedSubtree(
+                              key: ValueKey('home-visit-$_homeVisit'),
+                              child: widget.children[index],
+                            )
+                          : widget.children[index],
+                    ),
                   ),
                 ),
               ),
@@ -151,53 +173,57 @@ class _NavigationItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Material(
           color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(20),
-            child: AnimatedContainer(
-              duration: MotionTokens.fast,
-              curve: MotionTokens.standardCurve,
-              padding: selected
-                  ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
-                  : const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-              decoration: selected
-                  ? BoxDecoration(
-                      color: AppColors.navSelected,
-                      borderRadius: BorderRadius.circular(20),
-                    )
-                  : null,
-              child: selected
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(selectedIcon, color: Colors.white, size: 22),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
+          child: TapScale(
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(20),
+              child: AnimatedContainer(
+                duration: MotionTokens.fast,
+                curve: MotionTokens.standardCurve,
+                padding: selected
+                    ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+                    : const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                decoration: selected
+                    ? BoxDecoration(
+                        color: AppColors.navSelected,
+                        borderRadius: BorderRadius.circular(20),
+                      )
+                    : null,
+                child: selected
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(selectedIcon, color: Colors.white, size: 22),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.navLabel(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(icon, color: AppColors.navUnselected, size: 22),
+                          const SizedBox(height: 2),
+                          Text(
                             label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.navLabel(color: Colors.white),
+                            style: AppTextStyles.navLabel(
+                              color: AppColors.navUnselected,
+                            ),
                           ),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(icon, color: AppColors.navUnselected, size: 22),
-                        const SizedBox(height: 2),
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.navLabel(
-                            color: AppColors.navUnselected,
-                          ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+              ),
             ),
           ),
         ),

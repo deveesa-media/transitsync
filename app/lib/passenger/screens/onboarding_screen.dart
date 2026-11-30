@@ -27,16 +27,9 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   static const _steps = 6;
-  final _pageController = PageController();
   int _step = 0;
   bool _requestingLocation = false;
   LocationPermissionResult? _locationResult;
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
 
   Future<void> _pickPlace(bool isHome) async {
     final place = await showPreferredPlacePicker(context);
@@ -74,11 +67,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     setState(() => _step++);
-    _pageController.animateToPage(
-      _step,
-      duration: MotionTokens.onboardingPage,
-      curve: MotionTokens.standardCurve,
-    );
   }
 
   @override
@@ -204,7 +192,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           for (final distance in PreferencesService.allowedWalkingDistances)
             OptionTile(
-              label: l10n.walkDistance(distance.toString()),
+              label: context.localizeDigits(l10n.walkDistance(distance)),
               selected: settings.maxWalkingDistanceMeters == distance,
               onTap: () => ref
                   .read(settingsProvider.notifier)
@@ -263,6 +251,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ];
 
     return Scaffold(
+      key: ValueKey(
+        'onboarding-${Localizations.localeOf(context).languageCode}',
+      ),
       backgroundColor: isDark ? AppColors.scaffoldDark : null,
       appBar: TransitAppBar(title: Text(l10n.onboardingTitle)),
       body: SafeArea(
@@ -271,10 +262,39 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           child: Column(
             children: [
               Expanded(
-                child: PageView(
-                  controller: _pageController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: pages,
+                child: AnimatedSwitcher(
+                  duration: MotionTokens.onboardingPage,
+                  switchInCurve: MotionTokens.standardCurve,
+                  switchOutCurve: MotionTokens.standardCurve,
+                  layoutBuilder: (currentChild, previousChildren) => Stack(
+                    fit: StackFit.expand,
+                    alignment: Alignment.topCenter,
+                    children: [...previousChildren, ?currentChild],
+                  ),
+                  transitionBuilder: (child, animation) {
+                    final textDirection = Directionality.of(context);
+                    final slide =
+                        Tween<Offset>(
+                          begin: Offset(
+                            textDirection == TextDirection.ltr ? 0.08 : -0.08,
+                            0,
+                          ),
+                          end: Offset.zero,
+                        ).animate(
+                          CurvedAnimation(
+                            parent: animation,
+                            curve: MotionTokens.standardCurve,
+                          ),
+                        );
+                    return FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(position: slide, child: child),
+                    );
+                  },
+                  child: KeyedSubtree(
+                    key: ValueKey<int>(_step),
+                    child: pages[_step],
+                  ),
                 ),
               ),
               Padding(

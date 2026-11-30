@@ -6,6 +6,7 @@ import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/app_list_row.dart';
@@ -25,7 +26,6 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.langCode;
     final normalized = _query.trim().toLowerCase();
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -62,13 +62,24 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                                   normalized.isEmpty ||
                                   station.name.values.values.any(
                                     (name) =>
-                                        name.toLowerCase().contains(normalized),
+                                        name.toLowerCase().contains(
+                                          normalized,
+                                        ) ||
+                                        cleanMetroStationName(name)
+                                            .toLowerCase()
+                                            .contains(normalized),
                                   ),
                             )
                             .toList()
                           ..sort(
                             (a, b) =>
-                                a.name.of(lang).compareTo(b.name.of(lang)),
+                                cleanMetroStationName(
+                                  a.name.values['ar'] ?? a.name.of('ar'),
+                                ).compareTo(
+                                  cleanMetroStationName(
+                                    b.name.values['ar'] ?? b.name.of('ar'),
+                                  ),
+                                ),
                           );
                     if (stations.isEmpty) {
                       return Center(
@@ -91,15 +102,12 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                       separatorBuilder: (context, index) => const Divider(),
                       itemBuilder: (context, index) {
                         final station = stations[index];
-                        final name = station.name.of(lang);
                         return AppListRow(
-                          title: stationDisplayName(context, name),
-                          subtitle:
-                              lang == 'ar' &&
-                                  !station.name.values.containsKey('ar')
-                              ? context.l10n.stationEnglishOnly
-                              : null,
-                          icon: Icons.place_outlined,
+                          title: metroStationDisplayName(
+                            context,
+                            station.name.values['ar'] ?? station.name.of('ar'),
+                          ),
+                          icon: Icons.directions_subway,
                           onTap: () => Navigator.of(context).pop(station),
                         );
                       },

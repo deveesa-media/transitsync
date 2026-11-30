@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/trip.dart';
 import '../../core/providers/carbon_impact_provider.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/services/carbon_api_service.dart';
 import '../../core/services/carbon_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -42,25 +43,29 @@ class CarbonImpactCard extends ConsumerWidget {
     final bool recorded;
     try {
       recorded = await ref
-          .read(carbonImpactServiceProvider)
-          .recordOnce(
+          .read(carbonApiServiceProvider)
+          .recordJourney(
             tripId: trip.id,
-            netSavingsKgCo2e: estimate.netSavingsKgCo2e,
+            fromCode: trip.legs.first.from.of('ar'),
+            toCode: trip.legs.last.to.of('ar'),
+            mode: trip.legs.map((leg) => leg.mode.name).toSet().join(','),
+            distanceKm: estimate.distanceMeters / 1000,
           );
-    } on StateError {
+    } on CarbonApiException {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(l10n.carbonRecordFailure)));
       }
       return;
-    } on Exception {
+    } on FormatException {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.carbonLedgerError)));
+            .showSnackBar(SnackBar(content: Text(l10n.carbonRecordFailure)));
       }
       return;
     }
-    ref.invalidate(carbonImpactProvider);
+    ref.invalidate(personalCarbonImpactProvider);
+    ref.invalidate(communityCarbonImpactProvider);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -70,24 +75,6 @@ class CarbonImpactCard extends ConsumerWidget {
       ),
     );
   }
-
-  Future<void> _showCalculation(BuildContext context) => showDialog<void>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(context.l10n.carbonHowCalculated),
-      content: SingleChildScrollView(
-        child: Text(
-          '${context.l10n.carbonFormula}\n\n${context.l10n.carbonFactorsSource}',
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: Text(context.l10n.cancel),
-        ),
-      ],
-    ),
-  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -100,12 +87,13 @@ class CarbonImpactCard extends ConsumerWidget {
       ),
       _ => null,
     };
-    final ledger = ref.watch(carbonImpactProvider);
-    final entries = switch (ledger) {
+    final summaryValue = ref.watch(personalCarbonImpactProvider);
+    final summary = switch (summaryValue) {
       AsyncData(:final value) => value,
       _ => null,
     };
-    final recorded = entries?.any((entry) => entry.tripId == trip.id) ?? false;
+    final recorded = summary?.tripIds.contains(trip.id) ?? false;
+    final treeYearsEquivalent = estimate?.treeYearsEquivalent;
 
     return BorderedCard(
       child: Column(
@@ -113,12 +101,6 @@ class CarbonImpactCard extends ConsumerWidget {
         spacing: AppSpacing.sm,
         children: [
           Text(l10n.carbonTitle, style: context.text.titleLarge),
-          Text(
-            l10n.carbonStraightLineEstimate,
-            style: context.text.bodySmall?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
-          ),
           Text(l10n.carbonEstimateDisclaimer, style: context.text.bodySmall),
           if (estimate == null)
             Text(l10n.carbonUnavailable, style: context.text.bodyMedium)
@@ -133,24 +115,24 @@ class CarbonImpactCard extends ConsumerWidget {
                     ),
               style: context.text.headlineSmall,
             ),
-            if (estimate.netSavingsKgCo2e > 0)
+            if (treeYearsEquivalent != null)
               Text(
                 l10n.carbonTreeEquivalent(
-                  estimate.treeYearsEquivalent.toStringAsFixed(2),
+                  treeYearsEquivalent.toStringAsFixed(2),
                 ),
                 style: context.text.bodyMedium,
               ),
-            if (ledger.hasError)
+            if (summaryValue.hasError)
               Text(l10n.carbonLedgerError, style: context.text.bodyMedium),
-            if (ledger.isLoading)
+            if (summaryValue.isLoading)
               const Center(child: CircularProgressIndicator()),
-            if (ledger.hasError)
+            if (summaryValue.hasError)
               TextButton(
-                onPressed: () => ref.invalidate(carbonImpactProvider),
+                onPressed: () => ref.invalidate(personalCarbonImpactProvider),
                 child: Text(l10n.retry),
               ),
             OutlinedButton.icon(
-              onPressed: recorded || entries == null
+              onPressed: recorded || summary == null
                   ? null
                   : () => _record(context, ref, estimate),
               icon: const Icon(Icons.eco_outlined),
@@ -159,10 +141,6 @@ class CarbonImpactCard extends ConsumerWidget {
               ),
             ),
           ],
-          TextButton(
-            onPressed: () => _showCalculation(context),
-            child: Text(l10n.carbonHowCalculated),
-          ),
         ],
       ),
     );

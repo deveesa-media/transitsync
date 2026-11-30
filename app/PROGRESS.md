@@ -1,5 +1,61 @@
 # TransitSync Flutter completion log
 
+## Splash animation replacement — 2026-11-30
+
+- Deleted and replaced the former splash overlay implementation and its old
+  splash tests; no backup copy was made.
+- Kept the shared `SplashOverlay` root entry point and router integration.
+- Added the S-curve train route, four animated station rings and arrival ripples,
+  delayed app-name/underline reveal, readiness hold, skip fade, and reduced-motion
+  behavior.
+- Updated only the splash palette definitions to the owner-provided colors and
+  removed the duplicate splash aliases from the app theme.
+- Replaced the prior splash backup copies only; no new backup was created.
+- Validation: `flutter analyze` clean; full `flutter test` passed 220 tests with
+  1 optional test skipped; all 11 splash animation tests passed.
+- Release build: `flutter build apk --release --target lib/main_passenger.dart`
+  succeeded. The bare command requires an entry point because this app has no
+  `lib/main.dart`.
+
+## Task: Splash, AI, governorates, and route integration
+
+- The prior splash-specific archive copies were removed during the November 30
+  splash replacement; unrelated archived files were left untouched.
+- Replaced the passenger splash entry point with the existing shared `SplashOverlay`
+  mounted by `TransitMaterialApp`; removed the old `/splash` route and passenger splash screen.
+- Added shared Arabic normalization, the 27-governorate station map, and a single
+  route assistant bridge that sends normalized From/To requests to the Smart Route
+  Planning backend at `POST /journeys/search`, with local fallback on failure.
+- Main planner function: `Smart_Route_Planning_New/transitsync/route_planning_service.py`
+  `RoutePlanningService.search_journeys(...)`.
+- Planner backend endpoint: `POST /journeys/search` in
+  `Smart_Route_Planning_New/transitsync/backend/main.py`.
+- Fixed governorate data to use `lib/core/data/egypt_governorates.dart` and normalized
+  governorate search. Added splash, AI, governorate, and route integration tests.
+
+## Final validation
+
+- `flutter analyze`: no issues.
+- Full `flutter test`: 208 passed, 0 failed.
+
+## Priority bug fixes
+
+- Restored the splash overlay at passenger app startup and ensured Home keeps
+  visible line and station cards when local data is empty.
+- Compacted and aligned the trip time control beside the swap button, added
+  the All transport choice, and prevented time-frame overflow.
+- Governorates now merge live repository data with the complete 27-governorate
+  fallback list.
+- Improved route-map button contrast and AI natural-language/location handling.
+- Operational pressure now expands in place and loads live API data.
+- My impact values are calculated from recent trips and use the native share sheet.
+- Offline banner now has no Tooltip/Overlay dependency and remains usable
+  across connectivity changes.
+- Enlarged trusted-contact dialog fields and removed the no-animation issue.
+- Full `flutter test`: 208 passed, 0 failed.
+- Targeted splash/AI/governorate/route tests: 24 passed.
+- Release APK: `app/build/app/outputs/flutter-apk/app-release.apk`.
+
 ## Repository facts checked
 
 - Branch: `feature/real-data`; app entry points are `lib/main_passenger.dart` and

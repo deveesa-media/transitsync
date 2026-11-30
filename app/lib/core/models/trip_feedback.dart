@@ -22,6 +22,9 @@ class TripFeedback {
     required this.driverFeedback,
     required this.issue,
     required this.createdAt,
+    this.tripId = '',
+    this.tripName = '',
+    this.userId = '',
     this.lineId,
     this.note,
   });
@@ -44,6 +47,9 @@ class TripFeedback {
         createdAtValue is! String ||
         DateTime.tryParse(createdAtValue) == null ||
         (json['line_id'] != null && json['line_id'] is! String) ||
+        (json['trip_id'] != null && json['trip_id'] is! String) ||
+        (json['trip_name'] != null && json['trip_name'] is! String) ||
+        (json['user_id'] != null && json['user_id'] is! String) ||
         (json['note'] != null && json['note'] is! String)) {
       throw const FormatException('Invalid trip feedback record.');
     }
@@ -67,6 +73,11 @@ class TripFeedback {
       rating: ratingValue,
       driverFeedback: driverFeedback.first,
       issue: issue.first,
+      tripId:
+          json['trip_id'] as String? ??
+          '${json['from_station_id']}>${json['to_station_id']}',
+      tripName: json['trip_name'] as String? ?? '',
+      userId: json['user_id'] as String? ?? '',
       note: json['note'] as String?,
       createdAt: DateTime.parse(createdAtValue),
     );
@@ -81,6 +92,9 @@ class TripFeedback {
   final int rating;
   final DriverFeedback driverFeedback;
   final FeedbackIssue issue;
+  final String tripId;
+  final String tripName;
+  final String userId;
   final String? note;
   final DateTime createdAt;
 
@@ -94,6 +108,9 @@ class TripFeedback {
     'rating': rating,
     'driver_feedback': driverFeedback.name,
     'issue': issue.name,
+    'trip_id': tripId,
+    'trip_name': tripName,
+    'user_id': userId,
     'note': note,
     'created_at': createdAt.toIso8601String(),
   };

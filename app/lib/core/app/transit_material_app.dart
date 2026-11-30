@@ -31,10 +31,12 @@ class TransitMaterialApp extends ConsumerWidget {
     super.key,
     required this.router,
     this.settingsOverride,
+    this.showSplashOverlay = true,
   });
 
   final GoRouter router;
   final TransitAppSettingsOverride? settingsOverride;
+  final bool showSplashOverlay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,15 +81,9 @@ class TransitMaterialApp extends ConsumerWidget {
               data: IconButtonThemeData(style: iconButtonStyle),
               child: IconTheme(
                 data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
-                child: SplashOverlay(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Positioned.fill(child: child ?? const SizedBox.shrink()),
-                      const OfflineBanner(),
-                    ],
-                  ),
-                ),
+                child: showSplashOverlay
+                    ? SplashOverlay(child: _appContent(child))
+                    : _appContent(child),
               ),
             ),
           ),
@@ -95,4 +91,12 @@ class TransitMaterialApp extends ConsumerWidget {
       },
     );
   }
+
+  Widget _appContent(Widget? child) => Stack(
+    fit: StackFit.expand,
+    children: [
+      Positioned.fill(child: child ?? const SizedBox.shrink()),
+      const OfflineBanner(),
+    ],
+  );
 }

@@ -13,18 +13,27 @@ class AsyncView<T> extends StatelessWidget {
     required this.value,
     required this.builder,
     this.onRetry,
+    this.errorBuilder,
   });
 
   final AsyncValue<T> value;
   final Widget Function(T data) builder;
   final VoidCallback? onRetry;
+  final Widget Function(
+    BuildContext context,
+    Object error,
+    StackTrace stackTrace,
+  )?
+  errorBuilder;
 
   @override
   Widget build(BuildContext context) {
     return value.when(
       data: builder,
       loading: () => const _LoadingView(),
-      error: (error, stackTrace) => _ErrorView(onRetry: onRetry),
+      error: (error, stackTrace) =>
+          errorBuilder?.call(context, error, stackTrace) ??
+          _ErrorView(onRetry: onRetry),
     );
   }
 }

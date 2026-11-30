@@ -76,6 +76,22 @@ void main() {
     expect(result.single.distanceMeters, greaterThan(10000));
   });
 
+  test('nearby search excludes stations farther than its configured radius', () {
+    final result = service.findNearest(
+      stations: [
+        _station('near', 0, 0.05),
+        _station('far', 0, 0.11),
+      ],
+      origin: const LatLng(0, 0),
+      walkingSpeedKmh: 5,
+      maxWalkingDistanceMeters: 600,
+      maxDistanceMeters: 10000,
+    );
+
+    expect(result.map((item) => item.station.id), ['near']);
+    expect(result.single.walkingMinutes, greaterThan(0));
+  });
+
   test('narrows a 10000-station dataset before calculating distances', () {
     final stations = [
       for (var index = 0; index < 10000; index++)

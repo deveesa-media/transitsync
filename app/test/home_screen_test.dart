@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -5,6 +6,7 @@ import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/theme/app_theme.dart';
+import 'package:app/core/widgets/bordered_card.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/passenger/screens/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +62,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('TransitSync'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('home-operational-pressure')),
+      findsOneWidget,
+    );
     final logo = tester.widget<Container>(
       find.byKey(const ValueKey<String>('logo-mark-circle')),
     );
@@ -77,34 +83,16 @@ void main() {
     );
     expect(find.text('خطوطك'), findsOneWidget);
     expect(find.text('أقرب محطة ليك'), findsOneWidget);
-    expect(find.text('Dahlaou - New Market'), findsOneWidget);
-    expect(find.text('35 stations'), findsOneWidget);
-    expect(find.text('Shara El Kheima - El Ateeb'), findsOneWidget);
-    expect(find.text('20 stations'), findsOneWidget);
-    expect(find.text('مغاغة'), findsOneWidget);
-    expect(find.text('Maghagheh'), findsOneWidget);
-    expect(find.text('محطة إشنين'), findsOneWidget);
-    expect(find.text('Ishnin Halt'), findsOneWidget);
-    expect(find.text('محطة أبا الوقف'), findsOneWidget);
-    expect(find.text('Aba al Waqf'), findsOneWidget);
-    expect(find.text('الفنت'), findsOneWidget);
-    expect(find.text('Al Fant'), findsOneWidget);
-    for (final featuredLineKey in [
-      const ValueKey<String>('home-featured-line-dahlaou'),
-      const ValueKey<String>('home-featured-line-shara'),
-    ]) {
-      expect(tester.getSize(find.byKey(featuredLineKey)).height, 110);
-    }
-    expect(
-      tester.widget<Text>(find.text('مغاغة')).style?.color,
-      AppColors.textOnCard,
-    );
+    expect(find.text('شرا الخيمة - العطيب'), findsOneWidget);
+    expect(find.text('دحلاو - السوق الجديد'), findsOneWidget);
+    expect(find.text('٢٠ محطة'), findsOneWidget);
+    expect(find.text('٣٥ محطة'), findsOneWidget);
     final routeCards = find.byWidgetPredicate(
       (widget) =>
           widget.key is ValueKey<String> &&
           (widget.key! as ValueKey<String>).value.startsWith('home-line-'),
     );
-    expect(routeCards, findsWidgets);
+    expect(routeCards, findsNWidgets(2));
     expect(tester.getSize(routeCards.first).height, 110);
     final stationRows = find.byWidgetPredicate(
       (widget) =>
@@ -112,11 +100,95 @@ void main() {
           (widget.key! as ValueKey<String>).value.startsWith('home-nearest-'),
     );
     expect(stationRows, findsNWidgets(5));
-    expect(tester.getSize(stationRows.first).height, 54);
+    expect(tester.getSize(stationRows.first).height, 66);
+    expect(find.text('مغاغة'), findsWidgets);
+    expect(find.text('محطة إشنين'), findsOneWidget);
+    expect(find.text('محطة أبا الوقف'), findsOneWidget);
+    expect(find.text('الفنت'), findsOneWidget);
+    expect(find.text('بني مزار'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Home keeps placeholder cards when local data is empty', (
+  testWidgets('Home cards update immediately with the selected language', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        transitDatasetProvider.overrideWith((ref) async => routesDataset),
+        localTransitDatasetProvider.overrideWith((ref) async => homeDataset),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp(
+            theme: AppTheme.lightTheme,
+            locale: ref.watch(settingsProvider).locale ?? const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const HomeScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    var l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
+    final englishLinesTitle = l10n.homeLinesTitle;
+    expect(find.text(l10n.homeLineSharaElKheimaToElAteeb), findsOneWidget);
+    expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
+    expect(find.text(l10n.homeLineStationCount('20')), findsOneWidget);
+    expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+    expect(find.text(l10n.homeFromPrompt), findsOneWidget);
+    expect(find.text(l10n.homeToPrompt), findsOneWidget);
+    expect(find.text(l10n.homeNearestTitle), findsWidgets);
+
+    await container
+        .read(settingsProvider.notifier)
+        .setLocale(const Locale('ar'));
+    await tester.pumpAndSettle();
+
+    l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
+    final arabicL10n = l10n;
+    expect(find.text(l10n.homeLineSharaElKheimaToElAteeb), findsOneWidget);
+    expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
+    expect(find.text(l10n.homeLineStationCount('٢٠')), findsOneWidget);
+    expect(find.text(l10n.homeLineStationCount('٣٥')), findsOneWidget);
+    expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+    expect(find.text(l10n.homeFromPrompt), findsOneWidget);
+    expect(find.text(l10n.homeToPrompt), findsOneWidget);
+    expect(find.text(l10n.homeNearestTitle), findsWidgets);
+    expect(
+      Directionality.of(tester.element(find.text(arabicL10n.homeLinesTitle))),
+      TextDirection.rtl,
+    );
+    for (final languageCode in ['fr', 'de', 'it']) {
+      await container
+          .read(settingsProvider.notifier)
+          .setLocale(Locale(languageCode));
+      await tester.pumpAndSettle();
+
+      l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
+      expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
+      expect(find.text(l10n.homeLineStationCount('20')), findsOneWidget);
+      expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+      expect(find.text(englishLinesTitle), findsNothing);
+      expect(find.text(arabicL10n.homeLineDahlauToNewMarket), findsNothing);
+      expect(
+        Directionality.of(tester.element(find.byType(HomeScreen))),
+        TextDirection.ltr,
+      );
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home shows fallback cards when local data is empty', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -147,21 +219,184 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('شرا الخيمة - العطيب'), findsOneWidget);
+    expect(find.text('دحلاو - السوق الجديد'), findsOneWidget);
+    expect(find.text('مغاغة'), findsOneWidget);
+    expect(find.text('بني مزار'), findsOneWidget);
+    expect(find.text('لا توجد بيانات'), findsNothing);
     expect(
-      find.byKey(const ValueKey<String>('home-line-empty-0')),
+      find.byKey(const ValueKey('home-lines-empty-action')),
       findsOneWidget,
     );
-    expect(
-      find.byKey(const ValueKey<String>('home-line-empty-1')),
-      findsOneWidget,
-    );
-    for (var index = 0; index < 4; index++) {
-      expect(
-        find.byKey(ValueKey<String>('home-nearest-empty-$index')),
-        findsOneWidget,
-      );
-    }
-    expect(find.text('لا توجد بيانات'), findsNWidgets(6));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Home shows fallback cards while transit data loads', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final pendingData = Completer<TransitDataset>();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) async => routesDataset),
+          localTransitDatasetProvider.overrideWith((ref) => pendingData.future),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('شرا الخيمة - العطيب'), findsOneWidget);
+    expect(find.text('دحلاو - السوق الجديد'), findsOneWidget);
+    expect(find.text('مغاغة'), findsOneWidget);
+    expect(find.text('بني مزار'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    pendingData.complete(homeDataset);
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Home line data failure displays a working retry action', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    var loadAttempts = 0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) async => routesDataset),
+          localTransitDatasetProvider.overrideWith((ref) async {
+            loadAttempts++;
+            throw StateError('Transit data unavailable');
+          }),
+          homeNearestStationsProvider.overrideWith((ref) async => const []),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final retry = find.byKey(const ValueKey('home-lines-empty-action'));
+    expect(retry, findsOneWidget);
+    expect(loadAttempts, 1);
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+
+    expect(loadAttempts, 2);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home shows one padded operational pressure card', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    const nearestStation = TransitStation(
+      id: 'nearest-metro',
+      nameAr: 'الشهداء',
+      nameEn: 'Shuhada',
+      city: 'Cairo',
+      country: 'EG',
+      lat: 30.05,
+      lng: 31.25,
+      types: [TransportType.metro],
+      source: DataSource.openData,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) async => routesDataset),
+          localTransitDatasetProvider.overrideWith((ref) async => homeDataset),
+          homeNearestStationsProvider.overrideWith(
+            (ref) async => const [nearestStation],
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final pressureCard = find.byKey(
+      const ValueKey<String>('home-operational-pressure'),
+    );
+    expect(pressureCard, findsOneWidget);
+    final card = tester.widget<BorderedCard>(
+      find.descendant(of: pressureCard, matching: find.byType(BorderedCard)),
+    );
+    expect(card.padding, const EdgeInsets.all(16));
+    expect(find.text('مؤشر الضغط التشغيلي'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'Home shows required fallback cards while local data is loading',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final pendingDataset = Completer<TransitDataset>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(preferences),
+            transitDatasetProvider.overrideWith((ref) async => routesDataset),
+            localTransitDatasetProvider.overrideWith(
+              (ref) => pendingDataset.future,
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const HomeScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('إلى أين تريد الذهاب اليوم؟'), findsOneWidget);
+      expect(find.text('من فين؟'), findsOneWidget);
+      expect(find.text('لفين؟'), findsOneWidget);
+      expect(find.text('خطوطك'), findsOneWidget);
+      expect(find.text('شرا الخيمة - العطيب'), findsOneWidget);
+      expect(find.text('دحلاو - السوق الجديد'), findsOneWidget);
+      expect(find.text('٢٠ محطة'), findsOneWidget);
+      expect(find.text('٣٥ محطة'), findsOneWidget);
+      expect(find.text('أقرب محطة ليك'), findsOneWidget);
+      expect(find.text('مغاغة'), findsWidgets);
+      expect(find.text('محطة إشنين'), findsOneWidget);
+      expect(find.text('محطة أبا الوقف'), findsOneWidget);
+      expect(find.text('الفنت'), findsOneWidget);
+      expect(find.text('بني مزار'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

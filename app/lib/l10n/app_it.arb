@@ -1,6 +1,28 @@
 {
   "mapStationPromptTitle": "La tua stazione vicina",
   "mapStationPromptSubtitle": "Tocca per scegliere una stazione",
+  "crowdRatingLegend": "Valutazioni delle stazioni",
+  "crowdGood": "Buona valutazione",
+  "crowdModerate": "Valutazione discreta",
+  "crowdBad": "Valutazione negativa",
+  "crowdStationAlert": "Avviso: questa stazione ha una valutazione negativa: {station}",
+  "@crowdStationAlert": { "placeholders": { "station": { "type": "String" } } },
+  "crowdBetterStation": "Stazione vicina con valutazione migliore: {station} ({distance} m)",
+  "@crowdBetterStation": { "placeholders": { "station": { "type": "String" }, "distance": { "type": "String" } } },
+  "crowdNoBetterStation": "Questa è la migliore stazione disponibile.",
+  "transportCompareTitle": "Confronta i trasporti",
+  "transportTrain": "Treno",
+  "transportMicrobus": "Minibus",
+  "transportBus": "Autobus",
+  "transportCompareFare": "Tariffa verificata: {amount} {currency}",
+  "@transportCompareFare": { "placeholders": { "amount": { "type": "String" }, "currency": { "type": "String" } } },
+  "transportCompareNoFare": "Prezzo non disponibile",
+  "transportCompareDeparture": "Partenza: {time}",
+  "@transportCompareDeparture": { "placeholders": { "time": { "type": "String" } } },
+  "transportCompareNoSchedule": "Nessun orario verificato",
+  "transportCompareRecommendation": "[AI] Consiglio: {mode} — {reason}",
+  "@transportCompareRecommendation": { "placeholders": { "mode": { "type": "String" }, "reason": { "type": "String" } } },
+  "transportCompareReason": "Tariffa verificata più bassa con orario verificato",
   "stationBusName": "Fermata dell'autobus",
   "stationTramName": "Fermata del tram",
   "stationMetroName": "Stazione della metropolitana",
@@ -10,6 +32,35 @@
   "homeToPrompt": "Verso dove?",
   "homeLinesTitle": "Le tue linee",
   "homeNearestTitle": "Stazione più vicina",
+  "homeLineSharaElKheimaToElAteeb": "Shara El Kheima - El Ateeb",
+  "homeLineDahlauToNewMarket": "Dahlau - Nuovo mercato",
+  "homeLineStationCount": "{count} stazioni",
+  "@homeLineStationCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "homeStationMaghagheh": "Maghagheh",
+  "homeStationIshninHalt": "Ishnin Halt",
+  "homeStationAbaAlWaqf": "Aba al Waqf",
+  "homeStationAlFant": "Al Fant",
+  "homeStationBeniMazar": "Beni Mazar",
+  "meetingPointPrompt": "Scegli un punto d'incontro",
+  "homeStationMinya": "Minya",
+  "homeOperationalPressureTitle": "Livello di affollamento operativo",
+  "homePressureLoadFailed": "Le informazioni sull’affollamento non sono disponibili.",
+  "homePressureLoading": "Caricamento delle informazioni sull’affollamento…",
+  "homePressureLow": "Affollamento basso",
+  "homePressureMedium": "Affollamento medio",
+  "homePressureHigh": "Affollamento alto",
+  "homePressureUnknown": "Sconosciuto",
+  "homeScheduledTripsPerHour": "Corse programmate all’ora: {count}",
+  "@homeScheduledTripsPerHour": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "homePressureDisclaimer": "Stima basata sugli orari, non una misurazione diretta dell’affollamento dei passeggeri.",
   "homeNoLinesAvailable": "Nessuna linea di trasporto disponibile.",
   "settingsMyPlaces": "I miei luoghi",
   "settingsPlacesCount": "{count} luoghi",
@@ -22,8 +73,11 @@
   "mapFilterMetro": "Metro",
   "mapFilterTrain": "Treno",
   "mapFilterMonorail": "Monorotaia",
-  "mapFilterElectricTrain": "Treno elettrico",
+  "mapFilterElectricTrain": "Treno elettrico leggero",
   "mapFilterBrt": "BRT",
+  "greaterCairo": "Grande Cairo",
+  "comingSoon": "Prossimamente",
+  "demoDataBadge": "Dati dimostrativi",
   "mapPartialStationsNotice": "{count} stazioni disponibili — altre in arrivo.",
   "@mapPartialStationsNotice": {
     "placeholders": { "count": { "type": "int" } }
@@ -45,6 +99,8 @@
   "loading": "Caricamento?",
   "errorTitle": "Si ? verificato un problema",
   "errorBody": "Controlla la connessione Internet e riprova.",
+  "tripsServerUnavailable": "Il servizio dei viaggi non risponde. Riprova.",
+  "tripsApiError": "Il servizio dei viaggi ha restituito un errore. Riprova.",
   "retry": "Riprova",
   "homeGreeting": "Dove vuoi andare oggi?",
   "navigationHome": "Home",
@@ -408,11 +464,11 @@
   "paceNormal": "Medio",
   "paceFast": "Veloce",
   "maxWalkingDistanceTitle": "Distanza massima a piedi fino alla stazione",
-  "walkDistance": "{meters, select, 300{300 m} 600{600 m} 1000{1 km} 1500{1,5 km} other{{meters} m}}",
+  "walkDistance": "{meters, plural, other{{meters} m}}",
   "@walkDistance": {
     "placeholders": {
       "meters": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -432,7 +488,11 @@
   "settingsFontSize": "Dimensione del testo",
   "settingsWalking": "Preferenze di camminata",
   "resetOnboarding": "Ripeti la configurazione",
+  "debugResetOnboardingShowLogs": "Reimposta configurazione + mostra log",
   "offlineBannerText": "Sei offline. Uso dei dati di trasporto salvati.",
+  "offlineBannerUpdated": "Offline - ultimo aggiornamento: {time}",
+  "@offlineBannerUpdated": { "placeholders": { "time": { "type": "String" } } },
+  "offlineBannerNoUpdate": "Offline - nessun aggiornamento salvato",
   "connectionStatusUnavailable": "Lo stato della rete non ? disponibile.",
   "simulationBadge": "Simulazione ? dati sintetici",
   "savedItemsTitle": "Salvati",
@@ -494,6 +554,14 @@
   "mapTilesUnavailable": "Le tessere della mappa non sono disponibili offline. Stazioni e percorsi restano visibili.",
   "aiModelComparisonTitle": "Confronto WAPE dei modelli",
   "aiDashboardTitle": "Approfondimenti IA",
+  "aiArrivalReportButton": "Il treno è arrivato",
+  "aiArrivalReportSuccess": "Grazie, la segnalazione dell’arrivo è stata inviata.",
+  "aiArrivalReportFailure": "Invio non riuscito. Controlla la connessione e riprova.",
+  "aiDelayReportButton": "Segnala un ritardo",
+  "aiDelayReportTitle": "Segnala un ritardo del treno",
+  "aiDelayMinutesLabel": "Ritardo in minuti",
+  "aiDelayReportSuccess": "Grazie, la segnalazione del ritardo è stata inviata.",
+  "aiReportSubmit": "Invia segnalazione",
   "aiSyntheticNotice": "I risultati IA provengono da dati sintetici, non da conteggi reali dei passeggeri.",
   "aiBestModel": "WAPE pi? basso per questo periodo: {model}",
   "@aiBestModel": {
@@ -507,6 +575,40 @@
   "aiValidationPeriod": "Validazione",
   "aiForecastCapacityTitle": "Domanda prevista rispetto alla capacit?",
   "aiForecastUnavailable": "Non ? stato fornito alcun file con previsioni orarie o capacit?.",
+  "aiForecastRunId": "Esecuzione: {runId}",
+  "@aiForecastRunId": { "placeholders": { "runId": { "type": "String" } } },
+  "aiForecastModelVersion": "Modello: {model} · {version}",
+  "@aiForecastModelVersion": {
+    "placeholders": {
+      "model": { "type": "String" },
+      "version": { "type": "String" }
+    }
+  },
+  "aiForecastGeneratedAt": "Generato il: {date}",
+  "@aiForecastGeneratedAt": { "placeholders": { "date": { "type": "String" } } },
+  "aiForecastWape": "WAPE: {value}",
+  "@aiForecastWape": { "placeholders": { "value": { "type": "String" } } },
+  "aiForecastPredictionsTitle": "Previsioni",
+  "aiForecastLine": "Linea: {lineId}",
+  "@aiForecastLine": { "placeholders": { "lineId": { "type": "String" } } },
+  "aiForecastTargetStart": "Ora prevista: {date}",
+  "@aiForecastTargetStart": { "placeholders": { "date": { "type": "String" } } },
+  "aiForecastHorizonHours": "Orizzonte: {hours} ore",
+  "@aiForecastHorizonHours": { "placeholders": { "hours": { "type": "String" } } },
+  "aiForecastPredictedPassengers": "Passeggeri previsti: {count}",
+  "@aiForecastPredictedPassengers": {
+    "placeholders": { "count": { "type": "String" } }
+  },
+  "aiForecastCongestion": "Affollamento relativo: {level}",
+  "@aiForecastCongestion": { "placeholders": { "level": { "type": "String" } } },
+  "aiForecastConfidence": "Affidabilità: {value}",
+  "@aiForecastConfidence": { "placeholders": { "value": { "type": "String" } } },
+  "aiForecastSyntheticBadge": "Dati sintetici",
+  "aiForecastRealBadge": "Dati reali",
+  "aiForecastDisclaimer": "I livelli di affollamento sono stime relative, non misurazioni dell’occupazione reale.",
+  "aiForecastCongestionLow": "Basso",
+  "aiForecastCongestionMedium": "Medio",
+  "aiForecastCongestionHigh": "Alto",
   "aiHeatmapTitle": "Mappa termica della domanda oraria",
   "aiHourlyUnavailable": "Non sono ancora disponibili righe di previsione orarie per linea.",
   "aiPeakHoursTitle": "Ore di punta sintetiche per linea",
@@ -662,9 +764,9 @@
   "navMore": "Altro",
   "carbonTitle": "Impatto verde",
   "carbonStraightLineEstimate": "Approssimativo (in linea d?aria)",
-  "carbonEstimateDisclaimer": "Stima approssimativa basata su fattori pubblicati nel 2024; non ? specifica per l?Egitto.",
-  "carbonUnavailable": "Nessuna stima disponibile perch? il nome della stazione ? ambiguo o assente nel dataset, oppure il mezzo non ha un fattore di emissione supportato.",
-  "carbonSavings": "Emissioni nette evitate stimate: {amount} kg CO2e",
+  "carbonEstimateDisclaimer": "Risparmio stimato: distanza tra le stazioni × 0,12 kg di CO2 per km.",
+  "carbonUnavailable": "Impossibile calcolare la distanza con i dati disponibili.",
+  "carbonSavings": "Hai risparmiato {amount} kg di CO2",
   "@carbonSavings": {
     "placeholders": {
       "amount": {
@@ -696,9 +798,29 @@
   "carbonRecordFailure": "Impossibile salvare il viaggio localmente. Controlla lo spazio sul dispositivo e riprova.",
   "carbonLedgerError": "Impossibile leggere i dati locali di Impatto verde.",
   "carbonHowCalculated": "Come calcoliamo la stima",
-  "carbonFormula": "Per ogni tratta, confrontiamo i nomi delle stazioni di salita e discesa con i record delle stazioni delle fonti. Sono usati solo abbinamenti esatti e univoci con coordinate valide; la distanza in linea d?aria viene calcolata con la formula dell?Haversine. Questo percorso non segue la forma dell?itinerario. Risparmio stimato = (emissioni di un?auto a benzina media con un solo occupante sulla stessa distanza) ? (emissioni di ogni tratta con il trasporto pubblico). Alla camminata vengono assegnate emissioni operative pari a zero. Se le stazioni sono ambigue o non disponibili oppure il mezzo non ? supportato, non viene mostrata alcuna stima.",
-  "carbonFactorsSource": "Fattori: fattori di conversione dei gas serra UK DESNZ 2024 (media per autobus urbano, ferrovia nazionale, metropolitana di Londra e auto a benzina media); calcolatore EPA 2024 sulle equivalenze dei gas serra (0,060 t di CO2 per albero urbano medio all?anno). Si tratta di riferimenti approssimativi del Regno Unito/USA, non di misurazioni specifiche dell?Egitto. I risultati sono stime, non inventari delle emissioni.",
+  "carbonFormula": "Il metodo di calcolo sarà mostrato dopo aver configurato fattori di emissione verificati e una fonte per la distanza del viaggio.",
+  "carbonFactorsSource": "Non sono stati configurati fattori di emissione locali verificati.",
   "carbonImpactTitle": "Il mio Impatto verde",
+  "myImpactTitle": "Il mio impatto",
+  "communityImpactTitle": "Il nostro impatto",
+  "myImpactCo2Saved": "CO2 risparmiata",
+  "myImpactCo2Amount": "{amount} kg di CO2",
+  "@myImpactCo2Amount": { "placeholders": { "amount": { "type": "String" } } },
+  "carbonJourneyCount": "{count} viaggi registrati",
+  "@carbonJourneyCount": { "placeholders": { "count": { "type": "String" } } },
+  "carbonDistanceTotal": "Distanza totale: {amount} km",
+  "@carbonDistanceTotal": { "placeholders": { "amount": { "type": "String" } } },
+  "carbonShareText": "Ho risparmiato {amount} kg di CO2 con TransitSync",
+  "@carbonShareText": { "placeholders": { "amount": { "type": "String" } } },
+  "carbonShareAction": "Condividi il tuo impatto",
+  "myImpactShareText": "Ho risparmiato {savedEgp} EGP, completato {tripCount} viaggi e risparmiato {co2Saved} kg di CO2 con TransitSync",
+  "@myImpactShareText": {
+    "placeholders": {
+      "savedEgp": { "type": "String" },
+      "tripCount": { "type": "String" },
+      "co2Saved": { "type": "String" }
+    }
+  },
   "carbonTotal": "Impatto netto stimato registrato: {amount} kg CO2e",
   "@carbonTotal": {
     "placeholders": {
@@ -707,7 +829,7 @@
       }
     }
   },
-  "carbonImpactEmpty": "Non ? stato ancora aggiunto alcun viaggio completato. Registra un viaggio dai dettagli dopo averlo effettuato.",
+  "carbonImpactEmpty": "Non è ancora stato registrato alcun viaggio.",
   "cityCarbonTitle": "Impatto verde cittadino",
   "backendPendingNotice": "Questa funzione non ? ancora stata implementata nel backend; il team backend dovrebbe aggiungerla presto.",
   "nearestStationOutOfRange": "La stazione di trasporto pi? vicina si trova a {distance} km, oltre il raggio di copertura di 10 km. I dati delle stazioni potrebbero essere incompleti.",
@@ -776,6 +898,7 @@
   "meetingPointChooseDeparture": "Modifica l?orario di partenza",
   "meetingPointFind": "Trova i migliori punti di incontro",
   "meetingPointNoStations": "Nelle vicinanze di queste posizioni non sono disponibili stazioni con coordinate verificate, quindi non ? possibile calcolare alcun suggerimento.",
+  "meetingPointStationsUnavailable": "Impossibile caricare le stazioni del punto d'incontro.",
   "meetingPointApproximate": "Stima approssimativa a piedi in linea d?aria",
   "meetingPointWalkOnly": "Gli orari di arrivo del trasporto pubblico non sono disponibili nei dati di viaggio; vengono mostrati solo tempi approssimativi a piedi.",
   "meetingPointMapFirst": "Prima posizione",
@@ -896,9 +1019,13 @@
   "feedbackNote": "Nota breve (facoltativa)",
   "feedbackNoteHint": "Aggiungi dettagli sintetici senza informazioni personali.",
   "feedbackSubmit": "Salva feedback",
-  "feedbackLocalNotice": "Il feedback resta in una coda locale su questo dispositivo finch? non sar? disponibile l?invio.",
+  "feedbackLocalNotice": "Se l'invio non riesce, il feedback resta sul dispositivo e verrà inviato al ripristino della connessione.",
   "feedbackSavedWaiting": "Il tuo feedback ? stato salvato e verr? inviato quando il servizio sar? disponibile.",
   "feedbackSaveFailure": "Impossibile salvare il feedback su questo dispositivo.",
+  "feedbackSubmitted": "Feedback inviato correttamente.",
+  "adminRatingsTitle": "Valutazioni dei viaggi",
+  "adminRatingsEmpty": "Non è stata ancora inviata alcuna valutazione.",
+  "feedbackUserLabel": "ID utente",
   "feedbackFilters": "Filtra feedback",
   "feedbackFilterAll": "Tutti",
   "feedbackFilterIssue": "Problema",
@@ -942,7 +1069,6 @@
   "trustedContactsRevokeConfirmation": "Tutti i contatti attendibili salvati su questo dispositivo verranno eliminati.",
   "trustedContactsName": "Nome",
   "trustedContactsPhone": "Numero di telefono",
-  "trustedContactsPhoneHint": "Inserisci il numero internazionale, ad esempio +201234567890.",
   "trustedContactsNameRequired": "Inserisci un nome.",
   "trustedContactsPhoneInvalid": "Inserisci un numero di telefono internazionale composto da 8?15 cifre.",
   "trustedContactsDuplicate": "Questo numero ? gi? salvato.",

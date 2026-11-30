@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/providers/connectivity_provider.dart';
+import '../../core/providers/transit_data_provider.dart';
 import '../utils/context_extensions.dart';
 
 class OfflineBanner extends ConsumerStatefulWidget {
@@ -12,18 +14,21 @@ class OfflineBanner extends ConsumerStatefulWidget {
 }
 
 class _OfflineBannerState extends ConsumerState<OfflineBanner> {
-  bool _dismissed = false;
-
   @override
   Widget build(BuildContext context) {
     final connection = ref.watch(connectivityProvider);
+    final lastUpdatedAt = ref.watch(offlineCacheUpdatedAtProvider);
     final message = switch (connection) {
       AsyncData(:final value) when value => null,
-      AsyncData() => context.l10n.offlineBannerText,
+      AsyncData() when lastUpdatedAt != null =>
+        context.l10n.offlineBannerUpdated(
+          DateFormat.Hm(context.langCode).format(lastUpdatedAt.toLocal()),
+        ),
+      AsyncData() => context.l10n.offlineBannerNoUpdate,
       AsyncError() => context.l10n.connectionStatusUnavailable,
       _ => null,
     };
-    if (message == null || _dismissed) return const SizedBox.shrink();
+    if (message == null) return const SizedBox.shrink();
 
     return Positioned(
       top: MediaQuery.paddingOf(context).top + kToolbarHeight,
@@ -51,33 +56,6 @@ class _OfflineBannerState extends ConsumerState<OfflineBanner> {
                         color: Colors.white,
                         fontSize: 12,
                         height: 1,
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: IconButton(
-                      tooltip: 'Dismiss',
-                      onPressed: () => setState(() => _dismissed = true),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints.tightFor(
-                        width: 24,
-                        height: 24,
-                      ),
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                        foregroundColor: Colors.white,
-                        overlayColor: Colors.transparent,
-                        padding: EdgeInsets.zero,
-                        shape: const CircleBorder(),
-                        side: BorderSide.none,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      icon: const Icon(
-                        Icons.close,
-                        color: Colors.white,
-                        size: 14,
                       ),
                     ),
                   ),

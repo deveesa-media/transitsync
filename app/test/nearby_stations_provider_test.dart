@@ -8,13 +8,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Station _station(String id, String governorateId) => Station(
+Station _station(
+  String id,
+  String governorateId, {
+  TransitMode mode = TransitMode.metro,
+}) => Station(
   id: id,
   name: LocalizedText({'en': id}),
   governorateId: governorateId,
   latitude: 28,
   longitude: 30,
-  modes: const [TransitMode.train],
+  modes: [mode],
 );
 
 void main() {
@@ -27,7 +31,7 @@ void main() {
       final preferences = await SharedPreferences.getInstance();
       final stations = [
         _station('cairo', 'cairo'),
-        _station('Maghagha', 'minya'),
+        _station('Maghagha', 'minya', mode: TransitMode.train),
         for (var index = 0; index < 21; index++)
           _station('minya-$index', 'minya'),
       ];
@@ -45,11 +49,12 @@ void main() {
       expect(results, hasLength(20));
       expect(results.first.station.governorateId, 'minya');
       expect(results.any((result) => result.station.id == 'Maghagha'), isTrue);
+      expect(results.any((result) => result.station.modes.contains(TransitMode.train)), isTrue);
       expect(results.every((result) => !result.locationAvailable), isTrue);
     },
   );
 
-  test('includes bundled Maghagha in Minya-first fallback results', () async {
+  test('includes rail stations in fallback suggestions and shows all modes', () async {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
@@ -68,20 +73,13 @@ void main() {
     expect(maghagha.latitude, closeTo(28.65, 0.01));
     expect(maghagha.longitude, closeTo(30.84, 0.01));
     expect(
-      stations.every(
-        (station) => station.modes.any(
-          const {
-            TransitMode.metro,
-            TransitMode.train,
-            TransitMode.tram,
-          }.contains,
-        ),
-      ),
+      stations.every((station) => station.modes.isNotEmpty),
       isTrue,
     );
     expect(
       results.any((result) => result.station.name.of('ar') == 'مغاغة'),
       isTrue,
     );
+    expect(container.read(nearbyStationsProvider).modeFilter, isNull);
   });
 }

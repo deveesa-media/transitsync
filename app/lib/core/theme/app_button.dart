@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../motion/app_motion_scope.dart';
 import '../../theme/app_theme.dart';
 
 enum AppButtonVariant { primary, secondary, dark, chip }
@@ -123,28 +124,31 @@ class AppButton extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: onPressed != null,
-      child: Material(
-        color: background,
-        elevation: isPrimary ? 2 : 0,
-        shadowColor: AppColors.buttonShadow,
-        shape: RoundedRectangleBorder(
-          borderRadius: borderRadius,
-          side: BorderSide(color: border, width: isDark ? 1 : 1.5),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: borderRadius,
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isChip ? 14 : 16,
-                vertical: isChip ? 8 : 10,
-              ),
-              child: Center(
-                child: FittedBox(fit: BoxFit.scaleDown, child: content),
+      child: TapScale(
+        enabled: onPressed != null,
+        child: Material(
+          color: background,
+          elevation: isPrimary ? 2 : 0,
+          shadowColor: AppColors.buttonShadow,
+          shape: RoundedRectangleBorder(
+            borderRadius: borderRadius,
+            side: BorderSide(color: border, width: isDark ? 1 : 1.5),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            borderRadius: borderRadius,
+            child: SizedBox(
+              width: width,
+              height: height,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isChip ? 14 : 16,
+                  vertical: isChip ? 8 : 10,
+                ),
+                child: Center(
+                  child: FittedBox(fit: BoxFit.scaleDown, child: content),
+                ),
               ),
             ),
           ),

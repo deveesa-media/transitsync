@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from transitsync.backend.schemas import HealthResponse, SearchRequest, SearchResponse
+from transitsync.backend.forecasts import ForecastStore, router as forecast_router
 from transitsync.data_pipeline.multimodal_catalog import MultiModalCatalogBuilder
 from transitsync.data_pipeline.providers import (
     BRTProvider,
@@ -60,6 +61,8 @@ def create_app(
     data_dir: Optional[str | Path] = None,
     frontend_dir: Optional[str | Path] = None,
     enable_frontend: Optional[bool] = None,
+    forecast_db_path: Optional[str | Path] = None,
+    crosswalk_routes_path: Optional[str | Path] = None,
 ) -> FastAPI:
     resolved_gtfs_dir = Path(gtfs_dir or os.environ.get("TRANSITSYNC_GTFS_DIR") or DEFAULT_GTFS_DIR)
     resolved_data_dir = Path(data_dir or os.environ.get("TRANSITSYNC_DATA_DIR") or DEFAULT_DATA_DIR)
@@ -92,6 +95,21 @@ def create_app(
         version="2.1.0",
         lifespan=lifespan,
     )
+    configured_forecast_db = (
+        forecast_db_path
+        or os.environ.get("TRANSITSYNC_FORECAST_DB")
+        or resolved_data_dir / "forecasts.sqlite3"
+    )
+    configured_crosswalk = (
+        crosswalk_routes_path
+        or os.environ.get("TRANSITSYNC_CROSSWALK_ROUTES")
+        or resolved_data_dir / "crosswalk_routes.csv"
+    )
+    application.state.forecast_store = ForecastStore(
+        configured_forecast_db,
+        configured_crosswalk,
+    )
+    application.include_router(forecast_router)
 
     if serve_frontend and resolved_frontend_dir.is_dir():
         application.mount(

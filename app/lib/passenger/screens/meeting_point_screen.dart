@@ -1,22 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/models/network.dart';
+import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/location_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/meeting_point_service.dart';
+import '../../core/services/nearest_station_service.dart';
 import '../../core/services/trip_safety_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/app_field_shadow.dart';
+import '../../core/widgets/app_map.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
@@ -33,10 +39,21 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
   final _service = const MeetingPointService();
   final _codeController = TextEditingController();
   final _whatsApp = const WhatsAppMessageLauncher();
+  final _nearestStationService = NearestStationService();
   LatLng? _firstLocation;
   LatLng? _secondLocation;
-  String? _selectedMeetingPoint;
+  String? _selectedStationId;
+  LocationIssue? _locationIssue;
+  bool _loadingLocation = true;
   DateTime _departureTime = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_useCurrentLocation());
+    });
+  }
 
   @override
   void dispose() {
@@ -57,14 +74,23 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
   }
 
   Future<void> _useCurrentLocation() async {
+    setState(() {
+      _loadingLocation = true;
+      _locationIssue = null;
+    });
     try {
       final location = await ref
           .read(locationServiceProvider)
           .currentLocation();
       if (!mounted) return;
-      setState(() => _firstLocation = location);
+      setState(() {
+        _firstLocation = location;
+        _selectedStationId = null;
+        _locationIssue = null;
+      });
     } on LocationAccessException catch (error) {
       if (!mounted) return;
+      setState(() => _locationIssue = error.issue);
       final l10n = context.l10n;
       final message = switch (error.issue) {
         LocationIssue.permissionDenied => l10n.locationDenied,
@@ -72,7 +98,78 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
         LocationIssue.positionUnavailable => l10n.locationPositionUnavailable,
       };
       _showMessage(message);
+    } finally {
+      if (mounted) setState(() => _loadingLocation = false);
     }
+  }
+
+  Future<void> _openLocationSettings() async {
+    try {
+      final opened = _locationIssue == LocationIssue.serviceDisabled
+          ? await Geolocator.openLocationSettings()
+          : await Geolocator.openAppSettings();
+      if (!opened && mounted) {
+        _showMessage(context.l10n.locationDenied);
+      }
+    } on PlatformException catch (error, stackTrace) {
+      debugPrint('Opening location settings failed: $error\n$stackTrace');
+      if (mounted) _showMessage(context.l10n.locationDenied);
+    }
+  }
+
+  List<Station> _meetingPointStations(List<Station> stations) {
+    const aliases = [
+      ['maghagha', 'maghagheh', 'مغاغة'],
+      ['ishnin', 'إشنين', 'اشنين'],
+      ['aba al waqf', 'ابا الوقف', 'أبا الوقف'],
+    ];
+    final result = <Station>[];
+    for (final names in aliases) {
+      final station = stations.where((candidate) {
+        final searchable =
+            '${candidate.id} ${candidate.name.values.values.join(' ')}'
+                .toLowerCase();
+        return names.any((name) => searchable.contains(name.toLowerCase()));
+      }).firstOrNull;
+      if (station != null && !result.any((item) => item.id == station.id)) {
+        result.add(station);
+      }
+    }
+    return result;
+  }
+
+  Station? _nearestStation(List<Station> stations, LatLng? origin) {
+    if (origin == null) return null;
+    final validStations = stations.where(
+      (station) =>
+          station.latitude != 0 &&
+          station.longitude != 0 &&
+          station.latitude >= -90 &&
+          station.latitude <= 90 &&
+          station.longitude >= -180 &&
+          station.longitude <= 180,
+    );
+    final nearest = _nearestStationService.findNearest(
+      stations: validStations,
+      origin: origin,
+      walkingSpeedKmh: 5,
+      maxWalkingDistanceMeters: AppConfig.nearbyStationCoverageWarningMeters,
+      limit: 1,
+    );
+    return nearest.firstOrNull?.station;
+  }
+
+  Future<void> _selectMeetingStation(Station station) async {
+    setState(() => _selectedStationId = station.id);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(
+        AppMapControllerStore.instance.moveTo(
+          latitude: station.latitude,
+          longitude: station.longitude,
+          zoom: 13,
+        ),
+      );
+    });
   }
 
   void _applyLocationCode() {
@@ -192,6 +289,19 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
     final stations = ref.watch(stationsProvider);
+    final connectivity = ref.watch(connectivityProvider);
+    final stationItems = stations.asData?.value ?? const <Station>[];
+    final meetingStations = _meetingPointStations(stationItems);
+    final selectedStation = meetingStations
+        .where((station) => station.id == _selectedStationId)
+        .firstOrNull;
+    final nearestStation = _nearestStation(stationItems, _firstLocation);
+    final mapStation = selectedStation ?? nearestStation;
+    final mapCenter = selectedStation == null
+        ? _firstLocation
+        : LatLng(selectedStation.latitude, selectedStation.longitude);
+    final mapLabel =
+        mapStation?.name.of(context.langCode) ?? _coordinates(_firstLocation);
 
     return Scaffold(
       appBar: TransitAppBar(title: Text(l10n.meetingPointTitle)),
@@ -202,92 +312,56 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              BorderedCard(
-                padding: EdgeInsets.zero,
-                child: SizedBox(
-                  height: 140,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      const ColoredBox(color: Color(0xFFD8D2C0)),
-                      Positioned(
-                        left: 24,
-                        top: 28,
-                        right: 24,
-                        child: Container(
-                          height: 3,
-                          color: Colors.white.withValues(alpha: 0.75),
-                        ),
-                      ),
-                      Positioned(
-                        left: 52,
-                        top: 76,
-                        right: 40,
-                        child: Container(
-                          height: 3,
-                          color: Colors.white.withValues(alpha: 0.75),
-                        ),
-                      ),
-                      const Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.location_on,
-                              color: AppColors.primary,
-                              size: 38,
-                            ),
-                            Text(
-                              'Maghagheh',
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              _buildMeetingMap(
+                mapCenter: mapCenter,
+                mapStation: mapStation,
+                mapLabel: mapLabel,
+                isOffline: connectivity.asData?.value == false,
               ),
               Text(
-                'اختر نقطة التقابل',
-                style: TextStyle(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.white
-                      : AppColors.tealColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
+                context.l10n.meetingPointPrompt,
+                style: context.text.titleMedium,
               ),
               const SizedBox(height: AppSpacing.sm),
-              for (final point in const [
-                (id: 'maghagheh', name: 'محطة مغاغة - Maghagheh Station'),
-                (id: 'ishnin', name: 'محطة اشنين - Ishnin Halt'),
-                (id: 'aba-al-waqf', name: 'محطة ابا الوقف - Aba al Waqf'),
-              ])
-                BorderedCard(
-                  onTap: () => setState(() => _selectedMeetingPoint = point.id),
-                  borderColor: _selectedMeetingPoint == point.id
-                      ? AppColors.primary
-                      : null,
-                  borderWidth: _selectedMeetingPoint == point.id ? 2 : 1.5,
-                  margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.train_outlined,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: Text(point.name)),
-                      if (_selectedMeetingPoint == point.id)
-                        const Icon(
-                          Icons.check_circle,
-                          color: AppColors.primary,
+              if (stations.isLoading)
+                const Center(child: CircularProgressIndicator())
+              else if (stations.hasError)
+                TextButton(
+                  onPressed: () => ref.invalidate(stationsProvider),
+                  child: Text(l10n.retry),
+                )
+              else if (meetingStations.isEmpty)
+                Text(l10n.meetingPointStationsUnavailable)
+              else
+                for (final station in meetingStations)
+                  BorderedCard(
+                    onTap: () => _selectMeetingStation(station),
+                    borderColor: _selectedStationId == station.id
+                        ? context.colors.primary
+                        : null,
+                    borderWidth: _selectedStationId == station.id ? 2 : 1.5,
+                    margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.train_outlined),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: StationNameLabel(
+                            name: station.name.of('ar'),
+                            englishName: station.name.of('en'),
+                            englishOnly: false,
+                          ),
                         ),
-                    ],
+                        if (_selectedStationId == station.id)
+                          Icon(
+                            Icons.check_circle,
+                            color: context.colors.primary,
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              if (_selectedMeetingPoint != null)
+              if (_selectedStationId != null)
                 FilledButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -298,14 +372,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
                   label: const Text('مشاركة الموقع / Share Location'),
                 ),
               const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.meetingPointIntro,
-                style: context.text.bodyMedium?.copyWith(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? null
-                      : AppColors.textOnScaffoldLight,
-                ),
-              ),
+              Text(l10n.meetingPointIntro, style: context.text.bodyMedium),
               const SizedBox(height: AppSpacing.md),
               _LocationCard(
                 title: l10n.meetingPointFirst,
@@ -399,6 +466,123 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               _buildSuggestions(stations, settings.walkingSpeedKmh),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMeetingMap({
+    required LatLng? mapCenter,
+    required Station? mapStation,
+    required String mapLabel,
+    required bool isOffline,
+  }) {
+    final l10n = context.l10n;
+    final selectedStations = mapStation == null
+        ? const <AppMapStation>[]
+        : [
+            AppMapStation(
+              id: mapStation.id,
+              nameArabic: mapStation.name.of('ar'),
+              nameLatin: mapStation.name.of('en'),
+              latitude: mapStation.latitude,
+              longitude: mapStation.longitude,
+              mode: mapStation.modes.isEmpty
+                  ? 'train'
+                  : mapStation.modes.first.name,
+            ),
+          ];
+    return BorderedCard(
+      padding: EdgeInsets.zero,
+      borderRadius: BorderRadius.circular(12),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          height: 180,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (mapCenter == null)
+                ColoredBox(
+                  color: context.colors.surface,
+                  child: Center(
+                    child: _loadingLocation
+                        ? const CircularProgressIndicator()
+                        : Text(
+                            _locationIssue == LocationIssue.serviceDisabled
+                                ? l10n.locationServicesDisabled
+                                : _locationIssue == null
+                                ? l10n.meetingPointLocationNotSet
+                                : l10n.locationDenied,
+                            textAlign: TextAlign.center,
+                            style: context.text.bodyMedium?.copyWith(
+                              color: context.colors.onSurface,
+                            ),
+                          ),
+                  ),
+                )
+              else
+                AppMap(
+                  initialLatitude: mapCenter.latitude,
+                  initialLongitude: mapCenter.longitude,
+                  initialZoom: 13,
+                  stations: selectedStations,
+                  languageCode: context.langCode,
+                  isOffline: isOffline,
+                ),
+              PositionedDirectional(
+                top: AppSpacing.sm,
+                start: AppSpacing.sm,
+                end: AppSpacing.sm,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: context.colors.surface.withValues(alpha: 0.94),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.xs,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.location_on, color: context.colors.primary),
+                        const SizedBox(width: AppSpacing.xs),
+                        Expanded(
+                          child: Text(
+                            mapLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.titleMedium?.copyWith(
+                              color: context.colors.onSurface,
+                            ),
+                          ),
+                        ),
+                        if (_locationIssue != null)
+                          IconButton(
+                            tooltip: l10n.meetingPointMyLocation,
+                            onPressed: _openLocationSettings,
+                            icon: Icon(
+                              Icons.settings_outlined,
+                              color: context.colors.onSurface,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (mapCenter == null && _locationIssue != null)
+                PositionedDirectional(
+                  bottom: AppSpacing.xs,
+                  end: AppSpacing.sm,
+                  child: TextButton(
+                    onPressed: _useCurrentLocation,
+                    child: Text(l10n.meetingPointMyLocation),
+                  ),
+                ),
             ],
           ),
         ),

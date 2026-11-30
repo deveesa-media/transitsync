@@ -1,5 +1,15 @@
 import 'package:flutter/foundation.dart';
 
+import '../utils/egypt_transit_regions.dart';
+
+final RegExp _arabicStationNamePattern = RegExp(
+  r'^[\u0621-\u064A\u064B-\u065F\u0670\u0671\u0640\s(),،.\-]+$',
+);
+final RegExp _stationNamePunctuation = RegExp(
+  r'[\p{P}\p{Z}\p{M}]',
+  unicode: true,
+);
+
 /// Typed view of `assets/data/transit_data.json` (contract v1, see
 /// `assets/data/DATA_CONTRACT.md`).
 ///
@@ -215,6 +225,8 @@ class TransitStation {
     required this.nameAr,
     required this.nameEn,
     required this.city,
+    this.governorate = '',
+    this.lastUpdated = '',
     required this.country,
     required this.lat,
     required this.lng,
@@ -222,6 +234,7 @@ class TransitStation {
     required this.source,
     this.sourceRef,
     this.lit,
+    this.isDemo = false,
   });
 
   factory TransitStation.fromJson(Map<String, dynamic> json) {
@@ -235,19 +248,27 @@ class TransitStation {
         'name_ar',
         'name_en',
         'city',
+        'governorate',
+        'last_updated',
         'country',
         'lat',
         'lng',
         'types',
         'source',
       },
-      optional: const {'source_ref', 'lit'},
+      optional: const {'source_ref', 'lit', 'is_demo'},
     );
+    final nameAr = _required<String>(json, 'name_ar', where);
+    if (!_isUsableArabicStationName(nameAr)) {
+      throw FormatException('$where: a real Arabic-only station name is required');
+    }
     return TransitStation(
       id: id,
-      nameAr: _required<String>(json, 'name_ar', where),
+      nameAr: nameAr,
       nameEn: _required<String>(json, 'name_en', where),
       city: _required<String>(json, 'city', where),
+      governorate: _required<String>(json, 'governorate', where),
+      lastUpdated: _required<String>(json, 'last_updated', where),
       country: _required<String>(json, 'country', where),
       lat: _required<num>(json, 'lat', where).toDouble(),
       lng: _required<num>(json, 'lng', where).toDouble(),
@@ -257,6 +278,7 @@ class TransitStation {
       source: DataSource.parse(_required<String>(json, 'source', where), where),
       sourceRef: _optionalString(json, 'source_ref'),
       lit: _optionalBool(json, 'lit', where),
+      isDemo: _optionalBool(json, 'is_demo', where) ?? false,
     );
   }
 
@@ -264,6 +286,8 @@ class TransitStation {
   final String nameAr;
   final String nameEn;
   final String city;
+  final String governorate;
+  final String lastUpdated;
   final String country;
   final double lat;
   final double lng;
@@ -271,6 +295,9 @@ class TransitStation {
   final DataSource source;
   final String? sourceRef;
   final bool? lit;
+  final bool isDemo;
+
+  List<TransportType> get transportTypes => types;
 
   /// Name in the app language. Falls back to the other language when empty.
   String name(String languageCode) {
@@ -537,7 +564,13 @@ class TransitDataset {
 
   /// Cities that have at least one station, sorted.
   List<String> get cities =>
-      (stations.map((s) => s.city).toSet().toList()..sort());
+      (stations
+          .map(
+            (station) => egyptTransitCityGroup(station.country, station.city),
+          )
+          .toSet()
+          .toList()
+        ..sort());
 
   /// Share of stations per source, 0..1. Used by the transparency screen.
   Map<DataSource, double> get stationShareBySource {
@@ -626,15 +659,40 @@ void _validateDataset(TransitDataset dataset) {
   checkUniqueIds(dataset.routes, (route) => route.id, 'routes');
 
   final stationIds = dataset.stations.map((station) => station.id).toSet();
+  final stationNames = <String, String>{};
   for (final station in dataset.stations) {
-    if (station.nameAr.trim().isEmpty && station.nameEn.trim().isEmpty) {
+    if (!_isUsableArabicStationName(station.nameAr) ||
+        _isPlaceholderStationName(station.nameEn)) {
       throw FormatException(
-        'station "${station.id}": at least one name is required',
+        'station "${station.id}": a real Arabic name is required',
       );
     }
+    final nameKey = _stationNameKey(station);
+    final duplicateId = stationNames[nameKey];
+    if (duplicateId != null) {
+      throw FormatException(
+        'station "${station.id}": duplicate name in the same governorate as "$duplicateId"',
+      );
+    }
+    stationNames[nameKey] = station.id;
     if (station.city.trim().isEmpty ||
         !RegExp(r'^[A-Z]{2}$').hasMatch(station.country)) {
       throw FormatException('station "${station.id}": invalid city or country');
+    }
+    final expectedGovernorate = egyptGovernorateName(
+      station.country,
+      station.city,
+      nameAr: station.nameAr,
+      nameEn: station.nameEn,
+    );
+    if (expectedGovernorate == null ||
+        station.governorate != expectedGovernorate) {
+      throw FormatException(
+        'station "${station.id}": invalid governorate for its city',
+      );
+    }
+    if (DateTime.tryParse(station.lastUpdated) == null) {
+      throw FormatException('station "${station.id}": invalid last_updated');
     }
     if (!station.lat.isFinite ||
         !station.lng.isFinite ||
@@ -692,6 +750,41 @@ void _validateDataset(TransitDataset dataset) {
     }
     checkSource(route.source, route.sourceRef, 'route "${route.id}"');
   }
+}
+
+bool _isUsableArabicStationName(String value) =>
+    _arabicStationNamePattern.hasMatch(value) &&
+    !_isPlaceholderStationName(value);
+
+String _normalizedStationName(String value) => value
+    .toLowerCase()
+    .replaceAll(_stationNamePunctuation, '')
+    .replaceAll('\u0640', '')
+    .replaceAll(RegExp(r'[أإآ]'), 'ا')
+    .replaceAll('ى', 'ي');
+
+String _stationNameKey(TransitStation station) =>
+    '${station.country}|'
+    '${_normalizedStationName(station.governorate)}|'
+    '${_normalizedStationName(station.nameAr)}';
+
+bool _isPlaceholderStationName(String value) {
+  final candidate = value.trim().toLowerCase();
+  if (candidate.isEmpty) return false;
+  const genericArabicNames = {
+    'محطة القطار',
+    'محطة الحافلات',
+    'محطة القطار السريع',
+  };
+  return candidate == 'null' ||
+      candidate.contains('unnamed') ||
+      candidate.contains('?') ||
+      candidate.contains('؟') ||
+      genericArabicNames.contains(candidate) ||
+      RegExp(
+        r'^(?:(?:train\s+)?station\s*#?\s*\d+)$',
+        caseSensitive: false,
+      ).hasMatch(candidate);
 }
 
 int _minutesAfterMidnight(String time) {

@@ -42,7 +42,9 @@ Future<void> main(List<String> args) async {
   final cities = (jsonDecode(citiesFile.readAsStringSync()) as List<dynamic>)
       .cast<Map<String, dynamic>>();
   final only = o['only']?.split(',').map((e) => e.trim()).toSet();
-  final todo = cities.where((c) => only == null || only.contains(c['id'])).toList();
+  final todo = cities
+      .where((c) => only == null || only.contains(c['id']))
+      .toList();
   if (todo.isEmpty) {
     stderr.writeln('No city matches --only.');
     exit(64);
@@ -66,9 +68,13 @@ Future<void> main(List<String> args) async {
     try {
       final answer = await _query(_buildQuery(city), endpoints, userAgent);
       final result = _convert(city, answer, cities);
-      stdout.writeln('    ${result.stations.length} stations, ${result.lines.length} lines');
+      stdout.writeln(
+        '    ${result.stations.length} stations, ${result.lines.length} lines',
+      );
       if (result.lines.isEmpty) {
-        stdout.writeln('    nothing mapped as a route here: left out of the file.');
+        stdout.writeln(
+          '    nothing mapped as a route here: left out of the file.',
+        );
       } else {
         final skipped = mergeSource(
           data,
@@ -77,7 +83,9 @@ Future<void> main(List<String> args) async {
           lines: result.lines,
           routes: const <Json>[],
         );
-        if (skipped > 0) stdout.writeln('    skipped $skipped already in the file');
+        if (skipped > 0) {
+          stdout.writeln('    skipped $skipped already in the file');
+        }
       }
     } catch (error) {
       failed++;
@@ -88,7 +96,9 @@ Future<void> main(List<String> args) async {
 
   final problems = validateDataset(data);
   printSummary(data, problems);
-  if (failed > 0) stdout.writeln('$failed city/cities failed: run them again with --only.');
+  if (failed > 0) {
+    stdout.writeln('$failed city/cities failed: run them again with --only.');
+  }
   if (dryRun) {
     stdout.writeln('Dry run: nothing written.');
     return;
@@ -102,18 +112,19 @@ Future<void> main(List<String> args) async {
 }
 
 Json _sourceInfo(Map<String, dynamic> city) => <String, dynamic>{
-      'id': 'osm_${slug(city['id'] as String)}',
-      'name': 'OpenStreetMap public transport: ${city['city']}',
-      'publisher': 'OpenStreetMap contributors',
-      'url': 'https://www.openstreetmap.org/copyright',
-      'license': 'ODbL 1.0',
-      'type': 'osm',
-      'retrieved_at': today(),
-      'notes': 'Pulled from the Overpass API with tool/fetch_osm_transit.dart '
-          '(radius ${city['radius_km']} km around ${city['lat']}, ${city['lng']}). '
-          'Names and routes are as mapped by volunteers; coverage varies by city. '
-          'No timetables. Attribution required: © OpenStreetMap contributors.',
-    };
+  'id': 'osm_${slug(city['id'] as String)}',
+  'name': 'OpenStreetMap public transport: ${city['city']}',
+  'publisher': 'OpenStreetMap contributors',
+  'url': 'https://www.openstreetmap.org/copyright',
+  'license': 'ODbL 1.0',
+  'type': 'osm',
+  'retrieved_at': today(),
+  'notes':
+      'Pulled from the Overpass API with tool/fetch_osm_transit.dart '
+      '(radius ${city['radius_km']} km around ${city['lat']}, ${city['lng']}). '
+      'Names and routes are as mapped by volunteers; coverage varies by city. '
+      'No timetables. Attribution required: © OpenStreetMap contributors.',
+};
 
 String _buildQuery(Map<String, dynamic> city) {
   final lat = (city['lat'] as num).toDouble();
@@ -130,7 +141,11 @@ String _buildQuery(Map<String, dynamic> city) {
       'out body;';
 }
 
-Future<Json> _query(String query, List<String> endpoints, String userAgent) async {
+Future<Json> _query(
+  String query,
+  List<String> endpoints,
+  String userAgent,
+) async {
   Object? lastError;
   for (var round = 0; round < 3; round++) {
     for (final endpoint in endpoints) {
@@ -182,20 +197,27 @@ _Converted _convert(
   // one line per (type, ref, operator): keep the relation with the most stops
   final bestByKey = <String, _Line>{};
   for (final rel in relations) {
-    final tags = (rel['tags'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
+    final tags =
+        (rel['tags'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
     final type = _transportType(tags['route'] as String? ?? '');
     if (type == null) continue;
     final members = (rel['members'] as List<dynamic>).cast<Json>();
 
     List<int> ordered(Set<String> roles) => [
-          for (final m in members)
-            if (m['type'] == 'node' &&
-                roles.contains(m['role']) &&
-                nodes[m['ref'] as int]?['lat'] != null)
-              m['ref'] as int,
-        ];
+      for (final m in members)
+        if (m['type'] == 'node' &&
+            roles.contains(m['role']) &&
+            nodes[m['ref'] as int]?['lat'] != null)
+          m['ref'] as int,
+    ];
     var stopIds = ordered(_stopRoles);
-    if (stopIds.length < 2) stopIds = ordered(const {'platform', 'platform_entry_only', 'platform_exit_only'});
+    if (stopIds.length < 2) {
+      stopIds = ordered(const {
+        'platform',
+        'platform_entry_only',
+        'platform_exit_only',
+      });
+    }
 
     final deduped = <int>[];
     for (final id in stopIds) {
@@ -204,9 +226,17 @@ _Converted _convert(
     if (deduped.length < 2) continue;
 
     final ref = (tags['ref'] as String?) ?? '';
-    final operator = (tags['operator'] as String?) ?? (tags['network'] as String?) ?? '';
+    final operator =
+        (tags['operator'] as String?) ?? (tags['network'] as String?) ?? '';
     final key = ref.isEmpty ? 'rel-${rel['id']}' : '$type|$ref|$operator';
-    final candidate = _Line(rel['id'] as int, type, ref, operator, tags, deduped);
+    final candidate = _Line(
+      rel['id'] as int,
+      type,
+      ref,
+      operator,
+      tags,
+      deduped,
+    );
     final current = bestByKey[key];
     if (current == null || candidate.stops.length > current.stops.length) {
       bestByKey[key] = candidate;
@@ -221,7 +251,8 @@ _Converted _convert(
     final usable = <int>[];
     for (final nodeId in line.stops) {
       final node = nodes[nodeId]!;
-      final tags = (node['tags'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
+      final tags =
+          (node['tags'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
       final names = _names(tags);
       if (names.ar.isEmpty && names.en.isEmpty) continue;
       usable.add(nodeId);
@@ -273,7 +304,8 @@ _Converted _convert(
   // a station only appears if some kept line uses it
   final used = <int>{
     for (final l in lines)
-      for (final id in l['station_ids'] as List<String>) int.parse(id.substring(5)),
+      for (final id in l['station_ids'] as List<String>)
+        int.parse(id.substring(5)),
   };
   final result = <Json>[];
   stations.forEach((nodeId, station) {
@@ -285,7 +317,14 @@ _Converted _convert(
 }
 
 class _Line {
-  const _Line(this.id, this.type, this.ref, this.operator, this.tags, this.stops);
+  const _Line(
+    this.id,
+    this.type,
+    this.ref,
+    this.operator,
+    this.tags,
+    this.stops,
+  );
 
   final int id;
   final String type;
@@ -319,7 +358,8 @@ String? _transportType(String route) {
 ({String ar, String en}) _names(Map<String, dynamic> tags) {
   final name = (tags['name'] as String?) ?? '';
   final ar = (tags['name:ar'] as String?) ?? (hasArabic(name) ? name : '');
-  final en = (tags['name:en'] as String?) ??
+  final en =
+      (tags['name:en'] as String?) ??
       (tags['int_name'] as String?) ??
       (name.isNotEmpty && !hasArabic(name) ? name : '');
   return (ar: ar, en: en);
@@ -354,7 +394,10 @@ double _distanceKm(double lat1, double lng1, double lat2, double lng2) {
   double rad(double degrees) => degrees * math.pi / 180;
   final dLat = rad(lat2 - lat1);
   final dLng = rad(lng2 - lng1);
-  final a = math.pow(math.sin(dLat / 2), 2) +
-      math.cos(rad(lat1)) * math.cos(rad(lat2)) * math.pow(math.sin(dLng / 2), 2);
+  final a =
+      math.pow(math.sin(dLat / 2), 2) +
+      math.cos(rad(lat1)) *
+          math.cos(rad(lat2)) *
+          math.pow(math.sin(dLng / 2), 2);
   return 2 * 6371.0 * math.asin(math.sqrt(a));
 }

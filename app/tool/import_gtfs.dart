@@ -39,12 +39,21 @@ Usage: dart run tool/import_gtfs.dart --input <gtfs folder> --city <name> --coun
 Future<void> main(List<String> args) async {
   final o = parseArgs(args);
   const needed = [
-    'input', 'city', 'country', 'source-id', 'source-name', 'publisher',
-    'source-url', 'license', 'source-type',
+    'input',
+    'city',
+    'country',
+    'source-id',
+    'source-name',
+    'publisher',
+    'source-url',
+    'license',
+    'source-type',
   ];
   final missing = needed.where((k) => !o.containsKey(k)).toList();
   if (missing.isNotEmpty) {
-    stderr.writeln('Missing: ${missing.map((m) => '--$m').join(', ')}\n$_usage');
+    stderr.writeln(
+      'Missing: ${missing.map((m) => '--$m').join(', ')}\n$_usage',
+    );
     exit(64);
   }
   final sourceType = o['source-type']!;
@@ -58,7 +67,12 @@ Future<void> main(List<String> args) async {
     exit(66);
   }
   File gtfs(String name) => File('${dir.path}${Platform.pathSeparator}$name');
-  for (final name in ['stops.txt', 'routes.txt', 'trips.txt', 'stop_times.txt']) {
+  for (final name in [
+    'stops.txt',
+    'routes.txt',
+    'trips.txt',
+    'stop_times.txt',
+  ]) {
     if (!gtfs(name).existsSync()) {
       stderr.writeln('This is not a GTFS folder: $name is missing.');
       exit(66);
@@ -130,7 +144,9 @@ Future<void> main(List<String> args) async {
   await for (final row in readCsv(gtfs('stop_times.txt'))) {
     final trip = row['trip_id'] ?? '';
     if (!wanted.contains(trip)) continue;
-    times.putIfAbsent(trip, () => <_StopTime>[]).add(
+    times
+        .putIfAbsent(trip, () => <_StopTime>[])
+        .add(
           _StopTime(
             int.tryParse(row['stop_sequence'] ?? '') ?? 0,
             row['stop_id'] ?? '',
@@ -152,7 +168,15 @@ Future<void> main(List<String> args) async {
   }
   final days = <String, List<String>>{};
   if (gtfs('calendar.txt').existsSync()) {
-    const names = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+    const names = [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ];
     const short = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
     await for (final row in readCsv(gtfs('calendar.txt'))) {
       days[row['service_id'] ?? ''] = [
@@ -163,7 +187,8 @@ Future<void> main(List<String> args) async {
   }
 
   // build the contract items
-  final usedStations = <String, Set<String>>{}; // station key -> transport types
+  final usedStations =
+      <String, Set<String>>{}; // station key -> transport types
   final lines = <Json>[];
   final outRoutes = <Json>[];
   final seenLines = <String>{};
@@ -174,10 +199,16 @@ Future<void> main(List<String> args) async {
       int.tryParse(route['route_type'] ?? '') ?? 3,
       '${route['route_long_name'] ?? ''} ${route['route_short_name'] ?? ''}',
     );
-    final tripsOfRoute = <String>[
-      for (final dir in ['0', '1'])
-        if (chosen['$routeId|$dir'] != null && times.containsKey(chosen['$routeId|$dir'])) chosen['$routeId|$dir']!,
-    ];
+    final tripsOfRoute = <String>[];
+    for (final direction in ['0', '1']) {
+      final trip = chosen['$routeId|$direction'];
+      if (trip == null || !times.containsKey(trip)) continue;
+      final hasUntranslatedStop = times[trip]!.any((stopTime) {
+        final key = stationKey(stopTime.stopId);
+        return !hasArabic(stops[key]?['stop_name'] ?? '');
+      });
+      if (!hasUntranslatedStop) tripsOfRoute.add(trip);
+    }
     if (tripsOfRoute.isEmpty) continue;
 
     List<String> keysOf(String trip) {
@@ -201,7 +232,9 @@ Future<void> main(List<String> args) async {
     if (!seenLines.add(lineId)) continue;
     final longName = route['route_long_name'] ?? '';
     final shortName = route['route_short_name'] ?? '';
-    final label = longName.isNotEmpty ? longName : (shortName.isNotEmpty ? shortName : routeId);
+    final label = longName.isNotEmpty
+        ? longName
+        : (shortName.isNotEmpty ? shortName : routeId);
     lines.add(<String, dynamic>{
       'id': lineId,
       if (shortName.isNotEmpty) 'code': shortName,
@@ -223,8 +256,12 @@ Future<void> main(List<String> args) async {
       final fromKey = stationKey(list.first.stopId);
       final toKey = stationKey(list.last.stopId);
       if (fromKey == toKey) continue;
-      final startText = list.first.departure.isNotEmpty ? list.first.departure : list.first.arrival;
-      final endText = list.last.arrival.isNotEmpty ? list.last.arrival : list.last.departure;
+      final startText = list.first.departure.isNotEmpty
+          ? list.first.departure
+          : list.first.arrival;
+      final endText = list.last.arrival.isNotEmpty
+          ? list.last.arrival
+          : list.last.departure;
       var start = _minutes(startText);
       var end = _minutes(endText);
       if (start == null || end == null) continue;
@@ -252,7 +289,8 @@ Future<void> main(List<String> args) async {
         'company': company,
         'departure': _clock(start),
         'arrival': _clock(end),
-        if (headway != null) 'headway_min': double.parse(headway.toStringAsFixed(1)),
+        if (headway != null)
+          'headway_min': double.parse(headway.toStringAsFixed(1)),
         if (service != null && service.isNotEmpty) 'service_days': service,
         'source': sourceType,
         'source_ref': '$sourceId:$routeId',
@@ -291,12 +329,13 @@ Future<void> main(List<String> args) async {
     'license': o['license'],
     'type': sourceType,
     'retrieved_at': today(),
-    'notes': o['notes'] ??
-        'Imported with tool/import_gtfs.dart: one representative trip per line and direction.',
+    'notes': o['notes'] ?? 'Imported with tool/import_gtfs.dart: one representative trip per line and direction.',
   };
 
-  stdout.writeln('GTFS "${dir.path}": ${stationItems.length} stations, '
-      '${lines.length} lines, ${outRoutes.length} routes.');
+  stdout.writeln(
+    'GTFS "${dir.path}": ${stationItems.length} stations, '
+    '${lines.length} lines, ${outRoutes.length} routes.',
+  );
 
   final outPath = o['out'] ?? 'assets/data/transit_data.json';
   final data = loadDataset(outPath);
@@ -307,7 +346,11 @@ Future<void> main(List<String> args) async {
     lines: lines,
     routes: outRoutes,
   );
-  if (skipped > 0) stdout.writeln('Skipped $skipped item(s): the id already belongs to another source.');
+  if (skipped > 0) {
+    stdout.writeln(
+      'Skipped $skipped item(s): the id already belongs to another source.',
+    );
+  }
   final problems = validateDataset(data);
   printSummary(data, problems);
   if (o.containsKey('dry-run')) {
@@ -324,13 +367,17 @@ Future<void> main(List<String> args) async {
 
 String _transportType(int routeType, String names) {
   final text = names.toLowerCase();
-  if (text.contains('microbus') || text.contains('minibus') || text.contains('ميكروباص')) {
+  if (text.contains('microbus') ||
+      text.contains('minibus') ||
+      text.contains('ميكروباص')) {
     return 'microbus';
   }
   if (routeType == 0 || (routeType >= 900 && routeType <= 906)) return 'tram';
   if (routeType == 1 || (routeType >= 400 && routeType <= 405)) return 'metro';
   if (routeType == 2 || (routeType >= 100 && routeType <= 117)) return 'train';
-  if (routeType == 4 || (routeType >= 1000 && routeType <= 1021)) return 'ferry';
+  if (routeType == 4 || (routeType >= 1000 && routeType <= 1021)) {
+    return 'ferry';
+  }
   return 'bus';
 }
 

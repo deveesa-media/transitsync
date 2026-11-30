@@ -17,6 +17,7 @@ class BorderedCard extends StatelessWidget {
     this.borderWidth = 1.5,
     this.leftBorderWidth = 0,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.disableTapAnimation = false,
   });
 
   final Widget child;
@@ -29,6 +30,7 @@ class BorderedCard extends StatelessWidget {
   final double borderWidth;
   final double leftBorderWidth;
   final BorderRadius borderRadius;
+  final bool disableTapAnimation;
 
   @override
   Widget build(BuildContext context) => AppCard(
@@ -41,6 +43,7 @@ class BorderedCard extends StatelessWidget {
     borderWidth: borderWidth,
     leftBorderWidth: leftBorderWidth,
     borderRadius: borderRadius,
+    disableTapAnimation: disableTapAnimation,
     child: child,
   );
 }

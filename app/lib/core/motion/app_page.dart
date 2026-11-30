@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'app_motion_scope.dart';
 import 'motion_tokens.dart';
 
 /// Screen transition: fade + slide in from the reading direction.
@@ -10,7 +11,7 @@ CustomTransitionPage<void> appPage({
 }) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
-    child: child,
+    child: AppMotionScope(child: child),
     transitionDuration: MotionTokens.normal,
     reverseTransitionDuration: MotionTokens.normal,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {

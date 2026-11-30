@@ -58,12 +58,12 @@ def add_calendar_features(data):
     data = data.copy()
     month_angle = 2 * np.pi * (data["date"].dt.month - 1) / 12
     year_length = np.where(data["date"].dt.is_leap_year, 366, 365)
-    year_angle = 2 * np.pi * (data["date"].dt.dayofyear - 1) / year_length
+    year_angle = 2 * np.pi * (data["date"].dt.day_of_year - 1) / year_length
     data["month_sin"] = np.sin(month_angle)
     data["month_cos"] = np.cos(month_angle)
     data["day_of_year_sin"] = np.sin(year_angle)
     data["day_of_year_cos"] = np.cos(year_angle)
-    data["year_index"] = data["date"].dt.year + (data["date"].dt.dayofyear - 1) / year_length
+    data["year_index"] = data["date"].dt.year + (data["date"].dt.day_of_year - 1) / year_length
     return data
 
 

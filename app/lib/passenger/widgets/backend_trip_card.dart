@@ -1,0 +1,135 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/models/backend_trip.dart';
+import '../../core/models/map_journey.dart';
+import '../../core/providers/local_transit_provider.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/station_name_label.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/bordered_card.dart';
+
+class BackendTripCard extends ConsumerWidget {
+  const BackendTripCard({super.key, required this.trip, this.onShowOnMap});
+
+  final BackendTrip trip;
+  final VoidCallback? onShowOnMap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final isFavorite = ref
+        .watch(favoritesProvider)
+        .trips
+        .any((saved) => saved.favoriteId == trip.favoriteId);
+    final favoriteActionLabel = context.langCode == 'ar'
+        ? isFavorite
+              ? 'إزالة من المفضلة'
+              : 'أضف للمفضلة'
+        : isFavorite
+        ? 'Remove from favorites'
+        : 'Add to favorites';
+
+    return Directionality(
+      textDirection: context.langCode == 'ar'
+          ? TextDirection.rtl
+          : TextDirection.ltr,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BorderedCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.sm,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'من ${metroStationDisplayName(context, trip.fromNameAr)}'
+                        ' إلى ${metroStationDisplayName(context, trip.toNameAr)}',
+                        softWrap: true,
+                        textAlign: TextAlign.start,
+                        style: context.text.titleMedium,
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: favoriteActionLabel,
+                      onPressed: () =>
+                          ref.read(favoritesProvider.notifier).toggleTrip(trip),
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: isFavorite ? context.colors.error : null,
+                      ),
+                    ),
+                  ],
+                ),
+                if (trip.departureTime != null)
+                  Text('وقت القيام: ${trip.departureTime}', softWrap: true),
+                Text(trip.line, softWrap: true),
+                Text(
+                  'المدة: ${trip.durationMin} ${l10n.minUnit}',
+                  softWrap: true,
+                ),
+                Text(l10n.transfersCount(trip.transfers), softWrap: true),
+                if (onShowOnMap != null)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: onShowOnMap,
+                      icon: Icon(
+                        Icons.map_outlined,
+                        color: context.colors.primary,
+                      ),
+                      label: Text(
+                        'عرض على الخريطة',
+                        style: TextStyle(
+                          color: context.colors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpacing.md,
+              top: AppSpacing.xs,
+            ),
+            child: Text(
+              'مواعيد من جداول تاريخية - قد تختلف عن جدول اليوم',
+              softWrap: true,
+              style: context.text.bodySmall?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static void showTripOnMap(BuildContext context, BackendTrip trip) {
+    unawaited(
+      context.push<void>(
+        '/map?metroOnly=true',
+        extra: MapJourney(
+          segments: [
+            MapJourneySegment(
+              fromName: trip.fromNameAr,
+              toName: trip.toNameAr,
+              line: trip.line,
+              fromCode: trip.fromCode,
+              toCode: trip.toCode,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

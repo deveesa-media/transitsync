@@ -19,9 +19,11 @@ class MotionTokens {
   static const Curve emphasizedCurve = Curves.easeInOutCubic;
   static const Curve overshootCurve = Curves.easeOutBack;
 
-  static Duration staggerDelay(int index, {Duration initial = Duration.zero}) =>
-      Duration(
-        milliseconds:
-            initial.inMilliseconds + staggerStep.inMilliseconds * index,
-      );
+  static Duration staggerDelay(
+    int index, {
+    Duration initial = Duration.zero,
+    Duration step = staggerStep,
+  }) => Duration(
+    milliseconds: initial.inMilliseconds + step.inMilliseconds * index,
+  );
 }

@@ -46,6 +46,7 @@ class OptionTile extends StatelessWidget {
           borderColor: selected ? AppColors.primary : null,
           borderWidth: 2,
           borderRadius: BorderRadius.circular(16),
+          disableTapAnimation: true,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(

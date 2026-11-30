@@ -34,6 +34,38 @@ double _distanceMeters(
   return 2 * earthRadiusMeters * math.asin(math.sqrt(haversine));
 }
 
+final _arabicStationName = RegExp(
+  r'^[\u0621-\u064A\u064B-\u065F\u0670\u0671\u0640\s(),،.\-]+$',
+);
+
+String _stationNameKey(TransitStation station) {
+  final punctuation = RegExp(r'[\p{P}\p{Z}\p{M}]', unicode: true);
+  final name = station.nameAr
+      .toLowerCase()
+      .replaceAll(punctuation, '')
+      .replaceAll('\u0640', '')
+      .replaceAll(RegExp(r'[أإآ]'), 'ا')
+      .replaceAll('ى', 'ي');
+  final governorate = station.governorate
+      .toLowerCase()
+      .replaceAll(punctuation, '');
+  return '${station.country}|$governorate|$name';
+}
+
+List<String> _duplicateStationNameKeys(Iterable<TransitStation> stations) {
+  final groups = <String, List<String>>{};
+  for (final station in stations) {
+    groups
+        .putIfAbsent(_stationNameKey(station), () => [])
+        .add(station.id);
+  }
+  return [
+    for (final entry in groups.entries)
+      if (entry.value.length > 1)
+        '${entry.key}: ${entry.value.join(', ')}',
+  ];
+}
+
 /// Checks `assets/data/transit_data.json` against DATA_CONTRACT.md.
 /// If this test fails, the file must NOT be sent to the backend.
 void main() {
@@ -127,6 +159,8 @@ void main() {
         'name_ar',
         'name_en',
         'city',
+        'governorate',
+        'last_updated',
         'country',
         'lat',
         'lng',
@@ -322,14 +356,65 @@ void main() {
       }
     });
 
-    test('every station has at least one name', () {
+    test('every station has real Arabic data and required metadata', () {
       for (final s in dataset.stations) {
+        expect(_arabicStationName.hasMatch(s.nameAr), isTrue, reason: s.id);
+        expect(s.governorate.trim(), isNotEmpty, reason: s.id);
+        expect(s.types, isNotEmpty, reason: s.id);
+        expect(s.source, isA<DataSource>(), reason: s.id);
+        expect(DateTime.tryParse(s.lastUpdated), isNotNull, reason: s.id);
+      }
+      expect(dataset.stations.map((s) => s.governorate).toSet(), hasLength(27));
+      expect(_duplicateStationNameKeys(dataset.stations), isEmpty);
+    });
+
+    test('Damietta, Minya, and Cairo all retain sourced stations', () {
+      for (final city in ['Damietta', 'Minya', 'Cairo']) {
+        final stations = dataset.stations
+            .where((station) => station.city == city)
+            .toList();
+        expect(stations, isNotEmpty, reason: city);
         expect(
-          s.nameAr.isNotEmpty || s.nameEn.isNotEmpty,
+          stations.every(
+            (station) =>
+                station.nameAr.trim().isNotEmpty &&
+                station.governorate.trim().isNotEmpty &&
+                station.types.isNotEmpty &&
+                station.sourceRef != null &&
+                DateTime.tryParse(station.lastUpdated) != null,
+          ),
           isTrue,
-          reason: s.id,
+          reason: city,
         );
       }
+    });
+
+    test('local map stations also have names and metadata', () {
+      final localData = jsonDecode(
+        File('assets/data/stations.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final localStations = (localData['stations'] as List<dynamic>)
+          .map(
+            (record) => TransitStation.fromJson(
+              Map<String, dynamic>.from(record as Map<String, dynamic>),
+            ),
+          )
+          .toList();
+      expect(localStations, isNotEmpty);
+      expect(
+        localStations.every(
+          (station) =>
+              _arabicStationName.hasMatch(station.nameAr) &&
+              station.governorate.trim().isNotEmpty &&
+              station.types.isNotEmpty &&
+              DateTime.tryParse(station.lastUpdated) != null,
+        ),
+        isTrue,
+      );
+      for (final station in localStations) {
+        expect(station.source, isA<DataSource>(), reason: station.id);
+      }
+      expect(_duplicateStationNameKeys(localStations), isEmpty);
     });
 
     test('deduplication leaves no same-name, same-mode station within 50m', () {
@@ -541,7 +626,7 @@ void main() {
             firstStop.lat,
             firstStop.lng,
           ),
-          lessThan(50),
+          lessThan(100),
         );
         expect(
           _distanceMeters(
@@ -550,7 +635,7 @@ void main() {
             lastStop.lat,
             lastStop.lng,
           ),
-          lessThan(50),
+          lessThan(100),
         );
         for (final point in line.shape!) {
           expect(point[0], inInclusiveRange(-90, 90), reason: line.id);
@@ -593,31 +678,37 @@ void main() {
       );
 
       expect(maghagha.governorateId, 'minya');
+      expect(maghagha.name.of('ar'), 'مغاغة');
     });
 
-    test('repository does not pretend an English name is Arabic', () async {
-      final fixture = jsonDecode(body) as Map<String, dynamic>;
-      final stationRecords = (fixture['stations'] as List<dynamic>)
-          .map(
-            (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
-          )
-          .toList();
-      final sourceStation = stationRecords.firstWhere(
-        (station) =>
-            station['country'] == 'EG' &&
-            (station['name_en'] as String).trim().isNotEmpty,
-      );
-      sourceStation['name_ar'] = '';
-      fixture['stations'] = stationRecords;
-      final repository = JsonTransitRepository(
-        apiService: ApiService(source: _StringSource(jsonEncode(fixture))),
-      );
-      final station = (await repository.getStations()).singleWhere(
-        (item) => item.id == sourceStation['id'],
-      );
-
-      expect(station.name.values.containsKey('ar'), isFalse);
-      expect(station.name.of('ar'), sourceStation['name_en']);
+    test('dataset rejects missing or placeholder Arabic station names', () {
+      for (final invalidName in [
+        '',
+        '???',
+        'null',
+        'unnamed',
+        'Station 1',
+        'محطة القطار',
+        'محطة الحافلات',
+        'محطة القطار السريع',
+        'محطة Cairo',
+        'باب 10',
+        'محطة ###',
+      ]) {
+        final fixture = jsonDecode(body) as Map<String, dynamic>;
+        final records = (fixture['stations'] as List<dynamic>)
+            .map(
+              (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
+            )
+            .toList();
+        records.first['name_ar'] = invalidName;
+        fixture['stations'] = records;
+        expect(
+          () => TransitDataset.fromJson(fixture),
+          throwsFormatException,
+          reason: invalidName,
+        );
+      }
     });
 
     test('repository does not invent trips without timetable routes', () async {

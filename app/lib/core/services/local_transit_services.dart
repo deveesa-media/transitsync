@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/backend_trip.dart';
 import '../models/local_transit_data.dart';
 
 abstract class _JsonListService {
@@ -111,13 +112,30 @@ class FavoritesService extends _JsonListService {
   const FavoritesService(super.preferences);
 
   static const storageKey = 'transitsync.favorites.v1';
+  static const tripsStorageKey = '$storageKey.trips';
 
   Set<String> loadStations() => _loadSet('stations');
   Set<String> loadLines() => _loadSet('lines');
+  List<BackendTrip> loadTrips() =>
+      readJson(tripsStorageKey).map(BackendTrip.fromJson).toList();
 
   Future<Set<String>> toggleStation(String id) => _toggle('stations', id);
 
   Future<Set<String>> toggleLine(String id) => _toggle('lines', id);
+
+  Future<List<BackendTrip>> toggleTrip(BackendTrip trip) async {
+    final trips = loadTrips();
+    final index = trips.indexWhere(
+      (saved) => saved.favoriteId == trip.favoriteId,
+    );
+    if (index == -1) {
+      trips.insert(0, trip);
+    } else {
+      trips.removeAt(index);
+    }
+    await writeJson(tripsStorageKey, trips.map((saved) => saved.toJson()));
+    return loadTrips();
+  }
 
   Set<String> _loadSet(String type) {
     final raw = _preferences.getString('$storageKey.$type');

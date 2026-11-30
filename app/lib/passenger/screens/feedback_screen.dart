@@ -89,6 +89,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       toStationId: trip.toId,
       stationId: station.id,
       regionId: station.governorateId,
+      tripId:
+          '${trip.fromId}:${trip.toId}:${trip.usedAt.microsecondsSinceEpoch}',
+      tripName: '${trip.fromName} → ${trip.toName}',
       lineId: _selectedLineId,
       rating: rating,
       driverFeedback: driverFeedback,
@@ -112,7 +115,18 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     ref.invalidate(feedbackRecordsProvider);
     try {
       await ref.read(feedbackRepositoryProvider).submitPending();
+      ref.invalidate(stationRatingsProvider);
+      if (mounted) _showMessage(context.l10n.feedbackSubmitted);
     } on NotConnectedException {
+      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+    } on FeedbackSubmissionException catch (error, stackTrace) {
+      debugPrint('Submitting trip feedback failed: $error\n$stackTrace');
+      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+    } on FormatException catch (error, stackTrace) {
+      debugPrint('Reading trip feedback response failed: $error\n$stackTrace');
+      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+    } on StateError catch (error, stackTrace) {
+      debugPrint('Updating the feedback queue failed: $error\n$stackTrace');
       if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
     }
     if (!mounted) return;
@@ -192,48 +206,14 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             if (recentTrips.isEmpty)
               _buildNoTripRating(l10n)
             else
-              for (var index = 0; index < recentTrips.length; index++)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.sm),
-                  child: BorderedCard(
-                    onTap: () => _selectTrip(index, recentTrips[index]),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.sm,
-                      children: [
-                        if (index == 0)
-                          Text(
-                            l10n.feedbackLatestTrip,
-                            style: context.text.bodySmall,
-                          ),
-                        Row(
-                          spacing: AppSpacing.sm,
-                          children: [
-                            Icon(
-                              _selectedTripIndex == index
-                                  ? Icons.radio_button_checked
-                                  : Icons.radio_button_unchecked,
-                              color: context.colors.primary,
-                            ),
-                            Expanded(
-                              child: Text(
-                                '${recentTrips[index].fromName} → '
-                                '${recentTrips[index].toName}',
-                                style: context.text.titleMedium,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              _buildTripSelector(recentTrips),
             if (selectedTrip != null) ...[
               const SizedBox(height: AppSpacing.md),
               if (fromStation == null || toStation == null)
                 const BackendPendingNotice()
               else
                 _buildForm(
+                  recentTrips: recentTrips,
                   stationChoices: stationChoices,
                   lines: lines,
                   onSave: () => _saveFeedback(
@@ -249,6 +229,32 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     );
   }
 
+  Widget _buildTripSelector(List<RecentTrip> recentTrips) {
+    final l10n = context.l10n;
+    return AppFieldShadow(
+      borderRadius: BorderRadius.circular(12),
+      child: DropdownButtonFormField<int>(
+        key: const ValueKey('feedback-trip-selector'),
+        initialValue: _selectedTripIndex,
+        decoration: _feedbackFieldDecoration(l10n.feedbackChooseTrip),
+        items: [
+          for (var index = 0; index < recentTrips.length; index++)
+            DropdownMenuItem(
+              value: index,
+              child: Text(
+                '${recentTrips[index].fromName} → ${recentTrips[index].toName}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+        ],
+        onChanged: (index) {
+          if (index != null) _selectTrip(index, recentTrips[index]);
+        },
+      ),
+    );
+  }
+
   Widget _buildNoTripRating(AppLocalizations l10n) {
     return BorderedCard(
       child: Column(
@@ -259,6 +265,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           Text(l10n.feedbackRating, style: context.text.titleMedium),
           _buildRatingStars(l10n),
           AppFieldShadow(
+            borderRadius: BorderRadius.circular(12),
             child: TextField(
               controller: _noteController,
               style: appTextFieldStyle(context),
@@ -268,6 +275,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
               decoration: InputDecoration(
                 labelText: l10n.feedbackNote,
                 hintText: l10n.feedbackNoteHint,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
@@ -290,8 +300,8 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   Widget _buildRatingStars(AppLocalizations l10n) {
-    return Wrap(
-      spacing: AppSpacing.xs,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         for (var value = 1; value <= 5; value++)
           IconButton(
@@ -308,6 +318,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   Widget _buildForm({
+    required List<RecentTrip> recentTrips,
     required List<Station> stationChoices,
     required List<TransitLine> lines,
     required VoidCallback onSave,
@@ -326,6 +337,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
+        _buildTripSelector(recentTrips),
         Text(l10n.feedbackRating, style: context.text.titleLarge),
         _buildRatingStars(l10n),
         Text(l10n.feedbackDriverQuestion, style: context.text.titleMedium),
@@ -354,9 +366,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           ],
         ),
         AppFieldShadow(
+          borderRadius: BorderRadius.circular(12),
           child: DropdownButtonFormField<String>(
             initialValue: _selectedStationId,
-            decoration: InputDecoration(labelText: l10n.feedbackAffectedStation),
+            decoration: _feedbackFieldDecoration(l10n.feedbackAffectedStation),
             items: [
               for (final station in stationChoices)
                 DropdownMenuItem(
@@ -375,9 +388,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           ),
         ),
         AppFieldShadow(
+          borderRadius: BorderRadius.circular(12),
           child: DropdownButtonFormField<String?>(
             initialValue: _selectedLineId,
-            decoration: InputDecoration(labelText: l10n.feedbackLineOptional),
+            decoration: _feedbackFieldDecoration(l10n.feedbackLineOptional),
             items: [
               DropdownMenuItem(
                 value: null,
@@ -399,8 +413,8 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             maxLength: 280,
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l10n.feedbackNote,
+            decoration: _feedbackFieldDecoration(
+              l10n.feedbackNote,
               hintText: l10n.feedbackNoteHint,
             ),
           ),
@@ -409,13 +423,19 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           onPressed: canSave ? onSave : null,
           icon: const Icon(Icons.save_outlined),
           label: Text(l10n.feedbackSubmit),
+          style: FilledButton.styleFrom(
+            foregroundColor: context.colors.onPrimary,
+            backgroundColor: context.colors.primary,
+            minimumSize: const Size.fromHeight(52),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
         ),
         Text(
           l10n.feedbackLocalNotice,
           style: context.text.bodySmall?.copyWith(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? null
-                : AppColors.textOnScaffoldLight,
+            color: context.colors.onSurfaceVariant,
           ),
         ),
       ],
@@ -437,4 +457,21 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
         FeedbackIssue.darkStation => l10n.feedbackIssueDarkStation,
         FeedbackIssue.newRoute => l10n.feedbackIssueNewRoute,
       };
+
+  InputDecoration _feedbackFieldDecoration(String label, {String? hintText}) {
+    final outline = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: context.colors.outline),
+    );
+    return InputDecoration(
+      labelText: label,
+      hintText: hintText,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+      border: outline,
+      enabledBorder: outline,
+      focusedBorder: outline.copyWith(
+        borderSide: BorderSide(color: context.colors.primary, width: 1.5),
+      ),
+    );
+  }
 }

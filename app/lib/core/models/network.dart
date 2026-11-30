@@ -16,6 +16,7 @@ class Station {
     this.modes = const <TransitMode>[],
     this.source = DataSource.openData,
     this.lit,
+    this.isDemo = false,
   });
 
   final String id;
@@ -31,6 +32,7 @@ class Station {
   final List<TransitMode> modes;
   final DataSource source;
   final bool? lit;
+  final bool isDemo;
 
   bool get isMetro => modes.contains(TransitMode.metro);
   bool get isTrain => modes.contains(TransitMode.train);

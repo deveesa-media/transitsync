@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/core/models/transit_data.dart';
+import 'package:app/core/utils/metro_station_utils.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/theme/app_button.dart';
 import 'package:app/core/theme/app_theme.dart';
+import 'package:app/core/utils/egypt_transit_regions.dart';
 import 'package:app/core/widgets/app_map.dart';
 import 'package:app/core/widgets/bordered_card.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -39,7 +41,7 @@ void main() {
     tester,
   ) async {
     final preferences = await setupPreferences(
-      initialValues: {'map.lastRegion': 'EG|Beni Suef'},
+      initialValues: {'map.lastRegion': 'EG|unknown'},
     );
     await tester.pumpWidget(
       ProviderScope(
@@ -169,7 +171,7 @@ void main() {
 
     final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
     for (final (label, count) in [
-      (l10n.mapFilterMonorail, 7),
+      (l10n.mapFilterMonorail, 6),
       (l10n.mapFilterBrt, 3),
     ]) {
       final filter = find.text(label).first;
@@ -186,7 +188,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('city and mode filters show matching station counts', (
+  testWidgets('Greater Cairo and mode filters show matching station counts', (
     tester,
   ) async {
     final preferences = await setupPreferences();
@@ -207,39 +209,48 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
     await tester.tap(find.byIcon(Icons.expand_more));
     await tester.pumpAndSettle();
     final regionList = find.byWidgetPredicate(
       (widget) => widget is ListView && widget.scrollDirection == Axis.vertical,
     );
     await tester.scrollUntilVisible(
-      find.text('Cairo'),
+      find.text(l10n.greaterCairo),
       200,
       scrollable: find.descendant(
         of: regionList,
         matching: find.byType(Scrollable),
       ),
     );
-    await tester.tap(find.text('Cairo').last);
+    await tester.tap(find.text(l10n.greaterCairo).last);
     await tester.pumpAndSettle();
 
-    final cairoStations = dataset.stations
-        .where(
-          (station) =>
-              station.country == 'EG' &&
-              station.city == 'Cairo' &&
-              station.types.any(
-                (type) => [
-                  TransportType.metro,
-                  TransportType.train,
-                  TransportType.monorail,
-                  TransportType.electricTrain,
-                  TransportType.brt,
-                  TransportType.tram,
-                ].contains(type),
+    final cairoStations =
+        [
+              ...metroTransitStationsOnly(dataset.stations),
+              ...dataset.stations.where(
+                (station) =>
+                    !station.types.contains(TransportType.metro) &&
+                    station.types.any(
+                      (type) => [
+                        TransportType.metro,
+                        TransportType.train,
+                        TransportType.monorail,
+                        TransportType.electricTrain,
+                        TransportType.brt,
+                        TransportType.tram,
+                      ].contains(type),
+                    ),
               ),
-        )
-        .toList();
+            ]
+            .where(
+              (station) =>
+                  station.country == 'EG' &&
+                  egyptTransitCityGroup(station.country, station.city) ==
+                      greaterCairoRegionName,
+            )
+            .toList();
     var map = tester.widget<AppMap>(find.byType(AppMap));
     expect(map.stations.length, cairoStations.length);
     expect(
@@ -254,14 +265,17 @@ void main() {
       }),
     );
 
-    final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
     final filters = [
       (l10n.mapFilterMonorail, TransportType.monorail),
       (l10n.mapFilterElectricTrain, TransportType.electricTrain),
       (l10n.mapFilterBrt, TransportType.brt),
     ];
     for (final (label, type) in filters) {
-      final filter = find.text(label).first;
+      final filterLabel = find.text(label).first;
+      final filter = find.ancestor(
+        of: filterLabel,
+        matching: find.byType(FilterChip),
+      );
       await tester.ensureVisible(filter);
       await tester.pumpAndSettle();
       await tester.tap(filter);
@@ -325,7 +339,7 @@ void main() {
   });
 
   testWidgets(
-    'empty map data renders a readable card instead of a blank page',
+    'missing modes render labeled demo stations instead of a blank page',
     (tester) async {
       final preferences = await setupPreferences();
       final emptyDataset = TransitDataset(
@@ -356,12 +370,9 @@ void main() {
       await tester.pumpAndSettle();
 
       final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
-      expect(find.text(l10n.mapNoStations), findsOneWidget);
-      expect(find.byType(BorderedCard), findsOneWidget);
-      expect(
-        tester.widget<Text>(find.text(l10n.mapNoStations)).style?.color,
-        AppColors.textOnScaffoldDark,
-      );
+      expect(find.text(l10n.mapNoStations), findsNothing);
+      expect(find.text(l10n.demoDataBadge), findsOneWidget);
+      expect(tester.widget<AppMap>(find.byType(AppMap)).stations, isNotEmpty);
       expect(tester.takeException(), isNull);
     },
   );

@@ -1,63 +1,91 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../core/models/network.dart';
+import '../../core/models/backend_trip.dart';
+import '../../core/models/transit_data.dart';
 import '../../core/models/trip.dart';
-import '../../core/motion/appear_builder.dart';
+import '../../core/providers/connectivity_provider.dart';
+import '../../core/providers/transit_data_provider.dart';
 import '../../core/providers/transit_providers.dart';
-import '../../core/providers/settings_provider.dart';
-import '../../core/services/safety_scoring_service.dart';
+import '../../core/services/api_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/backend_pending_notice.dart';
 import '../../core/widgets/content_width.dart';
-import '../../core/widgets/data_source_badge.dart';
-import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
-import '../../theme/app_theme.dart';
-import '../widgets/trip_result_card.dart';
+import '../widgets/backend_trip_card.dart';
 
-class ResultsScreen extends ConsumerWidget {
+class ResultsScreen extends ConsumerStatefulWidget {
   const ResultsScreen({super.key, required this.query, this.safeMode = false});
 
   final TripQuery query;
   final bool safeMode;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResultsScreen> createState() => _ResultsScreenState();
+}
+
+class _ResultsScreenState extends ConsumerState<ResultsScreen> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _retryTrips() {
+    ref.invalidate(backendTripsProvider(widget.query));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final lang = context.langCode;
-    final stations = switch (ref.watch(stationsProvider)) {
-      AsyncData(:final value) => value,
-      _ => const <Station>[],
-    };
-    final settings = ref.watch(settingsProvider);
-
-    Station? stationOf(String id) =>
-        stations.where((station) => station.id == id).firstOrNull;
-
-    String nameOf(String id) =>
-        stationDisplayName(context, stationOf(id)?.name.of(lang) ?? id);
-
-    final fromStation = stationOf(query.fromId);
-    final toStation = stationOf(query.toId);
+    final query = widget.query;
+    final tripsValue = ref.watch(backendTripsProvider(query));
+    final connectivity = ref.watch(connectivityProvider);
+    final localDataset = ref.watch(localTransitDatasetProvider).asData?.value;
+    final osmStations =
+        localDataset?.stations
+            .where(
+              (station) =>
+                  station.country == 'EG' && station.source == DataSource.osm,
+            )
+            .take(12)
+            .toList(growable: false) ??
+        const [];
 
     return Scaffold(
-      appBar: TransitAppBar(title: Text(l10n.resultsTitle)),
+      appBar: TransitAppBar(
+        title: Text(l10n.resultsTitle),
+        actions: [
+          IconButton(
+            tooltip: context.langCode == 'ar' ? 'المفضلة' : 'Favorites',
+            onPressed: () => context.push('/favorites'),
+            icon: const Icon(Icons.favorite_border),
+          ),
+        ],
+      ),
       body: SafeArea(
         top: false,
         child: ContentWidth(
-          child: AsyncView<List<Trip>>(
-            value: ref.watch(tripSearchProvider(query)),
-            onRetry: () => ref.invalidate(tripSearchProvider(query)),
+          child: AsyncView<List<BackendTrip>>(
+            value: tripsValue,
+            onRetry: _retryTrips,
+            errorBuilder: (context, error, stackTrace) => _TripsErrorView(
+              error: error,
+              isOnline: connectivity.asData?.value,
+              onRetry: _retryTrips,
+            ),
             builder: (trips) {
               if (trips.isEmpty) {
                 return ListView(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   children: [
-                    if (safeMode) ...[
+                    if (widget.safeMode) ...[
                       const BackendPendingNotice(),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
@@ -70,44 +98,84 @@ class ResultsScreen extends ConsumerWidget {
                         style: context.text.bodyMedium,
                       ),
                     ],
+                    OutlinedButton.icon(
+                      onPressed: () => context.push<void>('/map'),
+                      icon: const Icon(Icons.map_outlined),
+                      label: Text(l10n.showStationOnMap),
+                    ),
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.xl),
                       child: Center(
-                        child: BorderedCard(
-                          child: Text(
-                            l10n.noSchedulesAvailable,
-                            style: AppTextStyles.cardTitle(
-                              color: context.colors.onSurface,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            BorderedCard(
+                              child: Text(
+                                context.langCode == 'ar'
+                                    ? 'المواعيد هتتضاف من الأدمن'
+                                    : 'Schedules will be added by the admin.',
+                                style: context.text.titleLarge,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
-                            textAlign: TextAlign.center,
-                          ),
+                            const SizedBox(height: AppSpacing.md),
+                            FilledButton.icon(
+                              onPressed: () => context.go('/search'),
+                              icon: const Icon(Icons.route_outlined),
+                              label: Text(
+                                context.langCode == 'ar'
+                                    ? 'خطط لرحلة'
+                                    : l10n.searchTrips,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
+                    if (osmStations.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: Text(
+                          context.langCode == 'ar'
+                              ? 'محطات OSM'
+                              : 'OSM stations',
+                          style: context.text.titleMedium,
+                        ),
+                      ),
+                    for (final station in osmStations)
+                      BorderedCard(
+                        onTap: () => context.push(
+                          Uri(
+                            path: '/map',
+                            queryParameters: {'station': station.id},
+                          ).toString(),
+                        ),
+                        child: ListTile(
+                          leading: const Icon(Icons.train_outlined),
+                          title: Text(station.name(context.langCode)),
+                          subtitle: Text('${station.city} · OSM'),
+                        ),
+                      ),
                   ],
                 );
               }
-              final safetyRanked = safeMode
-                  ? const SafetyScoringService().rankTrips(
-                      trips: trips,
-                      stations: stations,
-                      originStation: stationOf(query.fromId),
-                      destinationStation: stationOf(query.toId),
-                      walkingSpeedKmh: settings.walkingSpeedKmh,
-                    )
-                  : const <SafetyScoredTrip>[];
-              final sortedTrips =
-                  safeMode
-                        ? safetyRanked.map((item) => item.trip).toList()
-                        : [...trips]
-                    ..sort((a, b) => a.totalMinutes.compareTo(b.totalMinutes));
-              final safetyByTripId = {
-                for (final item in safetyRanked) item.trip.id: item.result,
-              };
+
+              final referenceMinute =
+                  query.departMinuteOfDay ?? _currentMinuteOfDay();
+              final orderedTrips = _sortByDepartureTime(trips, referenceMinute);
+              final searchText = _normalizeSearch(_searchController.text);
+              final matchingTrips = orderedTrips.where((trip) {
+                if (searchText.isEmpty) return true;
+                final stationNames = _normalizeSearch(
+                  '${trip.fromNameAr} ${trip.toNameAr}',
+                );
+                return stationNames.contains(searchText);
+              }).toList();
+
               return ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
-                  if (safeMode) ...[
+                  if (widget.safeMode) ...[
                     const BackendPendingNotice(),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
@@ -118,55 +186,54 @@ class ResultsScreen extends ConsumerWidget {
                     Text(l10n.safetyDisclaimer, style: context.text.bodyMedium),
                     const SizedBox(height: AppSpacing.lg),
                   ],
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8,
-                    children: [
-                      StationNameLabel(
-                        name:
-                            fromStation?.name.of('ar') ?? nameOf(query.fromId),
-                        englishName: fromStation?.name.of('en'),
-                        englishOnly:
-                            lang == 'ar' &&
-                            fromStation != null &&
-                            !fromStation.name.values.containsKey('ar'),
-                        style: context.text.titleLarge,
-                      ),
-                      DataSourceBadge(
-                        source: fromStation?.source.json ?? 'unknown',
-                      ),
-                      const Icon(Icons.arrow_forward),
-                      StationNameLabel(
-                        name: toStation?.name.of('ar') ?? nameOf(query.toId),
-                        englishName: toStation?.name.of('en'),
-                        englishOnly:
-                            lang == 'ar' &&
-                            toStation != null &&
-                            !toStation.name.values.containsKey('ar'),
-                        style: context.text.titleLarge,
-                      ),
-                      DataSourceBadge(
-                        source: toStation?.source.json ?? 'unknown',
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  for (var i = 0; i < sortedTrips.length; i++) ...[
-                    StaggeredReveal(
-                      key: ValueKey('trip-result-${sortedTrips[i].id}'),
-                      identity: 'trip-result-${sortedTrips[i].id}',
-                      index: i,
-                      child: TripResultCard(
-                        trip: sortedTrips[i],
-                        isFastest: !safeMode && i == 0,
-                        query: query,
-                        fromName: nameOf(query.fromId),
-                        toName: nameOf(query.toId),
-                        safetyScore: safetyByTripId[sortedTrips[i].id],
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                    child: TextField(
+                      controller: _searchController,
+                      onChanged: (_) => setState(() {}),
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(
+                        hintText: l10n.stationSearchHint,
+                        prefixIcon: const Icon(Icons.search),
+                        suffixIcon: _searchController.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: MaterialLocalizations.of(context)
+                                    .deleteButtonTooltip,
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() {});
+                                },
+                                icon: const Icon(Icons.clear),
+                              ),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                  ],
+                  ),
+                  _showMetroMapButton(context),
+                  if (matchingTrips.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xl),
+                      child: Center(
+                        child: BorderedCard(
+                          child: Text(
+                            context.langCode == 'ar'
+                                ? 'مفيش رحلات'
+                                : l10n.noTrips,
+                            style: context.text.titleLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    for (final trip in matchingTrips) ...[
+                      BackendTripCard(
+                        trip: trip,
+                        onShowOnMap: () =>
+                            BackendTripCard.showTripOnMap(context, trip),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                    ],
                 ],
               );
             },
@@ -175,4 +242,110 @@ class ResultsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _TripsErrorView extends StatelessWidget {
+  const _TripsErrorView({
+    required this.error,
+    required this.isOnline,
+    required this.onRetry,
+  });
+
+  final Object error;
+  final bool? isOnline;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final currentError = error;
+    final apiStatusCode = currentError is ApiException
+        ? currentError.statusCode
+        : null;
+    final message = isOnline == false
+        ? context.l10n.errorBody
+        : isOnline == true && apiStatusCode != null
+        ? context.l10n.tripsApiError
+        : context.l10n.tripsServerUnavailable;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.md,
+          children: [
+            Icon(
+              isOnline == false
+                  ? Icons.wifi_off_rounded
+                  : Icons.cloud_off_outlined,
+              size: 48,
+              color: context.colors.error,
+            ),
+            Text(
+              context.l10n.errorTitle,
+              style: context.text.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            Text(
+              message,
+              style: context.text.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh),
+              label: Text(context.l10n.retry),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget _showMetroMapButton(BuildContext context) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+    child: OutlinedButton.icon(
+      onPressed: () async {
+        await context.push<void>('/map?metroOnly=true');
+      },
+      icon: const Icon(Icons.map_outlined),
+      label: Text(context.l10n.showStationOnMap),
+    ),
+  );
+}
+
+int _currentMinuteOfDay() {
+  final now = TimeOfDay.now();
+  return now.hour * 60 + now.minute;
+}
+
+String _normalizeSearch(String value) {
+  return value.trim().toLowerCase().replaceAll(
+    RegExp(r'[\u064B-\u065F\u0670\u0640]'),
+    '',
+  );
+}
+
+List<BackendTrip> _sortByDepartureTime(
+  List<BackendTrip> trips,
+  int referenceMinute,
+) {
+  final indexedTrips = trips.asMap().entries.toList();
+  indexedTrips.sort((first, second) {
+    final firstMinute = first.value.departureMinuteOfDay;
+    final secondMinute = second.value.departureMinuteOfDay;
+    if (firstMinute == null || secondMinute == null) {
+      if (firstMinute == null && secondMinute == null) {
+        return first.key.compareTo(second.key);
+      }
+      return firstMinute == null ? 1 : -1;
+    }
+
+    final firstOffset = (firstMinute - referenceMinute + 1440) % 1440;
+    final secondOffset = (secondMinute - referenceMinute + 1440) % 1440;
+    final timeOrder = firstOffset.compareTo(secondOffset);
+    return timeOrder == 0 ? first.key.compareTo(second.key) : timeOrder;
+  });
+  return indexedTrips.map((entry) => entry.value).toList(growable: false);
 }

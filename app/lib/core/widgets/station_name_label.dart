@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/context_extensions.dart';
+import '../utils/metro_station_utils.dart';
 
 final _stationLetters = RegExp(r'\p{L}', unicode: true);
 final _stationNumbersOnly = RegExp(r'^\p{N}+$', unicode: true);
@@ -26,6 +27,11 @@ String stationDisplayName(BuildContext context, String name) {
   return isUsableStationName(name)
       ? name.trim()
       : context.l10n.stationWithoutName;
+}
+
+String metroStationDisplayName(BuildContext context, String name) {
+  final cleanedName = cleanMetroStationName(name);
+  return cleanedName.isEmpty ? context.l10n.stationWithoutName : cleanedName;
 }
 
 String? _knownStationTypeName(BuildContext context, String name) {
@@ -65,10 +71,16 @@ class StationNameLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayName = stationDisplayName(context, name);
-    final hasUsableName = isUsableStationName(name);
-    final isKnownType = _knownStationTypeName(context, name) != null;
     final english = englishName?.trim();
+    final hasEnglishName = english != null && english.isNotEmpty;
+    final preferredName = context.langCode == 'ar' && isUsableStationName(name)
+        ? name
+        : hasEnglishName
+        ? english
+        : name;
+    final displayName = stationDisplayName(context, preferredName);
+    final hasUsableName = isUsableStationName(preferredName);
+    final isKnownType = _knownStationTypeName(context, preferredName) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -79,23 +91,9 @@ class StationNameLabel extends StatelessWidget {
           maxLines: maxLines,
           overflow: TextOverflow.clip,
         ),
-        if (english != null &&
-            english.isNotEmpty &&
-            english != displayName) ...[
-          const SizedBox(height: 4),
-          Text(
-            english,
-            style: context.text.bodySmall?.copyWith(
-              color: context.colors.onSurfaceVariant,
-              height: 1.5,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.clip,
-          ),
-        ],
         if (hasUsableName &&
             !isKnownType &&
-            english == null &&
+            !hasEnglishName &&
             englishOnly &&
             context.langCode == 'ar')
           Text(

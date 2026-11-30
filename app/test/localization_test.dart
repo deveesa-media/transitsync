@@ -44,10 +44,7 @@ void main() {
     expect(strings.lineName('m2'), 'الخط الثاني');
     expect(strings.lineName('m3'), 'الخط الثالث');
     expect(strings.stationCount(35), '35 محطة');
-    expect(
-      strings.noUsers,
-      'لا يوجد مستخدمون بعد - سيظهر المستخدمون الحقيقيون بعد ربط الباك إند',
-    );
+    expect(strings.noUsers, 'لم تُربط بيانات المستخدمين بالباك إند بعد.');
     expect(
       realCairoMetroStations.every(
         (station) => arabicStationNames.containsKey(station.name),

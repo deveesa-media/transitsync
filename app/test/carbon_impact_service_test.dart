@@ -9,8 +9,13 @@ void main() {
 
   test('records completed trips once and totals persisted estimates', () async {
     final preferences = await SharedPreferences.getInstance();
+    await preferences.setString(
+      'transitsync.carbon_impact.v1',
+      '[{"tripId":"legacy","netSavingsKgCo2e":1.25,"recordedAt":"2026-11-29T00:00:00Z"}]',
+    );
     final service = CarbonImpactService(preferences);
 
+    expect(service.load(), isEmpty);
     expect(
       await service.recordOnce(tripId: 'trip-1', netSavingsKgCo2e: 1.25),
       isTrue,

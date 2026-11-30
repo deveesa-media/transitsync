@@ -16,6 +16,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapStationPromptSubtitle => 'Tocca per scegliere una stazione';
 
   @override
+  String get crowdRatingLegend => 'Valutazioni delle stazioni';
+
+  @override
+  String get crowdGood => 'Buona valutazione';
+
+  @override
+  String get crowdModerate => 'Valutazione discreta';
+
+  @override
+  String get crowdBad => 'Valutazione negativa';
+
+  @override
+  String crowdStationAlert(String station) {
+    return 'Avviso: questa stazione ha una valutazione negativa: $station';
+  }
+
+  @override
+  String crowdBetterStation(String station, String distance) {
+    return 'Stazione vicina con valutazione migliore: $station ($distance m)';
+  }
+
+  @override
+  String get crowdNoBetterStation =>
+      'Questa è la migliore stazione disponibile.';
+
+  @override
+  String get transportCompareTitle => 'Confronta i trasporti';
+
+  @override
+  String get transportTrain => 'Treno';
+
+  @override
+  String get transportMicrobus => 'Minibus';
+
+  @override
+  String get transportBus => 'Autobus';
+
+  @override
+  String transportCompareFare(String amount, String currency) {
+    return 'Tariffa verificata: $amount $currency';
+  }
+
+  @override
+  String get transportCompareNoFare => 'Prezzo non disponibile';
+
+  @override
+  String transportCompareDeparture(String time) {
+    return 'Partenza: $time';
+  }
+
+  @override
+  String get transportCompareNoSchedule => 'Nessun orario verificato';
+
+  @override
+  String transportCompareRecommendation(String mode, String reason) {
+    return '[AI] Consiglio: $mode — $reason';
+  }
+
+  @override
+  String get transportCompareReason =>
+      'Tariffa verificata più bassa con orario verificato';
+
+  @override
   String get stationBusName => 'Fermata dell\'autobus';
 
   @override
@@ -38,6 +101,71 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeNearestTitle => 'Stazione più vicina';
+
+  @override
+  String get homeLineSharaElKheimaToElAteeb => 'Shara El Kheima - El Ateeb';
+
+  @override
+  String get homeLineDahlauToNewMarket => 'Dahlau - Nuovo mercato';
+
+  @override
+  String homeLineStationCount(String count) {
+    return '$count stazioni';
+  }
+
+  @override
+  String get homeStationMaghagheh => 'Maghagheh';
+
+  @override
+  String get homeStationIshninHalt => 'Ishnin Halt';
+
+  @override
+  String get homeStationAbaAlWaqf => 'Aba al Waqf';
+
+  @override
+  String get homeStationAlFant => 'Al Fant';
+
+  @override
+  String get homeStationBeniMazar => 'Beni Mazar';
+
+  @override
+  String get meetingPointPrompt => 'Scegli un punto d\'incontro';
+
+  @override
+  String get homeStationMinya => 'Minya';
+
+  @override
+  String get homeOperationalPressureTitle =>
+      'Livello di affollamento operativo';
+
+  @override
+  String get homePressureLoadFailed =>
+      'Le informazioni sull’affollamento non sono disponibili.';
+
+  @override
+  String get homePressureLoading =>
+      'Caricamento delle informazioni sull’affollamento…';
+
+  @override
+  String get homePressureLow => 'Affollamento basso';
+
+  @override
+  String get homePressureMedium => 'Affollamento medio';
+
+  @override
+  String get homePressureHigh => 'Affollamento alto';
+
+  @override
+  String get homePressureUnknown => 'Sconosciuto';
+
+  @override
+  String homeScheduledTripsPerHour(String count) {
+    return 'Corse programmate all’ora: $count';
+  }
+
+  @override
+  String get homePressureDisclaimer =>
+      'Stima basata sugli orari, non una misurazione diretta dell’affollamento dei passeggeri.';
 
   @override
   String get homeNoLinesAvailable => 'Nessuna linea di trasporto disponibile.';
@@ -63,10 +191,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapFilterMonorail => 'Monorotaia';
 
   @override
-  String get mapFilterElectricTrain => 'Treno elettrico';
+  String get mapFilterElectricTrain => 'Treno elettrico leggero';
 
   @override
   String get mapFilterBrt => 'BRT';
+
+  @override
+  String get greaterCairo => 'Grande Cairo';
+
+  @override
+  String get comingSoon => 'Prossimamente';
+
+  @override
+  String get demoDataBadge => 'Dati dimostrativi';
 
   @override
   String mapPartialStationsNotice(int count) {
@@ -107,6 +244,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get errorBody => 'Controlla la connessione Internet e riprova.';
+
+  @override
+  String get tripsServerUnavailable =>
+      'Il servizio dei viaggi non risponde. Riprova.';
+
+  @override
+  String get tripsApiError =>
+      'Il servizio dei viaggi ha restituito un errore. Riprova.';
 
   @override
   String get retry => 'Riprova';
@@ -799,14 +944,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Distanza massima a piedi fino alla stazione';
 
   @override
-  String walkDistance(String meters) {
-    String _temp0 = intl.Intl.selectLogic(meters, {
-      '300': '300 m',
-      '600': '600 m',
-      '1000': '1 km',
-      '1500': '1,5 km',
-      'other': '$meters m',
-    });
+  String walkDistance(int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      meters,
+      locale: localeName,
+      other: '$meters m',
+    );
     return '$_temp0';
   }
 
@@ -862,8 +1005,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get resetOnboarding => 'Ripeti la configurazione';
 
   @override
+  String get debugResetOnboardingShowLogs =>
+      'Reimposta configurazione + mostra log';
+
+  @override
   String get offlineBannerText =>
       'Sei offline. Uso dei dati di trasporto salvati.';
+
+  @override
+  String offlineBannerUpdated(String time) {
+    return 'Offline - ultimo aggiornamento: $time';
+  }
+
+  @override
+  String get offlineBannerNoUpdate => 'Offline - nessun aggiornamento salvato';
 
   @override
   String get connectionStatusUnavailable =>
@@ -1000,6 +1155,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get aiDashboardTitle => 'Approfondimenti IA';
 
   @override
+  String get aiArrivalReportButton => 'Il treno è arrivato';
+
+  @override
+  String get aiArrivalReportSuccess =>
+      'Grazie, la segnalazione dell’arrivo è stata inviata.';
+
+  @override
+  String get aiArrivalReportFailure =>
+      'Invio non riuscito. Controlla la connessione e riprova.';
+
+  @override
+  String get aiDelayReportButton => 'Segnala un ritardo';
+
+  @override
+  String get aiDelayReportTitle => 'Segnala un ritardo del treno';
+
+  @override
+  String get aiDelayMinutesLabel => 'Ritardo in minuti';
+
+  @override
+  String get aiDelayReportSuccess =>
+      'Grazie, la segnalazione del ritardo è stata inviata.';
+
+  @override
+  String get aiReportSubmit => 'Invia segnalazione';
+
+  @override
   String get aiSyntheticNotice =>
       'I risultati IA provengono da dati sintetici, non da conteggi reali dei passeggeri.';
 
@@ -1021,6 +1203,78 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get aiForecastUnavailable =>
       'Non ? stato fornito alcun file con previsioni orarie o capacit?.';
+
+  @override
+  String aiForecastRunId(String runId) {
+    return 'Esecuzione: $runId';
+  }
+
+  @override
+  String aiForecastModelVersion(String model, String version) {
+    return 'Modello: $model · $version';
+  }
+
+  @override
+  String aiForecastGeneratedAt(String date) {
+    return 'Generato il: $date';
+  }
+
+  @override
+  String aiForecastWape(String value) {
+    return 'WAPE: $value';
+  }
+
+  @override
+  String get aiForecastPredictionsTitle => 'Previsioni';
+
+  @override
+  String aiForecastLine(String lineId) {
+    return 'Linea: $lineId';
+  }
+
+  @override
+  String aiForecastTargetStart(String date) {
+    return 'Ora prevista: $date';
+  }
+
+  @override
+  String aiForecastHorizonHours(String hours) {
+    return 'Orizzonte: $hours ore';
+  }
+
+  @override
+  String aiForecastPredictedPassengers(String count) {
+    return 'Passeggeri previsti: $count';
+  }
+
+  @override
+  String aiForecastCongestion(String level) {
+    return 'Affollamento relativo: $level';
+  }
+
+  @override
+  String aiForecastConfidence(String value) {
+    return 'Affidabilità: $value';
+  }
+
+  @override
+  String get aiForecastSyntheticBadge => 'Dati sintetici';
+
+  @override
+  String get aiForecastRealBadge => 'Dati reali';
+
+  @override
+  String get aiForecastDisclaimer =>
+      'I livelli di affollamento sono stime relative, non misurazioni dell’occupazione reale.';
+
+  @override
+  String get aiForecastCongestionLow => 'Basso';
+
+  @override
+  String get aiForecastCongestionMedium => 'Medio';
+
+  @override
+  String get aiForecastCongestionHigh => 'Alto';
 
   @override
   String get aiHeatmapTitle => 'Mappa termica della domanda oraria';
@@ -1207,15 +1461,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carbonEstimateDisclaimer =>
-      'Stima approssimativa basata su fattori pubblicati nel 2024; non ? specifica per l?Egitto.';
+      'Risparmio stimato: distanza tra le stazioni × 0,12 kg di CO2 per km.';
 
   @override
   String get carbonUnavailable =>
-      'Nessuna stima disponibile perch? il nome della stazione ? ambiguo o assente nel dataset, oppure il mezzo non ha un fattore di emissione supportato.';
+      'Impossibile calcolare la distanza con i dati disponibili.';
 
   @override
   String carbonSavings(String amount) {
-    return 'Emissioni nette evitate stimate: $amount kg CO2e';
+    return 'Hai risparmiato $amount kg di CO2';
   }
 
   @override
@@ -1258,14 +1512,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'Per ogni tratta, confrontiamo i nomi delle stazioni di salita e discesa con i record delle stazioni delle fonti. Sono usati solo abbinamenti esatti e univoci con coordinate valide; la distanza in linea d?aria viene calcolata con la formula dell?Haversine. Questo percorso non segue la forma dell?itinerario. Risparmio stimato = (emissioni di un?auto a benzina media con un solo occupante sulla stessa distanza) ? (emissioni di ogni tratta con il trasporto pubblico). Alla camminata vengono assegnate emissioni operative pari a zero. Se le stazioni sono ambigue o non disponibili oppure il mezzo non ? supportato, non viene mostrata alcuna stima.';
+      'Il metodo di calcolo sarà mostrato dopo aver configurato fattori di emissione verificati e una fonte per la distanza del viaggio.';
 
   @override
   String get carbonFactorsSource =>
-      'Fattori: fattori di conversione dei gas serra UK DESNZ 2024 (media per autobus urbano, ferrovia nazionale, metropolitana di Londra e auto a benzina media); calcolatore EPA 2024 sulle equivalenze dei gas serra (0,060 t di CO2 per albero urbano medio all?anno). Si tratta di riferimenti approssimativi del Regno Unito/USA, non di misurazioni specifiche dell?Egitto. I risultati sono stime, non inventari delle emissioni.';
+      'Non sono stati configurati fattori di emissione locali verificati.';
 
   @override
   String get carbonImpactTitle => 'Il mio Impatto verde';
+
+  @override
+  String get myImpactTitle => 'Il mio impatto';
+
+  @override
+  String get communityImpactTitle => 'Il nostro impatto';
+
+  @override
+  String get myImpactCo2Saved => 'CO2 risparmiata';
+
+  @override
+  String myImpactCo2Amount(String amount) {
+    return '$amount kg di CO2';
+  }
+
+  @override
+  String carbonJourneyCount(String count) {
+    return '$count viaggi registrati';
+  }
+
+  @override
+  String carbonDistanceTotal(String amount) {
+    return 'Distanza totale: $amount km';
+  }
+
+  @override
+  String carbonShareText(String amount) {
+    return 'Ho risparmiato $amount kg di CO2 con TransitSync';
+  }
+
+  @override
+  String get carbonShareAction => 'Condividi il tuo impatto';
+
+  @override
+  String myImpactShareText(String savedEgp, String tripCount, String co2Saved) {
+    return 'Ho risparmiato $savedEgp EGP, completato $tripCount viaggi e risparmiato $co2Saved kg di CO2 con TransitSync';
+  }
 
   @override
   String carbonTotal(String amount) {
@@ -1274,7 +1565,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carbonImpactEmpty =>
-      'Non ? stato ancora aggiunto alcun viaggio completato. Registra un viaggio dai dettagli dopo averlo effettuato.';
+      'Non è ancora stato registrato alcun viaggio.';
 
   @override
   String get cityCarbonTitle => 'Impatto verde cittadino';
@@ -1441,6 +1732,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get meetingPointNoStations =>
       'Nelle vicinanze di queste posizioni non sono disponibili stazioni con coordinate verificate, quindi non ? possibile calcolare alcun suggerimento.';
+
+  @override
+  String get meetingPointStationsUnavailable =>
+      'Impossibile caricare le stazioni del punto d\'incontro.';
 
   @override
   String get meetingPointApproximate =>
@@ -1653,7 +1948,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get feedbackLocalNotice =>
-      'Il feedback resta in una coda locale su questo dispositivo finch? non sar? disponibile l?invio.';
+      'Se l\'invio non riesce, il feedback resta sul dispositivo e verrà inviato al ripristino della connessione.';
 
   @override
   String get feedbackSavedWaiting =>
@@ -1662,6 +1957,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get feedbackSaveFailure =>
       'Impossibile salvare il feedback su questo dispositivo.';
+
+  @override
+  String get feedbackSubmitted => 'Feedback inviato correttamente.';
+
+  @override
+  String get adminRatingsTitle => 'Valutazioni dei viaggi';
+
+  @override
+  String get adminRatingsEmpty =>
+      'Non è stata ancora inviata alcuna valutazione.';
+
+  @override
+  String get feedbackUserLabel => 'ID utente';
 
   @override
   String get feedbackFilters => 'Filtra feedback';
@@ -1743,10 +2051,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get trustedContactsPhone => 'Numero di telefono';
-
-  @override
-  String get trustedContactsPhoneHint =>
-      'Inserisci il numero internazionale, ad esempio +201234567890.';
 
   @override
   String get trustedContactsNameRequired => 'Inserisci un nome.';

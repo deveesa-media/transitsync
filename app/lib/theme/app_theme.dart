@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../core/theme/app_colors.dart' as splash_palette;
-
 // ignore_for_file: prefer_const_constructors
 
 abstract final class AppColors {
-  static const splashBackground = splash_palette.splashBackground;
-  static const splashText = splash_palette.splashText;
   static const appOrange = Color(0xFFE85D04);
 
   static const tealColor = Color(0xFF0E3A44);

@@ -112,9 +112,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const SizedBox(height: 12),
                 _MyPlacesTile(onTap: () => context.push('/my-places')),
                 const SizedBox(height: 12),
+                OptionTile(
+                  label: 'تنبيهات الرحلات',
+                  subtitle: 'إدارة تذكيرات الرحلات المفضلة',
+                  icon: Icons.notifications_active_outlined,
+                  selected: false,
+                  onTap: () => context.push('/settings/notifications'),
+                ),
+                const SizedBox(height: 12),
                 _SafetySection(onFakeCall: () => context.push('/fake-call')),
                 const SizedBox(height: 12),
                 _MoreSection(
+                  onAiChat: () => context.push('/ai-chat'),
                   onSaved: () => context.push('/saved'),
                   onMeetingPoint: () => context.push('/meeting-point'),
                   onImpact: () => context.push('/my-impact'),
@@ -187,6 +196,7 @@ class _MyPlacesTile extends StatelessWidget {
 
 class _MoreSection extends StatelessWidget {
   const _MoreSection({
+    required this.onAiChat,
     required this.onSaved,
     required this.onMeetingPoint,
     required this.onImpact,
@@ -196,6 +206,7 @@ class _MoreSection extends StatelessWidget {
     required this.onFeedback,
   });
 
+  final VoidCallback onAiChat;
   final VoidCallback onSaved;
   final VoidCallback onMeetingPoint;
   final VoidCallback onImpact;
@@ -208,6 +219,11 @@ class _MoreSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final items = <({String title, IconData icon, VoidCallback onTap})>[
+      (
+        title: 'مساعد الرحلات الذكي',
+        icon: Icons.chat_bubble_outline,
+        onTap: onAiChat,
+      ),
       (
         title: 'نقطة التقابل / Meeting Point',
         icon: Icons.people_outline,

@@ -46,7 +46,7 @@ class CarbonImpactEntry {
 class CarbonImpactService {
   const CarbonImpactService(this._preferences);
 
-  static const storageKey = 'transitsync.carbon_impact.v1';
+  static const storageKey = 'transitsync.carbon_impact.v2';
 
   final SharedPreferences _preferences;
 

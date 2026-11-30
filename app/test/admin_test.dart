@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -174,15 +176,42 @@ void main() {
     expect(find.text('Admin overview loaded'), findsOneWidget);
   });
 
-  test('admin router remains active when authentication changes', () {
+  test('admin router remains active when authentication changes', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
     final router = container.read(adminRouterProvider);
-    container
+    await container
         .read(adminAuthProvider.notifier)
         .signIn(AdminAuthNotifier.testEmail, AdminAuthNotifier.testPassword);
 
     expect(container.read(adminRouterProvider), same(router));
+  });
+
+  test('validates and retains the server admin token in memory', () async {
+    http.Request? request;
+    final client = MockClient((value) async {
+      request = value;
+      return http.Response('{"events":[]}', 200);
+    });
+    final container = ProviderContainer(
+      overrides: [adminAuthHttpClientProvider.overrideWithValue(client)],
+    );
+    addTearDown(container.dispose);
+    addTearDown(client.close);
+
+    final signedIn = await container
+        .read(adminAuthProvider.notifier)
+        .signIn('', '', apiToken: 'server-secret');
+
+    expect(signedIn, isTrue);
+    expect(container.read(adminAuthProvider), isTrue);
+    expect(request?.headers['authorization'], 'Bearer server-secret');
+    expect(
+      container.read(adminAuthProvider.notifier).apiToken,
+      'server-secret',
+    );
+    container.read(adminAuthProvider.notifier).signOut();
+    expect(container.read(adminAuthProvider.notifier).apiToken, isNull);
   });
 }

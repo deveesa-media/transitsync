@@ -49,7 +49,7 @@ class _AppearBuilderState extends State<AppearBuilder>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started) return;
+    if (_started || !TickerMode.valuesOf(context).enabled) return;
     _started = true;
     if (widget.delay == Duration.zero) {
       _controller.forward();
@@ -84,7 +84,7 @@ class Reveal extends StatelessWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.offset = 0.12,
+    this.offset = 0.02,
     this.keepAlive = false,
   });
 
@@ -117,18 +117,22 @@ class StaggeredReveal extends StatelessWidget {
     required this.identity,
     required this.index,
     required this.child,
+    this.staggerStep = MotionTokens.staggerStep,
+    this.staggerLimit = MotionTokens.staggerLimit,
   });
 
   final String identity;
   final int index;
   final Widget child;
+  final Duration staggerStep;
+  final int staggerLimit;
 
   @override
   Widget build(BuildContext context) {
-    if (index >= MotionTokens.staggerLimit) return child;
+    if (index >= staggerLimit) return child;
     return Reveal(
       key: ValueKey(identity),
-      delay: MotionTokens.staggerDelay(index),
+      delay: MotionTokens.staggerDelay(index, step: staggerStep),
       keepAlive: true,
       child: child,
     );

@@ -4,7 +4,7 @@ import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/local_transit_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
-import 'package:app/core/theme/app_colors.dart';
+import 'package:app/core/theme/app_theme.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/passenger/screens/feedback_screen.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +21,18 @@ void main() {
     expect(find.text('There are no recent trips to rate.'), findsOneWidget);
     expect(find.byIcon(Icons.star_border), findsNWidgets(5));
     expect(find.byType(TextField), findsOneWidget);
+    final scaffoldContext = tester.element(find.byType(Scaffold).first);
+    expect(
+      Theme.of(scaffoldContext).scaffoldBackgroundColor,
+      AppColors.scaffoldLight,
+    );
+    final noTripsContext = tester.element(
+      find.text('There are no recent trips to rate.'),
+    );
+    expect(
+      DefaultTextStyle.of(noTripsContext).style.color,
+      AppColors.textOnCard,
+    );
 
     final saveButton = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Save feedback'),
@@ -28,7 +40,9 @@ void main() {
     expect(saveButton.onPressed, isNull);
   });
 
-  testWidgets('selects the latest real trip by default', (tester) async {
+  testWidgets('selects the latest real trip in the trip dropdown', (
+    tester,
+  ) async {
     final latestTrip = RecentTrip(
       fromId: 'from',
       toId: 'to',
@@ -39,9 +53,11 @@ void main() {
     await tester.pumpWidget(_FeedbackHarness(trips: [latestTrip]));
     await tester.pumpAndSettle();
 
-    expect(find.text('Latest trip'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('feedback-trip-selector')),
+      findsOneWidget,
+    );
     expect(find.text('Central → Garden'), findsOneWidget);
-    expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
   });
 }
 
@@ -76,9 +92,7 @@ class _FeedbackHarness extends StatelessWidget {
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        theme: ThemeData(
-          extensions: const <ThemeExtension<dynamic>>[TransitColors.light],
-        ),
+        theme: AppTheme.lightTheme,
         home: const FeedbackScreen(),
       ),
     );

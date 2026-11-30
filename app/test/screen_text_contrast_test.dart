@@ -70,6 +70,19 @@ void main() {
             tester.element(find.byType(Scaffold)),
           );
           if (screen is HomeScreen) {
+            if (isDark) {
+              final homeScaffold = tester.widget<Scaffold>(
+                find.byType(Scaffold).first,
+              );
+              expect(homeScaffold.backgroundColor, AppColors.cardDark);
+              expect(
+                _contrastRatio(
+                  AppColors.textOnScaffoldDark,
+                  AppColors.cardDark,
+                ),
+                closeTo(11.02, 0.02),
+              );
+            }
             expect(find.text(l10n.savedItemsTitle), findsOneWidget);
             for (final title in [
               l10n.savedPlacesTitle,
@@ -360,41 +373,42 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Arabic dark settings and trip planning screenshots', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1000, 1000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets(
+    'plan_trip_ar_dark - Arabic dark settings and trip planning screenshots',
+    (tester) async {
+      tester.view.physicalSize = const Size(1000, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    SharedPreferences.setMockInitialValues({});
-    final preferences = await SharedPreferences.getInstance();
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
 
-    for (final screen in <Widget>[
-      const SettingsScreen(),
-      const SearchScreen(),
-    ]) {
-      await _pumpScreen(
-        tester,
-        preferences: preferences,
-        dataset: dataset,
-        theme: AppTheme.darkTheme,
-        locale: const Locale('ar'),
-        screen: screen,
-      );
-      _expectReadableText(tester, isDark: true);
-      expect(tester.takeException(), isNull);
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile(
-          screen is SettingsScreen
-              ? 'goldens/settings_ar_dark.png'
-              : 'goldens/plan_trip_ar_dark.png',
-        ),
-      );
-    }
-  });
+      for (final screen in <Widget>[
+        const SettingsScreen(),
+        const SearchScreen(),
+      ]) {
+        await _pumpScreen(
+          tester,
+          preferences: preferences,
+          dataset: dataset,
+          theme: AppTheme.darkTheme,
+          locale: const Locale('ar'),
+          screen: screen,
+        );
+        _expectReadableText(tester, isDark: true);
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(
+            screen is SettingsScreen
+                ? 'goldens/settings_ar_dark.png'
+                : 'goldens/plan_trip_ar_dark.png',
+          ),
+        );
+      }
+    },
+  );
 }
 
 void _emptyTap() {}

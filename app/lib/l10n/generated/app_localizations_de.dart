@@ -17,6 +17,68 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippe, um eine Haltestelle auszuwählen';
 
   @override
+  String get crowdRatingLegend => 'Stationsbewertungen';
+
+  @override
+  String get crowdGood => 'Gute Bewertung';
+
+  @override
+  String get crowdModerate => 'Mittlere Bewertung';
+
+  @override
+  String get crowdBad => 'Schlechte Bewertung';
+
+  @override
+  String crowdStationAlert(String station) {
+    return 'Warnung: Diese Station hat eine schlechte Bewertung: $station';
+  }
+
+  @override
+  String crowdBetterStation(String station, String distance) {
+    return 'Besser bewertete Station in der Nähe: $station ($distance m)';
+  }
+
+  @override
+  String get crowdNoBetterStation => 'Dies ist die beste verfügbare Station.';
+
+  @override
+  String get transportCompareTitle => 'Verkehrsmittel vergleichen';
+
+  @override
+  String get transportTrain => 'Zug';
+
+  @override
+  String get transportMicrobus => 'Minibus';
+
+  @override
+  String get transportBus => 'Bus';
+
+  @override
+  String transportCompareFare(String amount, String currency) {
+    return 'Verifizierter Fahrpreis: $amount $currency';
+  }
+
+  @override
+  String get transportCompareNoFare => 'Preis nicht verfügbar';
+
+  @override
+  String transportCompareDeparture(String time) {
+    return 'Abfahrt: $time';
+  }
+
+  @override
+  String get transportCompareNoSchedule => 'Kein verifizierter Fahrplan';
+
+  @override
+  String transportCompareRecommendation(String mode, String reason) {
+    return '[AI] Empfehlung: $mode — $reason';
+  }
+
+  @override
+  String get transportCompareReason =>
+      'Niedrigster bestätigter Preis mit bestätigtem Fahrplan';
+
+  @override
   String get stationBusName => 'Bushaltestelle';
 
   @override
@@ -39,6 +101,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeNearestTitle => 'Nächste Haltestelle';
+
+  @override
+  String get homeLineSharaElKheimaToElAteeb => 'Shara El Kheima - El Ateeb';
+
+  @override
+  String get homeLineDahlauToNewMarket => 'Dahlau - Neuer Markt';
+
+  @override
+  String homeLineStationCount(String count) {
+    return '$count Stationen';
+  }
+
+  @override
+  String get homeStationMaghagheh => 'Maghagheh';
+
+  @override
+  String get homeStationIshninHalt => 'Ishnin Halt';
+
+  @override
+  String get homeStationAbaAlWaqf => 'Aba al Waqf';
+
+  @override
+  String get homeStationAlFant => 'Al Fant';
+
+  @override
+  String get homeStationBeniMazar => 'Beni Mazar';
+
+  @override
+  String get meetingPointPrompt => 'Wählen Sie einen Treffpunkt';
+
+  @override
+  String get homeStationMinya => 'Minya';
+
+  @override
+  String get homeOperationalPressureTitle => 'Betriebliche Auslastung';
+
+  @override
+  String get homePressureLoadFailed =>
+      'Auslastungsdaten sind derzeit nicht verfügbar.';
+
+  @override
+  String get homePressureLoading => 'Auslastungsdaten werden geladen…';
+
+  @override
+  String get homePressureLow => 'Geringe Auslastung';
+
+  @override
+  String get homePressureMedium => 'Mittlere Auslastung';
+
+  @override
+  String get homePressureHigh => 'Hohe Auslastung';
+
+  @override
+  String get homePressureUnknown => 'Unbekannt';
+
+  @override
+  String homeScheduledTripsPerHour(String count) {
+    return 'Geplante Fahrten pro Stunde: $count';
+  }
+
+  @override
+  String get homePressureDisclaimer =>
+      'Eine Schätzung anhand des Fahrplans, keine direkte Messung der Fahrgastdichte.';
 
   @override
   String get homeNoLinesAvailable => 'Derzeit sind keine Linien verfügbar.';
@@ -64,10 +189,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapFilterMonorail => 'Einschienenbahn';
 
   @override
-  String get mapFilterElectricTrain => 'Elektrozug';
+  String get mapFilterElectricTrain => 'Leichte Elektro-Bahn';
 
   @override
   String get mapFilterBrt => 'BRT';
+
+  @override
+  String get greaterCairo => 'Großraum Kairo';
+
+  @override
+  String get comingSoon => 'Demnächst';
+
+  @override
+  String get demoDataBadge => 'Beispieldaten';
 
   @override
   String mapPartialStationsNotice(int count) {
@@ -109,6 +243,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get errorBody =>
       'Bitte überprüfe deine Internetverbindung und versuche es erneut.';
+
+  @override
+  String get tripsServerUnavailable =>
+      'Der Fahrdienst antwortet nicht. Bitte versuche es erneut.';
+
+  @override
+  String get tripsApiError =>
+      'Der Fahrdienst hat einen Fehler zurückgegeben. Bitte versuche es erneut.';
 
   @override
   String get retry => 'Erneut versuchen';
@@ -798,14 +940,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get maxWalkingDistanceTitle => 'Maximale Gehstrecke zur Haltestelle';
 
   @override
-  String walkDistance(String meters) {
-    String _temp0 = intl.Intl.selectLogic(meters, {
-      '300': '300 m',
-      '600': '600 m',
-      '1000': '1 km',
-      '1500': '1,5 km',
-      'other': '$meters m',
-    });
+  String walkDistance(int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      meters,
+      locale: localeName,
+      other: '$meters m',
+    );
     return '$_temp0';
   }
 
@@ -861,8 +1001,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resetOnboarding => 'Einrichtung erneut starten';
 
   @override
+  String get debugResetOnboardingShowLogs =>
+      'Einrichtung zurücksetzen + Protokolle anzeigen';
+
+  @override
   String get offlineBannerText =>
       'Du bist offline. Gespeicherte ÖPNV-Daten werden verwendet.';
+
+  @override
+  String offlineBannerUpdated(String time) {
+    return 'Offline - zuletzt aktualisiert: $time';
+  }
+
+  @override
+  String get offlineBannerNoUpdate =>
+      'Offline - kein gespeichertes Update verfügbar';
 
   @override
   String get connectionStatusUnavailable =>
@@ -999,6 +1152,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get aiDashboardTitle => 'KI-Auswertungen';
 
   @override
+  String get aiArrivalReportButton => 'Der Zug ist angekommen';
+
+  @override
+  String get aiArrivalReportSuccess =>
+      'Danke, deine tatsächliche Ankunft wurde gemeldet.';
+
+  @override
+  String get aiArrivalReportFailure =>
+      'Meldung nicht gesendet. Verbindung prüfen und erneut versuchen.';
+
+  @override
+  String get aiDelayReportButton => 'Verspätung melden';
+
+  @override
+  String get aiDelayReportTitle => 'Zugverspätung melden';
+
+  @override
+  String get aiDelayMinutesLabel => 'Verspätung in Minuten';
+
+  @override
+  String get aiDelayReportSuccess =>
+      'Danke, deine Verspätungsmeldung wurde gesendet.';
+
+  @override
+  String get aiReportSubmit => 'Meldung senden';
+
+  @override
   String get aiSyntheticNotice =>
       'KI-Ergebnisse stammen aus synthetischen Daten, nicht aus echten Fahrgastzahlen.';
 
@@ -1020,6 +1200,78 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aiForecastUnavailable =>
       'Es wurde keine stündliche Prognose- oder Kapazitätsdatei bereitgestellt.';
+
+  @override
+  String aiForecastRunId(String runId) {
+    return 'Prognoselauf: $runId';
+  }
+
+  @override
+  String aiForecastModelVersion(String model, String version) {
+    return 'Modell: $model · $version';
+  }
+
+  @override
+  String aiForecastGeneratedAt(String date) {
+    return 'Erstellt: $date';
+  }
+
+  @override
+  String aiForecastWape(String value) {
+    return 'WAPE: $value';
+  }
+
+  @override
+  String get aiForecastPredictionsTitle => 'Prognosen';
+
+  @override
+  String aiForecastLine(String lineId) {
+    return 'Linie: $lineId';
+  }
+
+  @override
+  String aiForecastTargetStart(String date) {
+    return 'Zielzeit: $date';
+  }
+
+  @override
+  String aiForecastHorizonHours(String hours) {
+    return 'Horizont: $hours Stunden';
+  }
+
+  @override
+  String aiForecastPredictedPassengers(String count) {
+    return 'Prognostizierte Fahrgäste: $count';
+  }
+
+  @override
+  String aiForecastCongestion(String level) {
+    return 'Relative Auslastung: $level';
+  }
+
+  @override
+  String aiForecastConfidence(String value) {
+    return 'Konfidenz: $value';
+  }
+
+  @override
+  String get aiForecastSyntheticBadge => 'Synthetische Daten';
+
+  @override
+  String get aiForecastRealBadge => 'Echte Daten';
+
+  @override
+  String get aiForecastDisclaimer =>
+      'Auslastungsstufen sind relative Schätzungen, keine Messungen der tatsächlichen Belegung.';
+
+  @override
+  String get aiForecastCongestionLow => 'Niedrig';
+
+  @override
+  String get aiForecastCongestionMedium => 'Mittel';
+
+  @override
+  String get aiForecastCongestionHigh => 'Hoch';
 
   @override
   String get aiHeatmapTitle => 'Stündliche Nachfrage-Heatmap';
@@ -1207,15 +1459,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get carbonEstimateDisclaimer =>
-      'Ungefähre Schätzung anhand veröffentlichter Faktoren für 2024; nicht spezifisch für Ägypten.';
+      'Geschätzte Einsparung: Stationsentfernung × 0,12 kg CO2 pro km.';
 
   @override
   String get carbonUnavailable =>
-      'Keine Schätzung verfügbar, weil ein Haltestellenname mehrdeutig oder in den Daten fehlt oder für das Verkehrsmittel kein Emissionsfaktor unterstützt wird.';
+      'Die Entfernung konnte mit den verfügbaren Stationsdaten nicht berechnet werden.';
 
   @override
   String carbonSavings(String amount) {
-    return 'Geschätzte vermiedene Nettoemissionen: $amount kg CO₂e';
+    return 'Du hast $amount kg CO2 eingespart';
   }
 
   @override
@@ -1258,14 +1510,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'Für jeden Streckenabschnitt ordnen wir die Namen der Ein- und Ausstiegshaltestellen den Quellen-Haltestellendaten zu. Nur eindeutige, genaue Treffer mit gültigen Koordinaten werden verwendet; die Luftliniendistanz wird mit der Haversine-Formel berechnet. Die tatsächliche Streckenform wird nicht berücksichtigt. Geschätzte Einsparung = Emissionen eines mittleren Benzin-Pkw mit einer Person über dieselbe Entfernung − Emissionen für jeden ÖPNV-Abschnitt. Für zu Fuß zurückgelegte Wege werden keine Betriebsemissionen angesetzt. Mehrdeutige oder fehlende Haltestellen und nicht unterstützte Verkehrsmittel führen zu keiner Schätzung.';
+      'Die Berechnungsmethode wird angezeigt, sobald verifizierte Emissionsfaktoren und eine belegte Fahrstrecke konfiguriert sind.';
 
   @override
   String get carbonFactorsSource =>
-      'Faktoren: UK DESNZ, Treibhausgas-Umrechnungsfaktoren 2024 (durchschnittlicher Regionalbus, Bahn, London Underground und durchschnittlicher Benzin-Pkw); EPA 2024 Greenhouse Gas Equivalencies Calculator (0,060 t CO₂ pro durchschnittlichem Stadtbaum und Jahr). Dies sind ungefähr UK-/US-Referenzwerte, keine ägyptischen Messwerte. Die Ergebnisse sind Schätzungen, kein Emissionsinventar.';
+      'Es wurden noch keine lokal verifizierten Emissionsfaktoren konfiguriert.';
 
   @override
   String get carbonImpactTitle => 'Meine Umweltwirkung';
+
+  @override
+  String get myImpactTitle => 'Meine Wirkung';
+
+  @override
+  String get communityImpactTitle => 'Unsere Wirkung';
+
+  @override
+  String get myImpactCo2Saved => 'CO2 eingespart';
+
+  @override
+  String myImpactCo2Amount(String amount) {
+    return '$amount kg CO2';
+  }
+
+  @override
+  String carbonJourneyCount(String count) {
+    return '$count gespeicherte Fahrten';
+  }
+
+  @override
+  String carbonDistanceTotal(String amount) {
+    return 'Gesamtstrecke: $amount km';
+  }
+
+  @override
+  String carbonShareText(String amount) {
+    return 'Ich habe mit TransitSync $amount kg CO2 eingespart';
+  }
+
+  @override
+  String get carbonShareAction => 'Auswirkung teilen';
+
+  @override
+  String myImpactShareText(String savedEgp, String tripCount, String co2Saved) {
+    return 'Ich habe $savedEgp EGP gespart, $tripCount Fahrten gemacht und mit TransitSync $co2Saved kg CO2 eingespart';
+  }
 
   @override
   String carbonTotal(String amount) {
@@ -1273,8 +1562,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get carbonImpactEmpty =>
-      'Noch keine abgeschlossenen Fahrten hinzugefügt. Erfasse eine Fahrt in den Details, nachdem du sie gemacht hast.';
+  String get carbonImpactEmpty => 'Es wurden noch keine Fahrten erfasst.';
 
   @override
   String get cityCarbonTitle => 'Kommunale Umweltwirkung';
@@ -1441,6 +1729,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meetingPointNoStations =>
       'In der Nähe dieser Standorte sind keine Haltestellen mit überprüften Koordinaten verfügbar, daher kann kein Vorschlag berechnet werden.';
+
+  @override
+  String get meetingPointStationsUnavailable =>
+      'Die Treffpunkt-Stationen konnten nicht geladen werden.';
 
   @override
   String get meetingPointApproximate => 'Ungefähre Gehzeit über die Luftlinie';
@@ -1653,7 +1945,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get feedbackLocalNotice =>
-      'Feedback bleibt in einer lokalen Warteschlange auf diesem Gerät, bis eine Übermittlung möglich ist.';
+      'Wenn das Senden fehlschlägt, bleibt das Feedback auf diesem Gerät und wird bei Verbindung gesendet.';
 
   @override
   String get feedbackSavedWaiting =>
@@ -1662,6 +1954,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get feedbackSaveFailure =>
       'Feedback konnte nicht auf diesem Gerät gespeichert werden.';
+
+  @override
+  String get feedbackSubmitted => 'Dein Feedback wurde erfolgreich gesendet.';
+
+  @override
+  String get adminRatingsTitle => 'Fahrtbewertungen';
+
+  @override
+  String get adminRatingsEmpty =>
+      'Es wurden noch keine Fahrtbewertungen gesendet.';
+
+  @override
+  String get feedbackUserLabel => 'Benutzer-ID';
 
   @override
   String get feedbackFilters => 'Feedback filtern';
@@ -1743,10 +2048,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get trustedContactsPhone => 'Telefonnummer';
-
-  @override
-  String get trustedContactsPhoneHint =>
-      'Gib die internationale Nummer ein, zum Beispiel +201234567890.';
 
   @override
   String get trustedContactsNameRequired => 'Gib einen Namen ein.';

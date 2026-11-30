@@ -1,9 +1,9 @@
-import 'package:app/core/config/emission_factors.dart';
 import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/carbon_service.dart';
+import 'package:app/core/services/nearest_station_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Trip _trip({
@@ -51,31 +51,24 @@ void main() {
     ),
   ];
 
-  test('uses straight-line station coordinates and sourced factors', () {
+  test('applies the distance-based CO2 savings formula', () {
     final estimate = service.estimate(
       _trip(mode: TransitMode.train),
       stations: stations,
-    )!;
-    final expectedDistance = 1111.949;
-
-    expect(estimate.distanceMeters, closeTo(expectedDistance, 0.2));
-    expect(
-      estimate.transitKgCo2e,
-      closeTo(
-        expectedDistance /
-            1000 *
-            EmissionFactors.nationalRailKgCo2ePerPassengerKm,
-        0.00001,
-      ),
     );
-    final expectedCarEmissions =
-        expectedDistance / 1000 * EmissionFactors.privateCarKgCo2ePerKm;
-    expect(estimate.privateCarKgCo2e, closeTo(expectedCarEmissions, 0.00001));
+    final expectedDistance = NearestStationService.distanceMeters(
+      30,
+      31,
+      30.01,
+      31,
+    );
+
+    expect(estimate, isNotNull);
+    expect(estimate!.distanceMeters, closeTo(expectedDistance, 0.01));
     expect(
       estimate.netSavingsKgCo2e,
-      closeTo(expectedCarEmissions - estimate.transitKgCo2e, 0.00001),
+      closeTo(expectedDistance / 1000 * 0.12, 0.000001),
     );
-    expect(estimate.treeYearsEquivalent, greaterThan(0));
   });
 
   test('does not estimate when station names do not resolve uniquely', () {
@@ -104,21 +97,18 @@ void main() {
     );
   });
 
-  test('does not estimate modes without a cited factor', () {
-    expect(EmissionFactors.forMode(TransitMode.microbus), isNull);
+  test('applies the same formula to public transport modes', () {
     expect(
       service.estimate(_trip(mode: TransitMode.microbus), stations: stations),
-      isNull,
+      isNotNull,
     );
   });
 
-  test('walking has zero operational emissions', () {
-    expect(EmissionFactors.forMode(TransitMode.walk), 0);
-    final estimate = service.estimate(
-      _trip(mode: TransitMode.walk),
-      stations: stations,
-    )!;
-    expect(estimate.transitKgCo2e, 0);
+  test('does not assign assumed zero emissions to walking', () {
+    expect(
+      service.estimate(_trip(mode: TransitMode.walk), stations: stations),
+      isNull,
+    );
   });
 
   test('sums the straight-line distance of each ride leg', () {
@@ -154,8 +144,11 @@ void main() {
           longitude: 31,
         ),
       ],
-    )!;
-
-    expect(estimate.distanceMeters, closeTo(2223.898, 0.4));
+    );
+    expect(estimate, isNotNull);
+    expect(
+      estimate!.distanceMeters,
+      closeTo(NearestStationService.distanceMeters(30, 31, 30.01, 31) * 2, 0.1),
+    );
   });
 }

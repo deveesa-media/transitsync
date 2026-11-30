@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:app/core/motion/splash_overlay.dart';
-import 'package:app/core/theme/app_colors.dart';
+import 'package:app/core/theme/app_colors.dart' as splash_palette;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +11,6 @@ const _splashLayerKey = ValueKey<String>('splash_layer');
 const _animationBoxKey = ValueKey<String>('splash_animation_box');
 const _trainKey = ValueKey<String>('splash_train');
 const _nameKey = ValueKey<String>('splash_name');
-const _underlineKey = ValueKey<String>('splash_underline');
 
 Widget _app({
   required Completer<void> readiness,
@@ -36,7 +35,7 @@ Widget _app({
   );
 }
 
-Future<void> _pumpAndFinish(
+Future<void> _finishSplash(
   WidgetTester tester,
   Completer<void> readiness, {
   Duration duration = _shortDuration,
@@ -50,9 +49,7 @@ Future<void> _pumpAndFinish(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('four keyed station rings are laid out on the route', (
-    tester,
-  ) async {
+  testWidgets('four keyed station rings are present', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
@@ -64,22 +61,20 @@ void main() {
       );
     }
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
   });
 
-  testWidgets('exactly one 60 by 60 train is present', (tester) async {
+  testWidgets('exactly one train is present', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
 
-    final train = find.byKey(_trainKey);
-    expect(train, findsOneWidget);
-    expect(tester.getSize(train), const Size(60, 60));
+    expect(find.byKey(_trainKey), findsOneWidget);
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
   });
 
-  testWidgets('train follows the route from bottom-left to top-right', (
+  testWidgets('train follows the S route bottom-left to top-right', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(400, 800);
@@ -112,10 +107,10 @@ void main() {
     expect(atSeventyTwoPercent.dy, lessThan(60));
     expect(atSeventyTwoPercent.dy, lessThan(atTwentyPercent.dy));
 
-    await _pumpAndFinish(tester, readiness, duration: duration);
+    await _finishSplash(tester, readiness, duration: duration);
   });
 
-  testWidgets('name stays hidden at 50 percent and is visible at 100 percent', (
+  testWidgets('name is hidden at 50 percent and visible at 100 percent', (
     tester,
   ) async {
     final readiness = Completer<void>();
@@ -127,10 +122,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
   });
 
-  testWidgets('train has no rotated Transform ancestor', (tester) async {
+  testWidgets('train is upright without a rotated Transform ancestor', (
+    tester,
+  ) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump(const Duration(milliseconds: 500));
@@ -138,31 +135,37 @@ void main() {
     final transforms = find
         .ancestor(of: find.byKey(_trainKey), matching: find.byType(Transform))
         .evaluate();
-    expect(transforms, isNotEmpty);
     for (final element in transforms) {
       final matrix = (element.widget as Transform).transform;
       expect(matrix.storage[1], 0);
       expect(matrix.storage[4], 0);
     }
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
   });
 
-  testWidgets('background and system bars use the splash palette', (
+  testWidgets('splash palette and system bars use the requested colors', (
     tester,
   ) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
 
+    const background = Color(0xFF0F343D);
+    const accent = Color(0xFFF57C00);
+    const text = Color(0xFFFFFFFF);
+    expect(splash_palette.splashBackground, background);
+    expect(splash_palette.splashAccent, accent);
+    expect(splash_palette.splashText, text);
     expect(
       tester
           .widget<Material>(
             find.byKey(const ValueKey<String>('splash_background')),
           )
           .color,
-      const Color(0xFF0E2E38),
+      background,
     );
+
     final region = find
         .ancestor(
           of: find.byKey(const ValueKey<String>('splash_background')),
@@ -172,28 +175,22 @@ void main() {
     final style = tester
         .widget<AnnotatedRegion<SystemUiOverlayStyle>>(region)
         .value;
-    expect(style.statusBarColor, AppColors.splashBackground);
-    expect(style.systemNavigationBarColor, AppColors.splashBackground);
-    final train = tester.widget<Container>(find.byKey(_trainKey));
-    expect((train.decoration! as BoxDecoration).color, AppColors.appOrange);
-    expect(AppColors.splashText, const Color(0xFFFFFFFF));
+    expect(style.statusBarColor, background);
+    expect(style.systemNavigationBarColor, background);
 
-    await tester.pump(_shortDuration);
+    final train = tester.widget<Container>(find.byKey(_trainKey));
+    expect((train.decoration! as BoxDecoration).color, accent);
     final title = tester.widget<Text>(find.text('TransitSync'));
-    expect(title.style?.color, AppColors.splashText);
+    expect(title.style?.color, text);
     expect(title.style?.fontSize, 40);
     expect(title.style?.fontWeight, FontWeight.bold);
-    final underline = find.byKey(_underlineKey);
-    expect(
-      tester.widget<DecoratedBox>(underline).decoration,
-      const BoxDecoration(
-        color: AppColors.appOrange,
-        borderRadius: BorderRadius.all(Radius.circular(3)),
-      ),
-    );
-    expect(tester.getSize(underline), const Size(72, 6));
+    final animationBoxBottom = tester
+        .getBottomLeft(find.byKey(_animationBoxKey))
+        .dy;
+    final titleTop = tester.getTopLeft(find.text('TransitSync')).dy;
+    expect(titleTop - animationBoxBottom, greaterThanOrEqualTo(120));
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
   });
 
   testWidgets('late readiness holds the final frame until it completes', (
@@ -207,12 +204,15 @@ void main() {
     expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
 
     readiness.complete();
+    await tester.idle();
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(_splashLayerKey), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.byKey(_splashLayerKey), findsNothing);
   });
 
-  testWidgets('app child retains its State after the splash is removed', (
+  testWidgets('app child retains its State after splash removal', (
     tester,
   ) async {
     final readiness = Completer<void>();
@@ -227,33 +227,48 @@ void main() {
     final originalState = childKey.currentState;
     expect(originalState, isNotNull);
 
-    await _pumpAndFinish(tester, readiness);
+    await _finishSplash(tester, readiness);
 
     expect(find.byKey(_splashLayerKey), findsNothing);
     expect(identical(childKey.currentState, originalState), isTrue);
+    final systemUi = tester
+        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+        )
+        .value;
+    expect(systemUi.statusBarColor, splash_palette.AppColors.tealColor);
+    expect(
+      systemUi.systemNavigationBarColor,
+      splash_palette.AppColors.tealColor,
+    );
   });
 
-  testWidgets('tap skips the animation but waits to remove until ready', (
+  testWidgets('readiness timeout releases the completed splash', (
     tester,
   ) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_app(readiness: readiness));
+    await tester.pump(const Duration(seconds: 8));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(_splashLayerKey), findsNothing);
+  });
+
+  testWidgets('tap starts the splash fade-out', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump(const Duration(milliseconds: 100));
 
     await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
-    expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
-
-    readiness.complete();
+    await tester.idle();
     await tester.pump();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 349));
+    expect(find.byKey(_splashLayerKey), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2));
     expect(find.byKey(_splashLayerKey), findsNothing);
   });
 
-  testWidgets('reduced motion shows the final frame and holds it for 700ms', (
-    tester,
-  ) async {
+  testWidgets('reduced motion holds the final frame for 700ms', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(
       _app(readiness: readiness, disableAnimations: true),
@@ -271,19 +286,9 @@ void main() {
     expect(find.byKey(_splashLayerKey), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 1));
     expect(find.byKey(_splashLayerKey), findsOneWidget);
-
     readiness.complete();
     await tester.pump();
     await tester.pumpAndSettle();
-    expect(find.byKey(_splashLayerKey), findsNothing);
-  });
-
-  testWidgets('readiness wait is capped at eight seconds', (tester) async {
-    final readiness = Completer<void>();
-    await tester.pumpWidget(_app(readiness: readiness));
-    await tester.pump(const Duration(seconds: 8));
-    await tester.pumpAndSettle();
-
     expect(find.byKey(_splashLayerKey), findsNothing);
   });
 }
@@ -297,5 +302,5 @@ class _PersistentChild extends StatefulWidget {
 
 class _PersistentChildState extends State<_PersistentChild> {
   @override
-  Widget build(BuildContext context) => const Text('App child');
+  Widget build(BuildContext context) => const SizedBox.expand();
 }

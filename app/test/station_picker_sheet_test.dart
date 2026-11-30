@@ -45,16 +45,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pumpAndSettle();
-    expect(find.text('مترو القاهرة'), findsOneWidget);
+    expect(find.text('القاهرة'), findsOneWidget);
 
     tester.widget<TextField>(find.byType(TextField)).onChanged!('Cairo Metro');
     await tester.pump();
-    expect(find.text('مترو القاهرة'), findsOneWidget);
+    expect(find.text('القاهرة'), findsOneWidget);
     expect(find.text('ترام الإسكندرية'), findsNothing);
 
     tester.widget<TextField>(find.byType(TextField)).onChanged!('الإسكندرية');
     await tester.pump();
     expect(find.text('ترام الإسكندرية'), findsOneWidget);
-    expect(find.text('مترو القاهرة'), findsNothing);
+    expect(find.text('القاهرة'), findsNothing);
   });
 }

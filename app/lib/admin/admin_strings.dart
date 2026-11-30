@@ -168,7 +168,7 @@ class AdminStrings {
   String get linesSection =>
       _text(ar: 'الخطوط', en: 'Lines', fr: 'Lignes', de: 'Linien', it: 'Linee');
   String get noUsers => _text(
-    ar: 'لا يوجد مستخدمون بعد - سيظهر المستخدمون الحقيقيون بعد ربط الباك إند',
+    ar: 'لم تُربط بيانات المستخدمين بالباك إند بعد.',
     en: 'No users yet - real users will appear after backend',
     fr: 'Aucun utilisateur pour le moment. Les utilisateurs apparaîtront après la connexion du serveur.',
     de: 'Noch keine Benutzer. Echte Benutzer erscheinen nach der Backend-Anbindung.',
@@ -188,6 +188,20 @@ class AdminStrings {
     de: 'Passwort',
     it: 'Password',
   );
+  String get serverAdminToken => _text(
+    ar: 'رمز دخول الخادم للإدارة',
+    en: 'Server admin access token',
+    fr: 'Jeton administrateur du serveur',
+    de: 'Server-Admin-Zugriffstoken',
+    it: 'Token di accesso amministratore',
+  );
+  String get serverAdminTokenHelp => _text(
+    ar: 'أدخل الرمز المُعدّ في TRANSITSYNC_ADMIN_TOKEN على الخادم.',
+    en: 'Enter the token configured as TRANSITSYNC_ADMIN_TOKEN on the server.',
+    fr: 'Saisissez le jeton défini par TRANSITSYNC_ADMIN_TOKEN sur le serveur.',
+    de: 'Gib das auf dem Server konfigurierte TRANSITSYNC_ADMIN_TOKEN ein.',
+    it: 'Inserisci il token configurato come TRANSITSYNC_ADMIN_TOKEN sul server.',
+  );
   String get signIn => _text(
     ar: 'تسجيل الدخول',
     en: 'Sign in',
@@ -202,6 +216,114 @@ class AdminStrings {
     de: 'Ungültige Admin-Anmeldedaten',
     it: 'Credenziali amministratore non valide',
   );
+  String get adminServerUnavailable => _text(
+    ar: 'تعذر الاتصال بخادم الإدارة. تحقق من الاتصال وحاول مجددًا.',
+    en: 'Could not reach the admin server. Check your connection and try again.',
+    fr: 'Serveur administratif inaccessible. Vérifiez la connexion et réessayez.',
+    de: 'Admin-Server nicht erreichbar. Verbindung prüfen und erneut versuchen.',
+    it: 'Server amministrativo non raggiungibile. Controlla la connessione e riprova.',
+  );
+  String get liveEventsTitle => _text(
+    ar: 'التحديثات المباشرة',
+    en: 'Live updates',
+    fr: 'Mises à jour en direct',
+    de: 'Live-Aktualisierungen',
+    it: 'Aggiornamenti in tempo reale',
+  );
+  String get liveFeedUnavailable => _text(
+    ar: 'التحديثات المباشرة غير متاحة. تحقق من رمز الخادم والاتصال.',
+    en: 'Live updates are unavailable. Check the server token and connection.',
+    fr: 'Mises à jour indisponibles. Vérifiez le jeton et la connexion.',
+    de: 'Live-Updates nicht verfügbar. Token und Verbindung prüfen.',
+    it: 'Aggiornamenti non disponibili. Verifica token e connessione.',
+  );
+  String get liveFeedEmpty => _text(
+    ar: 'لا توجد تحديثات جديدة.',
+    en: 'No recent updates.',
+    fr: 'Aucune mise à jour récente.',
+    de: 'Keine aktuellen Updates.',
+    it: 'Nessun aggiornamento recente.',
+  );
+  String get newEventBadge =>
+      _text(ar: 'جديد', en: 'NEW', fr: 'NOUVEAU', de: 'NEU', it: 'NUOVO');
+  String get aiReportsTitle => _text(
+    ar: 'بلاغات الرحلات والتأخير',
+    en: 'Trip and delay reports',
+    fr: 'Signalements de trajet et de retard',
+    de: 'Fahrt- und Verspätungsmeldungen',
+    it: 'Segnalazioni di viaggio e ritardo',
+  );
+  String get aiReportDelay => _text(
+    ar: 'تأخير مُبلغ عنه',
+    en: 'Reported delay',
+    fr: 'Retard signalé',
+    de: 'Gemeldete Verspätung',
+    it: 'Ritardo segnalato',
+  );
+  String get aiReportArrival => _text(
+    ar: 'وصول فعلي',
+    en: 'Actual arrival',
+    fr: 'Arrivée réelle',
+    de: 'Tatsächliche Ankunft',
+    it: 'Arrivo effettivo',
+  );
+  String get aiReportNoNote => _text(
+    ar: 'لا توجد ملاحظة',
+    en: 'No note',
+    fr: 'Aucune note',
+    de: 'Keine Notiz',
+    it: 'Nessuna nota',
+  );
+  String minutesLabel(int count) => switch (languageCode) {
+    'ar' =>
+      count == 1
+          ? 'دقيقة'
+          : count == 2
+          ? 'دقيقتان'
+          : 'دقائق',
+    'fr' => 'min',
+    'de' => 'Min.',
+    'it' => 'min',
+    _ => count == 1 ? 'minute' : 'minutes',
+  };
+  String eventTitle(String eventType, String resource) =>
+      switch ('$eventType:$resource') {
+        'rating.created:rating' => _text(
+          ar: 'تقييم جديد',
+          en: 'New rating',
+          fr: 'Nouvelle évaluation',
+          de: 'Neue Bewertung',
+          it: 'Nuova valutazione',
+        ),
+        'report.created:ai_report' => _text(
+          ar: 'بلاغ رحلة جديد',
+          en: 'New trip report',
+          fr: 'Nouveau signalement de trajet',
+          de: 'Neue Fahrtmeldung',
+          it: 'Nuova segnalazione di viaggio',
+        ),
+        'report.created:station_crowd_report' => _text(
+          ar: 'بلاغ ازدحام جديد',
+          en: 'New crowd report',
+          fr: 'Nouveau signalement d’affluence',
+          de: 'Neue Auslastungsmeldung',
+          it: 'Nuova segnalazione di affollamento',
+        ),
+        'journey.created:carbon_record' => _text(
+          ar: 'رحلة جديدة',
+          en: 'New journey',
+          fr: 'Nouveau trajet',
+          de: 'Neue Fahrt',
+          it: 'Nuovo viaggio',
+        ),
+        _ => _text(
+          ar: 'تحديث جديد',
+          en: 'New update',
+          fr: 'Nouvelle mise à jour',
+          de: 'Neues Update',
+          it: 'Nuovo aggiornamento',
+        ),
+      };
   String get couldNotLoadStations => _text(
     ar: 'تعذر تحميل المحطات، يرجى المحاولة لاحقًا',
     en: 'Could not load stations; please try again',

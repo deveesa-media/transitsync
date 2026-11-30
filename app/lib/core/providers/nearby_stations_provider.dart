@@ -191,12 +191,14 @@ final nearestStationsProvider = Provider<AsyncValue<List<NearestStation>>>((
   final stationList = ref.watch(localNearbyStationsProvider);
   final service = ref.watch(nearestStationServiceProvider);
   return stationList.whenData((stations) {
+    final uniqueStations = {for (final station in stations) station.id: station}
+        .values;
     final position = nearby.position;
     if (position == null) {
       const preferredGovernorate = 'minya';
       final languageCode = settings.locale?.languageCode ?? 'en';
       final fallbackStations =
-          stations
+          uniqueStations
               .where(
                 (station) =>
                     nearby.modeFilter == null ||
@@ -239,6 +241,8 @@ final nearestStationsProvider = Provider<AsyncValue<List<NearestStation>>>((
       maxWalkingDistanceMeters: settings.maxWalkingDistanceMeters,
       mode: nearby.modeFilter,
       limit: AppConfig.nearestStationLimit,
+      maxDistanceMeters: AppConfig.nearbyStationCoverageWarningMeters
+          .toDouble(),
     );
   });
 });

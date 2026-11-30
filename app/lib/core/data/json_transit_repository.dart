@@ -114,8 +114,15 @@ class JsonTransitRepository implements TransitRepository {
     switch (t.toLowerCase().trim()) {
       case 'metro':
       case 'subway':
-      case 'light_rail':
         return TransitMode.metro;
+      case 'monorail':
+        return TransitMode.monorail;
+      case 'electric_train':
+      case 'light_rail':
+      case 'lrt':
+        return TransitMode.electricTrain;
+      case 'brt':
+        return TransitMode.brt;
       case 'train':
       case 'rail':
       case 'railway':
@@ -150,7 +157,7 @@ class JsonTransitRepository implements TransitRepository {
   }
 
   String _cityToGovId(String city) {
-    var c = city.toLowerCase().trim();
+    var c = city.toLowerCase().trim().replaceAll(RegExp(r'\s+\d+$'), '');
     // Normalize: "El-Minya", "Al-Minya", "El Minya" -> "minya"
     c = c
         .replaceAll('el-', '')
@@ -162,6 +169,8 @@ class JsonTransitRepository implements TransitRepository {
 
     const map = {
       'cairo': 'cairo',
+      'egypt': 'cairo',
+      'greater cairo': 'cairo',
       'giza': 'giza',
       'alexandria': 'alexandria',
       'qalyubia': 'qalyubia',
@@ -175,6 +184,7 @@ class JsonTransitRepository implements TransitRepository {
       'menoufia': 'monufia',
       'beheira': 'beheira',
       'kafr el sheikh': 'kafr-el-sheikh',
+      'kafr sheikh': 'kafr-el-sheikh',
       'damietta': 'damietta',
       'port said': 'port-said',
       'ismailia': 'ismailia',
@@ -213,6 +223,8 @@ class JsonTransitRepository implements TransitRepository {
       'heliopolis': 'cairo',
       'maadi': 'cairo',
       'shubra': 'cairo',
+      'shubra el kheima': 'qalyubia',
+      'shubra kheima': 'qalyubia',
       'zagazig': 'sharqia',
       'mansoura': 'dakahlia',
       'tanta': 'gharbia',

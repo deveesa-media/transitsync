@@ -5,6 +5,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('station label shows only the active language', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: StationNameLabel(
+            name: 'مغاغة',
+            englishName: 'Maghagheh',
+            englishOnly: false,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Maghagheh'), findsOneWidget);
+    expect(find.text('مغاغة'), findsNothing);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: StationNameLabel(
+            name: 'مغاغة',
+            englishName: 'Maghagheh',
+            englishOnly: false,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('مغاغة'), findsOneWidget);
+    expect(find.text('Maghagheh'), findsNothing);
+  });
+
   testWidgets('Arabic fallback identifies an English-only station name', (
     tester,
   ) async {
@@ -22,6 +60,29 @@ void main() {
 
     expect(find.text('Sudan'), findsOneWidget);
     expect(find.text('الاسم بالإنجليزية فقط'), findsOneWidget);
+  });
+
+  testWidgets('Arabic labels fall back to a source English name', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: StationNameLabel(
+            name: '',
+            englishName: 'Sudan',
+            englishOnly: true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Sudan'), findsOneWidget);
+    expect(find.text('محطة بدون اسم'), findsNothing);
   });
 
   testWidgets('invalid station names use the localized placeholder', (

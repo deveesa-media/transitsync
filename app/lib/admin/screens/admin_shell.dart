@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/providers/admin_live_provider.dart';
+import '../../core/providers/admin_ratings_provider.dart';
 import '../../core/motion/motion_tokens.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/logo_mark.dart';
 import '../../theme/app_theme.dart';
+import '../admin_live_service.dart';
 import '../admin_strings.dart';
 import '../auth_provider.dart';
 import 'admin_settings_screen.dart';
@@ -37,6 +40,29 @@ class AdminShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<AsyncValue<List<AdminLiveEvent>>>(adminLiveEventsProvider, (
+      previous,
+      next,
+    ) {
+      final events = next.asData?.value;
+      if (events == null || events.isEmpty) return;
+      final previousEvents =
+          previous?.asData?.value ?? const <AdminLiveEvent>[];
+      final previousLatestId = previousEvents.isEmpty
+          ? 0
+          : previousEvents.first.id;
+      for (final event in events.where(
+        (event) => event.id > previousLatestId,
+      )) {
+        if (event.resource == 'rating') {
+          ref.invalidate(adminRatingsProvider);
+        }
+        if (event.resource == 'ai_report') {
+          ref.invalidate(adminAiReportsProvider);
+        }
+      }
+    });
+    ref.watch(adminLiveEventsProvider);
     final strings = AdminStrings.of(context);
     final theme = Theme.of(context);
     final labels = [strings.overview, strings.stations, strings.users];
