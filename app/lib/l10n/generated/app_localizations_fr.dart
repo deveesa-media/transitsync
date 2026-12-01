@@ -872,6 +872,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · communauté';
 
   @override
+  String get mapSourceGoogleMaps => 'Google Maps';
+
+  @override
   String get noSchedulesAvailable =>
       'Aucun horaire vérifié n’est encore disponible ; les résultats de trajet ne peuvent pas être affichés.';
 

@@ -7,7 +7,7 @@ import '../models/gtfs_metro_station.dart';
 import '../models/transit_data.dart';
 import '../services/api_service.dart';
 import '../services/nearest_station_service.dart';
-import 'connectivity_provider.dart';
+import '../services/station_service.dart';
 import 'settings_provider.dart';
 
 const _offlineCacheUpdatedAtKey = 'transitsync.offline_cache_updated_at.v1';
@@ -52,18 +52,21 @@ final apiServiceProvider = Provider<ApiService>((ref) {
   );
 });
 
-/// The whole dataset (stations, lines, official routes). Loaded once.
-final transitDatasetProvider = FutureProvider<TransitDataset>((ref) {
-  ref.listen(connectivityProvider, (previous, next) {
-    if (previous?.asData?.value == false && next.asData?.value == true) {
-      ref.invalidateSelf();
-    }
-  });
-  return ref.watch(apiServiceProvider).fetchDataset();
-});
+final stationServiceProvider = Provider<StationService>(
+  (ref) => StationService(),
+);
 
+/// One cached station dataset shared by all passenger screens.
+final stationDatasetProvider = FutureProvider<TransitDataset>(
+  (ref) => ref.watch(stationServiceProvider).load(),
+);
+
+/// Compatibility providers for existing consumers, backed by the shared cache.
+final transitDatasetProvider = FutureProvider<TransitDataset>(
+  (ref) => ref.watch(stationDatasetProvider.future),
+);
 final localTransitDatasetProvider = FutureProvider<TransitDataset>(
-  (ref) => ApiService(source: AssetTransitDataSource()).fetchDataset(),
+  (ref) => ref.watch(stationDatasetProvider.future),
 );
 
 final gtfsMetroStationsProvider = FutureProvider<List<GtfsMetroStation>>((

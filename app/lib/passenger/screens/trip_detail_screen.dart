@@ -78,12 +78,15 @@ class TripDetailScreen extends ConsumerWidget {
                   ),
                 );
               }
-              return _TripBody(
-                trip: trip,
-                queryFromId: savedRoute?.fromId ?? fromId,
-                queryToId: savedRoute?.toId ?? toId,
-                fromName: savedRoute?.fromName ?? fromName,
-                toName: savedRoute?.toName ?? toName,
+              return Hero(
+                tag: 'trip_${trip.id}',
+                child: _TripBody(
+                  trip: trip,
+                  queryFromId: savedRoute?.fromId ?? fromId,
+                  queryToId: savedRoute?.toId ?? toId,
+                  fromName: savedRoute?.fromName ?? fromName,
+                  toName: savedRoute?.toName ?? toName,
+                ),
               );
             },
           ),

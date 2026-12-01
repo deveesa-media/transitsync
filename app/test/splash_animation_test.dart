@@ -1,20 +1,16 @@
 import 'dart:async';
 
 import 'package:app/core/motion/splash_overlay.dart';
-import 'package:app/core/theme/app_colors.dart' as splash_palette;
+import 'package:app/core/theme/app_colors.dart' as palette;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _shortDuration = Duration(seconds: 1);
-const _splashLayerKey = ValueKey<String>('splash_layer');
-const _animationBoxKey = ValueKey<String>('splash_animation_box');
+const _animationDuration = Duration(milliseconds: 2600);
 const _trainKey = ValueKey<String>('splash_train');
-const _nameKey = ValueKey<String>('splash_name');
 
 Widget _app({
   required Completer<void> readiness,
-  Duration duration = _shortDuration,
   Widget? child,
   bool disableAnimations = false,
 }) {
@@ -28,8 +24,7 @@ Widget _app({
     home: SizedBox.expand(
       child: SplashOverlay.forTesting(
         readinessFuture: readiness.future,
-        duration: duration,
-        child: child ?? const ColoredBox(color: Colors.blue),
+        child: child ?? const SizedBox.expand(),
       ),
     ),
   );
@@ -37,29 +32,28 @@ Widget _app({
 
 Future<void> _finishSplash(
   WidgetTester tester,
-  Completer<void> readiness, {
-  Duration duration = _shortDuration,
-}) async {
+  Completer<void> readiness,
+) async {
   if (!readiness.isCompleted) readiness.complete();
+  await tester.idle();
   await tester.pump();
-  await tester.pump(duration);
+  await tester.pump(_animationDuration);
   await tester.pumpAndSettle();
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('four keyed station rings are present', (tester) async {
+  testWidgets('train and name sequence exists without a logo', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
-
-    for (var index = 0; index < 4; index++) {
-      expect(
-        find.byKey(ValueKey<String>('splash_station_$index')),
-        findsOneWidget,
-      );
-    }
+    expect(find.byKey(_trainKey), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      0,
+    );
 
     await _finishSplash(tester, readiness);
   });
@@ -74,60 +68,70 @@ void main() {
     await _finishSplash(tester, readiness);
   });
 
-  testWidgets('train follows the S route bottom-left to top-right', (
+  testWidgets('splash contains no logo and contains the train and name', (
     tester,
   ) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_app(readiness: readiness));
+    await tester.pump();
+
+    expect(find.byType(Image), findsNothing);
+    expect(find.byKey(_trainKey), findsOneWidget);
+    expect(find.text('TransitSync'), findsOneWidget);
+
+    await _finishSplash(tester, readiness);
+  });
+
+  testWidgets('train follows left-to-right across the track', (tester) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final readiness = Completer<void>();
-    const duration = Duration(milliseconds: 2800);
-    await tester.pumpWidget(_app(readiness: readiness, duration: duration));
+    await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
 
-    final box = find.byKey(_animationBoxKey);
-    expect(tester.getSize(box), const Size(360, 220));
-    final boxOrigin = tester.getTopLeft(box);
+    final screenWidth =
+        tester.view.physicalSize.width / tester.view.devicePixelRatio;
     final train = find.byKey(_trainKey);
+    await tester.pump(const Duration(milliseconds: 800));
+    final at800 = tester.getRect(train).left;
+    expect(at800, greaterThan(0));
+    expect(at800, lessThan(screenWidth));
 
-    await tester.pump(const Duration(milliseconds: 560));
-    final atTwentyPercent = tester.getCenter(train) - boxOrigin;
-    expect(atTwentyPercent.dx, lessThan(100));
-    expect(atTwentyPercent.dy, greaterThan(120));
-
-    await tester.pump(const Duration(milliseconds: 840));
-    final atFiftyPercent = tester.getCenter(train) - boxOrigin;
-    expect(atFiftyPercent.dx, greaterThan(atTwentyPercent.dx));
-
-    await tester.pump(const Duration(milliseconds: 616));
-    final atSeventyTwoPercent = tester.getCenter(train) - boxOrigin;
-    expect(atSeventyTwoPercent.dx, greaterThan(270));
-    expect(atSeventyTwoPercent.dy, lessThan(60));
-    expect(atSeventyTwoPercent.dy, lessThan(atTwentyPercent.dy));
-
-    await _finishSplash(tester, readiness, duration: duration);
-  });
-
-  testWidgets('name is hidden at 50 percent and visible at 100 percent', (
-    tester,
-  ) async {
-    final readiness = Completer<void>();
-    await tester.pumpWidget(_app(readiness: readiness));
-    await tester.pump(const Duration(milliseconds: 500));
-
-    expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 0);
-
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
+    await tester.pump(const Duration(milliseconds: 800));
+    final at1600 = tester.getRect(train).left;
+    expect(at1600, greaterThan(screenWidth - 100));
 
     await _finishSplash(tester, readiness);
   });
 
-  testWidgets('train is upright without a rotated Transform ancestor', (
+  testWidgets('name starts after 1600 ms and is visible at completion', (
     tester,
   ) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_app(readiness: readiness));
+    await tester.pump();
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      0,
+    );
+    await tester.pump(const Duration(milliseconds: 1300));
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      0,
+    );
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      closeTo(1.0, 0.0001),
+    );
+
+    await _finishSplash(tester, readiness);
+  });
+
+  testWidgets('train has no rotated Transform ancestor', (tester) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump(const Duration(milliseconds: 500));
@@ -144,19 +148,17 @@ void main() {
     await _finishSplash(tester, readiness);
   });
 
-  testWidgets('splash palette and system bars use the requested colors', (
+  testWidgets('splash uses requested colors and system-bar styling', (
     tester,
   ) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
     await tester.pump();
 
-    const background = Color(0xFF0F343D);
-    const accent = Color(0xFFF57C00);
-    const text = Color(0xFFFFFFFF);
-    expect(splash_palette.splashBackground, background);
-    expect(splash_palette.splashAccent, accent);
-    expect(splash_palette.splashText, text);
+    const background = Color(0xFF0B1626);
+    expect(palette.splashBackground, background);
+    expect(palette.splashAccent, const Color(0xFFFFB300));
+    expect(palette.splashText, const Color(0xFFFFFFFF));
     expect(
       tester
           .widget<Material>(
@@ -165,7 +167,6 @@ void main() {
           .color,
       background,
     );
-
     final region = find
         .ancestor(
           of: find.byKey(const ValueKey<String>('splash_background')),
@@ -177,18 +178,20 @@ void main() {
         .value;
     expect(style.statusBarColor, background);
     expect(style.systemNavigationBarColor, background);
+    expect(style.statusBarIconBrightness, Brightness.light);
+    expect(style.systemNavigationBarIconBrightness, Brightness.light);
 
-    final train = tester.widget<Container>(find.byKey(_trainKey));
-    expect((train.decoration! as BoxDecoration).color, accent);
-    final title = tester.widget<Text>(find.text('TransitSync'));
-    expect(title.style?.color, text);
-    expect(title.style?.fontSize, 40);
-    expect(title.style?.fontWeight, FontWeight.bold);
-    final animationBoxBottom = tester
-        .getBottomLeft(find.byKey(_animationBoxKey))
-        .dy;
-    final titleTop = tester.getTopLeft(find.text('TransitSync')).dy;
-    expect(titleTop - animationBoxBottom, greaterThanOrEqualTo(120));
+    await _finishSplash(tester, readiness);
+  });
+
+  testWidgets('train stays in the track above the name', (tester) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_app(readiness: readiness));
+    await tester.pump(const Duration(milliseconds: 1600));
+
+    final trainRect = tester.getRect(find.byKey(_trainKey));
+    final nameRect = tester.getRect(find.text('TransitSync'));
+    expect(trainRect.bottom, lessThan(nameRect.top));
 
     await _finishSplash(tester, readiness);
   });
@@ -198,18 +201,29 @@ void main() {
   ) async {
     final readiness = Completer<void>();
     await tester.pumpWidget(_app(readiness: readiness));
-    await tester.pump(_shortDuration);
+    await tester.pump(_animationDuration);
 
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
-    expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
+    expect(find.byKey(const ValueKey('splash_layer')), findsOneWidget);
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      1,
+    );
 
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byKey(const ValueKey('splash_layer')), findsOneWidget);
     readiness.complete();
     await tester.idle();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 349));
+    expect(find.byKey(const ValueKey('splash_layer')), findsOneWidget);
+    expect(
+      tester
+          .widget<Opacity>(find.byKey(const ValueKey('splash_overlay_opacity')))
+          .opacity,
+      greaterThan(0),
+    );
     await tester.pumpAndSettle();
-    expect(find.byKey(_splashLayerKey), findsNothing);
+    expect(find.byKey(const ValueKey('splash_layer')), findsNothing);
   });
 
   testWidgets('app child retains its State after splash removal', (
@@ -229,21 +243,58 @@ void main() {
 
     await _finishSplash(tester, readiness);
 
-    expect(find.byKey(_splashLayerKey), findsNothing);
+    expect(find.byKey(const ValueKey('splash_layer')), findsNothing);
     expect(identical(childKey.currentState, originalState), isTrue);
-    final systemUi = tester
-        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-          find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
-        )
-        .value;
-    expect(systemUi.statusBarColor, splash_palette.AppColors.tealColor);
-    expect(
-      systemUi.systemNavigationBarColor,
-      splash_palette.AppColors.tealColor,
-    );
   });
 
-  testWidgets('readiness timeout releases the completed splash', (
+  testWidgets('tap skips the motion but still waits for readiness', (
+    tester,
+  ) async {
+    final readiness = Completer<void>();
+    await tester.pumpWidget(_app(readiness: readiness));
+    await tester.pump(const Duration(milliseconds: 100));
+
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('splash_layer')), findsOneWidget);
+    expect(
+      tester.widget<Opacity>(find.byKey(const ValueKey('splash_name'))).opacity,
+      1,
+    );
+
+    readiness.complete();
+    await tester.idle();
+    await tester.pump();
+    expect(
+      tester
+          .widget<Opacity>(find.byKey(const ValueKey('splash_overlay_opacity')))
+          .opacity,
+      1,
+    );
+    await tester.pump(const Duration(milliseconds: 349));
+    expect(
+      tester
+          .widget<Opacity>(find.byKey(const ValueKey('splash_overlay_opacity')))
+          .opacity,
+      greaterThan(0),
+    );
+    expect(find.byKey(const ValueKey('splash_layer')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('splash_layer')), findsNothing);
+  });
+
+  testWidgets('reduced motion shows the final frame immediately', (
+    tester,
+  ) async {
+    final readiness = Completer<void>()..complete();
+    await tester.pumpWidget(
+      _app(readiness: readiness, disableAnimations: true),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('splash_layer')), findsNothing);
+  });
+
+  testWidgets('readiness timeout eventually removes the completed splash', (
     tester,
   ) async {
     final readiness = Completer<void>();
@@ -251,45 +302,21 @@ void main() {
     await tester.pump(const Duration(seconds: 8));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(_splashLayerKey), findsNothing);
+    expect(find.byKey(const ValueKey('splash_layer')), findsNothing);
   });
 
-  testWidgets('tap starts the splash fade-out', (tester) async {
+  testWidgets('splash exposes only its TransitSync semantics label', (
+    tester,
+  ) async {
     final readiness = Completer<void>();
+    final semantics = tester.ensureSemantics();
     await tester.pumpWidget(_app(readiness: readiness));
-    await tester.pump(const Duration(milliseconds: 100));
-
-    await tester.tapAt(const Offset(10, 10));
-    await tester.idle();
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 349));
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 2));
-    expect(find.byKey(_splashLayerKey), findsNothing);
-  });
-
-  testWidgets('reduced motion holds the final frame for 700ms', (tester) async {
-    final readiness = Completer<void>();
-    await tester.pumpWidget(
-      _app(readiness: readiness, disableAnimations: true),
-    );
     await tester.pump();
 
-    final box = find.byKey(_animationBoxKey);
-    final train = find.byKey(_trainKey);
-    final center = tester.getCenter(train) - tester.getTopLeft(box);
-    expect(center.dx, greaterThan(270));
-    expect(center.dy, lessThan(60));
-    expect(tester.widget<Opacity>(find.byKey(_nameKey)).opacity, 1);
+    expect(find.bySemanticsLabel('TransitSync'), findsOneWidget);
 
-    await tester.pump(const Duration(milliseconds: 699));
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 1));
-    expect(find.byKey(_splashLayerKey), findsOneWidget);
-    readiness.complete();
-    await tester.pump();
-    await tester.pumpAndSettle();
-    expect(find.byKey(_splashLayerKey), findsNothing);
+    await _finishSplash(tester, readiness);
+    semantics.dispose();
   });
 }
 

@@ -327,6 +327,7 @@
   "mapSourceOfficial": "Fuente oficial",
   "mapSourceOpenData": "Datos abiertos",
   "mapSourceOsm": "OpenStreetMap · comunidad",
+  "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "Aún no hay horarios verificados, por lo que no se pueden mostrar resultados de viaje.",
   "modeTram": "Tranvía",
   "modeFerry": "Ferri",

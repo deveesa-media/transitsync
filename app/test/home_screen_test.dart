@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/core/models/transit_data.dart';
+import 'package:app/core/models/local_transit_data.dart';
+import 'package:app/core/providers/local_transit_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/theme/app_theme.dart';
@@ -13,6 +15,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+Color? _cardBackground(WidgetTester tester, Finder card) {
+  final decoration = tester.widget<DecoratedBox>(
+    find.descendant(of: card, matching: find.byType(DecoratedBox)).first,
+  );
+  return (decoration.decoration as BoxDecoration).color;
+}
+
+Color? _firstTextColor(WidgetTester tester, Finder card) {
+  final text = tester.widget<Text>(
+    find.descendant(of: card, matching: find.byType(Text)).first,
+  );
+  return text.style?.color;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -35,6 +51,42 @@ void main() {
       lines: routesDataset.lines,
       routes: routesDataset.routes,
     );
+  });
+
+  testWidgets('Home 360px header keeps logo and title fully visible', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) async => routesDataset),
+          localTransitDatasetProvider.overrideWith((ref) async => homeDataset),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('TransitSync'), findsOneWidget);
+    final logo = find.byKey(const ValueKey<String>('logo-mark-circle'));
+    expect(logo, findsOneWidget);
+    expect(tester.getSize(logo), const Size(40, 40));
+    expect(tester.getRect(logo).left, greaterThanOrEqualTo(0));
+    expect(tester.getRect(logo).right, lessThanOrEqualTo(360));
   });
 
   testWidgets('Home renders line cards and five stations from local data', (
@@ -66,18 +118,18 @@ void main() {
       find.byKey(const ValueKey<String>('home-operational-pressure')),
       findsOneWidget,
     );
-    final logo = tester.widget<Container>(
+    final logo = tester.widget<ClipRRect>(
       find.byKey(const ValueKey<String>('logo-mark-circle')),
     );
     expect(
       tester.getSize(find.byKey(const ValueKey<String>('logo-mark-circle'))),
       const Size(40, 40),
     );
-    expect((logo.decoration! as BoxDecoration).shape, BoxShape.circle);
+    expect(logo.borderRadius, BorderRadius.circular(10));
     expect(
       find.descendant(
         of: find.byKey(const ValueKey<String>('logo-mark-circle')),
-        matching: find.byType(ClipOval),
+        matching: find.byType(Image),
       ),
       findsOneWidget,
     );
@@ -94,6 +146,8 @@ void main() {
     );
     expect(routeCards, findsNWidgets(2));
     expect(tester.getSize(routeCards.first).height, 110);
+    expect(_cardBackground(tester, routeCards.first), AppColors.card);
+    expect(_firstTextColor(tester, routeCards.first), AppColors.textOnCard);
     final stationRows = find.byWidgetPredicate(
       (widget) =>
           widget.key is ValueKey<String> &&
@@ -101,12 +155,50 @@ void main() {
     );
     expect(stationRows, findsNWidgets(5));
     expect(tester.getSize(stationRows.first).height, 66);
+    expect(_cardBackground(tester, stationRows.first), AppColors.card);
+    expect(_firstTextColor(tester, stationRows.first), AppColors.textOnCard);
     expect(find.text('مغاغة'), findsWidgets);
-    expect(find.text('محطة إشنين'), findsOneWidget);
-    expect(find.text('محطة أبا الوقف'), findsOneWidget);
+    expect(find.text('الفشن'), findsOneWidget);
+    expect(find.text('أبا الوقف'), findsOneWidget);
     expect(find.text('الفنت'), findsOneWidget);
     expect(find.text('بني مزار'), findsOneWidget);
+    expect(find.text('المنيا'), findsWidgets);
+    expect(find.text('بني سويف'), findsWidgets);
+    expect(find.text('Beni Suef'), findsNothing);
     expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) async => routesDataset),
+          localTransitDatasetProvider.overrideWith((ref) async => homeDataset),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final darkRouteCard = find.byWidgetPredicate(
+      (widget) =>
+          widget.key is ValueKey<String> &&
+          (widget.key! as ValueKey<String>).value.startsWith('home-line-'),
+    );
+    final darkStationCard = find.byWidgetPredicate(
+      (widget) =>
+          widget.key is ValueKey<String> &&
+          (widget.key! as ValueKey<String>).value.startsWith('home-nearest-'),
+    );
+    expect(_cardBackground(tester, darkRouteCard), AppColors.cardDark);
+    expect(_cardBackground(tester, darkStationCard), AppColors.cardDark);
+    expect(_firstTextColor(tester, darkRouteCard), AppColors.textOnCardDark);
+    expect(_firstTextColor(tester, darkStationCard), AppColors.textOnCardDark);
   });
 
   testWidgets('Home cards update immediately with the selected language', (
@@ -144,7 +236,7 @@ void main() {
     expect(find.text(l10n.homeLineSharaElKheimaToElAteeb), findsOneWidget);
     expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
     expect(find.text(l10n.homeLineStationCount('20')), findsOneWidget);
-    expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+    expect(find.text('مغاغة'), findsWidgets);
     expect(find.text(l10n.homeFromPrompt), findsOneWidget);
     expect(find.text(l10n.homeToPrompt), findsOneWidget);
     expect(find.text(l10n.homeNearestTitle), findsWidgets);
@@ -160,7 +252,7 @@ void main() {
     expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
     expect(find.text(l10n.homeLineStationCount('٢٠')), findsOneWidget);
     expect(find.text(l10n.homeLineStationCount('٣٥')), findsOneWidget);
-    expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+    expect(find.text('مغاغة'), findsWidgets);
     expect(find.text(l10n.homeFromPrompt), findsOneWidget);
     expect(find.text(l10n.homeToPrompt), findsOneWidget);
     expect(find.text(l10n.homeNearestTitle), findsWidgets);
@@ -177,7 +269,7 @@ void main() {
       l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
       expect(find.text(l10n.homeLineDahlauToNewMarket), findsOneWidget);
       expect(find.text(l10n.homeLineStationCount('20')), findsOneWidget);
-      expect(find.text(l10n.homeStationMaghagheh), findsWidgets);
+      expect(find.text('مغاغة'), findsWidgets);
       expect(find.text(englishLinesTitle), findsNothing);
       expect(find.text(arabicL10n.homeLineDahlauToNewMarket), findsNothing);
       expect(
@@ -229,6 +321,54 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('recent trips render while the remote dataset is still loading', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final pendingDataset = Completer<TransitDataset>();
+    final recentTrip = RecentTrip(
+      fromId: 'maghagha',
+      toId: 'cairo',
+      fromName: 'مغاغة',
+      toName: 'القاهرة',
+      usedAt: DateTime(2026, 11, 26),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          transitDatasetProvider.overrideWith((ref) => pendingDataset.future),
+          localTransitDatasetProvider.overrideWith((ref) async => homeDataset),
+          homeNearestStationsProvider.overrideWith((ref) async => const []),
+          recentTripsProvider.overrideWith(
+            () => _StaticRecentTripsNotifier([recentTrip]),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('مغاغة → القاهرة'), findsOneWidget);
+    final loadingLabel = AppLocalizations.of(
+      tester.element(find.byType(HomeScreen)),
+    ).loading;
+    expect(find.text(loadingLabel), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    pendingDataset.complete(routesDataset);
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('Home shows fallback cards while transit data loads', (
@@ -352,6 +492,18 @@ void main() {
     );
     expect(card.padding, const EdgeInsets.all(16));
     expect(find.text('مؤشر الضغط التشغيلي'), findsOneWidget);
+
+    final toggle = find.byKey(
+      const ValueKey('home-operational-pressure-toggle'),
+    );
+    await tester.ensureVisible(toggle);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text('[AI تجريبي] · قائم على قواعد'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_less), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text('[AI تجريبي] · قائم على قواعد'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -399,4 +551,13 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+class _StaticRecentTripsNotifier extends RecentTripsNotifier {
+  _StaticRecentTripsNotifier(this.trips);
+
+  final List<RecentTrip> trips;
+
+  @override
+  List<RecentTrip> build() => trips;
 }

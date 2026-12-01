@@ -507,7 +507,7 @@ class SavedItemsScreen extends ConsumerWidget {
       icon: Icons.train_outlined,
       title: station == null
           ? context.l10n.savedItemUnavailable
-          : stationDisplayName(context, station.name(context.langCode)),
+          : stationDisplayName(context, station.name('ar')),
       details: station == null
           ? null
           : DataSourceBadge(source: station.source.json),

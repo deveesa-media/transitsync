@@ -10,6 +10,7 @@ import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/motion/app_motion_scope.dart';
+import '../../ai/honest_features.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
@@ -46,7 +47,7 @@ const _fallbackHomeStations = <TransitStation>[
     id: 'osm-node-520514974',
     nameAr: 'مغاغة',
     nameEn: 'Maghagheh',
-    city: 'Beni Suef',
+    city: 'Minya',
     governorate: 'المنيا',
     lastUpdated: '2026-11-24',
     country: 'EG',
@@ -159,18 +160,18 @@ String _homeLineTitle(BuildContext context, _HomeLineLabel label) =>
 
 String _homeStationName(BuildContext context, TransitStation station) =>
     switch (station.id) {
-      'osm-node-520514974' => context.l10n.homeStationMaghagheh,
-      'osm-node-768585071' => context.l10n.homeStationIshninHalt,
-      'osm-node-2718667239' => context.l10n.homeStationAbaAlWaqf,
-      'osm-node-2718667236' => context.l10n.homeStationAlFant,
-      'osm-node-1060253795' => context.l10n.homeStationBeniMazar,
-      _ => station.name(context.langCode),
+      'osm-node-520514974' => 'مغاغة',
+      'osm-node-768585071' => 'محطة إشنين',
+      'osm-node-2718667239' => 'محطة أبا الوقف',
+      'osm-node-2718667236' => 'الفنت',
+      'osm-node-1060253795' => 'بني مزار',
+      _ => stationDisplayName(context, station.nameAr),
     };
 
 String _homeStationCity(BuildContext context, TransitStation station) =>
-    station.city.toLowerCase() == 'minya'
-    ? context.l10n.homeStationMinya
-    : station.city;
+    station.governorate.trim().isNotEmpty
+    ? station.governorate
+    : context.l10n.stationWithoutName;
 
 String _localizedNumber(BuildContext context, int value) {
   final formatted = NumberFormat.decimalPattern(context.langCode).format(value);
@@ -223,8 +224,8 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: isDark ? AppColors.cardDark : null,
       body: AppMotionScope(
-        staggerStep: const Duration(milliseconds: 100),
-        staggerLimit: 12,
+        staggerStep: const Duration(milliseconds: 60),
+        staggerLimit: 6,
         child: SafeArea(
           child: ContentWidth(
             child: SingleChildScrollView(
@@ -452,6 +453,14 @@ class HomeScreen extends ConsumerWidget {
                         ),
                     ],
                   ),
+                  const _Section(
+                    title: 'Delay & Carbon Estimate',
+                    children: [
+                      _TrainDelayHomeCard(),
+                      _CarbonEstimateCard(),
+                      _OsmCoverageCard(),
+                    ],
+                  ),
                   _Section(
                     title: l10n.recentTripsTitle,
                     trailing: TextButton(
@@ -471,43 +480,41 @@ class HomeScreen extends ConsumerWidget {
                           ),
                         )
                       else
-                        AsyncView<TransitDataset>(
-                          value: datasetState,
-                          onRetry: () => ref.invalidate(transitDatasetProvider),
-                          builder: (dataset) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            spacing: AppSpacing.sm,
-                            children: [
-                              for (final trip in recent.take(3))
-                                _RecentTripCard(
-                                  trip: trip,
-                                  fromSource: dataset
-                                      .station(trip.fromId)
-                                      ?.source
-                                      .json,
-                                  toSource: dataset
-                                      .station(trip.toId)
-                                      ?.source
-                                      .json,
-                                  unavailable:
-                                      dataset.station(trip.fromId) == null ||
-                                      dataset.station(trip.toId) == null,
-                                  onTap:
-                                      dataset.station(trip.fromId) == null ||
-                                          dataset.station(trip.toId) == null
-                                      ? null
-                                      : () => context.push(
-                                          Uri(
-                                            path: '/search/results',
-                                            queryParameters: {
-                                              'from': trip.fromId,
-                                              'to': trip.toId,
-                                            },
-                                          ).toString(),
-                                        ),
-                                ),
-                            ],
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: AppSpacing.sm,
+                          children: [
+                            for (final trip in recent.take(3))
+                              _RecentTripCard(
+                                trip: trip,
+                                fromSource: dataset
+                                    ?.station(trip.fromId)
+                                    ?.source
+                                    .json,
+                                toSource: dataset
+                                    ?.station(trip.toId)
+                                    ?.source
+                                    .json,
+                                unavailable:
+                                    dataset != null &&
+                                    (dataset.station(trip.fromId) == null ||
+                                        dataset.station(trip.toId) == null),
+                                onTap:
+                                    dataset != null &&
+                                        (dataset.station(trip.fromId) == null ||
+                                            dataset.station(trip.toId) == null)
+                                    ? null
+                                    : () => context.push(
+                                        Uri(
+                                          path: '/search/results',
+                                          queryParameters: {
+                                            'from': trip.fromId,
+                                            'to': trip.toId,
+                                          },
+                                        ).toString(),
+                                      ),
+                              ),
+                          ],
                         ),
                       OutlinedButton.icon(
                         key: const ValueKey('home-rate-trip'),
@@ -628,25 +635,21 @@ class _HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.max,
     children: [
       const LogoMark(showName: false, size: 40),
-      const SizedBox(width: 12),
+      const SizedBox(width: 8),
       Flexible(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              context.l10n.appName,
-              style: TextStyle(
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white
-                    : AppColors.tealColor,
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+        child: Text(
+          'TransitSync',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: Theme.of(context).brightness == Brightness.dark
+                ? AppColors.onBackground
+                : AppColors.textOnScaffoldLight,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -864,6 +867,7 @@ class _HomeLineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return SizedBox(
       width: 160,
       height: 110,
@@ -871,8 +875,8 @@ class _HomeLineCard extends StatelessWidget {
         key: ValueKey('home-line-${line.id}'),
         margin: EdgeInsets.zero,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        color: const Color(0xFF0A2E3A),
-        borderColor: const Color(0xFF164C58),
+        color: isDark ? AppColors.cardDark : AppColors.card,
+        borderColor: isDark ? AppColors.borderDark : AppColors.fieldBorder,
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -887,8 +891,8 @@ class _HomeLineCard extends StatelessWidget {
                     _homeLineTitle(context, line.label),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: _homeCardTitleColor(context),
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       height: 1.25,
@@ -902,8 +906,8 @@ class _HomeLineCard extends StatelessWidget {
               context.l10n.homeLineStationCount(
                 _localizedNumber(context, line.stationCount),
               ),
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: _homeCardSubtitleColor(context),
                 fontSize: 14,
                 height: 1.25,
               ),
@@ -922,52 +926,61 @@ class _HomeStationCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 66,
-    child: BorderedCard(
-      key: ValueKey('home-nearest-${station.id}'),
-      margin: EdgeInsets.zero,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      color: const Color(0xFF0A2E3A),
-      borderColor: const Color(0xFF164C58),
-      onTap: onTap,
-      child: Row(
-        children: [
-          const Icon(Icons.train, color: AppColors.appOrange, size: 22),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _homeStationName(context, station),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return SizedBox(
+      height: 66,
+      child: BorderedCard(
+        key: ValueKey('home-nearest-${station.id}'),
+        margin: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        color: isDark ? AppColors.cardDark : AppColors.card,
+        borderColor: isDark ? AppColors.borderDark : AppColors.fieldBorder,
+        onTap: onTap,
+        child: Row(
+          children: [
+            const Icon(Icons.train, color: AppColors.appOrange, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _homeStationName(context, station),
+                    style: TextStyle(
+                      color: isDark
+                          ? AppColors.textOnCardDark
+                          : AppColors.textOnCard,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  _homeStationCity(context, station),
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 12,
-                    height: 1.2,
+                  const SizedBox(height: 3),
+                  Text(
+                    _homeStationCity(context, station),
+                    style: TextStyle(
+                      color: _homeCardSubtitleColor(context),
+                      fontSize: 12,
+                      height: 1.2,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Icon(Icons.chevron_right, size: 20, color: Colors.white70),
-        ],
+            Icon(
+              Icons.chevron_right,
+              size: 20,
+              color: _homeCardSubtitleColor(context),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _OperationalPressureCard extends StatefulWidget {
@@ -985,6 +998,8 @@ class _OperationalPressureCardState extends State<_OperationalPressureCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? AppColors.textOnCardDark : AppColors.textOnCard;
     return BorderedCard(
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.all(16),
@@ -1001,31 +1016,31 @@ class _OperationalPressureCardState extends State<_OperationalPressureCard> {
                   children: [
                     Text(
                       context.l10n.homeOperationalPressureTitle,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: textColor,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     Text(
                       widget.stationName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: textColor),
                     ),
                   ],
                 ),
               ),
-              Semantics(
-                label: context.l10n.homeOperationalPressureTitle,
-                button: true,
-                child: IconButton(
-                  onPressed: () => setState(() => _expanded = !_expanded),
-                  icon: Icon(
-                    _expanded ? Icons.expand_less : Icons.chevron_right,
-                  ),
-                ),
+              IconButton(
+                key: const ValueKey('home-operational-pressure-toggle'),
+                tooltip: _expanded ? 'إخفاء التفاصيل' : 'عرض التفاصيل',
+                onPressed: () => setState(() => _expanded = !_expanded),
+                icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
               ),
             ],
           ),
           if (_expanded) ...[
             const SizedBox(height: 12),
-            const Text('[AI تجريبي - Simulated] · Rule-Based'),
+            const Text('[AI تجريبي] · قائم على قواعد'),
             const SizedBox(height: 4),
             const Text(
               'التوقع غير متاح حتى تتوفر مواعيد موثقة وتقارير فعلية حديثة.',
@@ -1040,6 +1055,120 @@ class _OperationalPressureCardState extends State<_OperationalPressureCard> {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _TrainDelayHomeCard extends StatefulWidget {
+  const _TrainDelayHomeCard();
+
+  @override
+  State<_TrainDelayHomeCard> createState() => _TrainDelayHomeCardState();
+}
+
+class _TrainDelayHomeCardState extends State<_TrainDelayHomeCard> {
+  int _delayMinutes = 15;
+
+  @override
+  Widget build(BuildContext context) {
+    const options = [5, 10, 15, 30];
+    final now = DateTime.now();
+    final scheduled = now.add(const Duration(minutes: 20));
+    final scenario = evaluateTrainDelayScenario(
+      scheduledDeparture: scheduled,
+      now: now,
+      walkingMinutes: 18,
+      delayMinutes: _delayMinutes,
+    );
+    final leave = TimeOfDay.fromDateTime(scenario.leaveAt).format(context);
+    final next = TimeOfDay.fromDateTime(
+      scheduled.add(Duration(minutes: 20 + _delayMinutes)),
+    ).format(context);
+    return BorderedCard(
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'What if train is 15 min late?',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            Slider(
+              value: options.indexOf(_delayMinutes).toDouble(),
+              min: 0,
+              max: 3,
+              divisions: 3,
+              label: '$_delayMinutes min',
+              onChanged: (value) {
+                setState(() => _delayMinutes = options[value.round()]);
+              },
+            ),
+            Text(
+              'لو القطر اتأخر $_delayMinutes دقيقة، اطلع من البيت الساعة $leave',
+            ),
+            Text('هتلحق ولا لأ؟ ${scenario.canReach ? 'Yes' : 'No'}'),
+            Text('البديل: القطر اللي بعده الساعة $next'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CarbonEstimateCard extends StatelessWidget {
+  const _CarbonEstimateCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return BorderedCard(
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Carbon Estimate',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            SizedBox(height: 4),
+            Text('—'),
+            Text('Add distance to estimate'),
+            SizedBox(height: 4),
+            Text(
+              'Estimate, based on DEFRA factors',
+              style: TextStyle(fontSize: 11),
+            ),
+            Text('Source: DEFRA 2024, IPCC', style: TextStyle(fontSize: 11)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OsmCoverageCard extends StatelessWidget {
+  const _OsmCoverageCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return BorderedCard(
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '7.4% of governorates have < 5 stations in OpenStreetMap',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'This is why we use passenger reports + local data, not only maps.',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1182,8 +1311,8 @@ class _RecentTripCard extends StatelessWidget {
                       context.l10n.savedItemUnavailable,
                       style: context.text.bodySmall,
                     ),
-                  DataSourceBadge(source: fromSource ?? 'unknown'),
-                  DataSourceBadge(source: toSource ?? 'unknown'),
+                  if (fromSource != null) DataSourceBadge(source: fromSource!),
+                  if (toSource != null) DataSourceBadge(source: toSource!),
                 ],
               ),
             ],
@@ -1226,8 +1355,6 @@ class _FavoriteCards extends StatelessWidget {
                 Expanded(
                   child: StationNameLabel(
                     name: station.nameAr,
-                    englishName: station.nameEn,
-                    englishOnly: false,
                     style: context.text.titleMedium?.copyWith(
                       color: _homeCardTitleColor(context),
                     ),

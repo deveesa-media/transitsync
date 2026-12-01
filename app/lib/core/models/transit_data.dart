@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import '../utils/egypt_transit_regions.dart';
@@ -20,6 +22,7 @@ final RegExp _stationNamePunctuation = RegExp(
 /// Where a fact comes from. Shown to the user as a badge.
 enum DataSource {
   official('official'),
+  googleMaps('google_maps'),
   openData('open_data'),
   osm('osm');
 
@@ -260,7 +263,9 @@ class TransitStation {
     );
     final nameAr = _required<String>(json, 'name_ar', where);
     if (!_isUsableArabicStationName(nameAr)) {
-      throw FormatException('$where: a real Arabic-only station name is required');
+      throw FormatException(
+        '$where: a real Arabic-only station name is required',
+      );
     }
     return TransitStation(
       id: id,
@@ -659,7 +664,7 @@ void _validateDataset(TransitDataset dataset) {
   checkUniqueIds(dataset.routes, (route) => route.id, 'routes');
 
   final stationIds = dataset.stations.map((station) => station.id).toSet();
-  final stationNames = <String, String>{};
+  final stationNames = <String, List<TransitStation>>{};
   for (final station in dataset.stations) {
     if (!_isUsableArabicStationName(station.nameAr) ||
         _isPlaceholderStationName(station.nameEn)) {
@@ -668,13 +673,16 @@ void _validateDataset(TransitDataset dataset) {
       );
     }
     final nameKey = _stationNameKey(station);
-    final duplicateId = stationNames[nameKey];
-    if (duplicateId != null) {
+    final duplicate = stationNames
+        .putIfAbsent(nameKey, () => [])
+        .where((existing) => _isDuplicateStation(existing, station))
+        .firstOrNull;
+    if (duplicate != null) {
       throw FormatException(
-        'station "${station.id}": duplicate name in the same governorate as "$duplicateId"',
+        'station "${station.id}": duplicate name in the same governorate as "${duplicate.id}"',
       );
     }
-    stationNames[nameKey] = station.id;
+    stationNames[nameKey]!.add(station);
     if (station.city.trim().isEmpty ||
         !RegExp(r'^[A-Z]{2}$').hasMatch(station.country)) {
       throw FormatException('station "${station.id}": invalid city or country');
@@ -767,6 +775,25 @@ String _stationNameKey(TransitStation station) =>
     '${station.country}|'
     '${_normalizedStationName(station.governorate)}|'
     '${_normalizedStationName(station.nameAr)}';
+
+bool _isDuplicateStation(TransitStation first, TransitStation second) {
+  if (!first.types.any(second.types.contains)) return false;
+
+  const earthRadiusMeters = 6371000.0;
+  double radians(double degrees) => degrees * math.pi / 180;
+  final latitude1 = radians(first.lat);
+  final latitude2 = radians(second.lat);
+  final deltaLatitude = latitude2 - latitude1;
+  final deltaLongitude = radians(second.lng - first.lng);
+  final haversine =
+      math.pow(math.sin(deltaLatitude / 2), 2) +
+      math.cos(latitude1) *
+          math.cos(latitude2) *
+          math.pow(math.sin(deltaLongitude / 2), 2);
+  final distanceMeters =
+      2 * earthRadiusMeters * math.asin(math.sqrt(haversine));
+  return distanceMeters < 50;
+}
 
 bool _isPlaceholderStationName(String value) {
   final candidate = value.trim().toLowerCase();

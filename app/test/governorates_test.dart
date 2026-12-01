@@ -43,6 +43,90 @@ void main() {
     }
   });
 
+  test('both station assets cover the requested rail corridors', () {
+    const corridorGovernorates = {
+      'القاهرة',
+      'الجيزة',
+      'القليوبية',
+      'المنوفية',
+      'الغربية',
+      'الدقهلية',
+      'الشرقية',
+      'كفر الشيخ',
+      'دمياط',
+      'الإسكندرية',
+      'بني سويف',
+      'المنيا',
+      'أسيوط',
+      'سوهاج',
+      'قنا',
+      'الأقصر',
+      'أسوان',
+    };
+
+    for (final path in [
+      'assets/data/stations.json',
+      'assets/data/transit_data.json',
+    ]) {
+      final dataset = TransitDataset.fromJson(
+        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
+      );
+      for (final governorate in corridorGovernorates) {
+        expect(
+          dataset.stations.where(
+            (station) =>
+                station.governorate == governorate &&
+                station.types.contains(TransportType.train),
+          ),
+          isNotEmpty,
+          reason: '$path should contain train stations in $governorate',
+        );
+      }
+
+      expect(
+        dataset.stations
+            .singleWhere((station) => station.nameAr == 'مغاغة')
+            .governorate,
+        'المنيا',
+        reason: path,
+      );
+      expect(
+        dataset.stations
+            .singleWhere((station) => station.nameAr == 'الفنت')
+            .governorate,
+        'بني سويف',
+        reason: path,
+      );
+    }
+  });
+
+  test('Menoufia rail stations have verified names and coordinates', () {
+    final dataset = TransitDataset.fromJson(
+      jsonDecode(File('assets/data/stations.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final stations = dataset.stations
+        .where(
+          (station) =>
+              station.governorate == 'المنوفية' &&
+              station.types.contains(TransportType.train),
+        )
+        .toList();
+
+    expect(stations, hasLength(6));
+    expect(
+      stations.map((station) => station.nameAr),
+      containsAll(['منوف', 'أشمون', 'شبين الكوم', 'قويسنا', 'تلا', 'الباجور']),
+    );
+    for (final station in stations) {
+      expect(station.source, DataSource.googleMaps, reason: station.id);
+      expect(station.sourceRef, startsWith('google_maps_egypt_rail_stations:'));
+      expect(station.lastUpdated, '2026-11-30');
+      expect(station.lat, inInclusiveRange(30, 31));
+      expect(station.lng, inInclusiveRange(30, 32));
+    }
+  });
+
   test('governorate search normalizes Cairo and Alexandria spellings', () {
     bool matches(String query, String name) =>
         normalizeArabic(name).contains(normalizeArabic(query));

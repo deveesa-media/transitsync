@@ -69,6 +69,8 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
     final station = await showModalBottomSheet<Station>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
       builder: (sheetContext) =>
           appSurfaceContent(sheetContext, const StationPickerSheet()),
     );

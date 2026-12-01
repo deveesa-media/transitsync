@@ -27,6 +27,260 @@ void main() {
 
   const query = TripQuery(fromId: 'M1-Shohadaa', toId: 'ENR-SIDI-GABER');
 
+  testWidgets('missing station IDs show a recovery action without loading', (
+    tester,
+  ) async {
+    const invalidQuery = TripQuery(fromId: '', toId: '');
+    var requests = 0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backendTripsProvider(invalidQuery).overrideWith((ref) async {
+            requests++;
+            return <BackendTrip>[];
+          }),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ResultsScreen(query: invalidQuery),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(ResultsScreen)),
+    );
+    expect(find.text(l10n.chooseBothPlaces), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(requests, 0);
+  });
+
+  testWidgets('train plan resolves selected stations without trip loading', (
+    tester,
+  ) async {
+    const from = Station(
+      id: 'enr-cairo-aswan-015',
+      name: LocalizedText({'ar': 'مغاغة'}),
+      governorateId: 'minya',
+      modes: [TransitMode.train],
+    );
+    const to = Station(
+      id: 'enr-cairo-aswan-022',
+      name: LocalizedText({'ar': 'المنيا'}),
+      governorateId: 'minya',
+      modes: [TransitMode.train],
+    );
+    const trainQuery = TripQuery(
+      fromId: 'enr-cairo-aswan-015',
+      toId: 'enr-cairo-aswan-022',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          stationsProvider.overrideWith((ref) async => const [from, to]),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ResultsScreen(query: trainQuery, trainMode: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('من: مغاغة'), findsOneWidget);
+    expect(find.text('إلى: المنيا'), findsOneWidget);
+    expect(find.text('جار التحميل'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('Abu Qir to Al-Fant shows an approximate Cairo transfer route', (
+    tester,
+  ) async {
+    const abuQir = Station(
+      id: 'enr-alexandria-abu-qir-086',
+      name: LocalizedText({'ar': 'أبو قير'}),
+      governorateId: 'alexandria',
+      latitude: 31.32,
+      longitude: 30.065,
+      modes: [TransitMode.train],
+    );
+    const sidiGaber = Station(
+      id: 'enr-alexandria-abu-qir-074',
+      name: LocalizedText({'ar': 'سيدي جابر'}),
+      governorateId: 'alexandria',
+      latitude: 31.22,
+      longitude: 29.942,
+      modes: [TransitMode.train],
+    );
+    const alexandriaTerminus = Station(
+      id: 'enr-alexandria-abu-qir-071',
+      name: LocalizedText({'ar': 'محطة مصر'}),
+      governorateId: 'alexandria',
+      latitude: 31.193,
+      longitude: 29.907,
+      modes: [TransitMode.train],
+    );
+    const cairo = Station(
+      id: 'enr-cairo-aswan-001',
+      name: LocalizedText({'ar': 'القاهرة'}),
+      governorateId: 'cairo',
+      latitude: 30.0626,
+      longitude: 31.2469,
+      modes: [TransitMode.train],
+    );
+    const giza = Station(
+      id: 'enr-cairo-aswan-003',
+      name: LocalizedText({'ar': 'الجيزة'}),
+      governorateId: 'giza',
+      latitude: 30.01,
+      longitude: 31.208,
+      modes: [TransitMode.train],
+    );
+    const beniSuef = Station(
+      id: 'enr-cairo-aswan-010',
+      name: LocalizedText({'ar': 'بني سويف'}),
+      governorateId: 'beni-suef',
+      latitude: 29.067,
+      longitude: 31.099,
+      modes: [TransitMode.train],
+    );
+    const alFant = Station(
+      id: 'enr-cairo-aswan-014',
+      name: LocalizedText({'ar': 'الفنت'}),
+      governorateId: 'beni-suef',
+      latitude: 28.7,
+      longitude: 30.872,
+      modes: [TransitMode.train],
+    );
+    const tripQuery = TripQuery(
+      fromId: 'enr-alexandria-abu-qir-086',
+      toId: 'enr-cairo-aswan-014',
+    );
+    final stations = [
+      abuQir,
+      sidiGaber,
+      alexandriaTerminus,
+      cairo,
+      giza,
+      beniSuef,
+      alFant,
+    ];
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [stationsProvider.overrideWith((ref) async => stations)],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ResultsScreen(query: tripQuery, trainMode: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('رحلة بتحويلة واحدة'), findsOneWidget);
+    expect(find.text('مواعيد تقريبية - تحقق من المحطة'), findsOneWidget);
+    expect(find.text('التحويلة في القاهرة'), findsOneWidget);
+    expect(find.textContaining('المدة التقديرية: نحو'), findsOneWidget);
+    expect(
+      find.text('لا توجد مواعيد قطارات موثقة لهذه الرحلة حالياً.'),
+      findsNothing,
+    );
+    await tester.scrollUntilVisible(find.text('سيدي جابر'), 250);
+    expect(find.text('سيدي جابر'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('الجيزة'), 250);
+    expect(find.text('الجيزة'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('بني سويف'), 250);
+    expect(find.text('بني سويف'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('الفنت'), 250);
+    expect(find.text('الفنت'), findsOneWidget);
+  });
+
+  testWidgets(
+    'approximate train card text contrasts in light and dark themes',
+    (tester) async {
+      const from = Station(
+        id: 'enr-cairo-aswan-016',
+        name: LocalizedText({'ar': 'أبا الوقف'}),
+        governorateId: 'minya',
+        latitude: 28.57,
+        longitude: 30.796,
+        modes: [TransitMode.train],
+      );
+      const to = Station(
+        id: 'enr-cairo-aswan-028',
+        name: LocalizedText({'ar': 'بني قرة'}),
+        governorateId: 'assiut',
+        latitude: 27.33,
+        longitude: 30.83,
+        modes: [TransitMode.train],
+      );
+      const trainQuery = TripQuery(
+        fromId: 'enr-cairo-aswan-016',
+        toId: 'enr-cairo-aswan-028',
+      );
+      const cardTextFinders = [
+        ValueKey<String>('approximate_train_route_type'),
+        ValueKey<String>('approximate_train_duration'),
+      ];
+
+      for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
+        final isDark = theme.brightness == Brightness.dark;
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              stationsProvider.overrideWith((ref) async => const [from, to]),
+            ],
+            child: MaterialApp(
+              theme: theme,
+              locale: const Locale('ar'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const ResultsScreen(query: trainQuery, trainMode: true),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final textFinders = [
+          find.text('رحلة قطار تقريبية'),
+          find.byKey(cardTextFinders[0]),
+          find.text('من: أبا الوقف'),
+          find.text('إلى: بني قرة'),
+          find.text('مواعيد تقريبية - تحقق من المحطة'),
+          find.byKey(cardTextFinders[1]),
+          find.text('الجزء 1: أبا الوقف إلى بني قرة'),
+          find.text('أبا الوقف'),
+          find.text('بني قرة'),
+        ];
+        for (final finder in textFinders) {
+          expect(finder, findsOneWidget);
+          final textColor = tester.widget<Text>(finder).style?.color;
+          expect(textColor, theme.colorScheme.onSurface);
+          if (isDark) {
+            expect(textColor, isNot(Colors.black));
+            expect(textColor!.computeLuminance(), greaterThan(0.75));
+          } else {
+            expect(textColor!.computeLuminance(), lessThan(0.15));
+          }
+        }
+
+        expect(theme.cardColor, isDark ? AppColors.cardDark : AppColors.card);
+      }
+    },
+  );
+
   testWidgets('shows OSM stations and admin schedule notice without trips', (
     tester,
   ) async {

@@ -239,11 +239,20 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final appBarColor = isDark ? AppColors.scaffoldDark : AppColors.cardLight;
+    final appBarForeground = isDark
+        ? AppColors.textOnScaffoldDark
+        : AppColors.textOnScaffoldLight;
     return Scaffold(
       appBar: AppBar(
         title: const Text('مساعد الرحلات'),
-        foregroundColor: AppColors.textOnCardDark,
-        backgroundColor: AppColors.tealColor,
+        toolbarHeight: kToolbarHeight,
+        foregroundColor: appBarForeground,
+        backgroundColor: appBarColor,
+        iconTheme: IconThemeData(color: appBarForeground),
+        titleTextStyle: AppTextStyles.appBarTitle(color: appBarForeground)
+            .copyWith(fontSize: 18),
       ),
       body: SafeArea(
         child: Column(
@@ -429,25 +438,39 @@ class _MessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final route = message.route;
+    final messageColor = message.isUser
+        ? colors.onPrimaryContainer
+        : colors.onSurface;
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return Align(
       alignment: message.isUser
           ? AlignmentDirectional.centerStart
           : AlignmentDirectional.centerEnd,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width * 0.88,
+          maxWidth: screenWidth < 640 ? screenWidth * 0.88 : 560,
         ),
         child: Card(
+          elevation: 0,
           color: message.isUser
               ? colors.primaryContainer
               : colors.surfaceContainerHigh,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: colors.outlineVariant),
+          ),
           margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(message.text, softWrap: true),
+                Text(
+                  message.text,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: messageColor),
+                  softWrap: true,
+                ),
                 if (route != null &&
                     (route.routeFound || route.comparisonOptions.isNotEmpty))
                   _RouteSummary(

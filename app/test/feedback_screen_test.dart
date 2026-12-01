@@ -1,4 +1,5 @@
 import 'package:app/core/models/local_transit_data.dart';
+import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/local_transit_provider.dart';
@@ -59,19 +60,141 @@ void main() {
     );
     expect(find.text('Central → Garden'), findsOneWidget);
   });
+
+  testWidgets('rating form labels follow the active theme in both modes', (
+    tester,
+  ) async {
+    const from = Station(
+      id: 'feedback-from',
+      name: LocalizedText({'ar': 'القاهرة'}),
+      governorateId: 'cairo',
+    );
+    const to = Station(
+      id: 'feedback-to',
+      name: LocalizedText({'ar': 'الجيزة'}),
+      governorateId: 'giza',
+    );
+    final trip = RecentTrip(
+      fromId: from.id,
+      toId: to.id,
+      fromName: from.name.of('ar'),
+      toName: to.name.of('ar'),
+      usedAt: DateTime(2026, 11, 26),
+    );
+
+    for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
+      await tester.pumpWidget(
+        _FeedbackHarness(
+          trips: [trip],
+          stations: const [from, to],
+          theme: theme,
+          locale: const Locale('ar'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(FeedbackScreen)),
+      );
+      for (final label in [
+        l10n.feedbackIntro,
+        l10n.feedbackChooseTrip,
+        l10n.feedbackRating,
+        l10n.feedbackDriverQuestion,
+        l10n.feedbackIssueQuestion,
+        l10n.feedbackLocalNotice,
+      ]) {
+        final finder = find.text(label).first;
+        expect(finder, findsOneWidget, reason: label);
+        final element = tester.element(finder);
+        final color = _resolvedTextColor(element);
+
+        expect(color, theme.colorScheme.onSurface, reason: label);
+        expect(
+          color!.computeLuminance(),
+          theme.brightness == Brightness.dark
+              ? greaterThan(0.75)
+              : lessThan(0.15),
+          reason: label,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets(
+    'dark empty rating screen renders the reported labels in light text',
+    (tester) async {
+      await tester.pumpWidget(
+        _FeedbackHarness(
+          trips: [],
+          theme: AppTheme.darkTheme,
+          locale: const Locale('ar'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(FeedbackScreen)),
+      );
+      final labels = [
+        l10n.feedbackIntro,
+        l10n.feedbackChooseTrip,
+        l10n.feedbackNoRecentTrips,
+        l10n.feedbackRating,
+        l10n.feedbackLocalNotice,
+      ];
+      for (final label in labels) {
+        final element = tester.element(find.text(label).first);
+        final color = _resolvedTextColor(element);
+        debugPrint('Feedback text "$label" resolves to $color');
+        expect(color, AppTheme.darkTheme.colorScheme.onSurface, reason: label);
+        expect(color!.computeLuminance(), greaterThan(0.75), reason: label);
+      }
+
+      for (final element in tester.elementList(
+        find.descendant(
+          of: find.byType(FeedbackScreen),
+          matching: find.byType(Text),
+        ),
+      )) {
+        final text = element.widget as Text;
+        debugPrint(
+          'Feedback Text "${text.data}" resolves to ${_resolvedTextColor(element)}',
+        );
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
+
+Color? _resolvedTextColor(Element element) {
+  final text = element.widget as Text;
+  final style = text.style;
+  if (style == null) return DefaultTextStyle.of(element).style.color;
+  if (!style.inherit) return style.color;
+  return style.color ?? DefaultTextStyle.of(element).style.color;
 }
 
 class _FeedbackHarness extends StatelessWidget {
-  const _FeedbackHarness({required this.trips});
+  const _FeedbackHarness({
+    required this.trips,
+    this.stations = const [],
+    this.theme,
+    this.locale = const Locale('en'),
+  });
 
   final List<RecentTrip> trips;
+  final List<Station> stations;
+  final ThemeData? theme;
+  final Locale locale;
 
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
       overrides: [
         recentTripsProvider.overrideWith(() => _RecentTripsNotifier(trips)),
-        stationsProvider.overrideWith((ref) async => const <Station>[]),
+        stationsProvider.overrideWith((ref) async => stations),
         transitDatasetProvider.overrideWith(
           (ref) async => TransitDataset(
             meta: const TransitMeta(
@@ -92,7 +215,8 @@ class _FeedbackHarness extends StatelessWidget {
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        theme: AppTheme.lightTheme,
+        locale: locale,
+        theme: theme ?? AppTheme.lightTheme,
         home: const FeedbackScreen(),
       ),
     );

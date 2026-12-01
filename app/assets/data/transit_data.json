@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": "1.1.1",
     "dataset_id": "transitsync-transit-data",
-    "generated_at": "2026-11-30T17:50:12Z",
-    "generator": "tools/fetch_osm_region.py; Arabic-name and duplicate cleanup",
+    "generated_at": "2026-11-30T20:33:46.852Z",
+    "generator": "tools/fetch_osm_region.py; Arabic-name and duplicate cleanup; train governorates reconciled with geoBoundaries EGY ADM1",
     "sources": [
       {
         "id": "osm_eg-cairo",
@@ -23,7 +23,7 @@
         "license": "ODbL 1.0",
         "type": "osm",
         "retrieved_at": "2026-11-24",
-        "notes": "Stations extracted from the Geofabrik Egypt .pbf. Names and coverage are as mapped by volunteers. Attribution required: (c) OpenStreetMap contributors. Connected route geometry was extracted from OSM way nodes for relations 14350102, 2063304, 421705, and 421706; ODbL 1.0, attribution required."
+        "notes": "Stations extracted from the Geofabrik Egypt .pbf. Names and coverage are as mapped by volunteers. Attribution required: (c) OpenStreetMap contributors. Connected route geometry was extracted from OSM way nodes for relations 14350102, 2063304, 421705, and 421706; ODbL 1.0, attribution required. Station governorate assignments were checked against geoBoundaries EGY ADM1 (CC BY 4.0, https://github.com/wmgeolab/geoBoundaries)."
       },
       {
         "id": "tfc_cairo_metro_gtfs_2016",
@@ -1929,7 +1929,7 @@
       "id": "osm-node-10159227986",
       "name_ar": "المنطقة الصناعية",
       "name_en": "Industrial Park",
-      "city": "Sharqia",
+      "city": "Cairo",
       "country": "EG",
       "lat": 30.203886,
       "lng": 31.715542,
@@ -1939,7 +1939,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10159227986",
-      "governorate": "الشرقية",
+      "governorate": "القاهرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -1962,7 +1962,7 @@
       "id": "osm-node-1015922905",
       "name_ar": "المحلة الكبرى",
       "name_en": "Al-Mahalla Al-Kubra",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.969076,
       "lng": 31.169135,
@@ -1971,7 +1971,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1015922905",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2042,7 +2042,7 @@
       "id": "osm-node-10202322680",
       "name_ar": "محطة حلوان للقطار السريع",
       "name_en": "Helwan HSR Station",
-      "city": "Giza",
+      "city": "Cairo",
       "country": "EG",
       "lat": 29.810876,
       "lng": 31.328777,
@@ -2051,7 +2051,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10202322680",
-      "governorate": "الجيزة",
+      "governorate": "القاهرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -2106,7 +2106,7 @@
       "id": "osm-node-1022251311",
       "name_ar": "دمنهور",
       "name_en": "Damanhur",
-      "city": "Kafr El-Sheikh",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.034291,
       "lng": 30.468469,
@@ -2115,7 +2115,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1022251311",
-      "governorate": "كفر الشيخ",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -2266,7 +2266,7 @@
       "id": "osm-node-1029706810",
       "name_ar": "ميت غمر",
       "name_en": "Mit Ghamr",
-      "city": "Gharbia",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 30.719127,
       "lng": 31.260498,
@@ -2275,7 +2275,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1029706810",
-      "governorate": "الغربية",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2330,7 +2330,7 @@
       "id": "osm-node-1039310348",
       "name_ar": "سمادون",
       "name_en": "Samadon",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.333891,
       "lng": 30.957772,
@@ -2339,14 +2339,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039310348",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1039313595",
       "name_ar": "كفر الزيات",
       "name_en": "Kafr Al-Zaiyat",
-      "city": "Beheira",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.819008,
       "lng": 30.81535,
@@ -2355,14 +2355,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039313595",
-      "governorate": "البحيرة",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1039313722",
       "name_ar": "أشمون",
       "name_en": "Ashmoun",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.298804,
       "lng": 30.979402,
@@ -2371,7 +2371,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039313722",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2410,7 +2410,7 @@
       "id": "osm-node-1039369281",
       "name_ar": "إدكو",
       "name_en": "Idku",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.298365,
       "lng": 30.303669,
@@ -2419,14 +2419,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039369281",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1039369482",
       "name_ar": "رشيد",
       "name_en": "Rosetta",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.408311,
       "lng": 30.419348,
@@ -2435,14 +2435,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039369482",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1039369509",
       "name_ar": "محطة البصيلي",
       "name_en": "Al Busayit",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.332143,
       "lng": 30.403302,
@@ -2451,7 +2451,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039369509",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -2538,7 +2538,7 @@
       "id": "osm-node-1039542007",
       "name_ar": "أبو الشقوق",
       "name_en": "Abu Al-Shuquq",
-      "city": "Sharqia",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 30.832338,
       "lng": 31.591333,
@@ -2547,7 +2547,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039542007",
-      "governorate": "الشرقية",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2602,7 +2602,7 @@
       "id": "osm-node-1039990521",
       "name_ar": "سبك الضحاك",
       "name_en": "Subk Al-Dahak",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.442582,
       "lng": 31.069352,
@@ -2611,14 +2611,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1039990521",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1040778821",
       "name_ar": "الخطاطبة",
       "name_en": "Al-Khatatba",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.357923,
       "lng": 30.818457,
@@ -2627,7 +2627,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040778821",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2650,7 +2650,7 @@
       "id": "osm-node-1040778954",
       "name_ar": "محطة الطيرية",
       "name_en": "Mahattat al Tayriyah",
-      "city": "Monufia",
+      "city": "Beheira",
       "country": "EG",
       "lat": 30.645006,
       "lng": 30.775851,
@@ -2659,7 +2659,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040778954",
-      "governorate": "المنوفية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -2730,7 +2730,7 @@
       "id": "osm-node-1040806645",
       "name_ar": "برمبال القديمة",
       "name_en": "Birimbal Al-Qadima",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.157622,
       "lng": 31.743231,
@@ -2739,7 +2739,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040806645",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2762,7 +2762,7 @@
       "id": "osm-node-1040806678",
       "name_ar": "ميت خضير",
       "name_en": "Meet Khudeir",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.155694,
       "lng": 31.89645,
@@ -2771,14 +2771,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040806678",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1040806712",
       "name_ar": "المنزلة",
       "name_en": "Al-Manzala",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.149027,
       "lng": 31.932717,
@@ -2787,14 +2787,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040806712",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1040806727",
       "name_ar": "الجماليه",
       "name_en": "Al-Gamaleya",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.172767,
       "lng": 31.86935,
@@ -2803,7 +2803,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040806727",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -2826,7 +2826,7 @@
       "id": "osm-node-1040814157",
       "name_ar": "بئر العبد",
       "name_en": "Bir el Abd",
-      "city": "Port Said",
+      "city": "North Sinai",
       "country": "EG",
       "lat": 31.003426,
       "lng": 33.007644,
@@ -2836,7 +2836,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1040814157",
-      "governorate": "بورسعيد",
+      "governorate": "شمال سيناء",
       "last_updated": "2026-11-24"
     },
     {
@@ -2891,7 +2891,7 @@
       "id": "osm-node-1049682510",
       "name_ar": "طما",
       "name_en": "Tima",
-      "city": "Assiut",
+      "city": "Sohag",
       "country": "EG",
       "lat": 26.9049,
       "lng": 31.432011,
@@ -2900,14 +2900,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1049682510",
-      "governorate": "أسيوط",
+      "governorate": "سوهاج",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1049859125",
       "name_ar": "إسنا",
       "name_en": "Isna",
-      "city": "Luxor",
+      "city": "Qena",
       "country": "EG",
       "lat": 25.310029,
       "lng": 32.570838,
@@ -2916,14 +2916,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1049859125",
-      "governorate": "الأقصر",
+      "governorate": "قنا",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1049926156",
       "name_ar": "المحاميد",
       "name_en": "Al-Mahamid",
-      "city": "Luxor",
+      "city": "Aswan",
       "country": "EG",
       "lat": 25.134081,
       "lng": 32.778199,
@@ -2932,7 +2932,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1049926156",
-      "governorate": "الأقصر",
+      "governorate": "أسوان",
       "last_updated": "2026-11-24"
     },
     {
@@ -2955,7 +2955,7 @@
       "id": "osm-node-10570274721",
       "name_ar": "محطة قطار برطس",
       "name_en": "محطة قطار برطس",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.150624,
       "lng": 31.142381,
@@ -2964,14 +2964,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10570274721",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-10570283368",
       "name_ar": "محطه قطار أوسيم (سقيل)",
       "name_en": "محطه قطار أوسيم (سقيل)",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.131317,
       "lng": 31.162276,
@@ -2980,7 +2980,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10570283368",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -3003,7 +3003,7 @@
       "id": "osm-node-10584291820",
       "name_ar": "محطة قطار الصالحية",
       "name_en": "Salehia",
-      "city": "Ismailia",
+      "city": "Sharqia",
       "country": "EG",
       "lat": 30.779038,
       "lng": 31.998465,
@@ -3012,7 +3012,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10584291820",
-      "governorate": "الإسماعيلية",
+      "governorate": "الشرقية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3051,7 +3051,7 @@
       "id": "osm-node-10601354316",
       "name_ar": "المعدية",
       "name_en": "El-Ma'addieh",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.267161,
       "lng": 30.173874,
@@ -3060,7 +3060,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10601354316",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -3099,7 +3099,7 @@
       "id": "osm-node-10651117398",
       "name_ar": "محطة السكة الحديد بالعصافرة",
       "name_en": "Al-Asafra Train Station",
-      "city": "Port Said",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.16591,
       "lng": 32.015596,
@@ -3108,7 +3108,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10651117398",
-      "governorate": "بورسعيد",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3211,7 +3211,7 @@
       "id": "osm-node-1087859073",
       "name_ar": "محطة أبو صوير",
       "name_en": "Mahattat Abu Suwayr",
-      "city": "Ismailia",
+      "city": "Sharqia",
       "country": "EG",
       "lat": 30.56231,
       "lng": 32.116472,
@@ -3220,14 +3220,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1087859073",
-      "governorate": "الإسماعيلية",
+      "governorate": "الشرقية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1088062020",
       "name_ar": "محطة قطار جلبانة",
       "name_en": "Gelbana",
-      "city": "Port Said",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.93487,
       "lng": 32.501215,
@@ -3236,7 +3236,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1088062020",
-      "governorate": "بورسعيد",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3275,7 +3275,7 @@
       "id": "osm-node-1088356093",
       "name_ar": "محطة الرؤوس",
       "name_en": "Mahattat al Ruus",
-      "city": "Fayoum",
+      "city": "Beni Suef",
       "country": "EG",
       "lat": 29.33855,
       "lng": 31.105909,
@@ -3284,14 +3284,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1088356093",
-      "governorate": "الفيوم",
+      "governorate": "بني سويف",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1090852593",
       "name_ar": "ميت سلسيل",
       "name_en": "Meet Selseel",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.163382,
       "lng": 31.805552,
@@ -3300,14 +3300,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1090852593",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1090852645",
       "name_ar": "ميت عاصم",
       "name_en": "Mit Asim",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.121333,
       "lng": 31.694881,
@@ -3316,14 +3316,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1090852645",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1090853306",
       "name_ar": "الكردي",
       "name_en": "Al-Kurdi",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.163678,
       "lng": 31.773426,
@@ -3332,14 +3332,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1090853306",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1090853544",
       "name_ar": "أبو الكباتن",
       "name_en": "Abu Al-Kabaten",
-      "city": "Damietta",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.13886,
       "lng": 31.720415,
@@ -3348,7 +3348,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1090853544",
-      "governorate": "دمياط",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3403,7 +3403,7 @@
       "id": "osm-node-1090890989",
       "name_ar": "الباجور",
       "name_en": "Al-Bagur",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.433971,
       "lng": 31.037167,
@@ -3412,7 +3412,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1090890989",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3467,7 +3467,7 @@
       "id": "osm-node-1092461886",
       "name_ar": "بركة السبع",
       "name_en": "Birket Al-Saba",
-      "city": "Monufia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.636446,
       "lng": 31.080248,
@@ -3476,7 +3476,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1092461886",
-      "governorate": "المنوفية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
@@ -3819,7 +3819,7 @@
       "id": "osm-node-1129560332",
       "name_ar": "محطة بشتيل",
       "name_en": "Mahattat Bashtili",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.086911,
       "lng": 31.183296,
@@ -3828,7 +3828,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1129560332",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -3979,7 +3979,7 @@
       "id": "osm-node-1150599673",
       "name_ar": "محطة سكة حديد المطرية",
       "name_en": "El Matareya",
-      "city": "Port Said",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 31.176686,
       "lng": 32.035075,
@@ -3988,7 +3988,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1150599673",
-      "governorate": "بورسعيد",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -4566,7 +4566,7 @@
       "id": "osm-node-12213546399",
       "name_ar": "محطة وادي النطرون للقطار",
       "name_en": "Station Wadi Natroun",
-      "city": "Monufia",
+      "city": "Beheira",
       "country": "EG",
       "lat": 30.384925,
       "lng": 30.384145,
@@ -4575,14 +4575,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-12213546399",
-      "governorate": "المنوفية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-12213600596",
       "name_ar": "محطة سفنكس للقطار السريع",
       "name_en": "HSR Station",
-      "city": "Qalyubia",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.136424,
       "lng": 30.762921,
@@ -4591,7 +4591,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-12213600596",
-      "governorate": "القليوبية",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -4694,7 +4694,7 @@
       "id": "osm-node-12214223369",
       "name_ar": "محطة أسيوط القطار السريع",
       "name_en": "Assiut HSR Station",
-      "city": "Assiut",
+      "city": "New Valley",
       "country": "EG",
       "lat": 27.079112,
       "lng": 31.036742,
@@ -4703,7 +4703,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-12214223369",
-      "governorate": "أسيوط",
+      "governorate": "الوادي الجديد",
       "last_updated": "2026-11-24"
     },
     {
@@ -4886,7 +4886,7 @@
       "id": "osm-node-13290620648",
       "name_ar": "محطة قطار الكوم الأحمر",
       "name_en": "محطة قطار الكوم الأحمر",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.108317,
       "lng": 31.184304,
@@ -4895,7 +4895,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-13290620648",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -6198,7 +6198,7 @@
       "id": "osm-node-1520340238",
       "name_ar": "درب الحاج",
       "name_en": "Darb al Hagg",
-      "city": "Cairo",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.171394,
       "lng": 31.542024,
@@ -6207,7 +6207,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1520340238",
-      "governorate": "القاهرة",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
@@ -6230,7 +6230,7 @@
       "id": "osm-node-1521661692",
       "name_ar": "محطة جنيفة",
       "name_en": "Gineifa",
-      "city": "Suez",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.206729,
       "lng": 32.427774,
@@ -6239,14 +6239,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1521661692",
-      "governorate": "السويس",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1521665589",
       "name_ar": "محطة فنارة",
       "name_en": "Mahattat Fanarah",
-      "city": "Suez",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.276706,
       "lng": 32.34793,
@@ -6255,14 +6255,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1521665589",
-      "governorate": "السويس",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1521666363",
       "name_ar": "موقف السعيدية",
       "name_en": "Al Saidiyah",
-      "city": "Suez",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.381908,
       "lng": 32.289728,
@@ -6271,14 +6271,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1521666363",
-      "governorate": "السويس",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1521675663",
       "name_ar": "محطة أبو سلطان",
       "name_en": "Mahattat Abu Sultan",
-      "city": "Suez",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.412367,
       "lng": 32.312342,
@@ -6287,7 +6287,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1521675663",
-      "governorate": "السويس",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -6310,7 +6310,7 @@
       "id": "osm-node-1540484292",
       "name_ar": "قوص",
       "name_en": "Qus",
-      "city": "Qena",
+      "city": "Luxor",
       "country": "EG",
       "lat": 25.915358,
       "lng": 32.758572,
@@ -6319,14 +6319,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1540484292",
-      "governorate": "قنا",
+      "governorate": "الأقصر",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-1540997074",
       "name_ar": "محطة الرؤيسات",
       "name_en": "Mahattat al Ruaysat",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.812337,
       "lng": 29.316391,
@@ -6335,7 +6335,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1540997074",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -6518,7 +6518,7 @@
       "id": "osm-node-1889457787",
       "name_ar": "العلمين",
       "name_en": "Al Alamayn",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.824543,
       "lng": 28.956264,
@@ -6527,7 +6527,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-1889457787",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -6646,7 +6646,7 @@
       "id": "osm-node-2265685728",
       "name_ar": "إمبابه",
       "name_en": "Imbaba",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.077121,
       "lng": 31.217782,
@@ -6655,7 +6655,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-2265685728",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -6678,7 +6678,7 @@
       "id": "osm-node-2265692735",
       "name_ar": "بشتيل",
       "name_en": "Bashteel",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.070986,
       "lng": 31.185093,
@@ -6687,7 +6687,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-2265692735",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -7191,7 +7191,7 @@
       "id": "osm-node-317997201",
       "name_ar": "كفر الدوار",
       "name_en": "Kafr El-Dauwar",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.13235,
       "lng": 30.130356,
@@ -7200,14 +7200,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-317997201",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-318014918",
       "name_ar": "برج العرب",
       "name_en": "برج العرب",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.895504,
       "lng": 29.548807,
@@ -7216,14 +7216,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-318014918",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-318015125",
       "name_ar": "جبل الحمام",
       "name_en": "Gabel al Hammam",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.880002,
       "lng": 29.497765,
@@ -7232,7 +7232,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-318015125",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -7287,7 +7287,7 @@
       "id": "osm-node-3240994964",
       "name_ar": "محطه القطار",
       "name_en": "محطه القطار",
-      "city": "Qalyubia",
+      "city": "Monufia",
       "country": "EG",
       "lat": 30.457487,
       "lng": 31.121245,
@@ -7296,14 +7296,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-3240994964",
-      "governorate": "القليوبية",
+      "governorate": "المنوفية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-324557234",
       "name_ar": "قليوب",
       "name_en": "Qalyub",
-      "city": "Cairo",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.179785,
       "lng": 31.225432,
@@ -7312,14 +7312,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-324557234",
-      "governorate": "القاهرة",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-325776301",
       "name_ar": "محطة الجبل الأصفر",
       "name_en": "Mahattat al Jabal al Asfar",
-      "city": "Cairo",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.20403,
       "lng": 31.362829,
@@ -7328,14 +7328,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-325776301",
-      "governorate": "القاهرة",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-325776390",
       "name_ar": "ابو زعبل البلد",
       "name_en": "Abu Zaabal Al-Balad",
-      "city": "Cairo",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.249715,
       "lng": 31.355282,
@@ -7344,7 +7344,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-325776390",
-      "governorate": "القاهرة",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
@@ -7495,7 +7495,7 @@
       "id": "osm-node-3735776182",
       "name_ar": "برج العرب الجديدة",
       "name_en": "New Borg El Arab",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.886979,
       "lng": 29.593619,
@@ -7504,7 +7504,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-3735776182",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -8727,7 +8727,7 @@
       "id": "osm-node-520514974",
       "name_ar": "مغاغة",
       "name_en": "Maghagheh",
-      "city": "Beni Suef",
+      "city": "Minya",
       "country": "EG",
       "lat": 28.649551,
       "lng": 30.838576,
@@ -8791,7 +8791,7 @@
       "id": "osm-node-5218985313",
       "name_ar": "سبية",
       "name_en": "Sebaiya",
-      "city": "Luxor",
+      "city": "Aswan",
       "country": "EG",
       "lat": 25.198957,
       "lng": 32.701085,
@@ -8800,7 +8800,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-5218985313",
-      "governorate": "الأقصر",
+      "governorate": "أسوان",
       "last_updated": "2026-11-24"
     },
     {
@@ -9143,7 +9143,7 @@
       "id": "osm-node-6102322694",
       "name_ar": "قرية بهيج",
       "name_en": "قرية بهيج",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.921511,
       "lng": 29.595433,
@@ -9152,7 +9152,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6102322694",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -9335,7 +9335,7 @@
       "id": "osm-node-6487641613",
       "name_ar": "غزل المحلة",
       "name_en": "غزل المحلة",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.969134,
       "lng": 31.18392,
@@ -9344,14 +9344,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6487641613",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-6487765585",
       "name_ar": "محلة أبو علي",
       "name_en": "محلة أبو علي",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.968415,
       "lng": 31.193599,
@@ -9360,14 +9360,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6487765585",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-6487765586",
       "name_ar": "الراهبين",
       "name_en": "الراهبين",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.966227,
       "lng": 31.215392,
@@ -9376,14 +9376,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6487765586",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-6487765587",
       "name_ar": "سمنود",
       "name_en": "Samannud",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.964743,
       "lng": 31.246642,
@@ -9392,14 +9392,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6487765587",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-6487765588",
       "name_ar": "ميت خلف",
       "name_en": "ميت خلف",
-      "city": "Dakahlia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.99047,
       "lng": 31.271945,
@@ -9408,7 +9408,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6487765588",
-      "governorate": "الدقهلية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
@@ -9960,7 +9960,7 @@
       "id": "osm-node-768026921",
       "name_ar": "محطة سيدى عبد الرحمن",
       "name_en": "Sidi Abdelrahman",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.969188,
       "lng": 28.722755,
@@ -9969,7 +9969,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768026921",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -10024,7 +10024,7 @@
       "id": "osm-node-768085014",
       "name_ar": "محطة البليانا الجديدة",
       "name_en": "Al Balyana",
-      "city": "Sohag",
+      "city": "Qena",
       "country": "EG",
       "lat": 26.234817,
       "lng": 31.997217,
@@ -10033,7 +10033,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768085014",
-      "governorate": "سوهاج",
+      "governorate": "قنا",
       "last_updated": "2026-11-24"
     },
     {
@@ -10088,7 +10088,7 @@
       "id": "osm-node-768549946",
       "name_ar": "محطة محي الدين",
       "name_en": "Mahattat Muhyi al Din",
-      "city": "Sharqia",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.55,
       "lng": 31.266667,
@@ -10097,14 +10097,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768549946",
-      "governorate": "الشرقية",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768550630",
       "name_ar": "محطة أبو غالب",
       "name_en": "Mahattat Abu Ghalib",
-      "city": "Qalyubia",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.273443,
       "lng": 30.907618,
@@ -10113,14 +10113,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768550630",
-      "governorate": "القليوبية",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768550706",
       "name_ar": "الوردين",
       "name_en": "Al Wardian",
-      "city": "Qalyubia",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.291332,
       "lng": 30.88347,
@@ -10129,14 +10129,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768550706",
-      "governorate": "القليوبية",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768551883",
       "name_ar": "الخانكة",
       "name_en": "Al Khanka",
-      "city": "Cairo",
+      "city": "Qalyubia",
       "country": "EG",
       "lat": 30.213032,
       "lng": 31.365734,
@@ -10145,14 +10145,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768551883",
-      "governorate": "القاهرة",
+      "governorate": "القليوبية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768553982",
       "name_ar": "المناشي",
       "name_en": "Al Manashi",
-      "city": "Qalyubia",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.174406,
       "lng": 31.115261,
@@ -10161,7 +10161,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768553982",
-      "governorate": "القليوبية",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -10216,7 +10216,7 @@
       "id": "osm-node-768565346",
       "name_ar": "محطة بغدادلي باشا",
       "name_en": "Mahattat Baghdadli Basha",
-      "city": "Sharqia",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 30.6,
       "lng": 31.333333,
@@ -10225,14 +10225,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768565346",
-      "governorate": "الشرقية",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768565555",
       "name_ar": "محطة الصفين",
       "name_en": "Al Saffein Station",
-      "city": "Sharqia",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 30.6,
       "lng": 31.266667,
@@ -10241,14 +10241,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768565555",
-      "governorate": "الشرقية",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768565564",
       "name_ar": "سعد باشا زغلول",
       "name_en": "Sad Pasha Zaghlul",
-      "city": "Sharqia",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.633333,
       "lng": 31.25,
@@ -10257,14 +10257,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768565564",
-      "governorate": "الشرقية",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768567186",
       "name_ar": "زرقون",
       "name_en": "Zarqun",
-      "city": "Kafr El-Sheikh",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.116667,
       "lng": 30.466667,
@@ -10273,14 +10273,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768567186",
-      "governorate": "كفر الشيخ",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768567334",
       "name_ar": "الطرح",
       "name_en": "El-Tarh",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.267563,
       "lng": 30.12623,
@@ -10289,14 +10289,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768567334",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-768577699",
       "name_ar": "العمائد",
       "name_en": "Al Amaid",
-      "city": "Alexandria",
+      "city": "Matrouh",
       "country": "EG",
       "lat": 30.789569,
       "lng": 29.194568,
@@ -10305,7 +10305,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768577699",
-      "governorate": "الإسكندرية",
+      "governorate": "مطروح",
       "last_updated": "2026-11-24"
     },
     {
@@ -10328,7 +10328,7 @@
       "id": "osm-node-768581285",
       "name_ar": "محطة خمسة",
       "name_en": "Khamsa Station",
-      "city": "Suez",
+      "city": "Ismailia",
       "country": "EG",
       "lat": 30.416667,
       "lng": 32.383333,
@@ -10337,7 +10337,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768581285",
-      "governorate": "السويس",
+      "governorate": "الإسماعيلية",
       "last_updated": "2026-11-24"
     },
     {
@@ -10440,7 +10440,7 @@
       "id": "osm-node-768595639",
       "name_ar": "محطة المحسمة",
       "name_en": "Mahsameh",
-      "city": "Ismailia",
+      "city": "Sharqia",
       "country": "EG",
       "lat": 30.561996,
       "lng": 32.013541,
@@ -10449,7 +10449,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768595639",
-      "governorate": "الإسماعيلية",
+      "governorate": "الشرقية",
       "last_updated": "2026-11-24"
     },
     {
@@ -10520,7 +10520,7 @@
       "id": "osm-node-768600990",
       "name_ar": "محطة كنيسة",
       "name_en": "Kunaiyisa Station",
-      "city": "Beheira",
+      "city": "Gharbia",
       "country": "EG",
       "lat": 30.922061,
       "lng": 31.023877,
@@ -10529,7 +10529,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768600990",
-      "governorate": "البحيرة",
+      "governorate": "الغربية",
       "last_updated": "2026-11-24"
     },
     {
@@ -10552,7 +10552,7 @@
       "id": "osm-node-768601634",
       "name_ar": "شرنوب",
       "name_en": "Sharnub",
-      "city": "Kafr El-Sheikh",
+      "city": "Beheira",
       "country": "EG",
       "lat": 31.016667,
       "lng": 30.583333,
@@ -10561,7 +10561,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768601634",
-      "governorate": "كفر الشيخ",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -10600,7 +10600,7 @@
       "id": "osm-node-768738154",
       "name_ar": "محطة المطاعنة",
       "name_en": "Al Matana Station",
-      "city": "Luxor",
+      "city": "Qena",
       "country": "EG",
       "lat": 25.38331,
       "lng": 32.566692,
@@ -10609,7 +10609,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-768738154",
-      "governorate": "الأقصر",
+      "governorate": "قنا",
       "last_updated": "2026-11-24"
     },
     {
@@ -10696,7 +10696,7 @@
       "id": "osm-node-769129229",
       "name_ar": "الشيخ القاسمي",
       "name_en": "Al Shaykh al Qasimi",
-      "city": "Sharqia",
+      "city": "Dakahlia",
       "country": "EG",
       "lat": 30.816667,
       "lng": 31.466667,
@@ -10705,23 +10705,23 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-769129229",
-      "governorate": "الشرقية",
+      "governorate": "الدقهلية",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-node-769129657",
       "name_ar": "فاضل الباشا",
       "name_en": "Fadal Pasha",
-      "city": "Alexandria",
+      "city": "Beheira",
       "country": "EG",
-      "lat": 31.0,
+      "lat": 31,
       "lng": 30.4,
       "types": [
         "train"
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-769129657",
-      "governorate": "الإسكندرية",
+      "governorate": "البحيرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -11144,7 +11144,7 @@
       "id": "osm-node-9885252618",
       "name_ar": "محطة القطار الكهربائي الخفيف - مدينة المعارف",
       "name_en": "Knowledge City Station",
-      "city": "Sharqia",
+      "city": "Cairo",
       "country": "EG",
       "lat": 30.230724,
       "lng": 31.691614,
@@ -11153,14 +11153,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-9885252618",
-      "governorate": "الشرقية",
+      "governorate": "القاهرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-way-1049280510",
       "name_ar": "محطة القطار الكهربائي الخفيف - المنطقة الصناعية",
       "name_en": "Industrial Park Station",
-      "city": "Sharqia",
+      "city": "Cairo",
       "country": "EG",
       "lat": 30.203992,
       "lng": 31.715722,
@@ -11169,7 +11169,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1049280510",
-      "governorate": "الشرقية",
+      "governorate": "القاهرة",
       "last_updated": "2026-11-24"
     },
     {
@@ -11192,7 +11192,7 @@
       "id": "osm-way-1066946557",
       "name_ar": "محطة قطار بدر",
       "name_en": "Badr - ENR",
-      "city": "Sharqia",
+      "city": "Cairo",
       "country": "EG",
       "lat": 30.174541,
       "lng": 31.716916,
@@ -11201,14 +11201,14 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1066946557",
-      "governorate": "الشرقية",
+      "governorate": "القاهرة",
       "last_updated": "2026-11-24"
     },
     {
       "id": "osm-way-1115629244",
       "name_ar": "محطة قطار صعيد مصر",
       "name_en": "Upper Egypt train station",
-      "city": "Cairo",
+      "city": "Giza",
       "country": "EG",
       "lat": 30.066312,
       "lng": 31.189009,
@@ -11217,7 +11217,7 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1115629244",
-      "governorate": "القاهرة",
+      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {

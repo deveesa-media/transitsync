@@ -650,7 +650,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoDataNote =>
-      'Questo viaggio non dispone di informazioni verificate sull?orario o sull?affollamento.';
+      'Questo viaggio non dispone di informazioni verificate sull’orario o sull’affollamento.';
 
   @override
   String get chooseGovernorate => 'Scegli un governatorato';
@@ -871,6 +871,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap ? comunit?';
 
   @override
+  String get mapSourceGoogleMaps => 'Google Maps';
+
+  @override
   String get noSchedulesAvailable =>
       'Non sono ancora disponibili dati verificati sugli orari, quindi non ? possibile mostrare i risultati dei viaggi.';
 
@@ -1083,7 +1086,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get savePlace => 'Salva luogo';
 
   @override
-  String get nearestStationButton => 'Stazione pi? vicina';
+  String get nearestStationButton => 'Stazione più vicina';
 
   @override
   String get nearestStationsTitle => 'Stazioni vicino a me';

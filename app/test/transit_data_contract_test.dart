@@ -46,24 +46,37 @@ String _stationNameKey(TransitStation station) {
       .replaceAll('\u0640', '')
       .replaceAll(RegExp(r'[أإآ]'), 'ا')
       .replaceAll('ى', 'ي');
-  final governorate = station.governorate
-      .toLowerCase()
-      .replaceAll(punctuation, '');
+  final governorate = station.governorate.toLowerCase().replaceAll(
+    punctuation,
+    '',
+  );
   return '${station.country}|$governorate|$name';
 }
 
 List<String> _duplicateStationNameKeys(Iterable<TransitStation> stations) {
-  final groups = <String, List<String>>{};
+  final groups = <String, List<TransitStation>>{};
   for (final station in stations) {
-    groups
-        .putIfAbsent(_stationNameKey(station), () => [])
-        .add(station.id);
+    groups.putIfAbsent(_stationNameKey(station), () => []).add(station);
   }
-  return [
-    for (final entry in groups.entries)
-      if (entry.value.length > 1)
-        '${entry.key}: ${entry.value.join(', ')}',
-  ];
+  final duplicates = <String>[];
+  for (final entry in groups.entries) {
+    for (var firstIndex = 0; firstIndex < entry.value.length; firstIndex++) {
+      for (
+        var secondIndex = firstIndex + 1;
+        secondIndex < entry.value.length;
+        secondIndex++
+      ) {
+        final first = entry.value[firstIndex];
+        final second = entry.value[secondIndex];
+        if (first.types.any(second.types.contains) &&
+            _distanceMeters(first.lat, first.lng, second.lat, second.lng) <
+                50) {
+          duplicates.add('${entry.key}: ${first.id}, ${second.id}');
+        }
+      }
+    }
+  }
+  return duplicates;
 }
 
 /// Checks `assets/data/transit_data.json` against DATA_CONTRACT.md.
@@ -366,6 +379,20 @@ void main() {
       }
       expect(dataset.stations.map((s) => s.governorate).toSet(), hasLength(27));
       expect(_duplicateStationNameKeys(dataset.stations), isEmpty);
+    });
+
+    test('Maghagha and Al-Fant have their sourced governorates', () {
+      final maghagha = dataset.stations.singleWhere(
+        (station) => station.nameAr == 'مغاغة',
+      );
+      final alFant = dataset.stations.singleWhere(
+        (station) => station.nameAr == 'الفنت',
+      );
+
+      expect(maghagha.city, 'Minya');
+      expect(maghagha.governorate, 'المنيا');
+      expect(alFant.city, 'Beni Suef');
+      expect(alFant.governorate, 'بني سويف');
     });
 
     test('Damietta, Minya, and Cairo all retain sourced stations', () {
@@ -673,12 +700,17 @@ void main() {
       final repository = JsonTransitRepository(
         apiService: ApiService(source: _StringSource(body)),
       );
-      final maghagha = (await repository.getStations()).singleWhere(
+      final stations = await repository.getStations();
+      final maghagha = stations.singleWhere(
         (station) => station.name.of('ar') == 'مغاغة',
+      );
+      final alFant = stations.singleWhere(
+        (station) => station.name.of('ar') == 'الفنت',
       );
 
       expect(maghagha.governorateId, 'minya');
       expect(maghagha.name.of('ar'), 'مغاغة');
+      expect(alFant.governorateId, 'beni-suef');
     });
 
     test('dataset rejects missing or placeholder Arabic station names', () {

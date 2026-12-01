@@ -15,11 +15,15 @@ Widget buildAppPageTransition({
   final fromRight = Directionality.of(context) == TextDirection.ltr;
   return FadeTransition(
     opacity: curved,
-    child: SlideTransition(
-      position: Tween<Offset>(
-        begin: Offset(fromRight ? 0.02 : -0.02, 0),
-        end: Offset.zero,
-      ).animate(curved),
+    child: AnimatedBuilder(
+      animation: curved,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(
+          fromRight ? (1 - curved.value) * 4 : -(1 - curved.value) * 4,
+          (1 - curved.value) * 20,
+        ),
+        child: child,
+      ),
       child: child,
     ),
   );

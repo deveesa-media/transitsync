@@ -56,7 +56,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('regions without metro show coming soon and nearest station', (
+  testWidgets('All mode shows available regional train stations', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 800);
@@ -113,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final l10n = AppLocalizations.of(tester.element(find.byType(SearchScreen)));
-    expect(find.text(l10n.comingSoon), findsWidgets);
+    expect(find.text(l10n.comingSoon), findsNothing);
     expect(find.textContaining('محطة المنيا'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

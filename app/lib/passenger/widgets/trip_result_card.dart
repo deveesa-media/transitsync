@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/trip.dart';
+import '../../core/motion/app_animations.dart';
 import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/services/safety_scoring_service.dart';
@@ -75,7 +76,7 @@ class TripResultCard extends ConsumerWidget {
         'toName': toName,
       },
     ).toString();
-    return AppListRow(
+    final card = AppListRow(
       title: l10n.waitMinutes(trip.waitMinutes),
       subtitle:
           '${l10n.transfersCount(trip.transfers)} · '
@@ -130,6 +131,14 @@ class TripResultCard extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+    return Hero(
+      tag: 'trip_${trip.id}',
+      child: ProfessionalFadeSlide(
+        duration: const Duration(milliseconds: 350),
+        offsetY: 16,
+        child: card,
       ),
     );
   }

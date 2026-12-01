@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/core/data/demo_transit_stations.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/utils/metro_station_utils.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
@@ -66,6 +67,15 @@ void main() {
     expect(map.initialLatitude, closeTo(26.82, 0.02));
     expect(map.initialLongitude, closeTo(30.80, 0.02));
     expect(map.initialZoom, 5);
+    expect(
+      map.stations.where((station) => station.mode == 'train'),
+      hasLength(96),
+    );
+    expect(
+      map.stations.where((station) => station.mode == 'metro'),
+      hasLength(61),
+    );
+    expect(map.stations, hasLength(163));
     final mapFrame = tester.widget<Container>(
       find.byKey(const ValueKey<String>('map-frame')),
     );
@@ -129,15 +139,30 @@ void main() {
     final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
     for (final label in [
       l10n.modeAll,
-      l10n.mapFilterMetro,
       l10n.mapFilterTrain,
+      l10n.mapFilterMetro,
       l10n.mapFilterMonorail,
-      l10n.mapFilterElectricTrain,
       l10n.mapFilterBrt,
+      l10n.mapFilterElectricTrain,
       l10n.mapFilterTram,
     ]) {
       expect(find.text(label).evaluate(), isNotEmpty);
     }
+    final trainX = tester
+        .getCenter(find.byKey(const ValueKey('map-filter-train')))
+        .dx;
+    final metroX = tester
+        .getCenter(find.byKey(const ValueKey('map-filter-metro')))
+        .dx;
+    final monorailX = tester
+        .getCenter(find.byKey(const ValueKey('map-filter-monorail')))
+        .dx;
+    final brtX = tester
+        .getCenter(find.byKey(const ValueKey('map-filter-brt')))
+        .dx;
+    expect(trainX, greaterThan(metroX));
+    expect(metroX, greaterThan(monorailX));
+    expect(monorailX, greaterThan(brtX));
     final monorailLegendLabels = find.text(l10n.mapFilterMonorail);
     expect(monorailLegendLabels.evaluate().length, greaterThan(1));
     expect(
@@ -171,8 +196,8 @@ void main() {
 
     final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
     for (final (label, count) in [
-      (l10n.mapFilterMonorail, 6),
-      (l10n.mapFilterBrt, 3),
+      (l10n.mapFilterMonorail, 4),
+      (l10n.mapFilterBrt, 2),
     ]) {
       final filter = find.text(label).first;
       await tester.ensureVisible(filter);
@@ -227,7 +252,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final cairoStations =
-        [
+        withDemoMapStations([
               ...metroTransitStationsOnly(dataset.stations),
               ...dataset.stations.where(
                 (station) =>
@@ -243,7 +268,7 @@ void main() {
                       ].contains(type),
                     ),
               ),
-            ]
+            ])
             .where(
               (station) =>
                   station.country == 'EG' &&
@@ -255,14 +280,7 @@ void main() {
     expect(map.stations.length, cairoStations.length);
     expect(
       map.stations.map((station) => station.mode).toSet(),
-      containsAll({
-        'metro',
-        'train',
-        'monorail',
-        'electric_train',
-        'brt',
-        'tram',
-      }),
+      containsAll({'metro', 'train', 'monorail', 'brt'}),
     );
 
     final filters = [
@@ -285,7 +303,11 @@ void main() {
           .where((station) => station.types.contains(type))
           .length;
       expect(map.stations.length, expectedCount);
-      expect(expectedCount, greaterThan(0));
+      if (type == TransportType.electricTrain) {
+        expect(expectedCount, 0);
+      } else {
+        expect(expectedCount, greaterThan(0));
+      }
       expect(
         find.textContaining(l10n.mapStationCount(expectedCount)).evaluate(),
         isNotEmpty,

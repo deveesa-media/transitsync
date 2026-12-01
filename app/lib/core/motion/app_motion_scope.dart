@@ -81,8 +81,8 @@ class _TapScaleState extends State<TapScale> {
       onPointerUp: (event) => _updatePointer(event.pointer, false),
       onPointerCancel: (event) => _updatePointer(event.pointer, false),
       child: AnimatedScale(
-        scale: _activePointers.isNotEmpty ? widget.scale : 1,
-        duration: const Duration(milliseconds: 300),
+        scale: _activePointers.isNotEmpty ? 0.96 : 1,
+        duration: const Duration(milliseconds: 150),
         curve: Curves.easeOutCubic,
         child: widget.child,
       ),

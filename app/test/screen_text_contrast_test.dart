@@ -80,7 +80,7 @@ void main() {
                   AppColors.textOnScaffoldDark,
                   AppColors.cardDark,
                 ),
-                closeTo(11.02, 0.02),
+                closeTo(14.39757, 0.02),
               );
             }
             expect(find.text(l10n.savedItemsTitle), findsOneWidget);
@@ -192,7 +192,10 @@ void main() {
           final inheritedHeader = DefaultTextStyle.of(
             tester.element(find.text('${l10n.appName} · ${l10n.settings}')),
           );
-          expect(inheritedHeader.style.color, Colors.white);
+          expect(
+            inheritedHeader.style.color,
+            isDark ? const Color(0xFFFFFFFF) : const Color(0xFF0B1626),
+          );
           expect(inheritedHeader.style.fontSize, 20);
           expect(inheritedHeader.style.fontWeight, FontWeight.w700);
           expect(find.text(l10n.savedItemsTitle), findsOneWidget);

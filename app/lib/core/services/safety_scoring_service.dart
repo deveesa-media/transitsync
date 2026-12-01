@@ -260,6 +260,7 @@ class SafetyScoringService {
 
   int _sourceScore(DataSource source) => switch (source) {
     DataSource.official => AppConfig.safetyOfficialStationScore,
+    DataSource.googleMaps => AppConfig.safetyOpenDataStationScore,
     DataSource.openData => AppConfig.safetyOpenDataStationScore,
     DataSource.osm => AppConfig.safetyOsmStationScore,
   };

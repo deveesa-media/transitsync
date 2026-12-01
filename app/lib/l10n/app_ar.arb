@@ -313,6 +313,7 @@
   "mapSourceOfficial": "مصدر رسمي",
   "mapSourceOpenData": "بيانات مفتوحة",
   "mapSourceOsm": "OpenStreetMap · مجتمعي",
+  "mapSourceGoogleMaps": "خرائط Google",
   "noSchedulesAvailable": "لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.",
   "modeTram": "الترام",
   "modeFerry": "العبّارة",

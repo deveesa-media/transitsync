@@ -102,13 +102,11 @@ void main() {
       expect(result.predictedDelaySeconds, 600);
       expect(result.expectedDelayMinutes, 10);
       expect(result.crowdLabel, 'متوسط');
-      expect(result.confidencePercent, 85);
       expect(result.aiReportCount, 3);
       expect(result.aiModel, AiService.modelIdentity);
       expect(result.reply, contains('[AI] متوقع'));
       expect(result.reply, contains('تأخير متوقع 10 دقيقة'));
       expect(result.reply, contains('متوسط'));
-      expect(result.reply, contains('85٪'));
       expect(result.reply, isNot(contains('أكيد')));
       expect(result.comparisonOptions, hasLength(3));
       expect(result.recommendedMode, 'train');

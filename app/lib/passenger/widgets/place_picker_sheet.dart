@@ -241,6 +241,15 @@ class _StationStep extends ConsumerWidget {
         : planTripRegionsOnly
         ? planTripStationsProvider
         : stationsProvider;
+    void retryStations() {
+      if (planTripRegionsOnly) {
+        ref.invalidate(planTripStationsProvider);
+      } else if (metroOnly) {
+        ref.invalidate(metroStationsProvider);
+      } else {
+        ref.invalidate(stationsProvider);
+      }
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -291,15 +300,7 @@ class _StationStep extends ConsumerWidget {
         Expanded(
           child: AsyncView<List<Station>>(
             value: ref.watch(stationProvider),
-            onRetry: () {
-              if (planTripRegionsOnly) {
-                ref.invalidate(planTripStationsProvider);
-              } else if (metroOnly) {
-                ref.invalidate(metroStationsProvider);
-              } else {
-                ref.invalidate(stationsProvider);
-              }
-            },
+              onRetry: retryStations,
             builder: (all) {
               final showMetroNames =
                   metroOnly || selectedMode == TransitMode.metro;
@@ -338,7 +339,16 @@ class _StationStep extends ConsumerWidget {
               });
               final stations = candidates;
               if (stations.isEmpty) {
-                if (planTripRegionsOnly && region != null) {
+                if (all.isEmpty) {
+                  return _NoStations(
+                    message: 'لا توجد محطات',
+                    retryLabel: l10n.retry,
+                    onRetry: retryStations,
+                  );
+                }
+                if (planTripRegionsOnly &&
+                    region != null &&
+                    selectedMode != TransitMode.train) {
                   return _NoRegionalStations(
                     region: region,
                     stations: all,
@@ -350,7 +360,9 @@ class _StationStep extends ConsumerWidget {
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: BorderedCard(
                       child: Text(
-                        l10n.noDataForGovernorate,
+                        lang == 'ar'
+                            ? 'لا توجد محطات مطابقة'
+                            : l10n.noNearbyStations,
                         style: AppTextStyles.cardTitle(
                           color: context.colors.onSurface,
                         ),
@@ -432,6 +444,37 @@ class _StationStep extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _NoStations extends StatelessWidget {
+  const _NoStations({
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+
+  final String message;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.md,
+        children: [
+          Text(message, style: context.text.titleMedium),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(retryLabel),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _NoRegionalStations extends StatelessWidget {

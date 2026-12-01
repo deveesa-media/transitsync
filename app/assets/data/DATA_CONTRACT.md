@@ -1,4 +1,4 @@
-# TransitSync transit data: DATA CONTRACT v1.1.1
+# TransitSync transit data: DATA CONTRACT v1.2.0
 
 **للـ Backend:** الملف `transit_data.json` هو المصدر المرجعي، والـ endpoint يرجّع **نفس الشكل تماماً**. أسماء الحقول جزء ثابت من العقد. الـ JSON Schema في `transit_data.schema.json` (draft-07).
 
@@ -9,9 +9,10 @@ Files in this folder
 - `DATA_CONTRACT.md`: this file.
 
 `stations.json` preserves sourced station records and metadata from this
-contract, excludes ordinary bus and other non-rail stops, and adds map-specific
-OpenStreetMap monorail and BRT records. Maghagha train is pinned to
-`28.65, 30.84` for the Minya fallback location.
+contract, excludes ordinary bus and other non-rail stops, adds map-specific
+OpenStreetMap monorail and BRT records, and contains Google Maps-verified rail
+stations in Menoufia, Dakahlia, Sharqia, Kafr El Sheikh, and Damietta.
+Maghagha train is pinned to `28.65, 30.84` for the Minya fallback location.
 
 ## 1. Rules (no exceptions)
 
@@ -41,10 +42,11 @@ OpenStreetMap monorail and BRT records. Maghagha train is pinned to
 | value | meaning | example |
 |---|---|---|
 | `official` | published by the operator or transport authority | an operator's own GTFS feed or timetable |
+| `google_maps` | station listing used to verify a station name and map coordinates; not an open-data license | Menoufia railway station listings |
 | `open_data` | a third-party open dataset; not an operator endorsement | Transport for Cairo GTFS |
 | `osm` | OpenStreetMap contributors (ODbL); community-mapped, not official | stops and route relations from Overpass or an OSM extract |
 
-`open_data` is intentionally distinct: the Cairo Metro GTFS is not published by the operator, so labeling it `official` would be inaccurate. Keep all three source values distinct.
+`open_data` is intentionally distinct: the Cairo Metro GTFS is not published by the operator, so labeling it `official` would be inaccurate. Google Maps listings are also kept distinct and are not represented as an open-data source.
 
 ## 4. `stations[]`
 
@@ -89,7 +91,7 @@ directional marks are stripped and the Persian kaf is normalized to Arabic kaf.
 Station names are unique within each governorate after normalizing punctuation,
 spacing, diacritics, and common Arabic letter variants. When duplicates are
 merged, the record closest to sourced line-shape endpoints is retained; source
-priority (`official`, `open_data`, then `osm`) breaks ties. Transport types
+priority (`official`, `google_maps`, `open_data`, then `osm`) breaks ties. Transport types
 from records within 100 metres of the retained coordinates are preserved, and
 all line/route station references are remapped. Sourced line shapes remain
 unchanged, so their endpoints may be within 100 metres of the retained station.
@@ -126,7 +128,7 @@ A route is **one service between two stations with real times**. It is the part 
 | `departure`, `arrival` | string | yes | `"HH:mm"`, 24h, **local time of the city**. Hours `24` to `47` are allowed for services after midnight (GTFS convention) |
 | `headway_min` | number | no | if the service repeats all day, minutes between vehicles. Then `departure` = first departure of the day |
 | `service_days` | string[] | no | any of `mon tue wed thu fri sat sun`. Absent = every day |
-| `source` | string | yes | one of `official`, `open_data`, `osm`; see section 3 |
+| `source` | string | yes | one of `official`, `google_maps`, `open_data`, `osm`; see section 3 |
 | `source_ref` | string | no | source ID and source record ID, e.g. `source-id:trip-id` |
 
 The current file has no real record that satisfies all these fields. Its `routes` array is `[]`; no route example is supplied here rather than inventing times, a company, or station pair.
@@ -135,7 +137,7 @@ The current file has no real record that satisfies all these fields. Its `routes
 
 ```json
 {
-  "schema_version": "1.1.1",
+  "schema_version": "1.2.0",
   "dataset_id": "transitsync-transit-data",
   "generated_at": "2026-11-25T09:58:39Z",
   "generator": "free text",

@@ -11,7 +11,6 @@ import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/settings_panel.dart';
-import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 import '../../models/saved_place.dart';
 import '../../services/saved_places_service.dart';
@@ -49,38 +48,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ? Colors.white
         : AppColors.textOnScaffoldLight;
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(
-          MediaQuery.paddingOf(context).top + 8 + 44 + 4,
+      appBar: AppBar(
+        toolbarHeight: kToolbarHeight,
+        backgroundColor: AppColors.scaffoldDark,
+        foregroundColor: settingsAppBarTextColor,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: AppColors.scaffoldDark,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: AppColors.scaffoldDark,
+          systemNavigationBarDividerColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.light,
         ),
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: const SystemUiOverlayStyle(
-            statusBarColor: AppColors.scaffoldDark,
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: AppColors.scaffoldDark,
-            systemNavigationBarDividerColor: Colors.transparent,
-            systemNavigationBarIconBrightness: Brightness.light,
-          ),
-          child: ColoredBox(
-            color: AppColors.scaffoldDark,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
-                child: TransitAppBar(
-                  toolbarHeight: 44,
-                  backgroundColor: AppColors.scaffoldDark,
-                  title: Text(
-                    '${context.l10n.appName} · ${context.l10n.settings}',
-                    style: AppTextStyles.appBarTitle(
-                      color: settingsAppBarTextColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+        title: Text(
+          '${context.l10n.appName} · ${context.l10n.settings}',
+          style: AppTextStyles.appBarTitle(color: settingsAppBarTextColor)
+              .copyWith(fontSize: 18),
         ),
       ),
       body: SafeArea(

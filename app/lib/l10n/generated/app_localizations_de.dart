@@ -869,6 +869,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · Community';
 
   @override
+  String get mapSourceGoogleMaps => 'Google Maps';
+
+  @override
   String get noSchedulesAvailable =>
       'Es sind noch keine überprüften Fahrplandaten verfügbar, daher können keine Fahrt-Ergebnisse angezeigt werden.';
 
@@ -1467,7 +1470,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String carbonSavings(String amount) {
-    return 'Du hast $amount kg CO2 eingespart';
+    return 'Schätzung: Mit dem Zug statt dem Auto sind es ungefähr $amount kg weniger CO2';
   }
 
   @override

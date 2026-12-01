@@ -13,6 +13,7 @@ class DataSourceBadge extends StatelessWidget {
     final foreground = context.colors.onPrimary;
     final label = switch (source) {
       'official' => context.l10n.mapSourceOfficial,
+      'google_maps' => context.l10n.mapSourceGoogleMaps,
       'open_data' => context.l10n.mapSourceOpenData,
       'osm' => context.l10n.mapSourceOsm,
       'simulation' => context.l10n.simulationBadge,

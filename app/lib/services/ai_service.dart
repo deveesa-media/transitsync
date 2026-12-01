@@ -558,14 +558,12 @@ class AiService {
           isEnglish
               ? ' [AI] Expected departure: $departureTime; '
                     'expected delay $minutes min; crowd: '
-                    '${crowdLabel ?? 'unavailable'}; '
-                    'confidence $confidencePercent%, based on '
+                    '${crowdLabel ?? 'unavailable'}; based on '
                     '$aiReportCount delayed trips.'
               : ' [AI] متوقع المغادرة $departureTime؛ '
                     'تأخير متوقع $minutes دقيقة؛ الزحام '
-                    '${crowdLabel ?? 'غير متاح'}؛ الثقة '
-                    '$confidencePercent٪، بناءً على $aiReportCount رحلات '
-                    'متأخرة.',
+                    '${crowdLabel ?? 'غير متاح'}؛ بناءً على '
+                    '$aiReportCount رحلات متأخرة.',
         );
       } else {
         reply.write(

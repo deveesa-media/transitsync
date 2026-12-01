@@ -19,7 +19,10 @@ import 'transit_data_provider.dart';
 
 /// Screen-facing repository provider; [ApiService] selects bundled JSON or API.
 final transitRepositoryProvider = Provider<TransitRepository>(
-  (ref) => JsonTransitRepository(apiService: ref.watch(apiServiceProvider)),
+  (ref) {
+    final dataset = ref.watch(stationDatasetProvider.future);
+    return JsonTransitRepository(datasetLoader: () => dataset);
+  },
 );
 
 final governoratesProvider = FutureProvider<List<Governorate>>(
@@ -43,8 +46,7 @@ final metroStationsProvider = FutureProvider<List<Station>>((ref) async {
 });
 
 final planTripStationsProvider = FutureProvider<List<Station>>((ref) async {
-  final dataset = await ref.watch(localTransitDatasetProvider.future);
-  final stations = await JsonTransitRepository(dataset: dataset).getStations();
+  final stations = await ref.watch(stationsProvider.future);
   final metroStations = await ref.watch(metroStationsProvider.future);
   return withDemoPlanTripStations([
     ...stations.where((station) => !station.isMetro),
@@ -53,9 +55,7 @@ final planTripStationsProvider = FutureProvider<List<Station>>((ref) async {
 });
 
 final localNearbyStationsProvider = FutureProvider<List<Station>>((ref) async {
-  final dataset = await ref.watch(localTransitDatasetProvider.future);
-  final repository = JsonTransitRepository(dataset: dataset);
-  return repository.getStations();
+  return ref.watch(stationsProvider.future);
 });
 
 final tripSearchProvider = FutureProvider.autoDispose

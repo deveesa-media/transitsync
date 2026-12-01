@@ -368,7 +368,9 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
     return appInputDecoration(context, label).copyWith(
       floatingLabelBehavior: FloatingLabelBehavior.auto,
       floatingLabelStyle: TextStyle(
-        color: AppColors.primary,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.onSurface
+            : AppColors.textOnScaffoldLight,
         backgroundColor: background,
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),

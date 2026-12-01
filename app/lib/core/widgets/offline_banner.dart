@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
+import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';
 
 class OfflineBanner extends ConsumerStatefulWidget {
@@ -39,12 +40,16 @@ class _OfflineBannerState extends ConsumerState<OfflineBanner> {
         child: SizedBox(
           height: 36,
           child: Material(
-            color: const Color(0xFFE85D04),
+            color: AppColors.primary,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               child: Row(
                 children: [
-                  const Icon(Icons.wifi_off, color: Colors.white, size: 14),
+                  const Icon(
+                    Icons.wifi_off,
+                    color: AppColors.onPrimary,
+                    size: 14,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -53,7 +58,7 @@ class _OfflineBannerState extends ConsumerState<OfflineBanner> {
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                         fontSize: 12,
                         height: 1,
                       ),

@@ -860,6 +860,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · community';
 
   @override
+  String get mapSourceGoogleMaps => 'Google Maps';
+
+  @override
   String get noSchedulesAvailable =>
       'No verified timetable data is available yet, so trip results cannot be displayed.';
 
@@ -1447,7 +1450,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String carbonSavings(String amount) {
-    return 'You saved $amount kg CO2';
+    return 'Estimate: taking train instead of car is approximately $amount kg CO2 less';
   }
 
   @override
@@ -1525,7 +1528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String carbonShareText(String amount) {
-    return 'I saved $amount kg CO2 with TransitSync';
+    return 'TransitSync carbon estimate: approximately $amount kg CO2 less';
   }
 
   @override
@@ -1533,7 +1536,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myImpactShareText(String savedEgp, String tripCount, String co2Saved) {
-    return 'I saved $savedEgp EGP, completed $tripCount trips, and saved $co2Saved kg CO2 with TransitSync';
+    return 'TransitSync estimate: $tripCount trips, $co2Saved kg CO2 difference';
   }
 
   @override

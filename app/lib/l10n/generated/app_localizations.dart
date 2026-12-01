@@ -1551,6 +1551,12 @@ abstract class AppLocalizations {
   /// **'OpenStreetMap · community'**
   String get mapSourceOsm;
 
+  /// No description provided for @mapSourceGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps'**
+  String get mapSourceGoogleMaps;
+
   /// No description provided for @noSchedulesAvailable.
   ///
   /// In en, this message translates to:
@@ -2544,7 +2550,7 @@ abstract class AppLocalizations {
   /// No description provided for @carbonSavings.
   ///
   /// In en, this message translates to:
-  /// **'You saved {amount} kg CO2'**
+  /// **'Estimate: taking train instead of car is approximately {amount} kg CO2 less'**
   String carbonSavings(String amount);
 
   /// No description provided for @carbonAdded.
@@ -2664,7 +2670,7 @@ abstract class AppLocalizations {
   /// No description provided for @carbonShareText.
   ///
   /// In en, this message translates to:
-  /// **'I saved {amount} kg CO2 with TransitSync'**
+  /// **'TransitSync carbon estimate: approximately {amount} kg CO2 less'**
   String carbonShareText(String amount);
 
   /// No description provided for @carbonShareAction.
@@ -2676,7 +2682,7 @@ abstract class AppLocalizations {
   /// No description provided for @myImpactShareText.
   ///
   /// In en, this message translates to:
-  /// **'I saved {savedEgp} EGP, completed {tripCount} trips, and saved {co2Saved} kg CO2 with TransitSync'**
+  /// **'TransitSync estimate: {tripCount} trips, {co2Saved} kg CO2 difference'**
   String myImpactShareText(String savedEgp, String tripCount, String co2Saved);
 
   /// No description provided for @carbonTotal.

@@ -41,7 +41,7 @@ import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 
-enum _MapTypeFilter { all, metro, monorail, electricTrain, brt, train, tram }
+enum _MapTypeFilter { all, train, metro, monorail, brt, electricTrain, tram }
 
 const _supportedMapTypes = {
   TransportType.metro,
@@ -1642,6 +1642,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               children: [
                 for (final filter in _MapTypeFilter.values)
                   _MapModeChip(
+                    key: ValueKey('map-filter-${filter.name}'),
                     label: filter.label(l10n),
                     icon: filter.icon,
                     color: filter.color,
@@ -1698,17 +1699,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               ),
             ),
           ),
-        if (visibleStations.any((station) => station.isDemo))
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Chip(
-                avatar: const Icon(Icons.info_outline, size: 18),
-                label: Text(l10n.demoDataBadge),
+          if (visibleStations.any((station) => station.isDemo))
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Chip(
+                  avatar: const Icon(Icons.info_outline, size: 18),
+                  label: Text(l10n.demoDataBadge),
+                ),
               ),
             ),
-          ),
         if (visibleLines.isNotEmpty)
           SizedBox(
             height: 48,
@@ -2180,6 +2181,7 @@ class _MapStationCard extends StatelessWidget {
 
 class _MapModeChip extends StatelessWidget {
   const _MapModeChip({
+    super.key,
     required this.label,
     required this.icon,
     required this.color,
@@ -2299,12 +2301,14 @@ class _MapControlButton extends StatelessWidget {
 String _sourceLabel(AppLocalizations l10n, DataSource source) =>
     switch (source) {
       DataSource.official => l10n.mapSourceOfficial,
+      DataSource.googleMaps => l10n.mapSourceGoogleMaps,
       DataSource.openData => l10n.mapSourceOpenData,
       DataSource.osm => l10n.mapSourceOsm,
     };
 
 Color _sourceColor(BuildContext context, DataSource source) => switch (source) {
   DataSource.official => context.colors.primary,
+  DataSource.googleMaps => context.colors.primary,
   DataSource.openData => context.colors.primary,
   DataSource.osm => context.colors.primary,
 };

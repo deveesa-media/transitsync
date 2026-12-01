@@ -434,6 +434,7 @@
   "mapSourceOfficial": "Official source",
   "mapSourceOpenData": "Open data",
   "mapSourceOsm": "OpenStreetMap · community",
+  "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "No verified timetable data is available yet, so trip results cannot be displayed.",
   "modeTram": "Tram",
   "modeFerry": "Ferry",
@@ -748,7 +749,7 @@
   "carbonStraightLineEstimate": "Approximate (straight-line)",
   "carbonEstimateDisclaimer": "Estimated savings: station distance × 0.12 kg CO2 per km.",
   "carbonUnavailable": "Could not calculate distance from the available station data.",
-  "carbonSavings": "You saved {amount} kg CO2",
+  "carbonSavings": "Estimate: taking train instead of car is approximately {amount} kg CO2 less",
   "@carbonSavings": {
     "placeholders": {
       "amount": { "type": "String" }
@@ -786,10 +787,10 @@
   "@carbonJourneyCount": { "placeholders": { "count": { "type": "String" } } },
   "carbonDistanceTotal": "Total distance: {amount} km",
   "@carbonDistanceTotal": { "placeholders": { "amount": { "type": "String" } } },
-  "carbonShareText": "I saved {amount} kg CO2 with TransitSync",
+  "carbonShareText": "TransitSync carbon estimate: approximately {amount} kg CO2 less",
   "@carbonShareText": { "placeholders": { "amount": { "type": "String" } } },
   "carbonShareAction": "Share your impact",
-  "myImpactShareText": "I saved {savedEgp} EGP, completed {tripCount} trips, and saved {co2Saved} kg CO2 with TransitSync",
+  "myImpactShareText": "TransitSync estimate: {tripCount} trips, {co2Saved} kg CO2 difference",
   "@myImpactShareText": {
     "placeholders": {
       "savedEgp": { "type": "String" },

@@ -1,5 +1,66 @@
 # TransitSync Flutter completion log
 
+## On-device AI Part 2 — 2026-12-01
+
+- Updated `test/ai_service_test.dart` to remove the intentional 85% confidence-percentage reply expectation.
+
+- Added pure Dart leave-now, user-pattern, savings, and calendar logic under `lib/ai/`.
+- Added opt-in SharedPreferences pattern storage and a non-destructive feedback-to-AI-report migration.
+- Kept existing external AI service and existing storage unchanged.
+- Added `ai_part2_test.dart`, `ai_backtest_test.dart`, `ai_storage_migration_test.dart`, and `ai_static_test.dart`.
+- User-pattern storage remains opt-in and defaults OFF; the existing recent-search service is the future Home integration hook.
+- Legacy `passenger.feedbackQueue.v1` feedback rows remain readable and can migrate to `passenger.ai_reports.v1`; no UI report hook is enabled.
+- Emission factors use the published UK DESNZ/DEFRA 2024 conversion-factor source and URL.
+
+## Palette, logo, splash, and verification — 2026-12-01
+
+- Splash name reveal is controller-based at the 1600–2300 ms interval; frame 0 is invisible.
+- Splash train uses a relative `-100` to `screenWidth + 100` interval over 1600 ms.
+- Reduced-motion splash jumps to the final frame and removes immediately.
+
+- Applied Palette 1 to the light and dark themes and splash constants.
+- Fixed fake-call light-mode labels to use readable on-surface text.
+- Installed the attached train image as `assets/images/logo.png`, regenerated
+  Android launcher icons, and removed the old secondary logo asset.
+- Added the splash logo and corrected the splash layout spacing. Measured
+  train/ripple-to-name clearance: 146.4 px.
+- Updated onboarding and dark settings goldens for the new palette.
+- `flutter analyze`: no issues.
+- Full `flutter test`: 265 passed, 0 failed.
+- Release APK: `C:\Users\Dev Eesa\Desktop\transitsync\app\build\app\outputs\flutter-apk\app-release.apk`
+
+## Splash animation replacement — 2026-12-01
+
+- Backed up the inventoried splash source, tests, palette, app-root integration,
+  callers, and readiness provider under `_old_splash_backup/pre_replacement_20261201_0310/`.
+- Replaced the splash with the S-shaped four-station train route, delayed name,
+  readiness gating, reduced-motion frame, tap-to-skip, and a measured-clearance
+  regression test. Set the splash-only palette to the requested dark teal,
+  orange, and white.
+- Validation: `flutter analyze` clean; full `flutter test` passed 263 tests.
+  The spacing test measured 146.4 px minimum train/ripple-to-name clearance.
+- Release APK built at `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Splash animation and approximate train transfers — 2026-12-01
+
+- Replaced the opening `SplashOverlay` scene with the S-curve train animation:
+  four station rings and arrival ripples, a 2.8-second route timeline, and the
+  app name/underline appearing after the final station. Existing splash palette
+  constants and root mount are preserved.
+- Kept startup readiness gating (8-second maximum), tap-to-skip, reduced-motion
+  final frame, system-bar restoration, and the mounted app child. The prior
+  implementation and test are preserved in `_old_splash_backup/`.
+- Train plans with valid stations now render a route when verified schedules
+  are absent. Abu Qir–Al-Fant uses the available corridor station order and a
+  Cairo transfer, shows intermediate stations, and labels its coordinate-based
+  duration as approximate.
+- Flutter analysis excludes only the archived splash snapshots so backup Dart
+  files remain intact without being analyzed as app sources.
+- Validation: `flutter analyze` clean; full `flutter test` passed 261 tests,
+  0 failed. Splash clearance test measured 82.4 px (minimum required: 64 px).
+- Release APK built with the passenger entry point:
+  `build/app/outputs/flutter-apk/app-release.apk`.
+
 ## Splash animation replacement — 2026-11-30
 
 - Deleted and replaced the former splash overlay implementation and its old
@@ -603,3 +664,4 @@
 - [x] Added Admin coverage for source data, CRUD persistence, the station form,
   empty Users state, and login. `flutter analyze` is clean; the requested Admin
   and Home tests passed (7 total). No Git commands were used.
+

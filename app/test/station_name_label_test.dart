@@ -5,24 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('station label shows only the active language', (tester) async {
+  testWidgets('station labels remain Arabic without English subtitles', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(
-            name: 'مغاغة',
-            englishName: 'Maghagheh',
-            englishOnly: false,
-          ),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: 'مغاغة')),
       ),
     );
-    expect(find.text('Maghagheh'), findsOneWidget);
-    expect(find.text('مغاغة'), findsNothing);
+    expect(find.text('مغاغة'), findsOneWidget);
+    expect(find.text('Maghagheh'), findsNothing);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -30,20 +26,14 @@ void main() {
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(
-            name: 'مغاغة',
-            englishName: 'Maghagheh',
-            englishOnly: false,
-          ),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: 'مغاغة')),
       ),
     );
     expect(find.text('مغاغة'), findsOneWidget);
     expect(find.text('Maghagheh'), findsNothing);
   });
 
-  testWidgets('Arabic fallback identifies an English-only station name', (
+  testWidgets('English-only station names use the missing-name placeholder', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -52,17 +42,15 @@ void main() {
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(name: 'Sudan', englishOnly: true),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: 'Sudan')),
       ),
     );
 
-    expect(find.text('Sudan'), findsOneWidget);
-    expect(find.text('الاسم بالإنجليزية فقط'), findsOneWidget);
+    expect(find.text('محطة بدون اسم'), findsOneWidget);
+    expect(find.text('Sudan'), findsNothing);
   });
 
-  testWidgets('Arabic labels fall back to a source English name', (
+  testWidgets('missing Arabic names do not fall back to English', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -71,18 +59,11 @@ void main() {
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(
-            name: '',
-            englishName: 'Sudan',
-            englishOnly: true,
-          ),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: '')),
       ),
     );
 
-    expect(find.text('Sudan'), findsOneWidget);
-    expect(find.text('محطة بدون اسم'), findsNothing);
+    expect(find.text('محطة بدون اسم'), findsOneWidget);
   });
 
   testWidgets('invalid station names use the localized placeholder', (
@@ -94,14 +75,11 @@ void main() {
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(name: '12345', englishOnly: true),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: '12345')),
       ),
     );
 
     expect(find.text('محطة بدون اسم'), findsOneWidget);
-    expect(find.text('الاسم بالإنجليزية فقط'), findsNothing);
   });
 
   testWidgets('transport type codes become localized station labels', (
@@ -113,14 +91,11 @@ void main() {
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: StationNameLabel(name: 'stationBus', englishOnly: true),
-        ),
+        home: const Scaffold(body: StationNameLabel(name: 'stationBus')),
       ),
     );
 
     expect(find.text('محطة أتوبيس'), findsOneWidget);
     expect(find.text('stationBus'), findsNothing);
-    expect(find.text('الاسم بالإنجليزية فقط'), findsNothing);
   });
 }

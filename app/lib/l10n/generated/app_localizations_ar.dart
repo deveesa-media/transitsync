@@ -861,6 +861,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · مجتمعي';
 
   @override
+  String get mapSourceGoogleMaps => 'خرائط Google';
+
+  @override
   String get noSchedulesAvailable =>
       'لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.';
 

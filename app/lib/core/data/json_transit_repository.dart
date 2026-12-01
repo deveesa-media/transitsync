@@ -11,17 +11,22 @@ import 'transit_repository.dart';
 /// Loads typed source data through ApiService and exposes Egyptian stations.
 /// Trips remain empty until the dataset contains complete timetable records.
 class JsonTransitRepository implements TransitRepository {
-  JsonTransitRepository({ApiService? apiService, this.dataset})
-    : _apiService = apiService ?? ApiService();
+  JsonTransitRepository({
+    ApiService? apiService,
+    this.dataset,
+    this.datasetLoader,
+  }) : _apiService = apiService ?? ApiService();
 
   final ApiService _apiService;
   final TransitDataset? dataset;
+  final Future<TransitDataset> Function()? datasetLoader;
   List<Governorate>? _governorates;
   List<Station>? _stations;
 
   Future<void> _load() async {
     if (_stations != null) return;
-    final data = dataset ?? await _apiService.fetchDataset();
+    final data =
+        dataset ?? await (datasetLoader?.call() ?? _apiService.fetchDataset());
 
     final govMap = <String, Governorate>{};
     final stationMap = <String, Station>{};
@@ -37,10 +42,10 @@ class JsonTransitRepository implements TransitRepository {
       if (nameEn.isEmpty && nameAr.isEmpty) continue;
 
       // 2. Only the 27 Egyptian governorates. Unknown city = skip.
-      final isMaghaghaStation =
-          nameAr == 'مغاغة' ||
-          const {'maghagha', 'maghagheh'}.contains(nameEn.toLowerCase());
-      final govId = isMaghaghaStation ? 'minya' : _cityToGovId(city);
+      final governorateId = _cityToGovId(m.governorate);
+      final govId = governorateId == 'unknown'
+          ? _cityToGovId(city)
+          : governorateId;
       if (govId == 'unknown') continue;
 
       final id = m.id.trim();
@@ -144,8 +149,9 @@ class JsonTransitRepository implements TransitRepository {
   DataSource _preferredSource(DataSource first, DataSource second) {
     const priority = {
       DataSource.official: 0,
-      DataSource.openData: 1,
-      DataSource.osm: 2,
+      DataSource.googleMaps: 1,
+      DataSource.openData: 2,
+      DataSource.osm: 3,
     };
     return priority[first]! <= priority[second]! ? first : second;
   }
@@ -206,6 +212,33 @@ class JsonTransitRepository implements TransitRepository {
       'aswan': 'aswan',
       'red sea': 'red-sea',
       'new valley': 'new-valley',
+      'القاهرة': 'cairo',
+      'الجيزة': 'giza',
+      'الإسكندرية': 'alexandria',
+      'القليوبية': 'qalyubia',
+      'الشرقية': 'sharqia',
+      'الدقهلية': 'dakahlia',
+      'الغربية': 'gharbia',
+      'المنوفية': 'monufia',
+      'البحيرة': 'beheira',
+      'كفر الشيخ': 'kafr-el-sheikh',
+      'دمياط': 'damietta',
+      'بورسعيد': 'port-said',
+      'الإسماعيلية': 'ismailia',
+      'السويس': 'suez',
+      'شمال سيناء': 'north-sinai',
+      'جنوب سيناء': 'south-sinai',
+      'مطروح': 'matrouh',
+      'الفيوم': 'fayoum',
+      'بني سويف': 'beni-suef',
+      'المنيا': 'minya',
+      'أسيوط': 'assiut',
+      'سوهاج': 'sohag',
+      'قنا': 'qena',
+      'الأقصر': 'luxor',
+      'أسوان': 'aswan',
+      'البحر الأحمر': 'red-sea',
+      'الوادي الجديد': 'new-valley',
       // Cities inside governorates - map them to their governorate
       'maghagha': 'minya',
       'maghaghah': 'minya',

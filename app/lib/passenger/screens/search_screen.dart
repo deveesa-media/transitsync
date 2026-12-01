@@ -112,7 +112,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         context,
         PlacePickerSheet(
           planTripRegionsOnly: true,
-          selectedMode: _selectedMode,
+          selectedMode: _showAllModes ? null : _selectedMode,
         ),
       ),
     );
@@ -142,32 +142,39 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   });
 
   Future<void> _search(PlaceSelection? from, PlaceSelection? to) async {
-    if (_selectedMode != TransitMode.metro) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.comingSoon)));
-      return;
-    }
-    if (from == null ||
-        to == null ||
-        !from.station.isMetro ||
-        !to.station.isMetro ||
-        from.station.id == to.station.id) {
+    if (from == null || to == null || from.station.id == to.station.id) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.chooseBothPlaces)));
       return;
     }
-    late final String fromCode;
-    late final String toCode;
-    try {
-      fromCode = await _metroTripCode(from.station);
-      toCode = await _metroTripCode(to.station);
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Preparing trip station codes failed: $error\n$stackTrace');
-      if (!mounted) return;
+    final selectedMode = _showAllModes
+        ? from.station.modes.where(to.station.modes.contains).firstOrNull
+        : _selectedMode;
+    if (selectedMode == null ||
+        !from.station.modes.contains(selectedMode) ||
+        !to.station.modes.contains(selectedMode)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تعذر تجهيز بيانات محطات الرحلة حاليا')),
+        const SnackBar(content: Text('اختر محطتين لوسيلة نقل مشتركة.')),
       );
       return;
+    }
+    late final String fromCode;
+    late final String toCode;
+    if (selectedMode == TransitMode.metro) {
+      try {
+        fromCode = await _metroTripCode(from.station);
+        toCode = await _metroTripCode(to.station);
+      } on Exception catch (error, stackTrace) {
+        debugPrint('Preparing trip station codes failed: $error\n$stackTrace');
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تعذر تجهيز بيانات محطات الرحلة حاليا')),
+        );
+        return;
+      }
+    } else {
+      fromCode = from.station.id;
+      toCode = to.station.id;
     }
     if (!mounted) return;
     final fromName = metroStationDisplayName(
@@ -195,6 +202,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       queryParameters: {
         'from': fromCode,
         'to': toCode,
+        'mode': selectedMode.name,
         if (_minuteOfDay != null) 'at': '$_minuteOfDay',
         if (_safeTripMode) 'safe': 'true',
       },
@@ -224,7 +232,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final l10n = context.l10n;
     final lang = context.langCode;
     final minute = _minuteOfDay;
-    final stations = switch (ref.watch(metroStationsProvider)) {
+    final stations = switch (ref.watch(stationsProvider)) {
       AsyncData(:final value) => value,
       _ => const <Station>[],
     };
@@ -279,7 +287,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
             elevation: 0,
           ),
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 22),
+          icon: const Icon(
+            Icons.arrow_back_ios,
+            color: Colors.white,
+            size: 22,
+          ),
         ),
       ),
       body: SafeArea(
@@ -296,11 +308,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   icon: Icons.trip_origin,
                   value: from == null
                       ? null
-                      : metroStationDisplayName(
-                          context,
-                          from.station.name.values['ar'] ??
-                              from.station.name.of('ar'),
-                        ),
+                      : stationDisplayName(context, from.station.name.of(lang)),
                   subtitle: _governorateSubtitle(from, lang),
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: true),
@@ -311,11 +319,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   icon: Icons.flag,
                   value: to == null
                       ? null
-                      : metroStationDisplayName(
-                          context,
-                          to.station.name.values['ar'] ??
-                              to.station.name.of('ar'),
-                        ),
+                      : stationDisplayName(context, to.station.name.of(lang)),
                   subtitle: _governorateSubtitle(to, lang),
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: false),
@@ -398,6 +402,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         ),
                       ),
                       Wrap(
+                        textDirection: Directionality.of(context),
                         spacing: 8,
                         runSpacing: 8,
                         children: [
@@ -409,24 +414,28 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               if (!selected) return;
                               setState(() {
                                 _showAllModes = true;
-                                _selectedMode = TransitMode.metro;
+                                _from = null;
+                                _to = null;
+                                _destinationOverridden = true;
                               });
                             },
                           ),
                           for (final mode in const [
+                            TransitMode.train,
                             TransitMode.metro,
                             TransitMode.monorail,
-                            TransitMode.electricTrain,
                             TransitMode.brt,
+                            TransitMode.electricTrain,
                           ])
                             ChoiceChip(
+                              key: ValueKey('search-mode-${mode.name}'),
                               avatar: Icon(mode.icon, size: 18),
-                              label: Text(
-                                mode == TransitMode.metro
-                                    ? l10n.mapFilterMetro
-                                    : mode.label(l10n),
-                              ),
-                              selected: _selectedMode == mode,
+                              label: Text(switch (mode) {
+                                TransitMode.train => l10n.mapFilterTrain,
+                                TransitMode.metro => l10n.mapFilterMetro,
+                                _ => mode.label(l10n),
+                              }),
+                              selected: !_showAllModes && _selectedMode == mode,
                               onSelected: (selected) {
                                 if (!selected) return;
                                 setState(() {
@@ -440,8 +449,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                         ],
                       ),
-                      if (_selectedMode != TransitMode.metro)
-                        Text(l10n.comingSoon, style: context.text.bodySmall),
                     ],
                   ),
                 ),

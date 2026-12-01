@@ -867,6 +867,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · comunidad';
 
   @override
+  String get mapSourceGoogleMaps => 'Google Maps';
+
+  @override
   String get noSchedulesAvailable =>
       'Aún no hay horarios verificados, por lo que no se pueden mostrar resultados de viaje.';
 

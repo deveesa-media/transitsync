@@ -442,6 +442,7 @@
   "mapSourceOfficial": "Offizielle Quelle",
   "mapSourceOpenData": "Offene Daten",
   "mapSourceOsm": "OpenStreetMap · Community",
+  "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "Es sind noch keine überprüften Fahrplandaten verfügbar, daher können keine Fahrt-Ergebnisse angezeigt werden.",
   "modeTram": "Straßenbahn",
   "modeFerry": "Fähre",
@@ -766,7 +767,7 @@
   "carbonStraightLineEstimate": "Ungefähre Luftlinienrechnung",
   "carbonEstimateDisclaimer": "Geschätzte Einsparung: Stationsentfernung × 0,12 kg CO2 pro km.",
   "carbonUnavailable": "Die Entfernung konnte mit den verfügbaren Stationsdaten nicht berechnet werden.",
-  "carbonSavings": "Du hast {amount} kg CO2 eingespart",
+  "carbonSavings": "Schätzung: Mit dem Zug statt dem Auto sind es ungefähr {amount} kg weniger CO2",
   "@carbonSavings": {
     "placeholders": {
       "amount": {

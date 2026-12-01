@@ -347,11 +347,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
                         const Icon(Icons.train_outlined),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: StationNameLabel(
-                            name: station.name.of('ar'),
-                            englishName: station.name.of('en'),
-                            englishOnly: false,
-                          ),
+                          child: StationNameLabel(name: station.name.of('ar')),
                         ),
                         if (_selectedStationId == station.id)
                           Icon(
@@ -740,8 +736,6 @@ class _SuggestionCard extends StatelessWidget {
               Expanded(
                 child: StationNameLabel(
                   name: suggestion.station.name.of('ar'),
-                  englishName: suggestion.station.name.of('en'),
-                  englishOnly: false,
                   style: context.text.titleMedium,
                 ),
               ),
