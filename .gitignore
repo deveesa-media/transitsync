@@ -141,3 +141,16 @@ ai/models/*.pkl
 *.sqlite3
 **/firebase_options.dart
 service-account.json
+
+*.csv
+stations.json
+backend/package-lock.json
+import_*.py
+cleanup_*.py
+export_stations.py
+find_bad_ref.py
+fix_metro_types.py
+list_bad_stations.py
+seed_from_csv.py
+seed-requirements.txt
+start_admin.bat
