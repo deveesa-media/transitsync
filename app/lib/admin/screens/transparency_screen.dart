@@ -135,17 +135,23 @@ class _SourceLicenses extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.sm,
             children: [
-              Row(
-                spacing: AppSpacing.sm,
-                children: [
-                  DataSourceBadge(source: configuration.aiDataSource),
-                  Text(
-                    context.l10n.sourceAttribution,
-                    style: context.text.titleMedium,
-                  ),
-                ],
-              ),
-              Text(context.l10n.aiSourceNote),
+              if (configuration.aiDataSource == 'simulation' ||
+                  configuration.aiDataSource == 'synthetic')
+                Text(
+                  context.l10n.sourceAttribution,
+                  style: context.text.titleMedium,
+                )
+              else
+                Row(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    DataSourceBadge(source: configuration.aiDataSource),
+                    Text(
+                      context.l10n.sourceAttribution,
+                      style: context.text.titleMedium,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

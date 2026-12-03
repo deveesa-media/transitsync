@@ -1,4 +1,6 @@
+import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/governorate.dart';
+import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
@@ -44,16 +46,75 @@ void main() {
 
     final l10n = AppLocalizations.of(tester.element(find.byType(SearchScreen)));
     expect(find.text(l10n.leaveAt), findsOneWidget);
-    expect(find.text('الكل'), findsOneWidget);
     expect(find.text('مترو'), findsOneWidget);
-    expect(find.text('قطار'), findsOneWidget);
     expect(find.text('مونوريل'), findsOneWidget);
-    expect(find.text('قطار كهربائي'), findsOneWidget);
-    expect(find.text('ترددي'), findsOneWidget);
-    expect(find.text('ترام'), findsOneWidget);
+    expect(find.text(l10n.mapFilterElectricTrain), findsOneWidget);
+    expect(find.text('BRT الترددي'), findsOneWidget);
     expect(find.text(l10n.searchTrips), findsOneWidget);
     expect(find.text(l10n.safeTripMode), findsOneWidget);
     expect(find.text(l10n.fakeCallEmergencyButton), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('All mode shows available regional train stations', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    const nearestStation = Station(
+      id: 'minya-train',
+      name: LocalizedText({'ar': 'محطة المنيا'}),
+      governorateId: 'minya',
+      latitude: 28.11,
+      longitude: 30.75,
+      modes: [TransitMode.train],
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          stationsProvider.overrideWith((ref) async => [nearestStation]),
+          metroStationsProvider.overrideWith((ref) async => const []),
+          planTripStationsProvider.overrideWith(
+            (ref) async => [nearestStation],
+          ),
+          governoratesProvider.overrideWith(
+            (ref) async => const [
+              Governorate(
+                id: 'minya',
+                name: LocalizedText({'en': 'Minya', 'ar': 'المنيا'}),
+                latitude: 28.11,
+                longitude: 30.75,
+                hasOpenData: true,
+              ),
+            ],
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const SearchScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('اختر مكانًا').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المنيا'));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(tester.element(find.byType(SearchScreen)));
+    expect(find.text(l10n.comingSoon), findsNothing);
+    expect(find.textContaining('محطة المنيا'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

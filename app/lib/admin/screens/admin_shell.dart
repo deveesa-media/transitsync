@@ -19,7 +19,7 @@ class AdminShell extends ConsumerWidget {
   final String location;
   final Widget child;
 
-  static const _paths = ['/overview', '/stations', '/users'];
+  static const _paths = ['/overview', '/stations', '/lines'];
   void _openSettings(BuildContext context) {
     showDialog<void>(
       context: context,
@@ -39,7 +39,7 @@ class AdminShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AdminStrings.of(context);
     final theme = Theme.of(context);
-    final labels = [strings.overview, strings.stations, strings.users];
+    final labels = [strings.overview, strings.stations, context.l10n.navLines];
     var index = _paths.indexWhere((path) => location.startsWith(path));
     if (index < 0) index = 0;
 
@@ -115,7 +115,7 @@ class AdminShell extends ConsumerWidget {
                         icon: [
                           Icons.dashboard_outlined,
                           Icons.alt_route,
-                          Icons.people_outline,
+                          Icons.alt_route,
                         ][i],
                         selected: index == i,
                         onTap: () => goTo(i),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'app_motion_scope.dart';
 import 'motion_tokens.dart';
 
 /// Screen transition: fade + slide in from the reading direction.
@@ -10,9 +11,9 @@ CustomTransitionPage<void> appPage({
 }) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
-    child: child,
-    transitionDuration: MotionTokens.normal,
-    reverseTransitionDuration: MotionTokens.normal,
+    child: AppMotionScope(child: child),
+    transitionDuration: const Duration(milliseconds: 350),
+    reverseTransitionDuration: const Duration(milliseconds: 350),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
       final curved = CurvedAnimation(
         parent: animation,
@@ -21,11 +22,15 @@ CustomTransitionPage<void> appPage({
       final fromRight = Directionality.of(context) == TextDirection.ltr;
       return FadeTransition(
         opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: Offset(fromRight ? 0.08 : -0.08, 0),
-            end: Offset.zero,
-          ).animate(curved),
+        child: AnimatedBuilder(
+          animation: curved,
+          builder: (context, child) => Transform.translate(
+            offset: Offset(
+              fromRight ? (1 - curved.value) * 4 : -(1 - curved.value) * 4,
+              (1 - curved.value) * 20,
+            ),
+            child: child,
+          ),
           child: child,
         ),
       );

@@ -3,9 +3,11 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - "lib/l10n/generated/**"
+    - "_old_splash_backup/**"
     - build/**
     - android/**
     - web/**
+    - ios/**
 
 linter:
   rules:

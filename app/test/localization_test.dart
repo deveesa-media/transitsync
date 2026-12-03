@@ -4,7 +4,13 @@ import 'package:app/admin/screens/admin_settings_screen.dart';
 import 'package:app/admin/screens/admin_shell.dart';
 import 'package:app/admin/screens/overview_screen.dart';
 import 'package:app/admin/screens/stations_screen.dart';
+import 'package:app/admin/stations_provider.dart';
+import 'package:app/core/app/transit_material_app.dart';
 import 'package:app/core/localization/app_languages.dart';
+import 'package:app/core/models/enums.dart';
+import 'package:app/core/models/localized_text.dart';
+import 'package:app/core/models/network.dart';
+import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/widgets/language_picker_options.dart';
 import 'package:app/core/widgets/option_tile.dart';
@@ -15,6 +21,7 @@ import 'package:app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -44,10 +51,7 @@ void main() {
     expect(strings.lineName('m2'), 'الخط الثاني');
     expect(strings.lineName('m3'), 'الخط الثالث');
     expect(strings.stationCount(35), '35 محطة');
-    expect(
-      strings.noUsers,
-      'لا يوجد مستخدمون بعد - سيظهر المستخدمون الحقيقيون بعد ربط الباك إند',
-    );
+    expect(strings.noUsers, 'لم تُربط حسابات المستخدمين بالخادم بعد.');
     expect(
       realCairoMetroStations.every(
         (station) => arabicStationNames.containsKey(station.name),
@@ -61,6 +65,7 @@ void main() {
     tester,
   ) async {
     const expectedUsers = {
+      'es': 'Usuarios',
       'fr': 'Utilisateurs',
       'de': 'Benutzer',
       'it': 'Utenti',
@@ -174,7 +179,12 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          adminStationsProvider.overrideWith(
+            (ref) => Stream.value(_cairoMetroStations()),
+          ),
+        ],
         child: MaterialApp(
           locale: const Locale('ar'),
           supportedLocales: appSupportedLocales,
@@ -186,9 +196,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('محطات مترو القاهرة'), findsOneWidget);
+    expect(find.text('المحطات'), findsOneWidget);
     expect(find.text('حلوان'), findsOneWidget);
-    expect(find.text('الخط الأول'), findsWidgets);
     expect(find.text('Helwan'), findsNothing);
     expect(
       Theme.of(tester.element(find.text('حلوان'))).colorScheme.onSurface,
@@ -199,15 +208,12 @@ void main() {
       of: find.byKey(ValueKey<String>('admin_station_edit_$firstStationId')),
       matching: find.byType(Icon),
     );
-    final deleteIcon = find.descendant(
-      of: find.byKey(ValueKey<String>('admin_station_delete_$firstStationId')),
+    final hideIcon = find.descendant(
+      of: find.byKey(ValueKey<String>('admin_station_hide_$firstStationId')),
       matching: find.byType(Icon),
     );
     expect(IconTheme.of(tester.element(editIcon)).color, AppColors.textOnCard);
-    expect(
-      IconTheme.of(tester.element(deleteIcon)).color,
-      AppColors.textOnCard,
-    );
+    expect(IconTheme.of(tester.element(hideIcon)).color, AppColors.textOnCard);
   });
 
   testWidgets('Arabic Admin overview text remains visible in both themes', (
@@ -219,7 +225,12 @@ void main() {
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(preferences),
+            adminStationsProvider.overrideWith(
+              (ref) => Stream.value(_cairoMetroStations()),
+            ),
+          ],
           child: MaterialApp(
             locale: const Locale('ar'),
             supportedLocales: appSupportedLocales,
@@ -234,22 +245,26 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('84 محطة حقيقية'), findsOneWidget);
+      expect(find.text('84 محطة'), findsOneWidget);
       expect(find.text('المستخدمون'), findsWidgets);
       expect(find.text('84'), findsOneWidget);
       expect(find.text('0'), findsOneWidget);
       expect(find.text('الخطوط'), findsOneWidget);
       expect(find.text('35 محطة'), findsOneWidget);
 
-      final expectedColor = theme.colorScheme.onSurface;
       for (final text in [
-        '84 محطة حقيقية',
+        '84 محطة',
         'المستخدمون',
         '84',
         '0',
         'الخطوط',
         '35 محطة',
       ]) {
+        final expectedColor = text == 'الخطوط'
+            ? theme.colorScheme.onSurface
+            : theme.brightness == Brightness.dark
+            ? AppColors.textOnCardDark
+            : AppColors.textOnCard;
         expect(
           tester.widget<Text>(find.text(text).first).style?.color,
           expectedColor,
@@ -350,7 +365,82 @@ void main() {
       expect(preferences.getString('settings.locale'), isNull);
     },
   );
+
+  testWidgets(
+    'passenger locale changes update the current screen immediately',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      );
+      addTearDown(container.dispose);
+      await container
+          .read(settingsProvider.notifier)
+          .setLocale(const Locale('en'));
+
+      final router = GoRouter(
+        initialLocation: '/map',
+        routes: [
+          GoRoute(
+            path: '/map',
+            builder: (context, state) => Scaffold(
+              body: Column(
+                children: [
+                  Text(AppLocalizations.of(context).nearestStationsTitle),
+                  Text(AppLocalizations.of(context).aiChatTitle),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: TransitMaterialApp(router: router, showSplashOverlay: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+      const localizedTitles = {
+        'ar': ('محطات قريبة مني', 'مساعد الرحلات'),
+        'en': ('Stations near me', 'Trip assistant'),
+        'es': ('Estaciones cercanas', 'Asistente de viajes'),
+        'fr': ('Stations à proximité', 'Assistant de trajet'),
+        'de': ('Haltestellen in meiner Nähe', 'Fahrtenassistent'),
+        'it': ('Stazioni vicino a me', 'Assistente di viaggio'),
+      };
+      for (final entry in localizedTitles.entries) {
+        await container
+            .read(settingsProvider.notifier)
+            .setLocale(Locale(entry.key));
+        await tester.pumpAndSettle();
+
+        expect(find.text(entry.value.$1), findsOneWidget);
+        expect(find.text(entry.value.$2), findsOneWidget);
+      }
+      expect(find.text('Stations near me'), findsNothing);
+    },
+  );
 }
+
+List<Station> _cairoMetroStations() => [
+  for (final station in realCairoMetroStations)
+    Station(
+      id: station.id,
+      name: LocalizedText({
+        'en': station.name,
+        'ar': arabicStationNames[station.name]!,
+      }),
+      governorateId: 'cairo',
+      city: 'Cairo',
+      metroLines: [station.lineId],
+      modes: const [TransitMode.metro],
+      source: DataSource.openData,
+    ),
+];
 
 class _AdminStringsProbe extends StatelessWidget {
   const _AdminStringsProbe();

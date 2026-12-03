@@ -6,9 +6,13 @@ import '../../core/models/governorate.dart';
 import '../../core/models/network.dart';
 import '../../core/models/preferred_place.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/data/plan_trip_regions.dart';
+import '../../core/utils/arabic_normalize.dart';
+import '../../core/services/nearest_station_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/app_list_row.dart';
@@ -40,10 +44,18 @@ Future<PreferredPlace?> showPreferredPlacePicker(BuildContext context) async {
       : PreferredPlace.fromStation(selection.station);
 }
 
-/// Two steps in one sheet: choose the governorate (27, searchable in any
-/// language), then choose a place inside it.
+/// Choose a governorate or one of the trip-planning regions, then a station.
 class PlacePickerSheet extends ConsumerStatefulWidget {
-  const PlacePickerSheet({super.key});
+  const PlacePickerSheet({
+    super.key,
+    this.metroOnly = false,
+    this.planTripRegionsOnly = false,
+    this.selectedMode,
+  });
+
+  final bool metroOnly;
+  final bool planTripRegionsOnly;
+  final TransitMode? selectedMode;
 
   @override
   ConsumerState<PlacePickerSheet> createState() => _PlacePickerSheetState();
@@ -55,10 +67,9 @@ class _PlacePickerSheetState extends ConsumerState<PlacePickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height * 0.8;
+    final height = MediaQuery.sizeOf(context).height * 0.9;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final governorate = _governorate;
-
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: SizedBox(
@@ -75,6 +86,9 @@ class _PlacePickerSheetState extends ConsumerState<PlacePickerSheet> {
             : _StationStep(
                 governorate: governorate,
                 query: _query,
+                metroOnly: widget.metroOnly,
+                planTripRegionsOnly: widget.planTripRegionsOnly,
+                selectedMode: widget.selectedMode,
                 onQueryChanged: (value) => setState(() => _query = value),
                 onBack: () => setState(() {
                   _governorate = null;
@@ -101,99 +115,118 @@ class _GovernorateStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final lang = context.langCode;
-    final normalized = query.trim().toLowerCase();
+    final normalized = normalizeArabic(query);
+    return AsyncView<List<Governorate>>(
+      value: ref.watch(governoratesProvider),
+      onRetry: () => ref.invalidate(governoratesProvider),
+      builder: (availableGovernorates) {
+        final governorateChoices = [
+          ...availableGovernorates.where((item) => item.id == 'minya'),
+          ...availableGovernorates.where((item) => item.id != 'minya'),
+        ];
+        final matches = governorateChoices
+            .where(
+              (region) =>
+                  normalized.isEmpty ||
+                  region.name.values.values.any(
+                    (name) => normalizeArabic(name).contains(normalized),
+                  ),
+            )
+            .toList(growable: false);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            0,
-            AppSpacing.lg,
-            AppSpacing.md,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.md,
-            children: [
-              Text(l10n.chooseGovernorate, style: context.text.headlineSmall),
-              AppFieldShadow(
-                child: TextField(
-                  style: appTextFieldStyle(context),
-                  onChanged: onQueryChanged,
-                  decoration: appInputDecoration(
-                    context,
-                    l10n.searchHint,
-                  ).copyWith(prefixIcon: const Icon(Icons.search)),
-                ),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
               ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: AsyncView<List<Governorate>>(
-            value: ref.watch(governoratesProvider),
-            onRetry: () => ref.invalidate(governoratesProvider),
-            builder: (all) {
-              // Search across every supported station name.
-              final matches = normalized.isEmpty
-                  ? all
-                  : all
-                        .where(
-                          (g) => g.name.values.values.any(
-                            (name) => name.toLowerCase().contains(normalized),
-                          ),
-                        )
-                        .toList();
-              if (matches.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: BorderedCard(
-                      child: Text(
-                        context.l10n.noDataForGovernorate,
-                        style: AppTextStyles.cardTitle(
-                          color: context.colors.onSurface,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.md,
+                children: [
+                  Text(
+                    l10n.chooseGovernorate,
+                    style: context.text.headlineSmall,
+                  ),
+                  AppFieldShadow(
+                    child: TextField(
+                      style: appTextFieldStyle(context),
+                      onChanged: onQueryChanged,
+                      decoration: appInputDecoration(
+                        context,
+                        l10n.searchHint,
+                      ).copyWith(prefixIcon: const Icon(Icons.search)),
                     ),
                   ),
-                );
-              }
-              return ListView.separated(
-                itemCount: matches.length,
-                separatorBuilder: (context, index) => const Divider(),
-                itemBuilder: (context, index) {
-                  final item = matches[index];
-                  return AppListRow(
-                    title: item.name.of(lang),
-                    icon: Icons.location_city_outlined,
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    padding: const EdgeInsets.all(16),
-                    onTap: () => onPicked(item),
-                  );
-                },
-              );
-            },
-          ),
-        ),
-      ],
+                ],
+              ),
+            ),
+            Expanded(
+              child: _buildGovernorates(context, matches, lang, onPicked),
+            ),
+          ],
+        );
+      },
     );
   }
+}
+
+Widget _buildGovernorates(
+  BuildContext context,
+  List<Governorate> matches,
+  String languageCode,
+  ValueChanged<Governorate> onPicked,
+) {
+  if (matches.isEmpty) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: BorderedCard(
+          child: Text(
+            context.l10n.noDataForGovernorate,
+            style: AppTextStyles.cardTitle(color: context.colors.onSurface),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
+  return ListView.separated(
+    itemCount: matches.length,
+    separatorBuilder: (context, index) => const Divider(),
+    itemBuilder: (context, index) {
+      final item = matches[index];
+      return AppListRow(
+        title: item.name.of(languageCode),
+        icon: Icons.location_city_outlined,
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.all(16),
+        onTap: () => onPicked(item),
+      );
+    },
+  );
 }
 
 class _StationStep extends ConsumerWidget {
   const _StationStep({
     required this.governorate,
     required this.query,
+    required this.metroOnly,
+    required this.planTripRegionsOnly,
+    required this.selectedMode,
     required this.onQueryChanged,
     required this.onBack,
   });
 
   final Governorate governorate;
   final String query;
+  final bool metroOnly;
+  final bool planTripRegionsOnly;
+  final TransitMode? selectedMode;
   final ValueChanged<String> onQueryChanged;
   final VoidCallback onBack;
 
@@ -202,6 +235,21 @@ class _StationStep extends ConsumerWidget {
     final l10n = context.l10n;
     final lang = context.langCode;
     final normalized = query.trim().toLowerCase();
+    final region = planTripRegionById(governorate.id);
+    final stationProvider = metroOnly
+        ? metroStationsProvider
+        : planTripRegionsOnly
+        ? planTripStationsProvider
+        : stationsProvider;
+    void retryStations() {
+      if (planTripRegionsOnly) {
+        ref.invalidate(planTripStationsProvider);
+      } else if (metroOnly) {
+        ref.invalidate(metroStationsProvider);
+      } else {
+        ref.invalidate(stationsProvider);
+      }
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -251,31 +299,68 @@ class _StationStep extends ConsumerWidget {
         ),
         Expanded(
           child: AsyncView<List<Station>>(
-            value: ref.watch(stationsProvider),
-            onRetry: () => ref.invalidate(stationsProvider),
+            value: ref.watch(stationProvider),
+              onRetry: retryStations,
             builder: (all) {
-              // Search in every language, then list A to Z in the app language.
-              final stations =
-                  all
-                      .where((s) => s.governorateId == governorate.id)
-                      .where(
-                        (s) =>
-                            normalized.isEmpty ||
-                            s.name.values.values.any(
-                              (name) => name.toLowerCase().contains(normalized),
-                            ),
-                      )
-                      .toList()
-                    ..sort(
-                      (a, b) => a.name.of(lang).compareTo(b.name.of(lang)),
+              final showMetroNames =
+                  metroOnly || selectedMode == TransitMode.metro;
+              final candidates = all.where((station) {
+                final inRegion = region == null
+                    ? station.governorateId == governorate.id
+                    : region.governorateIds.contains(station.governorateId);
+                final matchesMode = metroOnly
+                    ? station.isMetro
+                    : selectedMode == null ||
+                          station.modes.contains(selectedMode);
+                final matchesQuery =
+                    normalized.isEmpty ||
+                    station.name.values.values.any(
+                      (name) =>
+                          name.toLowerCase().contains(normalized) ||
+                          (showMetroNames &&
+                              cleanMetroStationName(name)
+                                  .toLowerCase()
+                                  .contains(normalized)),
                     );
+                return inRegion && matchesMode && matchesQuery;
+              }).toList();
+              candidates.sort((a, b) {
+                final firstName = showMetroNames
+                    ? cleanMetroStationName(
+                        a.name.of(lang),
+                      )
+                    : a.name.of(lang);
+                final secondName = showMetroNames
+                    ? cleanMetroStationName(
+                        b.name.of(lang),
+                      )
+                    : b.name.of(lang);
+                return firstName.compareTo(secondName);
+              });
+              final stations = candidates;
               if (stations.isEmpty) {
+                if (all.isEmpty) {
+                  return _NoStations(
+                    message: l10n.resultsNoStations,
+                    retryLabel: l10n.retry,
+                    onRetry: retryStations,
+                  );
+                }
+                if (planTripRegionsOnly &&
+                    region != null &&
+                    selectedMode != TransitMode.train) {
+                  return _NoRegionalStations(
+                    region: region,
+                    stations: all,
+                    languageCode: lang,
+                  );
+                }
                 return Center(
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: BorderedCard(
                       child: Text(
-                        l10n.noDataForGovernorate,
+                        l10n.noNearbyStations,
                         style: AppTextStyles.cardTitle(
                           color: context.colors.onSurface,
                         ),
@@ -285,41 +370,164 @@ class _StationStep extends ConsumerWidget {
                   ),
                 );
               }
-              return ListView.separated(
-                itemCount: stations.length,
-                separatorBuilder: (context, index) => const Divider(),
-                itemBuilder: (context, index) {
-                  final station = stations[index];
-                  final onMetro = station.metroLines.isNotEmpty;
-                  final subtitle = <String>[
-                    if (lang == 'ar' && !station.name.values.containsKey('ar'))
-                      l10n.stationEnglishOnly,
-                    if (onMetro)
-                      '${TransitMode.metro.label(l10n)} · '
-                          '${station.metroLines.join(' · ')}',
-                  ].join(' · ');
-                  return AppListRow(
-                    title: stationDisplayName(context, station.name.of(lang)),
-                    subtitle: subtitle.isEmpty ? null : subtitle,
-                    icon: onMetro
-                        ? Icons.directions_subway
-                        : Icons.place_outlined,
-                    trailing: DataSourceBadge(source: station.source.json),
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    padding: const EdgeInsets.all(16),
-                    onTap: () => Navigator.of(context).pop(
-                      PlaceSelection(
-                        governorate: governorate,
-                        station: station,
-                      ),
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: ListView.separated(
+                      itemCount: stations.length,
+                      separatorBuilder: (context, index) => const Divider(),
+                      itemBuilder: (context, index) {
+                        final station = stations[index];
+                        final onMetro = station.isMetro;
+                        final subtitle = metroOnly
+                            ? null
+                            : <String>[
+                                if (lang == 'ar' &&
+                                    !station.name.values.containsKey('ar'))
+                                  l10n.stationEnglishOnly,
+                                if (onMetro)
+                                  '${TransitMode.metro.label(l10n)} · '
+                                      '${station.metroLines.join(' · ')}',
+                              ].join(' · ');
+                        return AppListRow(
+                          title: showMetroNames
+                              ? metroStationDisplayName(
+                                  context,
+                                  station.name.of(lang),
+                                )
+                              : stationDisplayName(
+                                  context,
+                                  station.name.of(lang),
+                                ),
+                          subtitle: subtitle == null || subtitle.isEmpty
+                              ? null
+                              : subtitle,
+                          icon:
+                              station.modes.firstOrNull?.icon ??
+                              Icons.place_outlined,
+                          trailing: metroOnly
+                              ? null
+                              : DataSourceBadge(source: station.source.json),
+                          margin: const EdgeInsets.symmetric(vertical: 8),
+                          padding: const EdgeInsets.all(16),
+                          onTap: () => Navigator.of(context).pop(
+                            PlaceSelection(
+                              governorate: governorate,
+                              station: station,
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
+                  ),
+                ],
               );
             },
           ),
         ),
       ],
+    );
+  }
+}
+
+class _NoStations extends StatelessWidget {
+  const _NoStations({
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+
+  final String message;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.md,
+        children: [
+          Text(message, style: context.text.titleMedium),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(retryLabel),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _NoRegionalStations extends StatelessWidget {
+  const _NoRegionalStations({
+    required this.region,
+    required this.stations,
+    required this.languageCode,
+  });
+
+  final PlanTripRegion region;
+  final List<Station> stations;
+  final String languageCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final latitude = region.governorate.latitude;
+    final longitude = region.governorate.longitude;
+    final candidates = stations.where(
+      (station) =>
+          station.hasCoordinates &&
+          station.latitude.isFinite &&
+          station.longitude.isFinite &&
+          station.latitude >= -90 &&
+          station.latitude <= 90 &&
+          station.longitude >= -180 &&
+          station.longitude <= 180,
+    );
+    final nearest = candidates.isEmpty
+        ? null
+        : candidates.reduce((a, b) {
+            final distanceA = NearestStationService.distanceMeters(
+              latitude,
+              longitude,
+              a.latitude,
+              a.longitude,
+            );
+            final distanceB = NearestStationService.distanceMeters(
+              latitude,
+              longitude,
+              b.latitude,
+              b.longitude,
+            );
+            return distanceA <= distanceB ? a : b;
+          });
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.sm,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            context.l10n.comingSoon,
+            style: AppTextStyles.cardTitle(color: context.colors.onSurface),
+            textAlign: TextAlign.center,
+          ),
+          if (nearest != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              '${context.l10n.nearestStationButton}: '
+              '${stationDisplayName(context, nearest.name.of(languageCode))}',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

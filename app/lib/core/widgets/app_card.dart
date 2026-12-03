@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../motion/app_motion_scope.dart';
 import '../../theme/app_theme.dart';
 
 const BoxDecoration cardDecoration = BoxDecoration(
@@ -26,6 +27,7 @@ class AppCard extends StatelessWidget {
     this.borderWidth = 1.5,
     this.leftBorderWidth = 0,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.disableTapAnimation = false,
   });
 
   final Widget child;
@@ -38,6 +40,7 @@ class AppCard extends StatelessWidget {
   final double borderWidth;
   final double leftBorderWidth;
   final BorderRadius borderRadius;
+  final bool disableTapAnimation;
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +97,24 @@ class AppCard extends StatelessWidget {
         ),
       ),
     );
-    return Padding(
+    final card = Padding(
       padding: margin,
       child: DecoratedBox(
         decoration: decoration,
         child: ClipRRect(borderRadius: radius, child: content),
       ),
+    );
+    final scalableCard = TapScale(
+      enabled: onTap != null && !disableTapAnimation,
+      child: card,
+    );
+    final index = AppMotionScope.indexFor(context, this);
+    return StaggeredCard(
+      identity: 'app-card-$index',
+      index: index,
+      staggerStep: AppMotionScope.staggerStepFor(context),
+      staggerLimit: AppMotionScope.staggerLimitFor(context),
+      child: scalableCard,
     );
   }
 }

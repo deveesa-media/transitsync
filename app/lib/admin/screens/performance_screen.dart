@@ -73,24 +73,6 @@ class PerformanceScreen extends ConsumerWidget {
                     ),
                     child: _MetricCard(metric: metrics[i]),
                   ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.sm,
-                  children: [
-                    Icon(
-                      Icons.info_outline,
-                      color: context.colors.onSurfaceVariant,
-                    ),
-                    Expanded(
-                      child: Text(
-                        l10n.simulatedNote,
-                        style: context.text.bodyMedium?.copyWith(
-                          color: context.colors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             );
           },

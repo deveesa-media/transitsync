@@ -1,3 +1,6 @@
+import 'package:app/core/models/localized_text.dart';
+import 'package:app/core/models/network.dart';
+import 'package:app/core/providers/transit_providers.dart';
 import 'package:app/core/theme/app_button.dart';
 import 'package:app/core/widgets/app_map.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -8,6 +11,40 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('map picker shows a station name in the active locale', (
+    tester,
+  ) async {
+    const station = Station(
+      id: 'cairo',
+      name: LocalizedText({'ar': 'القاهرة'}),
+      governorateId: 'cairo',
+      latitude: 30,
+      longitude: 31,
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localNearbyStationsProvider.overrideWith((ref) async => [station]),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: const MapPickerScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), 'القاهرة');
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cairo'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('map picker has a shared map and spaced search controls', (
     tester,
   ) async {

@@ -16,6 +16,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapStationPromptSubtitle => 'اضغط لاختيار محطة';
 
   @override
+  String get crowdRatingLegend => 'تقييمات المحطات';
+
+  @override
+  String get crowdGood => 'تقييم جيد';
+
+  @override
+  String get crowdModerate => 'تقييم متوسط';
+
+  @override
+  String get crowdBad => 'تقييم سيئ';
+
+  @override
+  String crowdStationAlert(String station) {
+    return 'تنبيه: تقييم هذه المحطة سيئ: $station';
+  }
+
+  @override
+  String crowdBetterStation(String station, String distance) {
+    return 'محطة أفضل قريبة: $station ($distance م)';
+  }
+
+  @override
+  String get crowdNoBetterStation => 'دي افضل محطة متاحة';
+
+  @override
+  String get transportCompareTitle => 'مقارنة وسائل النقل';
+
+  @override
+  String get transportTrain => 'قطار';
+
+  @override
+  String get transportMicrobus => 'ميكروباص';
+
+  @override
+  String get transportBus => 'أتوبيس';
+
+  @override
+  String transportCompareFare(String amount, String currency) {
+    return 'السعر الموثق: $amount $currency';
+  }
+
+  @override
+  String get transportCompareNoFare => 'السعر غير متاح';
+
+  @override
+  String transportCompareDeparture(String time) {
+    return 'موعد المغادرة: $time';
+  }
+
+  @override
+  String get transportCompareNoSchedule => 'مواعيد موثقة غير متاحة حالياً';
+
+  @override
+  String transportCompareRecommendation(String mode, String reason) {
+    return '[AI] الترشيح: $mode — $reason';
+  }
+
+  @override
+  String get transportCompareReason => 'أقل سعر موثق مع موعد مؤكد';
+
+  @override
   String get stationBusName => 'محطة أتوبيس';
 
   @override
@@ -38,6 +99,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeNearestTitle => 'أقرب محطة ليك';
+
+  @override
+  String get homeLineSharaElKheimaToElAteeb => 'شرا الخيمة - العطيب';
+
+  @override
+  String get homeLineDahlauToNewMarket => 'دحلاو - السوق الجديد';
+
+  @override
+  String homeLineStationCount(String count) {
+    return '$count محطة';
+  }
+
+  @override
+  String get homeStationMaghagheh => 'مغاغة';
+
+  @override
+  String get homeStationIshninHalt => 'محطة إشنين';
+
+  @override
+  String get homeStationAbaAlWaqf => 'محطة أبا الوقف';
+
+  @override
+  String get homeStationAlFant => 'الفنت';
+
+  @override
+  String get homeStationBeniMazar => 'بني مزار';
+
+  @override
+  String get meetingPointPrompt => 'اختر نقطة التقابل';
+
+  @override
+  String get homeStationMinya => 'المنيا';
+
+  @override
+  String get homeOperationalPressureTitle => 'مؤشر الضغط التشغيلي';
+
+  @override
+  String get homePressureLoadFailed =>
+      'تعذر جلب بيانات المؤشر في الوقت الحالي.';
+
+  @override
+  String get homePressureLoading => 'جارٍ جلب بيانات الضغط...';
+
+  @override
+  String get homePressureLow => 'ضغط منخفض';
+
+  @override
+  String get homePressureMedium => 'ضغط متوسط';
+
+  @override
+  String get homePressureHigh => 'ضغط مرتفع';
+
+  @override
+  String get homePressureUnknown => 'غير معروف';
+
+  @override
+  String homeScheduledTripsPerHour(String count) {
+    return 'رحلات مجدولة في الساعة: $count';
+  }
+
+  @override
+  String get homePressureDisclaimer =>
+      'مؤشر تقديري مستند إلى الجدول، وليس قياسًا مباشرًا لازدحام الركاب.';
 
   @override
   String get homeNoLinesAvailable => 'لا توجد خطوط متاحة حالياً';
@@ -63,10 +187,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapFilterMonorail => 'مونوريل';
 
   @override
-  String get mapFilterElectricTrain => 'قطار كهربائي';
+  String get mapFilterElectricTrain => 'قطار كهربائي خفيف';
 
   @override
-  String get mapFilterBrt => 'ترددي';
+  String get mapFilterBrt => 'BRT الترددي';
+
+  @override
+  String get greaterCairo => 'القاهرة الكبرى';
+
+  @override
+  String get comingSoon => 'قريبًا';
 
   @override
   String mapPartialStationsNotice(int count) {
@@ -107,6 +237,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorBody => 'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.';
+
+  @override
+  String get tripsServerUnavailable =>
+      'خدمة الرحلات لا تستجيب الآن. حاول مرة أخرى.';
+
+  @override
+  String get tripsApiError => 'أعاد خادم الرحلات خطأ. حاول مرة أخرى.';
 
   @override
   String get retry => 'حاول مرة أخرى';
@@ -501,14 +638,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get simulatedNote => 'النتائج من شبكة محاكاة وليست بيانات حية.';
-
-  @override
   String get modeTrain => 'القطار';
-
-  @override
-  String get demoDataNote =>
-      'لا يتضمن هذا المسار مواعيد أو بيانات ازدحام مباشرة موثقة.';
 
   @override
   String get chooseGovernorate => 'اختر المحافظة';
@@ -529,7 +659,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDataForGovernorate =>
-      'لا توجد بيانات مواصلات لهذه المحافظة بعد.';
+      'لم تُعتمد بيانات مواصلات موثوقة لهذه المحافظة بعد.';
 
   @override
   String get noData => 'لا توجد بيانات';
@@ -721,6 +851,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapSourceOsm => 'OpenStreetMap · مجتمعي';
 
   @override
+  String get mapSourceGoogleMaps => 'خرائط Google';
+
+  @override
   String get noSchedulesAvailable =>
       'لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.';
 
@@ -790,14 +923,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maxWalkingDistanceTitle => 'أقصى مسافة مشي للمحطة';
 
   @override
-  String walkDistance(String meters) {
-    String _temp0 = intl.Intl.selectLogic(meters, {
-      '300': '300 م',
-      '600': '600 م',
-      '1000': '1 كم',
-      '1500': '1.5 كم',
-      'other': '$meters م',
-    });
+  String walkDistance(int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      meters,
+      locale: localeName,
+      other: '$meters م',
+    );
     return '$_temp0';
   }
 
@@ -853,14 +984,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resetOnboarding => 'إعادة التجهيز';
 
   @override
+  String get debugResetOnboardingShowLogs => 'إعادة التهيئة + عرض السجلات';
+
+  @override
   String get offlineBannerText =>
       'أنت أوفلاين. نستخدم بيانات المواصلات المحفوظة.';
 
   @override
-  String get connectionStatusUnavailable => 'تعذّر معرفة حالة الاتصال.';
+  String offlineBannerUpdated(String time) {
+    return 'وضع أوفلاين - آخر تحديث: $time';
+  }
 
   @override
-  String get simulationBadge => 'محاكاة · بيانات اصطناعية';
+  String get offlineBannerNoUpdate => 'وضع أوفلاين - لم يُحفظ تحديث سابق';
+
+  @override
+  String get connectionStatusUnavailable => 'تعذّر معرفة حالة الاتصال.';
 
   @override
   String get savedItemsTitle => 'المحفوظات';
@@ -970,7 +1109,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startTripFromStation => 'ابدأ رحلة من هنا';
 
   @override
-  String get showStationOnMap => 'اعرض على الخريطة';
+  String get showStationOnMap => 'عرض على الخريطة';
 
   @override
   String get stationRegionUnavailable =>
@@ -987,8 +1126,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiDashboardTitle => 'تحليلات الذكاء الاصطناعي';
 
   @override
-  String get aiSyntheticNotice =>
-      'نتائج الذكاء الاصطناعي من بيانات اصطناعية وليست أعداد ركاب حقيقية.';
+  String get aiArrivalReportButton => 'القطر وصل فعلاً';
+
+  @override
+  String get aiChatWelcome =>
+      'اكتب سؤالك باختصار، مثل: «من مغاغة لمطاي» أو «أقرب محطة ليا».';
+
+  @override
+  String get aiChatNeedRoute =>
+      'قصدك تروح منين لفين؟ اكتب مكان البداية والوجهة.';
+
+  @override
+  String aiChatSinglePlaceDestination(String place) {
+    return 'اعتبرت $place وجهتك. هتبدأ منين؟';
+  }
+
+  @override
+  String aiChatCurrentPlaceNeedsDestination(String place) {
+    return 'تمام، نقطة البداية $place. عايز تروح فين؟';
+  }
+
+  @override
+  String aiChatNeedDestination(String place) {
+    return 'تمام، نقطة البداية $place. اكتب وجهتك.';
+  }
+
+  @override
+  String aiChatRouteEndpoints(String origin, String destination) {
+    return 'البداية: $origin · الوجهة: $destination';
+  }
+
+  @override
+  String get aiChatRouteDetailsUnavailable =>
+      'تفاصيل الخط والتبديل غير متاحة ببيانات موثقة لهذا المسار.';
+
+  @override
+  String get aiChatClarifyFareOrTime => 'تقصد الأجرة ولا وقت الوصول؟';
+
+  @override
+  String get aiChatNearestLocationRequired =>
+      'عشان أحدد أقرب محطة فعلًا، فعّل إذن الموقع واسمح للتطبيق بمعرفة موقعك الحالي.';
+
+  @override
+  String aiChatNearestStation(String station, String distance) {
+    return 'أقرب محطة حسب بيانات التطبيق: $station، على بُعد نحو $distance متر بخط مستقيم.';
+  }
+
+  @override
+  String get aiChatNearestUnavailable =>
+      'بيانات المحطات الكافية لتحديد أقرب محطة غير متاحة حاليًا.';
+
+  @override
+  String get aiChatLineStatusUnavailable =>
+      'مفيش بيانات موثقة عن حالة الخط دلوقتي؛ مش هأكد إنه شغال أو أرشح بديل من غير بيانات موثوقة.';
+
+  @override
+  String get aiArrivalReportSuccess => 'شكرًا، تم إرسال بلاغ الوصول الفعلي.';
+
+  @override
+  String get aiArrivalReportFailure =>
+      'تعذر إرسال البلاغ؛ تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get aiDelayReportButton => 'بلغ عن تأخير';
+
+  @override
+  String get aiDelayReportTitle => 'الإبلاغ عن تأخير القطار';
+
+  @override
+  String get aiDelayMinutesLabel => 'مدة التأخير بالدقائق';
+
+  @override
+  String get aiDelayReportSuccess => 'شكرًا، تم إرسال بلاغ التأخير.';
+
+  @override
+  String get aiReportSubmit => 'إرسال البلاغ';
 
   @override
   String aiBestModel(String model) {
@@ -1008,17 +1220,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiForecastUnavailable => 'لم يُقدَّم ملف توقعات بالساعة أو السعة.';
 
   @override
+  String aiForecastRunId(String runId) {
+    return 'معرّف التشغيل: $runId';
+  }
+
+  @override
+  String aiForecastModelVersion(String model, String version) {
+    return 'النموذج: $model · $version';
+  }
+
+  @override
+  String aiForecastGeneratedAt(String date) {
+    return 'وقت الإنشاء: $date';
+  }
+
+  @override
+  String aiForecastWape(String value) {
+    return 'WAPE: $value';
+  }
+
+  @override
+  String get aiForecastPredictionsTitle => 'التوقعات';
+
+  @override
+  String aiForecastLine(String lineId) {
+    return 'الخط: $lineId';
+  }
+
+  @override
+  String aiForecastTargetStart(String date) {
+    return 'الوقت المستهدف: $date';
+  }
+
+  @override
+  String aiForecastHorizonHours(String hours) {
+    return 'أفق التوقع: $hours ساعات';
+  }
+
+  @override
+  String aiForecastPredictedPassengers(String count) {
+    return 'عدد الركاب المتوقع: $count';
+  }
+
+  @override
+  String aiForecastCongestion(String level) {
+    return 'مستوى الازدحام النسبي: $level';
+  }
+
+  @override
+  String aiForecastConfidence(String value) {
+    return 'الثقة: $value';
+  }
+
+  @override
+  String get aiForecastRealBadge => 'بيانات حقيقية';
+
+  @override
+  String get aiForecastDisclaimer =>
+      'مستويات الازدحام تقديرات نسبية، وليست قياساً للاشغال الحقيقي';
+
+  @override
+  String get aiForecastCongestionLow => 'منخفض';
+
+  @override
+  String get aiForecastCongestionMedium => 'متوسط';
+
+  @override
+  String get aiForecastCongestionHigh => 'مرتفع';
+
+  @override
   String get aiHeatmapTitle => 'خريطة حرارية للطلب بالساعة';
 
   @override
   String get aiHourlyUnavailable =>
       'لا تتوفر بعد صفوف توقعات لكل خط ولكل ساعة.';
-
-  @override
-  String get aiPeakHoursTitle => 'ساعات الذروة الاصطناعية حسب الخط';
-
-  @override
-  String get aiRouteRankingTitle => 'إجمالي الركاب الاصطناعي حسب الخط';
 
   @override
   String get aiRouteFilter => 'الخط';
@@ -1050,10 +1325,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get comparisonTitle => 'التقليدي مقابل TransitSync';
 
   @override
-  String get comparisonUnavailable =>
-      'لم تُقدَّم نتائج مقارنة للمحاكاة؛ لذلك لا يمكن عرض نسب تحسن.';
-
-  @override
   String get transparencyTitle => 'شفافية البيانات';
 
   @override
@@ -1073,10 +1344,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sourceAttribution => 'الإسناد';
-
-  @override
-  String get aiSourceNote =>
-      'ملفات نتائج الذكاء الاصطناعي تصرّح بأن مصدر بياناتها اصطناعي، ولا تتضمن مشاهدات ركاب حقيقية.';
 
   @override
   String get shareTrip => 'مشاركة الرحلة';
@@ -1138,17 +1405,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchSolutionTitle => 'الحل';
 
   @override
-  String get pitchSolutionBody =>
-      'بيانات موثقة المصدر، واكتشاف أقرب محطة، واستخدام دون اتصال، مع فصل واضح بين بيانات النقل ونتائج الذكاء الاصطناعي المحاكاة.';
-
-  @override
-  String get pitchImpactTitle => 'ما الذي أظهرته التجربة؟';
-
-  @override
-  String get pitchImpactBody =>
-      'هذه مقارنة نماذج على بيانات اصطناعية فقط، وليست قياساً لنتائج ركاب حقيقيين.';
-
-  @override
   String pitchBaseline(String model, String wape) {
     return 'أقوى خط أساس: $model · WAPE $wape٪';
   }
@@ -1166,10 +1422,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pitchNoComparison =>
       'لا تتوفر صفوف اختبار قابلة للمقارنة في ملفات النتائج.';
-
-  @override
-  String get pitchSyntheticFootnote =>
-      'جميع أرقام الذكاء الاصطناعي هنا من بيانات محاكاة اصطناعية.';
 
   @override
   String get pitchViewAi => 'عرض تحليلات الذكاء الاصطناعي';
@@ -1191,15 +1443,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get carbonEstimateDisclaimer =>
-      'تقدير تقريبي باستخدام معاملات منشورة لعام 2024؛ ولا يمثل قياسات خاصة بمصر.';
+      'التوفير المعروض محسوب من القيم الفعلية التي تدخلها بعد الرحلة.';
 
   @override
-  String get carbonUnavailable =>
-      'لا يتوفر تقدير إذا كان اسم المحطة ملتبسًا أو غير موجود في البيانات، أو لم يتوفر معامل لوسيلة النقل.';
+  String get carbonUnavailable => 'أدخل تفاصيل الرحلة الفعلية لحساب تأثيرها.';
 
   @override
   String carbonSavings(String amount) {
-    return 'صافي الانبعاثات المتجنبة تقديريًا: $amount كجم مكافئ CO2';
+    return 'وفرت $amount كيلو CO2';
   }
 
   @override
@@ -1213,14 +1464,77 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get carbonRecordTitle => 'تسجيل رحلة مكتملة؟';
+  String get carbonRecordTitle => 'تسجيل رحلة مكتملة';
 
   @override
   String get carbonRecordConfirmation =>
-      'هل تريد تسجيل هذا التقدير في «أثري الأخضر» على هذا الجهاز فقط؟ أكّد فقط إذا كنت قد أتممت الرحلة.';
+      'أدخل المسافة والمدة الفعليتين، وأجرة التذكرة، وأجرة السيارة أو التاكسي للمسافة نفسها.';
 
   @override
   String get carbonRecordTrip => 'أتممت هذه الرحلة';
+
+  @override
+  String get carbonActualValuesHint =>
+      'بعد انتهاء الرحلة، أدخل القيم الفعلية. لا نضع تقديرات مكان القيم الناقصة.';
+
+  @override
+  String get carbonActualDistance => 'المسافة الفعلية (كم)';
+
+  @override
+  String get carbonActualDuration => 'وقت الرحلة الفعلي (دقيقة)';
+
+  @override
+  String get carbonTicketFare => 'أجرة التذكرة المدفوعة (جنيه)';
+
+  @override
+  String get carbonAlternativeFareInput =>
+      'أجرة السيارة أو التاكسي للمسافة نفسها (جنيه)';
+
+  @override
+  String get carbonSaveCompletedTrip => 'احفظ تأثير الرحلة';
+
+  @override
+  String carbonMoneySaved(String amount) {
+    return 'وفّرت مقارنة بالسيارة أو التاكسي: $amount جنيه';
+  }
+
+  @override
+  String carbonMoneyExtra(String amount) {
+    return 'دفعت $amount جنيه أكثر من أجرة السيارة أو التاكسي';
+  }
+
+  @override
+  String carbonCo2Saved(String amount) {
+    return 'وفّرت $amount كجم CO2';
+  }
+
+  @override
+  String get carbonCo2Unavailable =>
+      'لا يمكن حساب توفير CO2 لهذا النوع لعدم توفر معامل انبعاثات موثّق له.';
+
+  @override
+  String carbonTripDuration(String minutes) {
+    return 'وقت الرحلة: $minutes دقيقة';
+  }
+
+  @override
+  String carbonTicketPaid(String amount) {
+    return 'أجرة التذكرة: $amount جنيه';
+  }
+
+  @override
+  String carbonAlternativeFare(String amount) {
+    return 'مقارنة السيارة أو التاكسي: $amount جنيه';
+  }
+
+  @override
+  String get carbonPositiveValueRequired => 'أدخل رقمًا أكبر من صفر.';
+
+  @override
+  String get carbonFareValueRequired => 'أدخل أجرة صحيحة تساوي صفرًا أو أكثر.';
+
+  @override
+  String get carbonDurationValueRequired => 'أدخل عددًا صحيحًا من الدقائق.';
 
   @override
   String get carbonRecordSuccess => 'أُضيفت الرحلة إلى أثرك الأخضر على الجهاز.';
@@ -1240,14 +1554,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'نطابق اسم محطة الصعود والنزول في كل ركوب مع سجلات المحطات الموثقة. نستخدم التطابق الدقيق والفريد فقط عند توفر إحداثيات صالحة، ونحسب المسافة بخط مستقيم بمعادلة Haversine؛ ولا تتبع هذه المسافة شكل المسار. التوفير التقديري = انبعاثات سيارة بنزين متوسطة تقل شخصًا واحدًا للمسافة نفسها − انبعاثات كل ركوب. يُسند للمشي صفر من انبعاثات التشغيل. لا يظهر تقدير عند التباس المحطة أو غيابها أو عدم توفر معامل لوسيلة النقل.';
+      'التوفير المالي = أجرة السيارة أو التاكسي − أجرة التذكرة. توفير CO2 = المسافة الفعلية × (معامل السيارة − معامل وسيلة النقل).';
 
   @override
   String get carbonFactorsSource =>
-      'المعاملات: معاملات الحكومة البريطانية DESNZ لعام 2024 (متوسط الأتوبيس المحلي والقطار الوطني ومترو لندن وسيارة البنزين المتوسطة)؛ وآلة حاسبة وكالة حماية البيئة الأمريكية EPA لعام 2024 (0.060 طن CO2 للشجرة الحضرية المتوسطة سنويًا). هذه مؤشرات تقريبية بريطانية/أمريكية وليست قياسات خاصة بمصر. النتائج تقديرية وليست جردًا للانبعاثات.';
+      'تقدير CO2 يستخدم معاملات الانبعاثات لكل راكب/كم من UK DESNZ / DEFRA لعام 2024.';
 
   @override
   String get carbonImpactTitle => 'أثري الأخضر';
+
+  @override
+  String get myImpactTitle => 'تأثيري';
+
+  @override
+  String get communityImpactTitle => 'تأثيرنا';
+
+  @override
+  String get myImpactCo2Saved => 'انبعاثات CO2 التي وفرتها';
+
+  @override
+  String myImpactCo2Amount(String amount) {
+    return '$amount كجم CO2';
+  }
+
+  @override
+  String carbonJourneyCount(String count) {
+    return '$count رحلة مسجلة';
+  }
+
+  @override
+  String carbonDistanceTotal(String amount) {
+    return 'إجمالي المسافة: $amount كم';
+  }
+
+  @override
+  String carbonShareText(String amount) {
+    return 'وفرت $amount كيلو CO2 مع TransitSync';
+  }
+
+  @override
+  String get carbonShareAction => 'شارك تأثيرك';
+
+  @override
+  String myImpactShareText(String savedEgp, String tripCount, String co2Saved) {
+    return 'وفرت $savedEgp جنيهًا، وقمت بـ$tripCount رحلة، ووفرت $co2Saved كجم CO2 مع TransitSync';
+  }
 
   @override
   String carbonTotal(String amount) {
@@ -1255,8 +1606,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get carbonImpactEmpty =>
-      'لم تُضف رحلات مكتملة بعد. سجّل الرحلة من تفاصيلها بعد إتمامها.';
+  String get carbonImpactEmpty => 'لا توجد رحلات مسجلة حتى الآن.';
 
   @override
   String get cityCarbonTitle => 'الأثر الأخضر للمدينة';
@@ -1412,6 +1762,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get meetingPointNoStations =>
       'لا توجد محطات بإحداثيات موثوقة قرب نقطتي البداية؛ لا يمكن حساب اقتراح.';
+
+  @override
+  String get meetingPointStationsUnavailable =>
+      'تعذر تحميل قائمة المحطات المحددة.';
 
   @override
   String get meetingPointApproximate => 'تقدير تقريبي للمشي بخط مستقيم';
@@ -1620,13 +1974,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get feedbackLocalNotice =>
-      'تُحفظ الملاحظة محليًا على هذا الجهاز فقط إلى أن تتوفر خدمة الإرسال.';
+      'إذا تعذر الإرسال الآن، سيُحفظ التقييم على الجهاز ويُرسل عند عودة الاتصال.';
 
   @override
   String get feedbackSavedWaiting => 'تم حفظ ملاحظتك وستُرسل عند توفر الخدمة.';
 
   @override
   String get feedbackSaveFailure => 'تعذّر حفظ الملاحظة على هذا الجهاز.';
+
+  @override
+  String get feedbackSubmitted => 'تم إرسال التقييم بنجاح.';
+
+  @override
+  String get adminRatingsTitle => 'تقييمات الرحلات';
+
+  @override
+  String get adminRatingsEmpty => 'لا توجد تقييمات مرسلة بعد.';
+
+  @override
+  String get feedbackUserLabel => 'معرّف المستخدم';
 
   @override
   String get feedbackFilters => 'تصفية الملاحظات';
@@ -1708,10 +2074,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trustedContactsPhone => 'رقم الهاتف';
 
   @override
-  String get trustedContactsPhoneHint =>
-      'الرقم بصيغته الدولية، مثل +201234567890.';
-
-  @override
   String get trustedContactsNameRequired => 'الاسم مطلوب.';
 
   @override
@@ -1750,7 +2112,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safeTripManualSendNotice =>
-      'تُفتح الرسالة في واتساب، ولا تُرسل إلا بعد الضغط على زر الإرسال. لا يوجد إرسال تلقائي.';
+      'تُفتح الرسالة في واتساب، ولا تُرسل إلا بعد الضغط على زر الإرسال. الإرسال التلقائي غير مفعّل.';
 
   @override
   String get safeTripDestinationUnavailable =>
@@ -1807,4 +2169,607 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safeTripLateMessage => 'لسه في الطريق، وكل شيء بخير.';
+
+  @override
+  String get adminStationsLabel => 'المحطات';
+
+  @override
+  String get adminUsersLabel => 'المستخدمون';
+
+  @override
+  String get adminSettingsTitle => 'إعدادات الإدارة';
+
+  @override
+  String get adminCairoMetroStations => 'محطات مترو القاهرة';
+
+  @override
+  String get adminAddRealStation => 'إضافة محطة حقيقية';
+
+  @override
+  String get adminEditStation => 'تعديل المحطة';
+
+  @override
+  String get adminDeleteStationTitle => 'حذف المحطة؟';
+
+  @override
+  String get adminRealStationName => 'اسم المحطة الحقيقي';
+
+  @override
+  String get adminEnterStationName => 'أدخل اسم المحطة';
+
+  @override
+  String get adminMetroLine => 'خط المترو';
+
+  @override
+  String get adminNoStations => 'لا توجد محطات بعد.';
+
+  @override
+  String get adminRealStationsLabel => 'محطات حقيقية';
+
+  @override
+  String get adminMetroLinesLabel => 'خطوط المترو';
+
+  @override
+  String get adminNoUsers => 'لم تُربط حسابات المستخدمين بالخادم بعد.';
+
+  @override
+  String get adminServerAdminToken => 'رمز دخول الخادم للإدارة';
+
+  @override
+  String get adminServerAdminTokenHelp =>
+      'أدخل الرمز المُعدّ في TRANSITSYNC_ADMIN_TOKEN على الخادم.';
+
+  @override
+  String get adminInvalidCredentials => 'بيانات دخول الإدارة غير صحيحة';
+
+  @override
+  String get adminServerUnavailable =>
+      'تعذر الاتصال بخادم الإدارة. تحقق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get adminLiveEventsTitle => 'التحديثات المباشرة';
+
+  @override
+  String get adminLiveFeedUnavailable =>
+      'التحديثات المباشرة غير متاحة. تحقق من رمز الخادم والاتصال.';
+
+  @override
+  String get adminLiveFeedEmpty => 'لا توجد تحديثات جديدة.';
+
+  @override
+  String get adminNewEventBadge => 'جديد';
+
+  @override
+  String get adminAiReportsTitle => 'بلاغات الرحلات والتأخير';
+
+  @override
+  String get adminAiReportDelay => 'تأخير مُبلغ عنه';
+
+  @override
+  String get adminAiReportArrival => 'وصول فعلي';
+
+  @override
+  String get adminAiReportNoNote => 'لا توجد ملاحظة';
+
+  @override
+  String get adminMinuteSingular => 'دقيقة';
+
+  @override
+  String get adminMinuteDual => 'دقيقتان';
+
+  @override
+  String get adminMinutePlural => 'دقائق';
+
+  @override
+  String get adminEventNewRating => 'تقييم جديد';
+
+  @override
+  String get adminEventNewTripReport => 'بلاغ رحلة جديد';
+
+  @override
+  String get adminEventNewCrowdReport => 'بلاغ ازدحام جديد';
+
+  @override
+  String get adminEventNewJourney => 'رحلة جديدة';
+
+  @override
+  String get adminEventNewUpdate => 'تحديث جديد';
+
+  @override
+  String get adminCouldNotLoadStations =>
+      'تعذر تحميل المحطات، يرجى المحاولة لاحقًا';
+
+  @override
+  String get adminCouldNotLoadStationData =>
+      'تعذر تحميل بيانات المحطات، يرجى المحاولة لاحقًا';
+
+  @override
+  String get adminCairoMetroThreeLines => 'مترو القاهرة - 3 خطوط';
+
+  @override
+  String adminStationCount(int count) {
+    return '$count محطة';
+  }
+
+  @override
+  String adminRealStationCount(int count) {
+    return '$count محطة حقيقية';
+  }
+
+  @override
+  String get adminLineOne => 'الخط الأول';
+
+  @override
+  String get adminLineTwo => 'الخط الثاني';
+
+  @override
+  String get adminLineThree => 'الخط الثالث';
+
+  @override
+  String get homeDelayCarbonEstimate => 'تقدير التأخير والأثر الكربوني';
+
+  @override
+  String get homeConsultVerifiedTrip => 'استعلم عن رحلة موثقة';
+
+  @override
+  String get homeCanCatchTrainYes => 'نعم، ستلحق بالقطار.';
+
+  @override
+  String get homeCanCatchTrainNo => 'لا، قد يفوتك القطار.';
+
+  @override
+  String homeNextTrainAlternative(String time) {
+    return 'البديل: القطار التالي الساعة $time.';
+  }
+
+  @override
+  String get homeAddDistanceToEstimate => 'أضف المسافة للتقدير';
+
+  @override
+  String get homeEstimateSource => 'المصدر: DEFRA 2024 وIPCC';
+
+  @override
+  String get homeShowDetails => 'عرض التفاصيل';
+
+  @override
+  String get homeHideDetails => 'إخفاء التفاصيل';
+
+  @override
+  String get mapNeedInternet => 'الخريطة تحتاج إلى اتصال بالإنترنت.';
+
+  @override
+  String get mapMyLocation => 'موقعي';
+
+  @override
+  String mapLineLabel(String line) {
+    return 'الخط: $line';
+  }
+
+  @override
+  String get mapNearestTripSearching => 'جارٍ البحث عن أقرب رحلة مسجلة...';
+
+  @override
+  String get mapScheduleUnavailable => 'مواعيد الرحلات غير متاحة حاليًا.';
+
+  @override
+  String get mapNoNearbyTrip => 'لا توجد رحلة مسجلة قريبة حاليًا.';
+
+  @override
+  String get mapStartHere => 'ابدأ من هنا';
+
+  @override
+  String get mapGoThere => 'اذهب إليها';
+
+  @override
+  String get mapOpenSearchFailure => 'تعذر فتح البحث لهذه المحطة حاليًا.';
+
+  @override
+  String get mapOpenExternalMapsFailure => 'تعذر فتح تطبيق الخرائط حاليًا.';
+
+  @override
+  String get mapPartialRouteUnavailable =>
+      'جزء من المسار غير متوفر في بيانات المحطات الحالية.';
+
+  @override
+  String mapNearestTripInfo(String time, String destination) {
+    return 'أقرب رحلة مسجلة: $time إلى $destination';
+  }
+
+  @override
+  String get mapTimeUnspecified => 'الوقت غير محدد';
+
+  @override
+  String get historicalScheduleNotice =>
+      'هذه المواعيد من جداول تاريخية وقد تختلف عن جدول اليوم.';
+
+  @override
+  String get aiChatStartRequired => 'اكتب مدينة البداية والوجهة.';
+
+  @override
+  String get aiChatTitle => 'مساعد الرحلات';
+
+  @override
+  String get aiChatFromHint => 'مدينة البداية';
+
+  @override
+  String get aiChatToHint => 'مدينة الوجهة';
+
+  @override
+  String get aiChatRouteButton => 'اعرض مسار الرحلة';
+
+  @override
+  String get aiChatQuestionHint => 'اكتب سؤالك عن الرحلة';
+
+  @override
+  String get aiChatSendQuestion => 'إرسال السؤال';
+
+  @override
+  String aiChatStationsCount(int count) {
+    return 'المحطات: $count';
+  }
+
+  @override
+  String aiChatDurationLabel(int minutes) {
+    return 'المدة: $minutes دقيقة';
+  }
+
+  @override
+  String aiChatTransfersLabel(int count) {
+    return 'التبديل: $count';
+  }
+
+  @override
+  String aiChatLineLabel(String line) {
+    return 'الخط $line';
+  }
+
+  @override
+  String aiChatRouteLeg(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String aiChatStationsOnLeg(int count) {
+    return '$count محطة';
+  }
+
+  @override
+  String get notificationsSettingsTitle => 'تنبيهات الرحلات';
+
+  @override
+  String get notificationsEnabled => 'تشغيل التنبيهات';
+
+  @override
+  String get notificationsEnabledSubtitle =>
+      'تذكيرات محلية يومية حسب موعد القيام المحفوظ، وتعمل عند إغلاق التطبيق.';
+
+  @override
+  String get notificationReminderBeforeTrip => 'التذكير قبل موعد الرحلة';
+
+  @override
+  String notificationReminderMinutes(int minutes) {
+    return '$minutes دقائق';
+  }
+
+  @override
+  String get notificationSettingsUpdateFailed =>
+      'تعذر تحديث إعدادات التنبيهات حاليًا.';
+
+  @override
+  String get notificationReminderSaveFailed => 'تعذر حفظ وقت التذكير حاليًا.';
+
+  @override
+  String get notificationScheduleDisclaimer =>
+      'المواعيد المحفوظة تاريخية وقد تختلف عن جدول اليوم. لا يصدر تنبيه الزحام إلا عند تكرار بلاغات محلية عن خط مفضل. لا يتوفر حاليًا مصدر موثوق للتأخير أو تغييرات الخط أو الضغط الحي، لذلك لا نرسل تنبيهات تخمينية. على هواتف شاومي قد يلزم تفعيل التشغيل التلقائي واستثناء التطبيق من توفير البطارية.';
+
+  @override
+  String get meetingPointShareAction => 'مشاركة الموقع';
+
+  @override
+  String get meetingPointLinkCopied => 'تم نسخ رابط نقطة التقابل.';
+
+  @override
+  String get searchNearestMetroFailure => 'تعذر تحميل أقرب محطة مترو حاليًا.';
+
+  @override
+  String get searchSharedTransportChooseTwo => 'اختر محطتين لوسيلة نقل مشتركة.';
+
+  @override
+  String get searchMetroStationCodesFailure =>
+      'تعذر تجهيز بيانات محطات الرحلة حاليًا.';
+
+  @override
+  String get settingsNotificationsTitle => 'تنبيهات الرحلات';
+
+  @override
+  String get settingsNotificationsSubtitle => 'إدارة تذكيرات الرحلات المفضلة';
+
+  @override
+  String get settingsAiAssistantTitle => 'مساعد الرحلات الذكي';
+
+  @override
+  String get settingsMeetingPointTitle => 'نقطة التقابل';
+
+  @override
+  String get settingsGreenImpactTitle => 'أثري الأخضر';
+
+  @override
+  String get tripFavoriteAdd => 'أضف للمفضلة';
+
+  @override
+  String get tripFavoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String tripDepartureTime(String time) {
+    return 'وقت القيام: $time';
+  }
+
+  @override
+  String get tripShowOnMap => 'عرض على الخريطة';
+
+  @override
+  String get resultsSchedulesAdmin => 'ستُضاف المواعيد من الإدارة.';
+
+  @override
+  String get resultsOsmStations => 'محطات OSM';
+
+  @override
+  String get approximateTrainRoute => 'رحلة قطار تقريبية';
+
+  @override
+  String get approximateDirectTrainRoute => 'رحلة مباشرة تقريبية';
+
+  @override
+  String get approximateOneTransferTrainRoute => 'رحلة بتحويلة واحدة تقريبية';
+
+  @override
+  String approximateFromStation(String station) {
+    return 'من: $station';
+  }
+
+  @override
+  String approximateToStation(String station) {
+    return 'إلى: $station';
+  }
+
+  @override
+  String get approximateScheduleWarning => 'مواعيد تقريبية - تحقق من المحطة.';
+
+  @override
+  String get approximateDurationUnavailable =>
+      'المدة التقديرية غير متاحة لغياب إحداثيات المحطات.';
+
+  @override
+  String approximateDurationLabel(String duration) {
+    return 'المدة التقديرية: $duration';
+  }
+
+  @override
+  String approximateTransferAt(String station) {
+    return 'التحويلة في $station';
+  }
+
+  @override
+  String approximateLegLabel(int index, String from, String to) {
+    return 'الجزء $index: $from إلى $to';
+  }
+
+  @override
+  String get savedExampleStationMaghagheh => 'محطة مغاغة';
+
+  @override
+  String get savedExampleStationIshnin => 'محطة إشنين';
+
+  @override
+  String get savedExampleLineOne => 'الخط الأول';
+
+  @override
+  String get savedExampleLineRoute => 'دلهو - السوق الجديد';
+
+  @override
+  String get savedExampleSavedRoute => 'محطة مغاغة → محطة إشنين';
+
+  @override
+  String get savedExampleSavedRouteSubtitle => 'مسار محفوظ';
+
+  @override
+  String get homeOperationalPressureUnavailable =>
+      'لا يتوفر التوقع حتى تتوفر مواعيد موثقة وتقارير فعلية حديثة.';
+
+  @override
+  String get homeDelayScenarioTitle => 'ماذا لو تأخر القطار 15 دقيقة؟';
+
+  @override
+  String homeDelayLeaveAt(int minutes, String time) {
+    return 'إذا تأخر القطار $minutes دقيقة، اخرج من المنزل الساعة $time.';
+  }
+
+  @override
+  String get homeCarbonEstimateTitle => 'تقدير الكربون';
+
+  @override
+  String get homeCarbonEstimateDescription => 'تقدير مبني على عوامل DEFRA';
+
+  @override
+  String get homeOsmCoverageTitle =>
+      'توجد أقل من 5 محطات على OpenStreetMap في 7.4٪ من المحافظات';
+
+  @override
+  String get homeOsmCoverageDescription =>
+      'لذلك نستخدم بلاغات الركاب والبيانات المحلية، لا الخرائط وحدها.';
+
+  @override
+  String get resultsNoStations => 'لا توجد محطات متاحة.';
+
+  @override
+  String get aiChatServerResponseUnreadable =>
+      'تعذر فهم رد الخادم. حاول مرة أخرى.';
+
+  @override
+  String get aiChatShowRouteOnMap => 'عرض المسار على الخريطة';
+
+  @override
+  String get exploreStations => 'استكشف المحطات';
+
+  @override
+  String get notificationPermissionNotice =>
+      'اسمح بإشعارات التطبيق والتنبيهات الدقيقة لتفعيل التذكيرات.';
+
+  @override
+  String get adminAiDashboardDisclosure =>
+      'يعتمد هذا على متوسط بلاغات التأخير الفعلية التي يرسلها المستخدمون خلال آخر 7 أيام. لا يعرض توقعًا قبل توفر جدول موثق وبلاغات حديثة للمسار.';
+
+  @override
+  String get adminPricesTitle => 'أسعار التذاكر';
+
+  @override
+  String get adminAddPrice => 'إضافة سعر جديد';
+
+  @override
+  String get adminEditPrice => 'تعديل السعر';
+
+  @override
+  String get adminFrom => 'من';
+
+  @override
+  String get adminTo => 'إلى';
+
+  @override
+  String get adminTransportMode => 'وسيلة النقل';
+
+  @override
+  String get adminGrade => 'الدرجة / النوع';
+
+  @override
+  String get adminPrice => 'السعر';
+
+  @override
+  String get adminFareDate => 'تاريخ سريان السعر';
+
+  @override
+  String get adminPriceSource => 'مصدر السعر الرسمي (الرابط)';
+
+  @override
+  String get adminConfirmCurrentOfficialPrice =>
+      'أؤكد أن السعر من مصدر رسمي وساري حاليًا';
+
+  @override
+  String get adminNoPrices => 'لا توجد أسعار مسجلة.';
+
+  @override
+  String get adminDeletePrice => 'حذف السعر';
+
+  @override
+  String get adminDeletePriceConfirm => 'هل تريد حذف هذا السعر؟';
+
+  @override
+  String get adminArabicName => 'الاسم بالعربية';
+
+  @override
+  String get adminEnglishName => 'الاسم بالإنجليزية';
+
+  @override
+  String get adminCity => 'المدينة';
+
+  @override
+  String get adminGovernorate => 'المحافظة';
+
+  @override
+  String get adminSelectGovernorate => 'اختر المحافظة';
+
+  @override
+  String get adminTransportTypes => 'وسائل النقل';
+
+  @override
+  String get adminSelectTransportType => 'اختر وسيلة نقل واحدة على الأقل';
+
+  @override
+  String get adminHideStation => 'إخفاء المحطة';
+
+  @override
+  String get adminHideStationConfirm =>
+      'سيتم إخفاء المحطة عن الركاب. هل تريد المتابعة؟';
+
+  @override
+  String get adminRequiredField => 'هذا الحقل مطلوب';
+
+  @override
+  String get adminFareInvalid =>
+      'تحقق من السعر والتاريخ والرابط الرسمي وتأكيد سريانه.';
+
+  @override
+  String get adminFareSameGovernorate => 'اختر محافظتين مختلفتين.';
+
+  @override
+  String get adminPriceUpdatedLive => 'تم التحديث Live';
+
+  @override
+  String get adminFaresLabel => 'الأسعار';
+
+  @override
+  String get adminSchedulesLabel => 'المواعيد';
+
+  @override
+  String get adminMinStations => 'أقل عدد محطات';
+
+  @override
+  String get adminMaxStations => 'أقصى عدد محطات';
+
+  @override
+  String get adminSource => 'المصدر';
+
+  @override
+  String get adminFirstTrip => 'أول رحلة';
+
+  @override
+  String get adminLastTrip => 'آخر رحلة';
+
+  @override
+  String get adminPeakFrequency => 'التكرار وقت الذروة (دقيقة)';
+
+  @override
+  String get adminOffpeakFrequency => 'التكرار خارج الذروة (دقيقة)';
+
+  @override
+  String get adminNotes => 'ملاحظات';
+
+  @override
+  String get adminLineLabel => 'الخط';
+
+  @override
+  String get adminTransferStation => 'محطة تحويل';
+
+  @override
+  String get adminStationArabicName => 'اسم المحطة بالعربية';
+
+  @override
+  String get adminStationEnglishName => 'اسم المحطة بالإنجليزية';
+
+  @override
+  String get adminNoSchedules => 'لا توجد مواعيد مسجلة.';
+
+  @override
+  String get adminAddSchedule => 'إضافة موعد';
+
+  @override
+  String get adminEditSchedule => 'تعديل الموعد';
+
+  @override
+  String get adminDeleteSchedule => 'حذف الموعد';
+
+  @override
+  String get adminDeleteScheduleConfirm => 'هل تريد حذف هذا الموعد؟';
+
+  @override
+  String get adminBackendTokenRequired =>
+      'سجّل الدخول برمز مسؤول الخادم لتعديل هذه البيانات.';
+
+  @override
+  String get modeMonorail => 'مونوريل';
+
+  @override
+  String get modeElectricTrain => 'قطار كهربائي';
+
+  @override
+  String get modeBrt => 'حافلات سريعة';
 }

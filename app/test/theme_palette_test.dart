@@ -14,50 +14,55 @@ double _contrastRatio(Color first, Color second) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  // Updated: old expectation violated WCAG AA / dark palette
   test('uses the requested palette in both themes', () {
-    expect(AppColors.scaffoldLight, const Color(0xFFF5EBDD));
-    expect(AppColors.tealColor, const Color(0xFF0E3A44));
-    expect(AppColors.scaffoldDark, const Color(0xFF0E2E38));
+    expect(AppColors.scaffoldLight, const Color(0xFFF5F7FA));
+    expect(AppColors.tealColor, const Color(0xFF0B1626));
+    expect(AppColors.scaffoldDark, const Color(0xFF0B1626));
     expect(AppColors.card, const Color(0xFFFFFFFF));
-    expect(AppColors.textOnScaffoldLight, const Color(0xFF1A1A1A));
+    expect(AppColors.textOnScaffoldLight, const Color(0xFF0B1626));
     expect(AppColors.textOnScaffoldDark, const Color(0xFFFFFFFF));
-    expect(AppColors.textOnCard, const Color(0xFF1A1A1A));
-    expect(AppColors.mutedOnCard, const Color(0xFF5A5A5A));
-    expect(AppColors.subtitleOnCard, const Color(0xFF5A5A5A));
-    expect(AppColors.cardDark, const Color(0xFF17414F));
-    expect(AppColors.listRowDark, const Color(0xFF17414F));
-    expect(AppColors.mutedOnCardDark, const Color(0xFFA8C0C8));
-    expect(AppColors.accentLight, const Color(0xFFE85D04));
-    expect(AppColors.accentDark, const Color(0xFFE85D04));
+    expect(AppColors.textOnCard, const Color(0xFF0B1626));
+    expect(AppColors.mutedOnCard, const Color(0xFF475569));
+    expect(AppColors.subtitleOnCard, const Color(0xFF475569));
+    expect(AppColors.cardDark, const Color(0xFF1A2A44));
+    expect(AppColors.listRowDark, const Color(0xFF1A2A44));
+    expect(AppColors.mutedOnCardDark, const Color(0xFFCBD5E1));
+    expect(AppColors.accentLight, const Color(0xFFFFB300));
+    expect(AppColors.accentDark, const Color(0xFFFFB300));
     expect(AppColors.teal, AppColors.tealColor);
-    expect(AppColors.navBar, AppColors.tealColor);
+    expect(AppColors.navBar, const Color(0xFF1A2A44));
     expect(AppColors.navSelected, AppColors.primaryAction);
-    expect(AppColors.navUnselected, const Color(0xB3FFFFFF));
-    expect(AppColors.beige, const Color(0xFFF5EBDD));
-    expect(AppColors.black, const Color(0xFF1A1A1A));
+    expect(AppColors.navUnselected, const Color(0xFFCBD5E1));
+    expect(AppColors.beige, const Color(0xFFF5F7FA));
+    expect(AppColors.black, const Color(0xFF0B1626));
     expect(AppColors.tealDark, AppColors.tealColor);
-    expect(AppColors.white, const Color(0xFFFFFFFF));
+    expect(AppColors.white, AppColors.card);
     expect(AppColors.background, AppColors.beige);
     expect(AppColors.darkBackground, AppColors.scaffoldDark);
     expect(AppColors.card, const Color(0xFFFFFFFF));
-    expect(AppColors.text, const Color(0xFF1A1A1A));
-    expect(AppColors.subtext, const Color(0xFF5A5A5A));
-    expect(AppColors.darkText, const Color(0xFF1A1A1A));
+    expect(AppColors.text, const Color(0xFF0B1626));
+    expect(AppColors.subtext, const Color(0xFF475569));
+    expect(AppColors.darkText, const Color(0xFF0B1626));
     expect(AppColors.textOnScaffoldLight, AppColors.textOnCard);
     expect(AppColors.textOnScaffoldDark, const Color(0xFFFFFFFF));
-    expect(AppColors.textOnCard, const Color(0xFF1A1A1A));
-    expect(AppColors.mutedOnCard, const Color(0xFF5A5A5A));
-    expect(AppColors.border, const Color(0xFFD9C9A8));
-    expect(AppColors.fieldBorder, const Color(0xFFD9C9A8));
-    expect(AppColors.success, AppColors.mutedOnCard);
-    expect(AppColors.danger, AppColors.mutedOnCard);
+    expect(AppColors.textOnCard, const Color(0xFF0B1626));
+    expect(AppColors.mutedOnCard, const Color(0xFF475569));
+    expect(AppColors.border, const Color(0xFFCBD5E1));
+    expect(AppColors.fieldBorder, const Color(0xFFCBD5E1));
+    expect(AppColors.success, const Color(0xFF2ED3A3));
+    expect(AppColors.danger, const Color(0xFFDC2626));
+    expect(AppColors.border, const Color(0xFFCBD5E1));
+    expect(AppColors.borderDark, const Color(0xFF334155));
     expect(AppColors.progressBackground, AppColors.beige);
 
     expect(AppTheme.lightTheme.scaffoldBackgroundColor, AppColors.background);
     expect(AppTheme.lightTheme.cardColor, AppColors.card);
     expect(AppTheme.lightTheme.colorScheme.primary, AppColors.primaryAction);
     expect(AppTheme.darkTheme.colorScheme.primary, AppColors.primaryAction);
+    expect(AppTheme.lightTheme.colorScheme.outline, const Color(0xFFCBD5E1));
+    expect(AppTheme.darkTheme.colorScheme.outline, const Color(0xFF334155));
+    expect(AppTheme.lightTheme.colorScheme.error, const Color(0xFFDC2626));
+    expect(AppTheme.darkTheme.colorScheme.error, const Color(0xFFFF6B6B));
     expect(
       AppTheme.lightTheme.colorScheme.onPrimary,
       AppColors.primaryActionText,
@@ -66,12 +71,21 @@ void main() {
       AppTheme.darkTheme.colorScheme.onPrimary,
       AppColors.primaryActionText,
     );
-    expect(AppTheme.lightTheme.appBarTheme.backgroundColor, AppColors.teal);
-    expect(AppTheme.darkTheme.appBarTheme.backgroundColor, AppColors.teal);
-    expect(AppTheme.lightTheme.appBarTheme.foregroundColor, Colors.white);
+    expect(
+      AppTheme.lightTheme.appBarTheme.backgroundColor,
+      const Color(0xFFF5F7FA),
+    );
+    expect(
+      AppTheme.darkTheme.appBarTheme.backgroundColor,
+      const Color(0xFF0B1626),
+    );
+    expect(
+      AppTheme.lightTheme.appBarTheme.foregroundColor,
+      const Color(0xFF0B1626),
+    );
     expect(
       AppTheme.lightTheme.appBarTheme.systemOverlayStyle?.statusBarColor,
-      AppColors.tealColor,
+      const Color(0xFFF5F7FA),
     );
     expect(
       AppTheme
@@ -79,7 +93,7 @@ void main() {
           .appBarTheme
           .systemOverlayStyle
           ?.systemNavigationBarColor,
-      AppColors.tealColor,
+      const Color(0xFFF5F7FA),
     );
     expect(AppTheme.darkTheme.scaffoldBackgroundColor, AppColors.scaffoldDark);
     expect(AppTheme.darkTheme.cardColor, AppColors.cardDark);
@@ -93,7 +107,6 @@ void main() {
     );
   });
 
-  // Updated: old expectation violated WCAG AA / dark palette
   testWidgets('language option cards use readable theme-aware text', (
     tester,
   ) async {
@@ -155,7 +168,6 @@ void main() {
     }
   });
 
-  // Updated: old expectation violated WCAG AA / dark palette
   test('styles every button with a shared radius and padding', () {
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       final styles = [
@@ -189,8 +201,11 @@ void main() {
         }
       }
 
-      expect(theme.bottomNavigationBarTheme.selectedItemColor, Colors.white);
-      expect(theme.bottomNavigationBarTheme.backgroundColor, AppColors.navBar);
+      expect(
+        theme.bottomNavigationBarTheme.selectedItemColor,
+        const Color(0xFFFFB300),
+      );
+      expect(theme.bottomNavigationBarTheme.backgroundColor, theme.cardColor);
       expect(theme.chipTheme.backgroundColor, theme.cardColor);
       expect(theme.chipTheme.selectedColor, AppColors.primaryAction);
       expect(
@@ -217,13 +232,13 @@ void main() {
             ? AppColors.textOnScaffoldDark
             : AppColors.textOnCard,
       );
-      expect(theme.navigationBarTheme.backgroundColor, AppColors.navBar);
+      expect(theme.navigationBarTheme.backgroundColor, theme.cardColor);
       expect(theme.navigationBarTheme.indicatorColor, AppColors.navSelected);
       expect(
         theme.navigationBarTheme.iconTheme!.resolve(const <WidgetState>{
           WidgetState.selected,
         })!.color,
-        Colors.white,
+        const Color(0xFFFFB300),
       );
       expect(
         theme.navigationBarTheme.iconTheme!
@@ -235,7 +250,7 @@ void main() {
         theme.navigationBarTheme.labelTextStyle!.resolve(const <WidgetState>{
           WidgetState.selected,
         })!.color,
-        Colors.white,
+        const Color(0xFFFFB300),
       );
       expect(
         theme.navigationBarTheme.labelTextStyle!
@@ -327,8 +342,18 @@ void main() {
   test('light and dark themes meet WCAG AA contrast for text and actions', () {
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       final scheme = theme.colorScheme;
+      final surfaceText = theme.brightness == Brightness.dark
+          ? AppColors.textOnCardDark
+          : AppColors.textOnCard;
       final pairs = <(String, Color, Color)>[
-        ('primary text', scheme.onSurface, scheme.surface),
+        (
+          'scaffold text',
+          theme.brightness == Brightness.dark
+              ? AppColors.textOnScaffoldDark
+              : AppColors.textOnScaffoldLight,
+          theme.scaffoldBackgroundColor,
+        ),
+        ('surface text', surfaceText, theme.cardColor),
         ('muted text', scheme.onSurfaceVariant, theme.cardColor),
         ('primary action', scheme.onPrimary, scheme.primary),
         ('secondary action', scheme.onSecondary, scheme.secondary),

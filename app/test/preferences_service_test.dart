@@ -23,8 +23,9 @@ void main() {
       expect(container.read(settingsProvider).onboardingDone, isFalse);
       expect(container.read(settingsProvider).walkingSpeedKmh, 5);
       expect(container.read(settingsProvider).maxWalkingDistanceMeters, 600);
-
       await notifier.setLocale(const Locale('fr'));
+      expect(prefs.getString('settings.locale_v2'), 'fr');
+      expect(prefs.getString('settings.locale'), isNull);
       await notifier.setThemeMode(ThemeMode.dark);
       await notifier.setTextScale(1.3);
       await notifier.setWalkingSpeed(6);
@@ -43,7 +44,7 @@ void main() {
         ),
       );
       await notifier.completeOnboarding();
-      expect(prefs.getBool('hasSeenOnboarding'), isTrue);
+      expect(prefs.getBool('isOnboardingDone_v2'), isTrue);
 
       final restored = ProviderContainer(
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
@@ -76,15 +77,40 @@ void main() {
     },
   );
 
-  test('legacy onboarding completion still skips the first-run flow', () async {
-    SharedPreferences.setMockInitialValues({'settings.onboardingDone': true});
+  test('legacy onboarding keys do not skip the first-run flow', () async {
+    SharedPreferences.setMockInitialValues({
+      'settings.onboardingDone': true,
+      'hasSeenOnboarding': true,
+    });
     final preferences = await SharedPreferences.getInstance();
     final service = PreferencesService(preferences);
 
-    expect(service.onboardingDone, isTrue);
-    await service.setOnboardingDone(false);
+    expect(service.onboardingDone, isFalse);
+    await service.setOnboardingDone(true);
+    expect(preferences.getBool('isOnboardingDone_v2'), isTrue);
 
-    expect(preferences.getBool('hasSeenOnboarding'), isFalse);
+    await service.resetOnboardingForDebug();
+    expect(preferences.getBool('isOnboardingDone_v2'), isNull);
+    expect(preferences.getBool('settings.onboardingDone'), isNull);
+    expect(preferences.getBool('hasSeenOnboarding'), isNull);
     expect(service.onboardingDone, isFalse);
   });
+
+  test(
+    'startup migration resets onboarding once for the new prompt revision',
+    () async {
+      SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
+
+      final preferences = await PreferencesService.loadForStartup();
+      expect(preferences.getBool('isOnboardingDone_v2'), isFalse);
+      expect(
+        preferences.getInt('onboarding.promptRevision'),
+        PreferencesService.onboardingPromptRevision,
+      );
+
+      await preferences.setBool('isOnboardingDone_v2', true);
+      await PreferencesService.loadForStartup();
+      expect(preferences.getBool('isOnboardingDone_v2'), isTrue);
+    },
+  );
 }

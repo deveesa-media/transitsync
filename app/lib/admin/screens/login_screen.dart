@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_spacing.dart';
+
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
@@ -20,6 +22,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   String? _error;
+  bool _signingIn = false;
 
   @override
   void dispose() {
@@ -28,15 +31,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  void _signIn() {
-    final success = ref
-        .read(adminAuthProvider.notifier)
-        .signIn(_emailController.text, _passwordController.text);
-    if (!success) {
-      setState(() => _error = AdminStrings.of(context).invalidCredentials);
-      return;
+  Future<void> _signIn() async {
+    if (_signingIn) return;
+    setState(() {
+      _signingIn = true;
+      _error = null;
+    });
+    final strings = AdminStrings.of(context);
+    try {
+      final success = await ref
+          .read(adminAuthProvider.notifier)
+          .signIn(_emailController.text, _passwordController.text);
+      if (!mounted) return;
+      if (success) {
+        context.go('/overview');
+      } else {
+        setState(() => _error = strings.invalidCredentials);
+      }
+    } on AdminNotAuthorizedException {
+      if (mounted) setState(() => _error = 'Not authorized');
+    } on FirebaseAuthException catch (error) {
+      if (!mounted) return;
+      final invalidCredentials = {
+        'invalid-credential',
+        'user-not-found',
+        'wrong-password',
+        'invalid-email',
+      }.contains(error.code);
+      setState(() {
+        _error = invalidCredentials
+            ? strings.invalidCredentials
+            : error.message ?? error.code;
+      });
+    } finally {
+      if (mounted) setState(() => _signingIn = false);
     }
-    context.go('/overview');
   }
 
   @override
@@ -83,8 +112,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     FilledButton(
                       key: const Key('admin_login_submit'),
-                      onPressed: _signIn,
-                      child: Text(strings.signIn),
+                      onPressed: _signingIn ? null : _signIn,
+                      child: _signingIn
+                          ? const CircularProgressIndicator()
+                          : Text(strings.signIn),
                     ),
                   ],
                 ),

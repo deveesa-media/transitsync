@@ -33,6 +33,7 @@ class NearestStationService {
     required int maxWalkingDistanceMeters,
     TransitMode? mode,
     int limit = 20,
+    double? maxDistanceMeters,
   }) {
     _validateCoordinate(origin.latitude, origin.longitude);
     if (!walkingSpeedKmh.isFinite || walkingSpeedKmh <= 0) {
@@ -45,15 +46,25 @@ class NearestStationService {
       );
     }
     if (limit < 1) throw ArgumentError.value(limit, 'limit');
+    if (maxDistanceMeters != null &&
+        (!maxDistanceMeters.isFinite || maxDistanceMeters < 0)) {
+      throw ArgumentError.value(maxDistanceMeters, 'maxDistanceMeters');
+    }
 
-    final candidates = stations
-        .where((station) => mode == null || station.modes.contains(mode))
-        .toList();
+    final candidates = <String, Station>{
+      for (final station in stations)
+        if (station.hasCoordinates &&
+            (mode == null || station.modes.contains(mode)))
+          station.id: station,
+    }.values.toList();
     if (candidates.isEmpty) return const [];
 
     var radius = _initialRadiusMeters;
     while (true) {
-      final inBounds = _insideBoundingBox(candidates, origin, radius);
+      final searchRadius = maxDistanceMeters == null
+          ? radius
+          : math.min(radius, maxDistanceMeters);
+      final inBounds = _insideBoundingBox(candidates, origin, searchRadius);
       final ranked = inBounds.map((station) {
         final distance = distanceMeters(
           origin.latitude,
@@ -70,13 +81,23 @@ class NearestStationService {
         );
       }).toList()..sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
 
-      final enoughInsideRadius =
-          ranked.where((result) => result.distanceMeters <= radius).length >=
+      final withinRadius = ranked.where(
+        (result) =>
+            maxDistanceMeters == null ||
+            result.distanceMeters <= maxDistanceMeters,
+      );
+      final enoughInsideRadius = ranked
+              .where((result) => result.distanceMeters <= searchRadius)
+              .length >=
           limit;
-      if (enoughInsideRadius || radius >= _maximumRadiusMeters) {
-        return ranked.take(limit).toList();
+      if (enoughInsideRadius ||
+          searchRadius >= (maxDistanceMeters ?? _maximumRadiusMeters)) {
+        return withinRadius.take(limit).toList();
       }
-      radius = math.min(radius * 2, _maximumRadiusMeters);
+      radius = math.min(
+        radius * 2,
+        maxDistanceMeters ?? _maximumRadiusMeters,
+      );
     }
   }
 

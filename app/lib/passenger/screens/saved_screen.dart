@@ -25,10 +25,10 @@ class SavedScreen extends StatelessWidget {
               children: [
                 _SavedSection(
                   title: l10n.savedPlacesTitle,
-                  children: const [
+                  children: [
                     AppListRow(
-                      title: 'Maghagheh Station',
-                      subtitle: 'محطة مغاغة',
+                      title: l10n.savedExampleStationMaghagheh,
+                      subtitle: l10n.savedExampleStationMaghagheh,
                       icon: Icons.place_outlined,
                       showArrow: false,
                     ),
@@ -36,13 +36,11 @@ class SavedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 _SavedSection(
-                  title: context.langCode == 'ar'
-                      ? 'الخطوط المفضلة'
-                      : l10n.favoritesTitle,
-                  children: const [
+                  title: l10n.favoritesTitle,
+                  children: [
                     AppListRow(
-                      title: 'Line 1',
-                      subtitle: 'Dahlaou - New Market',
+                      title: l10n.savedExampleLineOne,
+                      subtitle: l10n.savedExampleLineRoute,
                       icon: Icons.route_outlined,
                       showArrow: false,
                     ),
@@ -51,10 +49,10 @@ class SavedScreen extends StatelessWidget {
                 const SizedBox(height: AppSpacing.lg),
                 _SavedSection(
                   title: l10n.savedRoutesTitle,
-                  children: const [
+                  children: [
                     AppListRow(
-                      title: 'Maghagheh Station → Ishnin Halt',
-                      subtitle: 'مسار محفوظ',
+                      title: l10n.savedExampleSavedRoute,
+                      subtitle: l10n.savedExampleSavedRouteSubtitle,
                       icon: Icons.bookmark_outline,
                       showArrow: false,
                     ),

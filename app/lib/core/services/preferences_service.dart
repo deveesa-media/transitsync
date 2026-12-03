@@ -10,13 +10,15 @@ class PreferencesService {
   PreferencesService(this._prefs);
 
   static const _themeKey = 'settings.themeMode';
-  static const _localeKey = 'settings.locale';
+  static const _localeKey = 'settings.locale_v2';
+  static const _previousLocaleKey = 'settings.locale';
   static const _legacyLargeTextKey = 'settings.largeText';
   static const _textScaleKey = 'settings.textScale';
   static const _walkingSpeedKey = 'settings.walkingSpeedKmh';
   static const _maxWalkKey = 'settings.maxWalkingDistanceMeters';
-  static const _onboardingKey = 'hasSeenOnboarding';
+  static const _onboardingKey = 'isOnboardingDone_v2';
   static const _legacyOnboardingKey = 'settings.onboardingDone';
+  static const _previousOnboardingKey = 'hasSeenOnboarding';
   static const _homePlaceKey = 'settings.homePlace';
   static const _workPlaceKey = 'settings.workPlace';
   static const _lastMapRegionKey = 'map.lastRegion';
@@ -24,6 +26,8 @@ class PreferencesService {
   static const _fakeCallNameKey = 'settings.fakeCallName';
   static const _trustedContactsKey = 'safety.trustedContacts';
   static const _trustedContactsConsentKey = 'safety.trustedContactsConsent';
+  static const _onboardingPromptRevisionKey = 'onboarding.promptRevision';
+  static const onboardingPromptRevision = 1;
 
   static const allowedTextScales = <double>[0.85, 1, 1.15, 1.3];
   static const allowedWalkingSpeeds = <double>[3.5, 5, 6];
@@ -32,6 +36,23 @@ class PreferencesService {
   static const defaultFakeCallName = 'Incoming call';
 
   final SharedPreferences _prefs;
+
+  static Future<SharedPreferences> loadForStartup() async {
+    final preferences = await SharedPreferences.getInstance();
+    if (preferences.getInt(_onboardingPromptRevisionKey) !=
+        onboardingPromptRevision) {
+      if (!await preferences.setBool(_onboardingKey, false)) {
+        throw StateError('Could not reset the onboarding completion flag.');
+      }
+      if (!await preferences.setInt(
+        _onboardingPromptRevisionKey,
+        onboardingPromptRevision,
+      )) {
+        throw StateError('Could not save the onboarding prompt revision.');
+      }
+    }
+    return preferences;
+  }
 
   ThemeMode get themeMode =>
       ThemeMode.values.asNameMap()[_prefs.getString(_themeKey)] ??
@@ -55,10 +76,7 @@ class PreferencesService {
     return allowedWalkingDistances.contains(saved) ? saved! : 600;
   }
 
-  bool get onboardingDone =>
-      _prefs.getBool(_onboardingKey) ??
-      _prefs.getBool(_legacyOnboardingKey) ??
-      false;
+  bool get onboardingDone => _prefs.getBool(_onboardingKey) ?? false;
   PreferredPlace? get homePlace => _readPlace(_homePlaceKey);
   PreferredPlace? get workPlace => _readPlace(_workPlaceKey);
   String? get lastMapRegion => _prefs.getString(_lastMapRegionKey);
@@ -130,6 +148,14 @@ class PreferencesService {
 
   Future<void> setOnboardingDone(bool value) =>
       _save(_prefs.setBool(_onboardingKey, value), _onboardingKey);
+
+  Future<void> resetOnboardingForDebug() async {
+    await _save(_prefs.remove(_onboardingKey), _onboardingKey);
+    await _save(_prefs.remove(_legacyOnboardingKey), _legacyOnboardingKey);
+    await _save(_prefs.remove(_previousOnboardingKey), _previousOnboardingKey);
+    await _save(_prefs.remove(_localeKey), _localeKey);
+    await _save(_prefs.remove(_previousLocaleKey), _previousLocaleKey);
+  }
 
   Future<void> setHomePlace(PreferredPlace? value) =>
       _setPlace(_homePlaceKey, value);

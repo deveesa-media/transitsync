@@ -1,264 +1,83 @@
 import 'package:flutter/widgets.dart';
 
+import '../core/utils/context_extensions.dart';
 import '../data/real_stations.dart';
 
 class AdminStrings {
-  const AdminStrings._(this.languageCode);
+  const AdminStrings._(this.l10n, this.languageCode);
 
   factory AdminStrings.of(BuildContext context) =>
-      AdminStrings._(Localizations.localeOf(context).languageCode);
+      AdminStrings._(context.l10n, context.langCode);
 
+  final AppLocalizations l10n;
   final String languageCode;
   bool get isArabic => languageCode == 'ar';
 
-  String _text({
-    required String ar,
-    required String en,
-    required String fr,
-    required String de,
-    required String it,
-  }) => switch (languageCode) {
-    'ar' => ar,
-    'fr' => fr,
-    'de' => de,
-    'it' => it,
-    _ => en,
-  };
+  String get title => l10n.adminTitle;
+  String get overview => l10n.navOverview;
+  String get stations => l10n.adminStationsLabel;
+  String get users => l10n.adminUsersLabel;
+  String get settings => l10n.settings;
+  String get adminSettings => l10n.adminSettingsTitle;
+  String get signOut => l10n.signOut;
+  String get cairoMetroStations => l10n.adminCairoMetroStations;
+  String get addRealStation => l10n.adminAddRealStation;
+  String get editStation => l10n.adminEditStation;
+  String get deleteStation => l10n.adminDeleteStationTitle;
+  String get cancel => l10n.cancel;
+  String get delete => l10n.trustedContactsDelete;
+  String get save => l10n.trustedContactsSave;
+  String get realStationName => l10n.adminRealStationName;
+  String get enterStationName => l10n.adminEnterStationName;
+  String get metroLine => l10n.adminMetroLine;
+  String get noStations => l10n.adminNoStations;
+  String get realStationsLabel => l10n.adminRealStationsLabel;
+  String get metroLinesLabel => l10n.adminMetroLinesLabel;
+  String get linesSection => l10n.navLines;
+  String get noUsers => l10n.adminNoUsers;
+  String get email => l10n.email;
+  String get password => l10n.password;
+  String get serverAdminToken => l10n.adminServerAdminToken;
+  String get serverAdminTokenHelp => l10n.adminServerAdminTokenHelp;
+  String get signIn => l10n.signIn;
+  String get invalidCredentials => l10n.adminInvalidCredentials;
+  String get adminServerUnavailable => l10n.adminServerUnavailable;
+  String get liveEventsTitle => l10n.adminLiveEventsTitle;
+  String get liveFeedUnavailable => l10n.adminLiveFeedUnavailable;
+  String get liveFeedEmpty => l10n.adminLiveFeedEmpty;
+  String get newEventBadge => l10n.adminNewEventBadge;
+  String get aiReportsTitle => l10n.adminAiReportsTitle;
+  String get aiReportDelay => l10n.adminAiReportDelay;
+  String get aiReportArrival => l10n.adminAiReportArrival;
+  String get aiReportNoNote => l10n.adminAiReportNoNote;
 
-  String get title => _text(
-    ar: 'لوحة تحكم TransitSync',
-    en: 'TransitSync Admin',
-    fr: 'Administration TransitSync',
-    de: 'TransitSync-Verwaltung',
-    it: 'Amministrazione TransitSync',
-  );
-  String get overview => _text(
-    ar: 'نظرة عامة',
-    en: 'Overview',
-    fr: 'Vue d’ensemble',
-    de: 'Übersicht',
-    it: 'Panoramica',
-  );
-  String get stations => _text(
-    ar: 'المحطات',
-    en: 'Stations',
-    fr: 'Stations',
-    de: 'Stationen',
-    it: 'Stazioni',
-  );
-  String get users => _text(
-    ar: 'المستخدمون',
-    en: 'Users',
-    fr: 'Utilisateurs',
-    de: 'Benutzer',
-    it: 'Utenti',
-  );
-  String get settings => _text(
-    ar: 'الإعدادات',
-    en: 'Settings',
-    fr: 'Paramètres',
-    de: 'Einstellungen',
-    it: 'Impostazioni',
-  );
-  String get adminSettings => _text(
-    ar: 'إعدادات الإدارة',
-    en: 'Admin Settings',
-    fr: 'Paramètres d’administration',
-    de: 'Admin-Einstellungen',
-    it: 'Impostazioni amministratore',
-  );
-  String get signOut => _text(
-    ar: 'تسجيل الخروج',
-    en: 'Sign out',
-    fr: 'Déconnexion',
-    de: 'Abmelden',
-    it: 'Esci',
-  );
-  String get cairoMetroStations => _text(
-    ar: 'محطات مترو القاهرة',
-    en: 'Cairo Metro stations',
-    fr: 'Stations du métro du Caire',
-    de: 'Kairoer Metrostationen',
-    it: 'Stazioni della metropolitana del Cairo',
-  );
-  String get addRealStation => _text(
-    ar: 'إضافة محطة حقيقية',
-    en: 'Add real station',
-    fr: 'Ajouter une station réelle',
-    de: 'Echte Station hinzufügen',
-    it: 'Aggiungi stazione reale',
-  );
-  String get editStation => _text(
-    ar: 'تعديل المحطة',
-    en: 'Edit station',
-    fr: 'Modifier la station',
-    de: 'Station bearbeiten',
-    it: 'Modifica stazione',
-  );
-  String get deleteStation => _text(
-    ar: 'حذف المحطة؟',
-    en: 'Delete station?',
-    fr: 'Supprimer la station ?',
-    de: 'Station löschen?',
-    it: 'Eliminare la stazione?',
-  );
-  String get cancel => _text(
-    ar: 'إلغاء',
-    en: 'Cancel',
-    fr: 'Annuler',
-    de: 'Abbrechen',
-    it: 'Annulla',
-  );
-  String get delete => _text(
-    ar: 'حذف',
-    en: 'Delete',
-    fr: 'Supprimer',
-    de: 'Löschen',
-    it: 'Elimina',
-  );
-  String get save => _text(
-    ar: 'حفظ',
-    en: 'Save',
-    fr: 'Enregistrer',
-    de: 'Speichern',
-    it: 'Salva',
-  );
-  String get realStationName => _text(
-    ar: 'اسم المحطة الحقيقي',
-    en: 'Real station name',
-    fr: 'Nom de la station réelle',
-    de: 'Name der echten Station',
-    it: 'Nome della stazione reale',
-  );
-  String get enterStationName => _text(
-    ar: 'أدخل اسم المحطة',
-    en: 'Enter a station name',
-    fr: 'Saisissez un nom de station',
-    de: 'Stationsnamen eingeben',
-    it: 'Inserisci il nome della stazione',
-  );
-  String get metroLine => _text(
-    ar: 'خط المترو',
-    en: 'Metro line',
-    fr: 'Ligne de métro',
-    de: 'Metrolinie',
-    it: 'Linea della metropolitana',
-  );
-  String get noStations => _text(
-    ar: 'لا توجد محطات بعد.',
-    en: 'No stations yet.',
-    fr: 'Aucune station pour le moment.',
-    de: 'Noch keine Stationen.',
-    it: 'Nessuna stazione per ora.',
-  );
-  String get realStationsLabel => _text(
-    ar: 'محطات حقيقية',
-    en: 'Real stations',
-    fr: 'Stations réelles',
-    de: 'Echte Stationen',
-    it: 'Stazioni reali',
-  );
-  String get metroLinesLabel => _text(
-    ar: 'خطوط المترو',
-    en: 'Metro lines',
-    fr: 'Lignes de métro',
-    de: 'Metrolinien',
-    it: 'Linee della metropolitana',
-  );
-  String get linesSection =>
-      _text(ar: 'الخطوط', en: 'Lines', fr: 'Lignes', de: 'Linien', it: 'Linee');
-  String get noUsers => _text(
-    ar: 'لا يوجد مستخدمون بعد - سيظهر المستخدمون الحقيقيون بعد ربط الباك إند',
-    en: 'No users yet - real users will appear after backend',
-    fr: 'Aucun utilisateur pour le moment. Les utilisateurs apparaîtront après la connexion du serveur.',
-    de: 'Noch keine Benutzer. Echte Benutzer erscheinen nach der Backend-Anbindung.',
-    it: 'Ancora nessun utente. Gli utenti reali appariranno dopo il collegamento al backend.',
-  );
-  String get email => _text(
-    ar: 'البريد الإلكتروني',
-    en: 'Email',
-    fr: 'E-mail',
-    de: 'E-Mail',
-    it: 'E-mail',
-  );
-  String get password => _text(
-    ar: 'كلمة المرور',
-    en: 'Password',
-    fr: 'Mot de passe',
-    de: 'Passwort',
-    it: 'Password',
-  );
-  String get signIn => _text(
-    ar: 'تسجيل الدخول',
-    en: 'Sign in',
-    fr: 'Se connecter',
-    de: 'Anmelden',
-    it: 'Accedi',
-  );
-  String get invalidCredentials => _text(
-    ar: 'بيانات دخول الإدارة غير صحيحة',
-    en: 'Invalid admin credentials',
-    fr: 'Identifiants administrateur incorrects',
-    de: 'Ungültige Admin-Anmeldedaten',
-    it: 'Credenziali amministratore non valide',
-  );
-  String get couldNotLoadStations => _text(
-    ar: 'تعذر تحميل المحطات، يرجى المحاولة لاحقًا',
-    en: 'Could not load stations; please try again',
-    fr: 'Impossible de charger les stations. Réessayez plus tard.',
-    de: 'Stationen konnten nicht geladen werden. Bitte später erneut versuchen.',
-    it: 'Impossibile caricare le stazioni. Riprova più tardi.',
-  );
-  String get couldNotLoadStationData => _text(
-    ar: 'تعذر تحميل بيانات المحطات، يرجى المحاولة لاحقًا',
-    en: 'Could not load station data; please try again',
-    fr: 'Impossible de charger les données des stations. Réessayez plus tard.',
-    de: 'Stationsdaten konnten nicht geladen werden. Bitte später erneut versuchen.',
-    it: 'Impossibile caricare i dati delle stazioni. Riprova più tardi.',
-  );
-  String get cairoMetroThreeLines => _text(
-    ar: 'مترو القاهرة - 3 خطوط',
-    en: 'Cairo Metro · 3 lines',
-    fr: 'Métro du Caire · 3 lignes',
-    de: 'Kairoer Metro · 3 Linien',
-    it: 'Metro del Cairo · 3 linee',
-  );
-
-  String stationCount(int count) {
-    return switch (languageCode) {
-      'ar' => '$count محطة',
-      'fr' => '$count ${count == 1 ? 'station' : 'stations'}',
-      'de' => '$count ${count == 1 ? 'Station' : 'Stationen'}',
-      'it' => '$count ${count == 1 ? 'stazione' : 'stazioni'}',
-      _ => '$count ${count == 1 ? 'station' : 'stations'}',
-    };
+  String minutesLabel(int count) {
+    if (count == 1) return l10n.adminMinuteSingular;
+    if (count == 2 && isArabic) return l10n.adminMinuteDual;
+    return l10n.adminMinutePlural;
   }
 
-  String realStationCount(int count) => switch (languageCode) {
-    'ar' => '$count محطة حقيقية',
-    'fr' => '$count ${count == 1 ? 'station réelle' : 'stations réelles'}',
-    'de' => '$count echte ${count == 1 ? 'Station' : 'Stationen'}',
-    'it' => '$count ${count == 1 ? 'stazione reale' : 'stazioni reali'}',
-    _ => '$count ${count == 1 ? 'real station entry' : 'real station entries'}',
-  };
+  String eventTitle(String eventType, String resource) =>
+      switch ('$eventType:$resource') {
+        'rating.created:rating' => l10n.adminEventNewRating,
+        'report.created:ai_report' => l10n.adminEventNewTripReport,
+        'report.created:station_crowd_report' => l10n.adminEventNewCrowdReport,
+        'journey.created:carbon_record' => l10n.adminEventNewJourney,
+        _ => l10n.adminEventNewUpdate,
+      };
 
-  String lineName(String lineId) {
-    final order = switch (languageCode) {
-      'ar' => ['الخط الأول', 'الخط الثاني', 'الخط الثالث'],
-      'fr' => ['Ligne 1', 'Ligne 2', 'Ligne 3'],
-      'de' => ['Linie 1', 'Linie 2', 'Linie 3'],
-      'it' => ['Linea 1', 'Linea 2', 'Linea 3'],
-      _ => null,
-    };
-    final lineIndex = switch (lineId) {
-      'm1' => 0,
-      'm2' => 1,
-      'm3' => 2,
-      _ => -1,
-    };
-    if (lineIndex < 0) return lineId;
-    return order?[lineIndex] ?? realMetroLines[lineIndex].name;
-  }
+  String get couldNotLoadStations => l10n.adminCouldNotLoadStations;
+  String get couldNotLoadStationData => l10n.adminCouldNotLoadStationData;
+  String get cairoMetroThreeLines => l10n.adminCairoMetroThreeLines;
+  String stationCount(int count) => l10n.adminStationCount(count);
+  String realStationCount(int count) => l10n.adminRealStationCount(count);
+
+  String lineName(String lineId) => switch (lineId) {
+    'm1' => l10n.adminLineOne,
+    'm2' => l10n.adminLineTwo,
+    'm3' => l10n.adminLineThree,
+    _ => lineId,
+  };
 
   String stationName(RealMetroStation station) => isArabic
       ? arabicStationNames[station.name] ?? station.name

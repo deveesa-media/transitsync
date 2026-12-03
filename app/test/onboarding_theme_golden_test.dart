@@ -15,6 +15,49 @@ void main() {
   ThemeData screenshotTheme(bool isDark) =>
       isDark ? AppTheme.darkTheme : AppTheme.lightTheme;
 
+  testWidgets('onboarding language card switches language without ghost text', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp(
+            theme: AppTheme.lightTheme,
+            locale: ref.watch(settingsProvider).locale ?? const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const OnboardingScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Choose your language'), findsOneWidget);
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('اختر لغتك'), findsOneWidget);
+    expect(find.text('Choose your language'), findsNothing);
+    expect(find.text('Skip'), findsNothing);
+    expect(find.text('Next'), findsNothing);
+    expect(find.text('تخطي'), findsOneWidget);
+    expect(find.text('التالي'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('اختر لغتك'))),
+      TextDirection.rtl,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('onboarding appearance page stays legible in both themes', (
     tester,
   ) async {

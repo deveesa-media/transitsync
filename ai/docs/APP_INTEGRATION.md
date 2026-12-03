@@ -1,52 +1,62 @@
-# التكامل مع التطبيق (Part 1 -> App / Backend)
+# التكامل مع التطبيق (AI API)
 
-التطبيق بيعرض لكل رحلة مستوى زحمة بـ 3 درجات (أماكن كثيرة / بعض الوقوف / مزدحم جدًا) مكتوب جنبه "تقديري".
-الجزء الأول بيوفّر القيمة دي لخطوط المترو M1 وM2 وM3 بس.
+## المساعد الظاهر للركاب
 
-## الدالة
+هوية المساعد في التطبيق `[AI تجريبي - Simulated]`، ومنهجه Rule-Based وليس LSTM:
+يحسب متوسط التأخير من بلاغات الوصول الفعلية للمستخدمين خلال آخر 7 أيام، ولا
+يطبقه إلا على رحلة مستقبلية لها جدول موثق ومصدر. لا توجد نتيجة عند غياب الجدول
+أو التقارير. واجهة هذا المنطق هي `/api/ai/prediction` في `../backend/api.py`.
 
-للاستدلال المستقل من دون تمرير سجل ركاب أو كتابة Backend:
+البيانات الاصطناعية ومؤشر الضغط التشغيلي الموثقين أدناه تجارب منفصلة؛ لا يمثلان
+زحمة ركاب مقاسة ولا يمدّان مساعد الركاب بمواعيد أو أسعار أو أسماء محطات.
 
-```python
-from src.predict import predict_crowding_level
+الـ API الحالي يعيد **مؤشر ضغط تشغيلي** مستنتجًا من ترددات جدول المترو، لا قياسًا
+لزحمة ركاب. بيانات التدريب من GTFS للخطين 1 و2، الصالح من `2024-10-28` إلى
+`2025-10-27`. لا توجد سجلات ركاب أو إشغال فعلية بالمشروع؛ `frequencies.txt` يصف
+ترددات مجدولة، وليس قطارات منفذة.
 
-# درّب مرة واحدة باستخدام: python -m src.train
-label = predict_crowding_level("M1", 7, "2025-03-20")
-# "أماكن كثيرة" أو "بعض الوقوف" أو "مزدحم جداً"
-```
-
-`day` تاريخ كامل بصيغة `YYYY-MM-DD` (وليس رقم يوم الأسبوع) حتى تُحسب ميزات الموسم.
-للتواريخ الموجودة في تقويم البيانات الاصطناعية، تُستخدم إشارات العطلات ورمضان المضمّنة.
-لأي تاريخ آخر، مرّر `is_holiday` و`is_ramadan` صراحةً عند الحاجة؛ لا توجد في البيانات
-تسميات لأحداث خاصة منفصلة، لذلك لا يدّعي النموذج تقدير أثرها.
-
-تظل واجهة التنبؤ التفصيلية المعتمدة على سجل الساعات السابقة متاحة:
-
-```python
-from src.crowding import predict_crowding
-from src.predict import load_model
-
-artifact = load_model()      # مرة واحدة عند تشغيل السيرفر
-predict_crowding("M1", "2025-12-30 07:00", history_df, artifact)
-```
-
-الناتج (اقتراح شكل الـ JSON للـ API، **لسه ما اتبناش Endpoint**):
+الناتج من API الـ AI على المنفذ `8001`:
 
 ```json
 {
-  "route_id": "M1",
-  "timestamp": "2025-12-30 07:00:00",
-  "predicted_passengers": 276510,
-  "crowding_level": "very_crowded",
-  "estimated": true,
-  "data_source": "synthetic"
+  "scheduled_trips_per_hour": 17,
+  "operational_pressure": "high",
+  "confidence": 1.0
 }
 ```
 
-قيم `crowding_level`: `plenty_of_room` و`some_standing` و`very_crowded` (التطبيق هو اللي بيترجمها لنصوص اللغات الأربعة).
-`history_df` لازم يغطي آخر 7 أيام للخط (من الـ Database).
+الطلب إلى `POST /predict`:
+
+```json
+{
+  "station_id": "ahead.loads.pixel",
+  "date": "2025-03-20",
+  "hour": 8,
+  "day_of_week": 3,
+  "is_holiday": false
+}
+```
+
+استخدم `station_id` كما يظهر في `stops.txt`. التاريخ لازم يكون ضمن صلاحية GTFS، والساعة
+بين 5 و23. `day_of_week` يستخدم ترقيم Python: الاثنين `0` إلى الأحد `6`، ويجب أن
+يطابق التاريخ. `is_holiday` لازم يطابق `data/egypt_holidays.csv`. مستويات
+`operational_pressure`: `low` و`medium` و`high`. `confidence` درجة النموذج لمطابقة
+الفئة المشتقة، وليست احتمالًا لقياس زحمة ركاب. افحص الجاهزية عبر `GET /health`.
+
+لربط تطبيق Flutter في `app`، شغّل خدمة AI من مجلد `ai` على المنفذ `8001`، ثم أرسل
+الحقول أعلاه إلى `http://<عنوان-الخادم>:8001/predict` عبر HTTP POST واقرأ مفاتيح
+الاستجابة الثلاثة. في محاكي Android استبدل عنوان الخادم بعنوان المضيف الذي يستخدمه
+المحاكي (غالبًا `10.0.2.2`)، ولا تستخدم `localhost` داخل المحاكي للإشارة إلى جهاز التطوير.
+تأكد أن الجهازين على الشبكة نفسها عند الاختبار من هاتف فعلي.
+
+جداول BRT والمونوريل تتضمن headway موسومًا `is_estimated=true`، لذلك لا تدخل
+تردداتهما التقديرية في النموذج. أوقات ENR منشورة لكن فترة صلاحيتها غير موثقة، ولذلك
+لا تدخل في التدريب الزمني. الموديل القديم `models/transitsync_model.pkl` محفوظ كما هو
+للاستخدام التاريخي؛ الـ API الحالي يحمّل `models/operational_pressure_model.pkl`.
 
 ## مقارنة Phase 3
+
+القسم التالي يشرح واجهات الموديل التاريخي فقط؛ لا يستخدمه الـ API الحالي:
 
 يُقارن التدريب Random Forest وHistGradientBoosting وXGBoost (بما فيه هدف الخطأ المطلق)
 مع ميزات السجل الزمني
@@ -77,3 +87,30 @@ history. الميزات الموسمية والعطلات متاحة في الن
 - تعايِر النسب (50 و85) بدل ما تفضل افتراض.
 
 اقتراح حقول الـ feedback: `route_id`, `trip_timestamp`, `reported_level`, `app_language` (اختياري). محتاج Endpoint وجدول في الـ Database (Part 5) وموافقة واضحة للمستخدم على تخزين الردود.
+
+## Versioned line forecast export
+
+The separate demand-forecast pipeline trains and exports in Python; the routing
+Backend only validates, stores, and serves the exported predictions.
+
+- The export contract is version `1.0`, defined in
+  `models/forecasts/v1/forecast_export.schema.json`. Python writes
+  `models/forecasts/v1/latest.json` with run/model metadata, training and
+  generation timestamps, MAE/RMSE/WAPE, and per-prediction provenance flags.
+- Run `python -m src.train` and then `python generate_forecast_batch.py` from
+  `ai/`. The exporter requires Hamza's `crosswalk_routes.csv` with
+  `model_route_id,line_id` columns. It copies `line_id` values from that file;
+  it does not define fallback IDs. Set `TRANSITSYNC_CROSSWALK_ROUTES` if the
+  file is stored outside `Smart_Route_Planning_New/data/`.
+- `crowd_level` uses the model route's training-period demand percentiles. It
+  is a relative estimate, not vehicle capacity or measured occupancy.
+  `source_id` identifies the synthetic training dataset, and generated rows
+  carry `is_synthetic=true` and `is_estimated=true`.
+- Submit the JSON to `POST /api/ai/forecast/batch`. The Backend stores it in
+  SQLite and serves the latest run for a crosswalk line through
+  `GET /api/ai/forecast?line_id=...`. Training dependencies and model files are
+  not used by the Backend.
+
+The crosswalk file is not currently present in this repository. Export and API
+lookups deliberately fail with an explicit error until Hamza's crosswalk is
+installed/configured; the pipeline does not substitute sample line IDs.

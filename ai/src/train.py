@@ -4,6 +4,7 @@ Run from the project root:   python -m src.train
 Outputs: models/transitsync_model.pkl, results/model_comparison.csv, results/metrics.json
 """
 import json
+from datetime import datetime, timezone
 
 import joblib
 import numpy as np
@@ -14,10 +15,19 @@ from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegresso
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from src.crowding import CROWDING_PERCENTILES, compute_thresholds
-from src.features import ROOT, chronological_split, clean, load_data, make_calendar_features, make_features
+from src.features import (
+    DATA_FILE,
+    ROOT,
+    chronological_split,
+    clean,
+    load_data,
+    make_calendar_features,
+    make_features,
+)
 
 SEED = 42
 MODEL_PATH = ROOT / "models" / "transitsync_model.pkl"
+MODEL_VERSION = "1.0.0"
 
 
 def evaluate(y_true, y_pred):
@@ -135,6 +145,11 @@ def main():
     artifact = {
         "model": fitted[(best_variant, best_name)],
         "model_name": best_label,
+        "model_version": MODEL_VERSION,
+        "training_time": datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z"),
         "feature_columns": legacy_feature_cols if is_legacy_model else feature_cols,
         "calendar_model": calendar_fitted[best_calendar_name],
         "calendar_model_name": best_calendar_name,
@@ -144,8 +159,10 @@ def main():
             k: round(float(calendar_test_row[k]), 4) for k in ["MAE", "RMSE", "R2", "WAPE_%"]
         },
         "data_source": "synthetic",
+        "source_id": DATA_FILE.stem,
         "train_period": [str(data.loc[is_train, "date"].min().date()), str(data.loc[is_train, "date"].max().date())],
         "test_metrics": {k: round(float(test_row[k]), 4) for k in ["MAE", "RMSE", "R2", "WAPE_%"]},
+        "test_mean_actual_count": float(np.mean(y_te)),
         "sklearn_version": sklearn.__version__,
         "crowding_percentiles": list(CROWDING_PERCENTILES),
         "crowding_thresholds": compute_thresholds(data[is_train]),   # TRAIN rows only

@@ -1,0 +1,46 @@
+{
+  "accuracy": 1.0,
+  "classification_report": {
+    "low": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 69226.0
+    },
+    "medium": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18264.0
+    },
+    "high": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 62306.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 149796.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 149796.0
+    }
+  },
+  "train_dates": [
+    "2024-10-28",
+    "2025-08-15"
+  ],
+  "test_dates": [
+    "2025-08-16",
+    "2025-10-27"
+  ],
+  "target_definition": "Schedule-derived proxy: per-station departure-count band (50th/85th percentiles), +1 for transfer, +1 for peak, -1 for holiday; zero scheduled departures always maps to low.",
+  "target_is_measured_passenger_crowding": false
+}

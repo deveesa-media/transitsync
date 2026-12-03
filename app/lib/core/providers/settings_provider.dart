@@ -135,6 +135,11 @@ class SettingsNotifier extends Notifier<AppSettings> {
     state = state.copyWith(onboardingDone: false);
     await _service.setOnboardingDone(false);
   }
+
+  Future<void> resetOnboardingForDebug() async {
+    state = state.copyWith(onboardingDone: false, clearLocale: true);
+    await _service.resetOnboardingForDebug();
+  }
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(

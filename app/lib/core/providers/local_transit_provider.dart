@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/backend_trip.dart';
 import '../models/local_transit_data.dart';
 import '../services/local_transit_services.dart';
+import '../services/notification_service.dart';
 import 'settings_provider.dart';
 
 final placesServiceProvider = Provider<PlacesService>(
@@ -66,10 +68,15 @@ final savedRoutesProvider =
     );
 
 class FavoritesState {
-  const FavoritesState({this.stationIds = const {}, this.lineIds = const {}});
+  const FavoritesState({
+    this.stationIds = const {},
+    this.lineIds = const {},
+    this.trips = const [],
+  });
 
   final Set<String> stationIds;
   final Set<String> lineIds;
+  final List<BackendTrip> trips;
 }
 
 class FavoritesNotifier extends Notifier<FavoritesState> {
@@ -79,12 +86,14 @@ class FavoritesNotifier extends Notifier<FavoritesState> {
   FavoritesState build() => FavoritesState(
     stationIds: _service.loadStations(),
     lineIds: _service.loadLines(),
+    trips: _service.loadTrips(),
   );
 
   Future<void> toggleStation(String id) async {
     state = FavoritesState(
       stationIds: await _service.toggleStation(id),
       lineIds: state.lineIds,
+      trips: state.trips,
     );
   }
 
@@ -92,6 +101,20 @@ class FavoritesNotifier extends Notifier<FavoritesState> {
     state = FavoritesState(
       stationIds: state.stationIds,
       lineIds: await _service.toggleLine(id),
+      trips: state.trips,
+    );
+  }
+
+  Future<void> toggleTrip(BackendTrip trip) async {
+    final trips = await _service.toggleTrip(trip);
+    state = FavoritesState(
+      stationIds: state.stationIds,
+      lineIds: state.lineIds,
+      trips: trips,
+    );
+    await NotificationService.syncTripReminders(
+      preferences: ref.read(sharedPreferencesProvider),
+      trips: trips,
     );
   }
 }

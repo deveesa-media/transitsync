@@ -3,6 +3,9 @@ pandas
 matplotlib
 scikit-learn
 joblib
+fastapi
+uvicorn
+httpx
 xgboost>=2.0,<4.0
 # Optional:
 # lightgbm

@@ -1,21 +1,21 @@
-# TransitSync transit data: DATA CONTRACT v1.0.0
+# TransitSync transit data: DATA CONTRACT v1.2.0
 
 **للـ Backend:** الملف `transit_data.json` هو المصدر المرجعي، والـ endpoint يرجّع **نفس الشكل تماماً**. أسماء الحقول جزء ثابت من العقد. الـ JSON Schema في `transit_data.schema.json` (draft-07).
 
 Files in this folder
-- `transit_data.json`: the data (this contract).
-- `stations.json`: the bundled local-only rail-mode station set used by Nearby and map markers.
+- `transit_data.json`: the canonical station source used by the app's station service, governorate lists, trip planning, and main map.
+- `stations.json`: a smaller legacy/local station set; it is not the default station source.
 - `transit_data.schema.json`: machine-checkable schema.
 - `DATA_CONTRACT.md`: this file.
 
-`stations.json` preserves sourced station records and metadata from this
-contract, excludes ordinary bus and other non-rail stops, and adds map-specific
-OpenStreetMap monorail and BRT records. Maghagha train is pinned to
-`28.65, 30.84` for the Minya fallback location.
+`stations.json` preserves selected sourced station records and metadata from
+this contract, excludes ordinary bus and other non-rail stops, and includes
+map-specific OpenStreetMap and Google Maps-verified rail records. It must not be
+treated as a replacement for the canonical 817-station governorate dataset.
 
 ## 1. Rules (no exceptions)
 
-1. **No invented data.** Every station, line and route comes from a source listed in `meta.sources`. If something is missing, it is left out. Nothing is estimated "to fill the gap".
+1. **No invented data.** Every station, line and route comes from a source listed in `meta.sources`. If something is missing, it is left out. Nothing is estimated "to fill the gap". Stations without a real Arabic name are excluded.
 2. **Field names never change.** Optional fields may be absent; they are never renamed.
 3. Every record has `source`, so the app can always show where a fact comes from.
 4. Coordinates are WGS84 decimal degrees. Text is UTF-8.
@@ -41,23 +41,26 @@ OpenStreetMap monorail and BRT records. Maghagha train is pinned to
 | value | meaning | example |
 |---|---|---|
 | `official` | published by the operator or transport authority | an operator's own GTFS feed or timetable |
+| `google_maps` | station listing used to verify a station name and map coordinates; not an open-data license | Menoufia railway station listings |
 | `open_data` | a third-party open dataset; not an operator endorsement | Transport for Cairo GTFS |
 | `osm` | OpenStreetMap contributors (ODbL); community-mapped, not official | stops and route relations from Overpass or an OSM extract |
 
-`open_data` is intentionally distinct: the Cairo Metro GTFS is not published by the operator, so labeling it `official` would be inaccurate. Keep all three source values distinct.
+`open_data` is intentionally distinct: the Cairo Metro GTFS is not published by the operator, so labeling it `official` would be inaccurate. Google Maps listings are also kept distinct and are not represented as an open-data source.
 
 ## 4. `stations[]`
 
 | field | type | required | notes |
 |---|---|---|---|
 | `id` | string | yes | unique, stable, pattern `^[a-z0-9][a-z0-9_.-]*$`. Examples: `eg-metro-helwan`, `osm-n123456` |
-| `name_ar` | string | yes | Arabic name. May be `""` if unknown, but **at least one** of `name_ar` / `name_en` is non-empty |
-| `name_en` | string | yes | English name (same rule) |
+| `name_ar` | string | yes | Real Arabic station name. Records without one are excluded; do not invent a translation. |
+| `name_en` | string | yes | Source-provided English name when available; may be empty. |
 | `city` | string | yes | city in English, e.g. `Cairo`, `Giza`, `Alexandria`, `Minya`. For `osm` data it is the **nearest city of `tool/osm_cities.json`** to the stop (OSM routes cross city borders), so a stop between two cities gets the closer one |
+| `governorate` | string | yes | Arabic name of the Egyptian governorate containing the station. |
+| `last_updated` | string | yes | ISO date from the station's source `retrieved_at` value. |
 | `country` | string | yes | ISO 3166-1 alpha-2, upper case; this dataset currently permits only `EG` |
-| `lat` | number | yes | -90 to 90 |
-| `lng` | number | yes | -180 to 180 |
-| `types` | string[] | yes | one or more of `metro, train, monorail, electric_train, brt, tram, bus, microbus, ferry` |
+| `lat` | number | no | -90 to 90; omit together with `lng` when coordinates are unavailable |
+| `lng` | number | no | -180 to 180; omit together with `lat` when coordinates are unavailable |
+| `types` | string[] | yes | The station's transport type(s): one or more of `metro, train, monorail, electric_train, brt, tram, bus, microbus, ferry` |
 | `source` | string | yes | see section 3 |
 | `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
 | `lit` | boolean | no | station lighting status only when explicitly verified by the source; absent means unknown |
@@ -68,6 +71,8 @@ OpenStreetMap monorail and BRT records. Maghagha train is pinned to
   "name_ar": "السادات (وسط البلد)",
   "name_en": "Sadat (Downtown)",
   "city": "Cairo",
+  "governorate": "القاهرة",
+  "last_updated": "2026-11-23",
   "country": "EG",
   "lat": 30.043924,
   "lng": 31.23566,
@@ -79,13 +84,16 @@ OpenStreetMap monorail and BRT records. Maghagha train is pinned to
 
 An interchange is **one** station record. Lines point to it.
 
-For data cleanup, records with the same normalized, usable name, at least one
-shared transport type, and coordinates less than 50 metres apart are merged.
-Records with different transport types are not merged. The retained ID and
-record prefer `official`, then `open_data`, then `osm`; available names and
-`types` are preserved, and all line/route station references are remapped.
-Sourced line shapes remain unchanged, so their endpoints may be within 50
-metres of the retained station coordinates.
+`name_ar` contains Arabic letters and Arabic punctuation only. Names with
+Latin letters, numerals, placeholders, or other symbols are excluded; invisible
+directional marks are stripped and the Persian kaf is normalized to Arabic kaf.
+Station names are unique within each governorate after normalizing punctuation,
+spacing, diacritics, and common Arabic letter variants. When duplicates are
+merged, the record closest to sourced line-shape endpoints is retained; source
+priority (`official`, `google_maps`, `open_data`, then `osm`) breaks ties. Transport types
+from records within 100 metres of the retained coordinates are preserved, and
+all line/route station references are remapped. Sourced line shapes remain
+unchanged, so their endpoints may be within 100 metres of the retained station.
 
 ## 5. `lines[]`
 
@@ -119,7 +127,7 @@ A route is **one service between two stations with real times**. It is the part 
 | `departure`, `arrival` | string | yes | `"HH:mm"`, 24h, **local time of the city**. Hours `24` to `47` are allowed for services after midnight (GTFS convention) |
 | `headway_min` | number | no | if the service repeats all day, minutes between vehicles. Then `departure` = first departure of the day |
 | `service_days` | string[] | no | any of `mon tue wed thu fri sat sun`. Absent = every day |
-| `source` | string | yes | one of `official`, `open_data`, `osm`; see section 3 |
+| `source` | string | yes | one of `official`, `google_maps`, `open_data`, `osm`; see section 3 |
 | `source_ref` | string | no | source ID and source record ID, e.g. `source-id:trip-id` |
 
 The current file has no real record that satisfies all these fields. Its `routes` array is `[]`; no route example is supplied here rather than inventing times, a company, or station pair.
@@ -128,13 +136,13 @@ The current file has no real record that satisfies all these fields. Its `routes
 
 ```json
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "dataset_id": "transitsync-transit-data",
   "generated_at": "2026-11-25T09:58:39Z",
   "generator": "free text",
   "sources": [ { "id": "...", "name": "...", "publisher": "...", "url": "...",
                  "license": "...", "type": "open_data", "retrieved_at": "2026-11-23", "notes": "..." } ],
-  "counts": { "stations": 3210, "lines": 8, "routes": 0 }
+  "counts": { "stations": 817, "lines": 8, "routes": 0 }
 }
 ```
 
@@ -159,16 +167,21 @@ contains required non-negative integer fields `stations`, `lines`, and `routes`.
 
 ## 8. Integrity rules (checked by `flutter test`)
 
-1. All `id`s are unique inside their array.
+1. All `id`s are unique inside their array. Arabic station names are valid and
+   unique within each governorate.
 2. Every `lines[].station_ids[]`, `routes[].from_station_id`, `routes[].to_station_id` exists in `stations`.
 3. `routes[].line_id`, when present, exists in `lines`.
 4. The part of `source_ref` before `:` (or the whole value) is an `id` in `meta.sources`.
 5. `meta.counts` equals the array lengths.
-6. No text containing `demo`, `mock`, `fake`, `dummy` or `sample`.
+6. Coordinates are either both present and valid WGS84 numbers or both absent.
+   A station without coordinates remains a valid station record; it is listed
+   normally but is not placed on maps or used for distance calculations.
+7. No text containing `demo`, `mock`, `fake`, `dummy` or `sample`.
 
 Run the app tests from `app\` with `flutter test`. The model parser additionally
-rejects unknown fields, invalid WGS84 coordinates, invalid source values, and
-malformed source/line/route references before data reaches the repository.
+rejects unknown fields, invalid or unpaired WGS84 coordinates, invalid source
+values, and malformed source/line/route references before data reaches the
+repository.
 
 ## 9. How the backend serves it
 
@@ -192,33 +205,32 @@ Both tools **merge** into `assets/data/transit_data.json` (they replace only wha
 
 ## 11. What this version contains
 
-The committed file reports `generated_at` in `meta`; its current counts are
-**3,210 stations, 8 lines, and 0 routes**:
+The bundled file currently contains **817 stations, 8 lines, and 0 routes**:
 
-- **Egypt:** 3,210 stations and 8 lines: 61 Cairo Metro stations and 3 GTFS lines from Transport for Cairo (Line 1: 35 stations; Line 2: 20; partial Line 3: 9), plus OSM community-mapped data. Other OSM coverage is uneven and is not an official inventory.
-- **Egypt-only filtering:** the reproducible cleanup removed 6,886 stations and 739 lines from Dubai (AE), Istanbul (TR), London (GB), Mexico City (MX), Nairobi (KE), New York (US), Paris (FR), Singapore (SG), and Tokyo (JP). It also removed source metadata not referenced by the retained records. OSM coverage remains uneven and is not an official inventory.
+- **Egypt:** 817 stations and 8 lines, including Cairo Metro stations from Transport for Cairo and OSM community-mapped stations. OSM coverage is uneven and is not an official inventory.
+- **Station names:** every retained record has a sourced Arabic-only name. Records with no usable Arabic name, mixed-script/numeric labels, or placeholders are excluded; no translation is invented.
 - **Sources:** Each record's `source` and optional `source_ref` identify its provenance in `meta.sources`. Only sources referenced by retained Egyptian records remain in `meta.sources` and the app's `source_config.json`.
-- **Duplicate cleanup:** 3,088 station records were merged across 2,487 groups, with 3,071 line station references remapped. The original source file is preserved at `tools/backup/transit_data.original.json`; `tools/clean_data.py` prints the full merge report and can repeat the transformation.
 - **Timetables:** `routes` is empty. The referenced Transport for Cairo GTFS is from 2016 and explicitly says its schedule/date information is estimated, so its times were not used. The separate workspace file `schedules.json` contains first/last operating times republished from a news article quoting a Ministry/National Authority announcement, but does not contain a complete from/to journey with an arrival time; it is not part of this contract and is not imported.
 - The sample station above is from the file. No real complete `routes[]` example is available yet.
 
-The local map snapshot contains 594 stations: 142 metro, 364 national-train,
-7 OSM-tagged monorail, 10 electric-train, 3 OSM-tagged BRT, and 68 tram
-records. The monorail and BRT records are partial OSM coverage, not complete
+The local map snapshot contains 534 stations after removing invalid names and
+same-name duplicates: 118 metro, 334 national-train, 6 OSM-tagged monorail,
+10 electric-train, 3 OSM-tagged BRT, and 64 tram station-type records. Some
+interchange records have more than one type. The monorail and BRT records are partial OSM coverage, not complete
 inventories or route definitions; Cairo Metro Line 6 is not represented.
 Filters remain available for those modes, but these counts must not be presented
 as complete service coverage.
 
 ### Map-only partial coverage provenance
 
-The 7 monorail and 3 BRT station markers in `stations.json` are mapped OSM
+The 6 monorail and 3 BRT station markers in `stations.json` are mapped OSM
 objects from the **OpenStreetMap Egypt extract (Geofabrik)**, retrieved on
 **2026-11-24**. Source page:
 https://download.geofabrik.de/africa/egypt.html. OSM attribution and license:
 https://www.openstreetmap.org/copyright (ODbL 1.0). Their `source_ref` values
 identify the corresponding OSM node IDs. This is community-mapped data, not an
 official inventory; no additional stations are inferred from the planned
-networks. The current snapshot therefore discloses 7 monorail and 3 BRT
+networks. The current snapshot therefore discloses 6 monorail and 3 BRT
 stations, and does not include Cairo Metro Line 6 because no verified station
 inventory is present in the cited sources.
 

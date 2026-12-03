@@ -6,6 +6,7 @@ import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/app_list_row.dart';
@@ -25,92 +26,98 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.langCode;
     final normalized = _query.trim().toLowerCase();
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final desiredHeight = MediaQuery.sizeOf(context).height * 0.7;
-        final height = constraints.hasBoundedHeight
-            ? desiredHeight.clamp(0.0, constraints.maxHeight).toDouble()
-            : desiredHeight;
-        return SizedBox(
-          height: height,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: AppFieldShadow(
-                  child: TextField(
-                    style: appTextFieldStyle(context),
-                    onChanged: (value) => setState(() => _query = value),
-                    decoration: appInputDecoration(
-                      context,
-                      context.l10n.stationSearchHint,
-                    ).copyWith(prefixIcon: const Icon(Icons.search)),
-                  ),
-                ),
+    final mediaQuery = MediaQuery.of(context);
+    final desiredHeight = mediaQuery.size.height * 0.7;
+    final availableHeight =
+        (mediaQuery.size.height - mediaQuery.viewInsets.bottom)
+            .clamp(0.0, mediaQuery.size.height)
+            .toDouble();
+    final height = availableHeight < desiredHeight
+        ? availableHeight
+        : desiredHeight;
+    return SizedBox(
+      height: height,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: AppFieldShadow(
+              child: TextField(
+                style: appTextFieldStyle(context),
+                onChanged: (value) => setState(() => _query = value),
+                decoration: appInputDecoration(
+                  context,
+                  context.l10n.stationSearchHint,
+                ).copyWith(prefixIcon: const Icon(Icons.search)),
               ),
-              Expanded(
-                child: AsyncView<List<Station>>(
-                  value: ref.watch(localNearbyStationsProvider),
-                  onRetry: () => ref.invalidate(localNearbyStationsProvider),
-                  builder: (allStations) {
-                    final stations =
-                        allStations
-                            .where(
-                              (station) =>
-                                  normalized.isEmpty ||
-                                  station.name.values.values.any(
-                                    (name) =>
-                                        name.toLowerCase().contains(normalized),
-                                  ),
-                            )
-                            .toList()
-                          ..sort(
-                            (a, b) =>
-                                a.name.of(lang).compareTo(b.name.of(lang)),
-                          );
-                    if (stations.isEmpty) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: BorderedCard(
-                            child: Text(
-                              context.l10n.mapNoStations,
-                              style: AppTextStyles.cardTitle(
-                                color: context.colors.onSurface,
+            ),
+          ),
+          Expanded(
+            child: AsyncView<List<Station>>(
+              value: ref.watch(localNearbyStationsProvider),
+              onRetry: () => ref.invalidate(localNearbyStationsProvider),
+              builder: (allStations) {
+                final stations =
+                    allStations
+                        .where(
+                          (station) =>
+                              normalized.isEmpty ||
+                              station.name.values.values.any(
+                                (name) =>
+                                    name.toLowerCase().contains(normalized) ||
+                                    cleanMetroStationName(name)
+                                        .toLowerCase()
+                                        .contains(normalized),
                               ),
-                              textAlign: TextAlign.center,
+                        )
+                        .toList()
+                      ..sort(
+                        (a, b) =>
+                            cleanMetroStationName(
+                              a.name.of(context.langCode),
+                            ).compareTo(
+                              cleanMetroStationName(
+                                b.name.of(context.langCode),
+                              ),
                             ),
-                          ),
-                        ),
                       );
-                    }
-                    return ListView.separated(
-                      itemCount: stations.length,
-                      separatorBuilder: (context, index) => const Divider(),
-                      itemBuilder: (context, index) {
-                        final station = stations[index];
-                        final name = station.name.of(lang);
-                        return AppListRow(
-                          title: stationDisplayName(context, name),
-                          subtitle:
-                              lang == 'ar' &&
-                                  !station.name.values.containsKey('ar')
-                              ? context.l10n.stationEnglishOnly
-                              : null,
-                          icon: Icons.place_outlined,
-                          onTap: () => Navigator.of(context).pop(station),
-                        );
-                      },
+                if (stations.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: BorderedCard(
+                        child: Text(
+                          context.l10n.mapNoStations,
+                          style: AppTextStyles.cardTitle(
+                            color: context.colors.onSurface,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                return ListView.separated(
+                  itemCount: stations.length,
+                  separatorBuilder: (context, index) => const Divider(),
+                  itemBuilder: (context, index) {
+                    final station = stations[index];
+                    return AppListRow(
+                      title: metroStationDisplayName(
+                        context,
+                        station.name.of(context.langCode),
+                      ),
+                      icon: Icons.directions_transit_outlined,
+                      onTap: () => Navigator.of(context).pop(station),
                     );
                   },
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

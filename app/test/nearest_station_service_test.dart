@@ -63,6 +63,22 @@ void main() {
     },
   );
 
+  test('does not use a station without coordinates for distance searches', () {
+    final result = service.findNearest(
+      stations: [
+        _station('no-gps', 0, 0),
+        _station('located', 0, 0.001),
+      ],
+      origin: const LatLng(0, 0),
+      walkingSpeedKmh: 5,
+      maxWalkingDistanceMeters: 600,
+      limit: 1,
+    );
+
+    expect(result, hasLength(1));
+    expect(result.single.station.id, 'located');
+  });
+
   test('includes nearest stations beyond 10 kilometers', () {
     final result = service.findNearest(
       stations: [_station('distant', 0, 1)],
@@ -74,6 +90,22 @@ void main() {
     expect(result, hasLength(1));
     expect(result.single.station.id, 'distant');
     expect(result.single.distanceMeters, greaterThan(10000));
+  });
+
+  test('nearby search excludes stations farther than its configured radius', () {
+    final result = service.findNearest(
+      stations: [
+        _station('near', 0, 0.05),
+        _station('far', 0, 0.11),
+      ],
+      origin: const LatLng(0, 0),
+      walkingSpeedKmh: 5,
+      maxWalkingDistanceMeters: 600,
+      maxDistanceMeters: 10000,
+    );
+
+    expect(result.map((item) => item.station.id), ['near']);
+    expect(result.single.walkingMinutes, greaterThan(0));
   });
 
   test('narrows a 10000-station dataset before calculating distances', () {

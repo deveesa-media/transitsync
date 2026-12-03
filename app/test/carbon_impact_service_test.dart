@@ -7,43 +7,115 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('records completed trips once and totals persisted estimates', () async {
+  test('persists actual trip details once and summarizes them', () async {
     final preferences = await SharedPreferences.getInstance();
+    await preferences.setString(
+      'transitsync.carbon_impact.v2',
+      '[{"tripId":"old","netSavingsKgCo2e":1.25,"recordedAt":"2026-11-29T00:00:00Z"}]',
+    );
     final service = CarbonImpactService(preferences);
 
+    expect(service.load(), isEmpty);
     expect(
-      await service.recordOnce(tripId: 'trip-1', netSavingsKgCo2e: 1.25),
+      await service.recordCompletedJourney(
+        tripId: 'trip-1',
+        distanceKm: 10.5,
+        durationMinutes: 42,
+        ticketFareEgp: 12,
+        alternativeFareEgp: 45,
+        mode: 'train',
+        co2SavedKg: 1.41,
+      ),
       isTrue,
     );
     expect(
-      await service.recordOnce(tripId: 'trip-1', netSavingsKgCo2e: 1.25),
+      await service.recordCompletedJourney(
+        tripId: 'trip-1',
+        distanceKm: 10.5,
+        durationMinutes: 42,
+        ticketFareEgp: 12,
+        alternativeFareEgp: 45,
+        mode: 'train',
+        co2SavedKg: 1.41,
+      ),
       isFalse,
     );
     expect(
-      await service.recordOnce(tripId: 'trip-2', netSavingsKgCo2e: -0.5),
+      await service.recordCompletedJourney(
+        tripId: 'trip-2',
+        distanceKm: 5,
+        durationMinutes: 20,
+        ticketFareEgp: 8,
+        alternativeFareEgp: 20,
+        mode: 'metro',
+        co2SavedKg: 0.71,
+      ),
       isTrue,
     );
 
     final reopened = CarbonImpactService(await SharedPreferences.getInstance());
+    final summary = reopened.summarize();
     expect(reopened.load(), hasLength(2));
-    expect(reopened.totalKgCo2e(), closeTo(0.75, 0.0001));
+    expect(summary.journeyCount, 2);
+    expect(summary.moneySavedEgp, 45);
+    expect(summary.co2SavedKg, closeTo(2.12, 0.0001));
+    expect(summary.distanceKm, 15.5);
+    expect(summary.durationMinutes, 62);
   });
 
-  test(
-    'rejects invalid entries instead of storing success-shaped data',
-    () async {
-      final service = CarbonImpactService(
-        await SharedPreferences.getInstance(),
-      );
+  test('keeps CO2 unavailable if any saved journey lacks a factor', () async {
+    final service = CarbonImpactService(await SharedPreferences.getInstance());
+    await service.recordCompletedJourney(
+      tripId: 'unsupported-mode-trip',
+      distanceKm: 4,
+      durationMinutes: 18,
+      ticketFareEgp: 7,
+      alternativeFareEgp: 25,
+      mode: 'microbus',
+      co2SavedKg: null,
+    );
 
-      await expectLater(
-        service.recordOnce(tripId: '', netSavingsKgCo2e: 1),
-        throwsArgumentError,
-      );
-      await expectLater(
-        service.recordOnce(tripId: 'trip', netSavingsKgCo2e: double.nan),
-        throwsArgumentError,
-      );
-    },
-  );
+    expect(service.summarize().co2SavedKg, isNull);
+  });
+
+  test('rejects invalid journey values instead of storing them', () async {
+    final service = CarbonImpactService(await SharedPreferences.getInstance());
+
+    await expectLater(
+      service.recordCompletedJourney(
+        tripId: '',
+        distanceKm: 1,
+        durationMinutes: 10,
+        ticketFareEgp: 1,
+        alternativeFareEgp: 5,
+        mode: 'train',
+        co2SavedKg: 1,
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      service.recordCompletedJourney(
+        tripId: 'invalid-distance',
+        distanceKm: double.nan,
+        durationMinutes: 10,
+        ticketFareEgp: 1,
+        alternativeFareEgp: 5,
+        mode: 'train',
+        co2SavedKg: 1,
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      service.recordCompletedJourney(
+        tripId: 'invalid-fare',
+        distanceKm: 1,
+        durationMinutes: 10,
+        ticketFareEgp: -1,
+        alternativeFareEgp: 5,
+        mode: 'train',
+        co2SavedKg: 1,
+      ),
+      throwsArgumentError,
+    );
+  });
 }

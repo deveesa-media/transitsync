@@ -1,0 +1,4 @@
+-keep class androidx.work.** { *; }
+-keep class androidx.work.impl.WorkDatabase { *; }
+-keep class * extends androidx.work.Worker { *; }
+-keep class * extends androidx.work.ListenableWorker { *; }

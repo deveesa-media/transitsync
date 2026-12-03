@@ -70,6 +70,29 @@ void main() {
             tester.element(find.byType(Scaffold)),
           );
           if (screen is HomeScreen) {
+            if (isDark) {
+              final homeScaffold = tester.widget<Scaffold>(
+                find.byType(Scaffold).first,
+              );
+              expect(homeScaffold.backgroundColor, AppColors.scaffoldDark);
+              expect(
+                _contrastRatio(
+                  AppColors.textOnScaffoldDark,
+                  AppColors.scaffoldDark,
+                ),
+                greaterThanOrEqualTo(4.5),
+              );
+            } else {
+              final homeScaffold = tester.widget<Scaffold>(
+                find.byType(Scaffold).first,
+              );
+              expect(homeScaffold.backgroundColor, isNull);
+              expect(
+                Theme.of(tester.element(find.byType(HomeScreen)))
+                    .scaffoldBackgroundColor,
+                AppColors.scaffoldLight,
+              );
+            }
             expect(find.text(l10n.savedItemsTitle), findsOneWidget);
             for (final title in [
               l10n.savedPlacesTitle,
@@ -136,28 +159,26 @@ void main() {
                   .length,
               1,
             );
-            final locationButton = tester.widget<IconButton>(
-              find.widgetWithIcon(IconButton, Icons.near_me_outlined),
+            final locationButton = find.widgetWithIcon(
+              IconButton,
+              Icons.place_outlined,
+            );
+            final actionStyle = IconButtonTheme.of(
+              tester.element(locationButton),
+            ).style!;
+            expect(
+              actionStyle.backgroundColor!.resolve(const <WidgetState>{}),
+              AppColors.tealColor,
             );
             expect(
-              locationButton.style!.backgroundColor!.resolve(
-                const <WidgetState>{},
-              ),
-              isDark ? AppColors.cardDark : AppColors.card,
-            );
-            expect(
-              locationButton.style!.foregroundColor!.resolve(
-                const <WidgetState>{},
-              ),
-              isDark ? AppColors.textOnScaffoldDark : AppColors.textOnCard,
+              actionStyle.foregroundColor!.resolve(const <WidgetState>{}),
+              Colors.white,
             );
           }
           if (screen is SearchScreen) {
             expect(
               tester.widget<Text>(find.text(l10n.leaveAt)).style?.color,
-              isDark
-                  ? AppColors.textOnScaffoldDark
-                  : AppColors.textOnScaffoldLight,
+              isDark ? AppColors.textOnCardDark : AppColors.textOnCard,
             );
           }
           _expectReadableText(tester, isDark: isDark);
@@ -179,7 +200,10 @@ void main() {
           final inheritedHeader = DefaultTextStyle.of(
             tester.element(find.text('${l10n.appName} · ${l10n.settings}')),
           );
-          expect(inheritedHeader.style.color, Colors.white);
+          expect(
+            inheritedHeader.style.color,
+            isDark ? const Color(0xFFFFFFFF) : const Color(0xFF0B1626),
+          );
           expect(inheritedHeader.style.fontSize, 20);
           expect(inheritedHeader.style.fontWeight, FontWeight.w700);
           expect(find.text(l10n.savedItemsTitle), findsOneWidget);
@@ -360,41 +384,42 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Arabic dark settings and trip planning screenshots', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1000, 1000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets(
+    'plan_trip_ar_dark - Arabic dark settings and trip planning screenshots',
+    (tester) async {
+      tester.view.physicalSize = const Size(1000, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    SharedPreferences.setMockInitialValues({});
-    final preferences = await SharedPreferences.getInstance();
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
 
-    for (final screen in <Widget>[
-      const SettingsScreen(),
-      const SearchScreen(),
-    ]) {
-      await _pumpScreen(
-        tester,
-        preferences: preferences,
-        dataset: dataset,
-        theme: AppTheme.darkTheme,
-        locale: const Locale('ar'),
-        screen: screen,
-      );
-      _expectReadableText(tester, isDark: true);
-      expect(tester.takeException(), isNull);
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile(
-          screen is SettingsScreen
-              ? 'goldens/settings_ar_dark.png'
-              : 'goldens/plan_trip_ar_dark.png',
-        ),
-      );
-    }
-  });
+      for (final screen in <Widget>[
+        const SettingsScreen(),
+        const SearchScreen(),
+      ]) {
+        await _pumpScreen(
+          tester,
+          preferences: preferences,
+          dataset: dataset,
+          theme: AppTheme.darkTheme,
+          locale: const Locale('ar'),
+          screen: screen,
+        );
+        _expectReadableText(tester, isDark: true);
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(
+            screen is SettingsScreen
+                ? 'goldens/settings_ar_dark.png'
+                : 'goldens/plan_trip_ar_dark.png',
+          ),
+        );
+      }
+    },
+  );
 }
 
 void _emptyTap() {}
@@ -470,6 +495,9 @@ Color _nearestBackground(Element element) {
     Color? color;
     if (widget is Material) {
       color = widget.color;
+    } else if (widget is ActionChip) {
+      color =
+          widget.backgroundColor ?? Theme.of(current).chipTheme.backgroundColor;
     } else if (widget is FilterChip) {
       color = widget.selected
           ? widget.selectedColor ?? Theme.of(current).chipTheme.selectedColor

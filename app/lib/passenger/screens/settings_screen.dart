@@ -11,7 +11,6 @@ import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/option_tile.dart';
 import '../../core/widgets/settings_panel.dart';
-import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 import '../../models/saved_place.dart';
 import '../../services/saved_places_service.dart';
@@ -49,38 +48,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ? Colors.white
         : AppColors.textOnScaffoldLight;
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(
-          MediaQuery.paddingOf(context).top + 8 + 44 + 4,
+      appBar: AppBar(
+        toolbarHeight: kToolbarHeight,
+        backgroundColor: AppColors.scaffoldDark,
+        foregroundColor: settingsAppBarTextColor,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: AppColors.scaffoldDark,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: AppColors.scaffoldDark,
+          systemNavigationBarDividerColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.light,
         ),
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: const SystemUiOverlayStyle(
-            statusBarColor: AppColors.scaffoldDark,
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: AppColors.scaffoldDark,
-            systemNavigationBarDividerColor: Colors.transparent,
-            systemNavigationBarIconBrightness: Brightness.light,
-          ),
-          child: ColoredBox(
-            color: AppColors.scaffoldDark,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
-                child: TransitAppBar(
-                  toolbarHeight: 44,
-                  backgroundColor: AppColors.scaffoldDark,
-                  title: Text(
-                    '${context.l10n.appName} · ${context.l10n.settings}',
-                    style: AppTextStyles.appBarTitle(
-                      color: settingsAppBarTextColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+        title: Text(
+          '${context.l10n.appName} · ${context.l10n.settings}',
+          style: AppTextStyles.appBarTitle(color: settingsAppBarTextColor)
+              .copyWith(fontSize: 18),
         ),
       ),
       body: SafeArea(
@@ -112,9 +95,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const SizedBox(height: 12),
                 _MyPlacesTile(onTap: () => context.push('/my-places')),
                 const SizedBox(height: 12),
+                OptionTile(
+                  label: context.l10n.settingsNotificationsTitle,
+                  subtitle: context.l10n.settingsNotificationsSubtitle,
+                  icon: Icons.notifications_active_outlined,
+                  selected: false,
+                  onTap: () => context.push('/settings/notifications'),
+                ),
+                const SizedBox(height: 12),
                 _SafetySection(onFakeCall: () => context.push('/fake-call')),
                 const SizedBox(height: 12),
                 _MoreSection(
+                  onAiChat: () => context.push('/ai-chat'),
                   onSaved: () => context.push('/saved'),
                   onMeetingPoint: () => context.push('/meeting-point'),
                   onImpact: () => context.push('/my-impact'),
@@ -146,7 +138,7 @@ class _SafetySection extends StatelessWidget {
         style: AppTextStyles.sectionHeader(
           color: Theme.of(context).brightness == Brightness.dark
               ? Colors.white
-              : AppColors.tealColor,
+              : AppColors.textOnScaffoldLight,
         ).copyWith(fontSize: 18, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 12),
@@ -187,6 +179,7 @@ class _MyPlacesTile extends StatelessWidget {
 
 class _MoreSection extends StatelessWidget {
   const _MoreSection({
+    required this.onAiChat,
     required this.onSaved,
     required this.onMeetingPoint,
     required this.onImpact,
@@ -196,6 +189,7 @@ class _MoreSection extends StatelessWidget {
     required this.onFeedback,
   });
 
+  final VoidCallback onAiChat;
   final VoidCallback onSaved;
   final VoidCallback onMeetingPoint;
   final VoidCallback onImpact;
@@ -209,12 +203,17 @@ class _MoreSection extends StatelessWidget {
     final l10n = context.l10n;
     final items = <({String title, IconData icon, VoidCallback onTap})>[
       (
-        title: 'نقطة التقابل / Meeting Point',
+        title: l10n.settingsAiAssistantTitle,
+        icon: Icons.chat_bubble_outline,
+        onTap: onAiChat,
+      ),
+      (
+        title: l10n.settingsMeetingPointTitle,
         icon: Icons.people_outline,
         onTap: onMeetingPoint,
       ),
       (
-        title: 'أثري الأخضر / My Impact',
+        title: l10n.settingsGreenImpactTitle,
         icon: Icons.eco_outlined,
         onTap: onImpact,
       ),
@@ -248,7 +247,7 @@ class _MoreSection extends StatelessWidget {
           style: AppTextStyles.sectionHeader(
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors.white
-                : AppColors.tealColor,
+                : AppColors.textOnScaffoldLight,
           ).copyWith(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),

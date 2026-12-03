@@ -50,13 +50,13 @@ def predict_demand(route_id, timestamp, history, artifact=None):
 
     year_length = 366 if ts.is_leap_year else 365
     month_angle = 2 * np.pi * (ts.month - 1) / 12
-    year_angle = 2 * np.pi * (ts.dayofyear - 1) / year_length
+    year_angle = 2 * np.pi * (ts.day_of_year - 1) / year_length
     row = {
-        "hour": ts.hour, "day_of_week": ts.dayofweek, "is_weekend": int(ts.dayofweek in (4, 5)),
+        "hour": ts.hour, "day_of_week": ts.day_of_week, "is_weekend": int(ts.day_of_week in (4, 5)),
         "is_holiday": is_hol, "is_ramadan": is_ram,
         "month_sin": np.sin(month_angle), "month_cos": np.cos(month_angle),
         "day_of_year_sin": np.sin(year_angle), "day_of_year_cos": np.cos(year_angle),
-        "year_index": ts.year + (ts.dayofyear - 1) / year_length,
+        "year_index": ts.year + (ts.day_of_year - 1) / year_length,
         "lag_1h": at(1), "lag_24h": at(24), "lag_168h": at(168),
         "rolling_mean_24h": float(np.mean([at(k) for k in range(1, 25)])),
     }
@@ -113,18 +113,18 @@ def predict_crowding_level(route_id, hour, day, *, is_holiday=None, is_ramadan=N
     ramadan = calendar_flag(is_ramadan, "is_ramadan")
     year_length = 366 if ts.is_leap_year else 365
     month_angle = 2 * np.pi * (ts.month - 1) / 12
-    year_angle = 2 * np.pi * (ts.dayofyear - 1) / year_length
+    year_angle = 2 * np.pi * (ts.day_of_year - 1) / year_length
     row = {
         "hour": int(hour),
-        "day_of_week": ts.dayofweek,
-        "is_weekend": int(ts.dayofweek in (4, 5)),
+        "day_of_week": ts.day_of_week,
+        "is_weekend": int(ts.day_of_week in (4, 5)),
         "is_holiday": int(holiday),
         "is_ramadan": int(ramadan),
         "month_sin": np.sin(month_angle),
         "month_cos": np.cos(month_angle),
         "day_of_year_sin": np.sin(year_angle),
         "day_of_year_cos": np.cos(year_angle),
-        "year_index": ts.year + (ts.dayofyear - 1) / year_length,
+        "year_index": ts.year + (ts.day_of_year - 1) / year_length,
     }
     x = pd.DataFrame([row])
     for column in artifact["calendar_feature_columns"]:

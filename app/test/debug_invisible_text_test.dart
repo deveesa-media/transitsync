@@ -8,10 +8,12 @@ import 'package:app/admin/screens/fleet_screen.dart';
 import 'package:app/admin/screens/lines_screen.dart';
 import 'package:app/admin/screens/login_screen.dart';
 import 'package:app/admin/screens/overview_screen.dart';
+import 'package:app/admin/stations_provider.dart';
 import 'package:app/admin/screens/performance_screen.dart';
 import 'package:app/admin/screens/pitch_screen.dart';
 import 'package:app/admin/screens/transparency_screen.dart';
 import 'package:app/core/models/analytics.dart';
+import 'package:app/core/models/backend_trip.dart';
 import 'package:app/core/models/governorate.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
@@ -117,11 +119,16 @@ void main() {
               localTransitDatasetProvider.overrideWith((ref) async => dataset),
               connectivityProvider.overrideWith((ref) => Stream.value(true)),
               stationsProvider.overrideWith((ref) async => <Station>[]),
+              adminStationsProvider.overrideWith(
+                (ref) => Stream.value(<Station>[]),
+              ),
               governoratesProvider.overrideWith((ref) async => <Governorate>[]),
               nearbyStationsProvider.overrideWith(
                 _TestNearbyStationsNotifier.new,
               ),
-              tripSearchProvider.overrideWith((ref, query) async => <Trip>[]),
+              backendTripsProvider.overrideWith(
+                (ref, query) async => <BackendTrip>[],
+              ),
               tripDetailProvider.overrideWith((ref, id) async => null),
               overviewProvider.overrideWith(
                 (ref) async => const OverviewStats(
@@ -147,7 +154,7 @@ void main() {
             ),
           ),
         );
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 2));
         DebugInvisibleText.audit(
           tester,
           screen: entry.key,
@@ -313,6 +320,9 @@ Color _nearestBackground(Element element) {
     Color? color;
     if (widget is Material) {
       color = widget.color;
+    } else if (widget is ActionChip) {
+      color =
+          widget.backgroundColor ?? Theme.of(current).chipTheme.backgroundColor;
     } else if (widget is FilterChip) {
       color = widget.selected
           ? widget.selectedColor ?? Theme.of(current).chipTheme.selectedColor

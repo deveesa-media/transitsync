@@ -10,13 +10,16 @@ class DataSourceBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (source == 'simulation' || source == 'synthetic') {
+      return const SizedBox.shrink();
+    }
+
     final foreground = context.colors.onPrimary;
     final label = switch (source) {
       'official' => context.l10n.mapSourceOfficial,
+      'google_maps' => context.l10n.mapSourceGoogleMaps,
       'open_data' => context.l10n.mapSourceOpenData,
       'osm' => context.l10n.mapSourceOsm,
-      'simulation' => context.l10n.simulationBadge,
-      'synthetic' => context.l10n.simulationBadge,
       'fastest' => context.l10n.fastestTag,
       'unknown' => context.l10n.sourceUnknown,
       _ => source,

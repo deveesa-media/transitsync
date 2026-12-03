@@ -10,7 +10,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
-import '../../core/widgets/data_source_badge.dart';
 import '../widgets/admin_page.dart';
 
 class PitchScreen extends ConsumerWidget {
@@ -43,7 +42,7 @@ class PitchScreen extends ConsumerWidget {
                   width: width,
                   child: _PitchStoryCard(
                     title: l10n.pitchSolutionTitle,
-                    body: l10n.pitchSolutionBody,
+                    body: null,
                     icon: Icons.route_outlined,
                   ),
                 ),
@@ -77,7 +76,7 @@ class _PitchStoryCard extends StatelessWidget {
   });
 
   final String title;
-  final String body;
+  final String? body;
   final IconData icon;
 
   @override
@@ -88,7 +87,7 @@ class _PitchStoryCard extends StatelessWidget {
       children: [
         Icon(icon, size: 36),
         Text(title, style: context.text.titleLarge),
-        Text(body, style: context.text.bodyLarge),
+        if (body != null) Text(body!, style: context.text.bodyLarge),
       ],
     ),
   );
@@ -113,19 +112,6 @@ class _PitchImpact extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
         children: [
-          Row(
-            spacing: AppSpacing.sm,
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.pitchImpactTitle,
-                  style: context.text.titleLarge,
-                ),
-              ),
-              DataSourceBadge(source: results.metrics.dataSource),
-            ],
-          ),
-          Text(l10n.pitchImpactBody, style: context.text.bodyLarge),
           if (summary == null)
             Text(l10n.pitchNoComparison)
           else ...[
@@ -150,7 +136,6 @@ class _PitchImpact extends StatelessWidget {
                 style: context.text.bodyLarge,
               ),
           ],
-          Text(l10n.pitchSyntheticFootnote, style: context.text.bodyMedium),
         ],
       ),
     );

@@ -11,17 +11,22 @@ import 'transit_repository.dart';
 /// Loads typed source data through ApiService and exposes Egyptian stations.
 /// Trips remain empty until the dataset contains complete timetable records.
 class JsonTransitRepository implements TransitRepository {
-  JsonTransitRepository({ApiService? apiService, this.dataset})
-    : _apiService = apiService ?? ApiService();
+  JsonTransitRepository({
+    ApiService? apiService,
+    this.dataset,
+    this.datasetLoader,
+  }) : _apiService = apiService ?? ApiService();
 
   final ApiService _apiService;
   final TransitDataset? dataset;
+  final Future<TransitDataset> Function()? datasetLoader;
   List<Governorate>? _governorates;
   List<Station>? _stations;
 
   Future<void> _load() async {
     if (_stations != null) return;
-    final data = dataset ?? await _apiService.fetchDataset();
+    final data =
+        dataset ?? await (datasetLoader?.call() ?? _apiService.fetchDataset());
 
     final govMap = <String, Governorate>{};
     final stationMap = <String, Station>{};
@@ -37,10 +42,10 @@ class JsonTransitRepository implements TransitRepository {
       if (nameEn.isEmpty && nameAr.isEmpty) continue;
 
       // 2. Only the 27 Egyptian governorates. Unknown city = skip.
-      final isMaghaghaStation =
-          nameAr == 'مغاغة' ||
-          const {'maghagha', 'maghagheh'}.contains(nameEn.toLowerCase());
-      final govId = isMaghaghaStation ? 'minya' : _cityToGovId(city);
+      final governorateId = _cityToGovId(m.governorate);
+      final govId = governorateId == 'unknown'
+          ? _cityToGovId(city)
+          : governorateId;
       if (govId == 'unknown') continue;
 
       final id = m.id.trim();
@@ -74,8 +79,9 @@ class JsonTransitRepository implements TransitRepository {
           name: existing.name,
           governorateId: existing.governorateId,
           metroLines: existing.metroLines,
-          latitude: existing.latitude,
-          longitude: existing.longitude,
+          latitude: existing.hasCoordinates ? existing.latitude : m.lat,
+          longitude: existing.hasCoordinates ? existing.longitude : m.lng,
+          hasCoordinates: existing.hasCoordinates || m.hasCoordinates,
           modes: merged,
           source: _preferredSource(existing.source, m.source),
           lit: _mergeLighting(existing.lit, m.lit),
@@ -99,6 +105,7 @@ class JsonTransitRepository implements TransitRepository {
         governorateId: govId,
         latitude: m.lat,
         longitude: m.lng,
+        hasCoordinates: m.hasCoordinates,
         modes: modes,
         source: m.source,
         lit: m.lit,
@@ -114,8 +121,15 @@ class JsonTransitRepository implements TransitRepository {
     switch (t.toLowerCase().trim()) {
       case 'metro':
       case 'subway':
-      case 'light_rail':
         return TransitMode.metro;
+      case 'monorail':
+        return TransitMode.monorail;
+      case 'electric_train':
+      case 'light_rail':
+      case 'lrt':
+        return TransitMode.electricTrain;
+      case 'brt':
+        return TransitMode.brt;
       case 'train':
       case 'rail':
       case 'railway':
@@ -137,8 +151,10 @@ class JsonTransitRepository implements TransitRepository {
   DataSource _preferredSource(DataSource first, DataSource second) {
     const priority = {
       DataSource.official: 0,
-      DataSource.openData: 1,
-      DataSource.osm: 2,
+      DataSource.googleMaps: 1,
+      DataSource.openData: 2,
+      DataSource.osm: 3,
+      DataSource.unknown: 4,
     };
     return priority[first]! <= priority[second]! ? first : second;
   }
@@ -150,7 +166,7 @@ class JsonTransitRepository implements TransitRepository {
   }
 
   String _cityToGovId(String city) {
-    var c = city.toLowerCase().trim();
+    var c = city.toLowerCase().trim().replaceAll(RegExp(r'\s+\d+$'), '');
     // Normalize: "El-Minya", "Al-Minya", "El Minya" -> "minya"
     c = c
         .replaceAll('el-', '')
@@ -162,6 +178,8 @@ class JsonTransitRepository implements TransitRepository {
 
     const map = {
       'cairo': 'cairo',
+      'egypt': 'cairo',
+      'greater cairo': 'cairo',
       'giza': 'giza',
       'alexandria': 'alexandria',
       'qalyubia': 'qalyubia',
@@ -175,6 +193,7 @@ class JsonTransitRepository implements TransitRepository {
       'menoufia': 'monufia',
       'beheira': 'beheira',
       'kafr el sheikh': 'kafr-el-sheikh',
+      'kafr sheikh': 'kafr-el-sheikh',
       'damietta': 'damietta',
       'port said': 'port-said',
       'ismailia': 'ismailia',
@@ -196,6 +215,33 @@ class JsonTransitRepository implements TransitRepository {
       'aswan': 'aswan',
       'red sea': 'red-sea',
       'new valley': 'new-valley',
+      'القاهرة': 'cairo',
+      'الجيزة': 'giza',
+      'الإسكندرية': 'alexandria',
+      'القليوبية': 'qalyubia',
+      'الشرقية': 'sharqia',
+      'الدقهلية': 'dakahlia',
+      'الغربية': 'gharbia',
+      'المنوفية': 'monufia',
+      'البحيرة': 'beheira',
+      'كفر الشيخ': 'kafr-el-sheikh',
+      'دمياط': 'damietta',
+      'بورسعيد': 'port-said',
+      'الإسماعيلية': 'ismailia',
+      'السويس': 'suez',
+      'شمال سيناء': 'north-sinai',
+      'جنوب سيناء': 'south-sinai',
+      'مطروح': 'matrouh',
+      'الفيوم': 'fayoum',
+      'بني سويف': 'beni-suef',
+      'المنيا': 'minya',
+      'أسيوط': 'assiut',
+      'سوهاج': 'sohag',
+      'قنا': 'qena',
+      'الأقصر': 'luxor',
+      'أسوان': 'aswan',
+      'البحر الأحمر': 'red-sea',
+      'الوادي الجديد': 'new-valley',
       // Cities inside governorates - map them to their governorate
       'maghagha': 'minya',
       'maghaghah': 'minya',
@@ -213,6 +259,8 @@ class JsonTransitRepository implements TransitRepository {
       'heliopolis': 'cairo',
       'maadi': 'cairo',
       'shubra': 'cairo',
+      'shubra el kheima': 'qalyubia',
+      'shubra kheima': 'qalyubia',
       'zagazig': 'sharqia',
       'mansoura': 'dakahlia',
       'tanta': 'gharbia',

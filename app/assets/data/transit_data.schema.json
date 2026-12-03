@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://transitsync.example/schemas/transit_data.schema.json",
-  "title": "TransitSync transit data (contract v1.0.0)",
+  "title": "TransitSync transit data (contract v1.2.0)",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "stations", "lines", "routes"],
@@ -14,7 +14,7 @@
   "definitions": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$", "maxLength": 120 },
     "transport_type": { "enum": ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "microbus", "ferry"] },
-    "source": { "enum": ["official", "open_data", "osm"] },
+    "source": { "enum": ["official", "google_maps", "open_data", "osm"] },
     "clock": { "type": "string", "pattern": "^(?:[0-3][0-9]|4[0-7]):[0-5][0-9]$" },
     "meta": {
       "type": "object",
@@ -56,23 +56,28 @@
     "station": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name_ar", "name_en", "city", "country", "lat", "lng", "types", "source"],
+      "required": ["id", "name_ar", "name_en", "city", "governorate", "last_updated", "country", "types", "source"],
+      "dependencies": {
+        "lat": ["lng"],
+        "lng": ["lat"]
+      },
       "properties": {
         "id": { "$ref": "#/definitions/id" },
-        "name_ar": { "type": "string" },
+        "name_ar": {
+          "type": "string",
+          "pattern": "^[\\u0621-\\u064A\\u064B-\\u065F\\u0670\\u0671\\u0640\\s(),،.\\-]+$"
+        },
         "name_en": { "type": "string" },
         "city": { "type": "string", "minLength": 1 },
+        "governorate": { "type": "string", "minLength": 1 },
+        "last_updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
         "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
         "lat": { "type": "number", "minimum": -90, "maximum": 90 },
         "lng": { "type": "number", "minimum": -180, "maximum": 180 },
         "types": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/transport_type" } },
         "source": { "$ref": "#/definitions/source" },
         "source_ref": { "type": "string" }
-      },
-      "anyOf": [
-        { "properties": { "name_ar": { "minLength": 1 } } },
-        { "properties": { "name_en": { "minLength": 1 } } }
-      ]
+      }
     },
     "line": {
       "type": "object",

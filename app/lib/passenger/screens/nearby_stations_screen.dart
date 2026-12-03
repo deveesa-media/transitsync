@@ -46,11 +46,7 @@ class NearbyStationsScreen extends ConsumerStatefulWidget {
 }
 
 class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
-  static const _filterModes = [
-    TransitMode.metro,
-    TransitMode.train,
-    TransitMode.tram,
-  ];
+  static final _filterModes = TransitMode.values;
 
   @override
   void initState() {
@@ -73,6 +69,8 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
     final station = await showModalBottomSheet<Station>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
       builder: (sheetContext) =>
           appSurfaceContent(sheetContext, const StationPickerSheet()),
     );
@@ -134,7 +132,10 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
           SnackBar(
             content: Text(
               l10n.arrivalNotification(
-                stationDisplayName(context, station.name.of(context.langCode)),
+                metroStationDisplayName(
+                  context,
+                  station.name.of(context.langCode),
+                ),
               ),
             ),
           ),
@@ -203,9 +204,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                               selected: nearby.modeFilter == mode,
                               onTap: () => ref
                                   .read(nearbyStationsProvider.notifier)
-                                  .setModeFilter(
-                                    nearby.modeFilter == mode ? null : mode,
-                                  ),
+                                  .setModeFilter(mode),
                             ),
                         ],
                       ),
@@ -239,14 +238,25 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                           return Center(
                             child: Padding(
                               padding: const EdgeInsets.all(AppSpacing.lg),
-                              child: BorderedCard(
-                                child: Text(
-                                  l10n.noNearbyStations,
-                                  style: AppTextStyles.cardTitle(
-                                    color: context.colors.onSurface,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  BorderedCard(
+                                    child: Text(
+                                      l10n.noNearbyStations,
+                                      style: AppTextStyles.cardTitle(
+                                        color: context.colors.onSurface,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
                                   ),
-                                  textAlign: TextAlign.center,
-                                ),
+                                  const SizedBox(height: AppSpacing.md),
+                                  AppButton.secondary(
+                                    onPressed: _chooseStationManually,
+                                    icon: Icons.search,
+                                    child: Text(l10n.chooseManually),
+                                  ),
+                                ],
                               ),
                             ),
                           );
@@ -365,6 +375,9 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
 
 IconData _modeIcon(TransitMode mode) => switch (mode) {
   TransitMode.metro => Icons.directions_subway,
+  TransitMode.monorail => Icons.tram,
+  TransitMode.electricTrain => Icons.train_outlined,
+  TransitMode.brt => Icons.directions_bus_outlined,
   TransitMode.train => Icons.train_outlined,
   TransitMode.tram => Icons.tram,
   TransitMode.bus => Icons.directions_bus_outlined,
@@ -431,17 +444,19 @@ class _StationCard extends StatelessWidget {
     final subtitle = [
       if (modeNames.isNotEmpty) modeNames,
       if (result.locationAvailable) ...[
-        l10n.distanceEstimate(result.distanceMeters.round()),
-        l10n.walkingDuration(result.walkingMinutes),
+        _distanceLabel(context, result.distanceMeters),
+        if (result.distanceMeters <= 10000)
+          l10n.walkingDuration(result.walkingMinutes),
       ] else
         l10n.nearbyDistanceUnavailable,
     ].join(' · ');
     return AppListRow(
-      title: stationDisplayName(context, station.name.of(context.langCode)),
-      titleContent: StationNameLabel(
-        name: station.name.values['ar'] ?? station.name.of(context.langCode),
-        englishName: station.name.values['en'],
-        englishOnly: !station.name.values.containsKey('ar'),
+      title: metroStationDisplayName(
+        context,
+        station.name.of(context.langCode),
+      ),
+      titleContent: Text(
+        metroStationDisplayName(context, station.name.of(context.langCode)),
         style: AppTextStyles.listRowTitle(color: context.colors.onSurface),
         maxLines: 2,
       ),
@@ -484,7 +499,10 @@ class _StationCard extends StatelessWidget {
           if (hasArrived)
             Text(
               l10n.arrivalNotification(
-                stationDisplayName(context, station.name.of(context.langCode)),
+                metroStationDisplayName(
+                  context,
+                  station.name.of(context.langCode),
+                ),
               ),
               style: AppTextStyles.cardBody(color: context.colors.onSurface),
             ),
@@ -524,8 +542,19 @@ class _StationCard extends StatelessWidget {
     );
   }
 
+  String _distanceLabel(BuildContext context, double distanceMeters) {
+    if (distanceMeters >= 1000) {
+      final distanceKm = (distanceMeters / 1000).toStringAsFixed(1);
+      return context.l10n.mapDistanceKilometers(distanceKm);
+    }
+    return context.l10n.mapDistanceMeters(distanceMeters.round());
+  }
+
   IconData _modeIcon(TransitMode mode) => switch (mode) {
     TransitMode.metro => Icons.directions_subway,
+    TransitMode.monorail => Icons.tram,
+    TransitMode.electricTrain => Icons.train_outlined,
+    TransitMode.brt => Icons.directions_bus_outlined,
     TransitMode.train => Icons.train_outlined,
     TransitMode.tram => Icons.tram,
     TransitMode.bus => Icons.directions_bus_outlined,

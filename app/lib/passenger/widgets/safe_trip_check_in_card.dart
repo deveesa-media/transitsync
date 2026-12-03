@@ -74,6 +74,7 @@ class _SafeTripCheckInCardState extends ConsumerState<SafeTripCheckInCard> {
   }
 
   bool _hasCoordinates(Station station) =>
+      station.hasCoordinates &&
       station.latitude.isFinite &&
       station.longitude.isFinite &&
       station.latitude >= -90 &&

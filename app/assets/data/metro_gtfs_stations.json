@@ -1,0 +1,430 @@
+{
+  "source": "Smart_Route_Planning_New/data/raw/stops.txt + station_translator.csv",
+  "station_count": 53,
+  "stations": [
+    {
+      "id": "M1-Ain-Helwan",
+      "name_en": "Ain Helwan",
+      "name_ar": "عين حلوان",
+      "line": "M1",
+      "latitude": 29.862602,
+      "longitude": 31.3250485
+    },
+    {
+      "id": "M1-Ain-Shams",
+      "name_en": "Ain Shams",
+      "name_ar": "عين شمس",
+      "line": "M1",
+      "latitude": 30.131025,
+      "longitude": 31.3190635
+    },
+    {
+      "id": "M1-Sayeda-Zeinab",
+      "name_en": "Al-Sayeda Zeinab",
+      "name_ar": "السيدة زينب",
+      "line": "M1",
+      "latitude": 30.029254,
+      "longitude": 31.2353965
+    },
+    {
+      "id": "M1-Shohadaa",
+      "name_en": "Al-Shohadaa",
+      "name_ar": "الشهداء",
+      "line": "M1",
+      "latitude": 30.061083,
+      "longitude": 31.2460925
+    },
+    {
+      "id": "M2-Attaba",
+      "name_en": "Attaba",
+      "name_ar": "العتبة",
+      "line": "M2",
+      "latitude": 30.0524215,
+      "longitude": 31.246862
+    },
+    {
+      "id": "M2-Bohooth",
+      "name_en": "Bohooth",
+      "name_ar": "البحوث",
+      "line": "M2",
+      "latitude": 30.0358355,
+      "longitude": 31.200345
+    },
+    {
+      "id": "M2-Cairo-University",
+      "name_en": "Cairo University",
+      "name_ar": "جامعة القاهرة",
+      "line": "M2",
+      "latitude": 30.0260915,
+      "longitude": 31.2011515
+    },
+    {
+      "id": "M1-Dar-El-Salam",
+      "name_en": "Dar El-Salam",
+      "name_ar": "دار السلام",
+      "line": "M1",
+      "latitude": 29.982069,
+      "longitude": 31.242173
+    },
+    {
+      "id": "M2-Dokki",
+      "name_en": "Dokki",
+      "name_ar": "الدقي",
+      "line": "M2",
+      "latitude": 30.038338,
+      "longitude": 31.2120715
+    },
+    {
+      "id": "M1-El-Demerdash",
+      "name_en": "El-Demerdash",
+      "name_ar": "الدمرداش",
+      "line": "M1",
+      "latitude": 30.077261,
+      "longitude": 31.2778215
+    },
+    {
+      "id": "M2-El-Giza",
+      "name_en": "El-Giza",
+      "name_ar": "الجيزة",
+      "line": "M2",
+      "latitude": 30.010642,
+      "longitude": 31.207098
+    },
+    {
+      "id": "M1-El-Maasara",
+      "name_en": "El-Maasara",
+      "name_ar": "المعصرة",
+      "line": "M1",
+      "latitude": 29.906249,
+      "longitude": 31.299662
+    },
+    {
+      "id": "M1-El-Malek-El-Saleh",
+      "name_en": "El-Malek El-Saleh",
+      "name_ar": "الملك الصالح",
+      "line": "M1",
+      "latitude": 30.017696,
+      "longitude": 31.231206
+    },
+    {
+      "id": "M1-El-Marg",
+      "name_en": "El-Marg",
+      "name_ar": "المرج",
+      "line": "M1",
+      "latitude": 30.152112,
+      "longitude": 31.335777
+    },
+    {
+      "id": "M1-El-Matareyya",
+      "name_en": "El-Matareyya",
+      "name_ar": "المطرية",
+      "line": "M1",
+      "latitude": 30.121158,
+      "longitude": 31.3138785
+    },
+    {
+      "id": "M2-El-Mounib",
+      "name_en": "El-Mounib",
+      "name_ar": "المنيب",
+      "line": "M2",
+      "latitude": 29.980982,
+      "longitude": 31.212097
+    },
+    {
+      "id": "M1-El-Zahraa",
+      "name_en": "El-Zahraa",
+      "name_ar": "الزهراء",
+      "line": "M1",
+      "latitude": 29.995552,
+      "longitude": 31.231255
+    },
+    {
+      "id": "M1-Ezbet-El-Nakhl",
+      "name_en": "Ezbet El-Nakhl",
+      "name_ar": "عزبة النخل",
+      "line": "M1",
+      "latitude": 30.139288,
+      "longitude": 31.324499
+    },
+    {
+      "id": "M2-Faisal",
+      "name_en": "Faisal",
+      "name_ar": "فيصل",
+      "line": "M2",
+      "latitude": 30.0173895,
+      "longitude": 31.2040005
+    },
+    {
+      "id": "M1-Ghamra",
+      "name_en": "Ghamra",
+      "name_ar": "غمرة",
+      "line": "M1",
+      "latitude": 30.0689575,
+      "longitude": 31.264663
+    },
+    {
+      "id": "M1-Hadayek-El-Maadi",
+      "name_en": "Hadayek El-Maadi",
+      "name_ar": "حدائق المعادي",
+      "line": "M1",
+      "latitude": 29.9701755,
+      "longitude": 31.2506095
+    },
+    {
+      "id": "M1-Hadayek-Helwan",
+      "name_en": "Hadayek Helwan",
+      "name_ar": "حدائق حلوان",
+      "line": "M1",
+      "latitude": 29.8971945,
+      "longitude": 31.3040645
+    },
+    {
+      "id": "M1-Hadayeq-El-Zaitoun",
+      "name_en": "Hadayeq El-Zaitoun",
+      "name_ar": "حدائق الزيتون",
+      "line": "M1",
+      "latitude": 30.1059215,
+      "longitude": 31.310456
+    },
+    {
+      "id": "M1-Hammamat-El-Qobba",
+      "name_en": "Hammamat El-Qobba",
+      "name_ar": "حمامات القبة",
+      "line": "M1",
+      "latitude": 30.0911645,
+      "longitude": 31.299019
+    },
+    {
+      "id": "M1-Helmeyet-El-Zaitoun",
+      "name_en": "Helmeyet El-Zaitoun",
+      "name_ar": "حلمية الزيتون",
+      "line": "M1",
+      "latitude": 30.113254,
+      "longitude": 31.3139685
+    },
+    {
+      "id": "M1-Helwan",
+      "name_en": "Helwan",
+      "name_ar": "حلوان",
+      "line": "M1",
+      "latitude": 29.8491765,
+      "longitude": 31.3342675
+    },
+    {
+      "id": "M1-Helwan-University",
+      "name_en": "Helwan University",
+      "name_ar": "جامعة حلوان",
+      "line": "M1",
+      "latitude": 29.869168,
+      "longitude": 31.3202735
+    },
+    {
+      "id": "M2-Khalafawy",
+      "name_en": "Khalafawy",
+      "name_ar": "الخلفاوي",
+      "line": "M2",
+      "latitude": 30.097883,
+      "longitude": 31.245394
+    },
+    {
+      "id": "M1-Kobri-El-Qobba",
+      "name_en": "Kobri El-Qobba",
+      "name_ar": "كوبري القبة",
+      "line": "M1",
+      "latitude": 30.08696,
+      "longitude": 31.2938015
+    },
+    {
+      "id": "M2-Kolleyyet-El-Zeraa",
+      "name_en": "Kolleyyet El-Zeraa",
+      "name_ar": "كلية الزراعة",
+      "line": "M2",
+      "latitude": 30.113697,
+      "longitude": 31.248653
+    },
+    {
+      "id": "M1-Kozzika",
+      "name_en": "Kozzika",
+      "name_ar": "كوتسيكا",
+      "line": "M1",
+      "latitude": 29.936174,
+      "longitude": 31.2816925
+    },
+    {
+      "id": "M1-Maadi",
+      "name_en": "Maadi",
+      "name_ar": "المعادي",
+      "line": "M1",
+      "latitude": 29.959987,
+      "longitude": 31.2579725
+    },
+    {
+      "id": "M1-Manshiet-El-Sadr",
+      "name_en": "Manshiet El-Sadr",
+      "name_ar": "منشية الصدر",
+      "line": "M1",
+      "latitude": 30.081972,
+      "longitude": 31.287549
+    },
+    {
+      "id": "M1-Mar-Girgis",
+      "name_en": "Mar Girgis",
+      "name_ar": "مار جرجس",
+      "line": "M1",
+      "latitude": 30.0061505,
+      "longitude": 31.229577
+    },
+    {
+      "id": "M2-Masarra",
+      "name_en": "Masarra",
+      "name_ar": "مسرة",
+      "line": "M2",
+      "latitude": 30.070887,
+      "longitude": 31.245051
+    },
+    {
+      "id": "M2-Mezallat",
+      "name_en": "Mezallat",
+      "name_ar": "المظلات",
+      "line": "M2",
+      "latitude": 30.103916,
+      "longitude": 31.246047
+    },
+    {
+      "id": "M2-Mohamed-Naguib",
+      "name_en": "Mohamed Naguib",
+      "name_ar": "محمد نجيب",
+      "line": "M2",
+      "latitude": 30.0453155,
+      "longitude": 31.244238
+    },
+    {
+      "id": "M1-Nasser",
+      "name_en": "Nasser",
+      "name_ar": "جمال عبد الناصر",
+      "line": "M1",
+      "latitude": 30.0533845,
+      "longitude": 31.238621
+    },
+    {
+      "id": "M1-New-El-Marg",
+      "name_en": "New El-Marg",
+      "name_ar": "المرج الجديدة",
+      "line": "M1",
+      "latitude": 30.1635375,
+      "longitude": 31.3382995
+    },
+    {
+      "id": "M2-Omm-El-Misryeen",
+      "name_en": "Omm El-Misryeen",
+      "name_ar": "أم المصريين",
+      "line": "M2",
+      "latitude": 30.005343,
+      "longitude": 31.2079475
+    },
+    {
+      "id": "M2-Opera",
+      "name_en": "Opera",
+      "name_ar": "الأوبرا",
+      "line": "M2",
+      "latitude": 30.0419175,
+      "longitude": 31.2250005
+    },
+    {
+      "id": "M1-Orabi",
+      "name_en": "Orabi",
+      "name_ar": "عرابي",
+      "line": "M1",
+      "latitude": 30.057008,
+      "longitude": 31.2423365
+    },
+    {
+      "id": "M2-Rod-El-Farag",
+      "name_en": "Rod El Farag",
+      "name_ar": "روض الفرج",
+      "line": "M2",
+      "latitude": 30.08059,
+      "longitude": 31.2454425
+    },
+    {
+      "id": "M1-Saad-Zaghloul",
+      "name_en": "Saad Zaghloul",
+      "name_ar": "سعد زغلول",
+      "line": "M1",
+      "latitude": 30.03691,
+      "longitude": 31.2381775
+    },
+    {
+      "id": "M1-Sadat",
+      "name_en": "Sadat",
+      "name_ar": "السادات",
+      "line": "M1",
+      "latitude": 30.04388,
+      "longitude": 31.2356808
+    },
+    {
+      "id": "M1-Sakanat-El-Maadi",
+      "name_en": "Sakanat El-Maadi",
+      "name_ar": "سكنات المعادي",
+      "line": "M1",
+      "latitude": 29.9528635,
+      "longitude": 31.2634415
+    },
+    {
+      "id": "M2-Sakiat-Mekki",
+      "name_en": "Sakiat Mekki",
+      "name_ar": "ساقية مكي",
+      "line": "M2",
+      "latitude": 29.9955735,
+      "longitude": 31.2086095
+    },
+    {
+      "id": "M1-Saray-El-Qobba",
+      "name_en": "Saray El-Qobba",
+      "name_ar": "سراي القبة",
+      "line": "M1",
+      "latitude": 30.0977055,
+      "longitude": 31.3044795
+    },
+    {
+      "id": "M2-Shubra-El-Kheima",
+      "name_en": "Shubra El-Kheima",
+      "name_ar": "شبرا الخيمة",
+      "line": "M2",
+      "latitude": 30.1225595,
+      "longitude": 31.244788
+    },
+    {
+      "id": "M2-St-Teresa",
+      "name_en": "St. Teresa",
+      "name_ar": "سانت تريزا",
+      "line": "M2",
+      "latitude": 30.0879515,
+      "longitude": 31.245497
+    },
+    {
+      "id": "M1-Tora-El-Asmant",
+      "name_en": "Tora El-Asmant",
+      "name_ar": "طرة الأسمنت",
+      "line": "M1",
+      "latitude": 29.9259825,
+      "longitude": 31.287616
+    },
+    {
+      "id": "M1-Tora-El-Balad",
+      "name_en": "Tora El-Balad",
+      "name_ar": "طرة البلد",
+      "line": "M1",
+      "latitude": 29.9467345,
+      "longitude": 31.272889
+    },
+    {
+      "id": "M1-Wadi-Hof",
+      "name_en": "Wadi Hof",
+      "name_ar": "وادي حوف",
+      "line": "M1",
+      "latitude": 29.8794475,
+      "longitude": 31.3133975
+    }
+  ]
+}

@@ -1,15 +1,26 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:app/core/data/mock_transit_repository.dart';
 import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/localized_text.dart';
+import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final _arabicLetters = RegExp(r'[\u0600-\u06ff]');
+final _latinLetters = RegExp(r'[A-Za-z]');
 
 void main() {
   final repo = MockTransitRepository(latency: Duration.zero);
 
   test('searchTrips returns options for two different stations', () async {
     final trips = await repo.searchTrips(
-      const TripQuery(fromId: 'maadi', toId: 'sadat', departMinuteOfDay: 8 * 60),
+      const TripQuery(
+        fromId: 'maadi',
+        toId: 'sadat',
+        departMinuteOfDay: 8 * 60,
+      ),
     );
     expect(trips, isNotEmpty);
     expect(trips.first.totalMinutes, greaterThan(0));
@@ -38,6 +49,36 @@ void main() {
     const name = LocalizedText({'en': 'Maadi', 'ar': 'المعادي'});
     expect(name.of('ar'), 'المعادي');
     expect(name.of('fr'), 'Maadi');
+  });
+
+  test('LocalizedText keeps station names in the requested script', () {
+    const arabicOnly = LocalizedText({'ar': 'القاهرة'});
+    const arabicTermOnly = LocalizedText({'ar': 'موقف حافلات'});
+    const englishOnly = LocalizedText({'en': 'Sudan'});
+
+    expect(arabicOnly.of('en'), 'Cairo');
+    expect(arabicTermOnly.of('en'), 'Bus Stop');
+    expect(englishOnly.of('ar'), 'السودان');
+  });
+
+  test('all transit stations render names in the selected script', () {
+    final json =
+        jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final dataset = TransitDataset.fromJson(json);
+
+    for (final station in dataset.stations) {
+      expect(
+        _arabicLetters.hasMatch(station.name('en')),
+        isFalse,
+        reason: '${station.id} should display a Latin name in English',
+      );
+      expect(
+        _latinLetters.hasMatch(station.name('ar')),
+        isFalse,
+        reason: '${station.id} should display an Arabic name in Arabic',
+      );
+    }
   });
 
   test('performance metrics report a positive improvement', () async {
@@ -104,8 +145,11 @@ void main() {
     });
 
     test('same inputs always give the same trips', () async {
-      const query =
-          TripQuery(fromId: 'tanta-main', toId: 'luxor-center', departMinuteOfDay: 600);
+      const query = TripQuery(
+        fromId: 'tanta-main',
+        toId: 'luxor-center',
+        departMinuteOfDay: 600,
+      );
       final a = await repo.searchTrips(query);
       final b = await repo.searchTrips(query);
       expect(a.map((t) => t.id), b.map((t) => t.id));
@@ -118,9 +162,15 @@ void main() {
       final stations = await repo.getStations();
       final metro = stations.where((s) => s.metroLines.isNotEmpty).toList();
       expect(metro, hasLength(84));
-      final governorates = (await repo.getGovernorates()).map((g) => g.id).toSet();
+      final governorates = (await repo.getGovernorates())
+          .map((g) => g.id)
+          .toSet();
       for (final station in metro) {
-        expect(governorates, contains(station.governorateId), reason: station.id);
+        expect(
+          governorates,
+          contains(station.governorateId),
+          reason: station.id,
+        );
       }
     });
 
@@ -154,7 +204,8 @@ void main() {
       expect(metro.transfers, 1);
       expect(
         metro.totalMinutes,
-        metro.waitMinutes + metro.legs.fold<int>(0, (sum, l) => sum + l.minutes),
+        metro.waitMinutes +
+            metro.legs.fold<int>(0, (sum, l) => sum + l.minutes),
       );
     });
 

@@ -8,6 +8,7 @@ import '../core/localization/app_languages.dart';
 import '../core/providers/settings_provider.dart';
 import '../core/theme/app_colors.dart';
 import '../core/utils/context_extensions.dart';
+import '../core/services/preferences_service.dart';
 import 'router.dart';
 
 class TransitSyncApp extends StatefulWidget {
@@ -23,14 +24,14 @@ class _TransitSyncAppState extends State<TransitSyncApp> {
   @override
   void initState() {
     super.initState();
-    _preferences = SharedPreferences.getInstance();
+    _preferences = PreferencesService.loadForStartup();
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
-        statusBarColor: AppColors.splashBackground,
+        statusBarColor: AppColors.tealColor,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: AppColors.splashBackground,
-        systemNavigationBarDividerColor: AppColors.splashBackground,
+        systemNavigationBarColor: AppColors.tealColor,
+        systemNavigationBarDividerColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
         systemNavigationBarContrastEnforced: false,
       ),
@@ -66,12 +67,13 @@ class _TransitSyncAppState extends State<TransitSyncApp> {
           supportedLocales: appSupportedLocales,
           home: _PreferencesError(
             error: snapshot.error!,
-            onRetry: () =>
-                setState(() => _preferences = SharedPreferences.getInstance()),
+            onRetry: () => setState(
+              () => _preferences = PreferencesService.loadForStartup(),
+            ),
           ),
         );
       }
-      return const ColoredBox(color: AppColors.splashBackground);
+      return const _PreferencesLoading();
     },
   );
 }
@@ -81,8 +83,40 @@ class PassengerApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return TransitMaterialApp(router: ref.watch(passengerRouterProvider));
+    return TransitMaterialApp(
+      router: ref.watch(passengerRouterProvider),
+      showSplashOverlay: true,
+    );
   }
+}
+
+class _PreferencesLoading extends StatelessWidget {
+  const _PreferencesLoading();
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: ColoredBox(
+      color: AppColors.tealColor,
+      child: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.97, end: 1),
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          builder: (context, scale, child) => Opacity(
+            opacity: ((scale - 0.97) / 0.03).clamp(0.0, 1.0).toDouble(),
+            child: Transform.scale(scale: scale, child: child),
+          ),
+          child: const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.alt_route, size: 64, color: Color(0xFFFFFFFF)),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _PreferencesError extends StatelessWidget {
@@ -103,9 +137,9 @@ class _PreferencesError extends StatelessWidget {
             children: [
               const Icon(Icons.alt_route, size: 56, color: Color(0xFFFFFFFF)),
               const SizedBox(height: 12),
-              const Text(
-                'TransitSync',
-                style: TextStyle(
+              Text(
+                context.l10n.appName,
+                style: const TextStyle(
                   color: Color(0xFFFFFFFF),
                   fontSize: 28,
                   fontWeight: FontWeight.w700,

@@ -6,9 +6,9 @@ import '../core/motion/app_page.dart';
 import 'auth_provider.dart';
 import 'screens/admin_shell.dart';
 import 'screens/login_screen.dart';
+import 'screens/lines_screen.dart';
 import 'screens/overview_screen.dart';
 import 'screens/stations_screen.dart';
-import 'screens/users_screen.dart';
 
 Page<void> _page(GoRouterState state, Widget child) =>
     appPage(state: state, child: child);
@@ -45,8 +45,8 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
                 _page(state, const StationsScreen()),
           ),
           GoRoute(
-            path: '/users',
-            pageBuilder: (context, state) => _page(state, const UsersScreen()),
+            path: '/lines',
+            pageBuilder: (context, state) => _page(state, const LinesScreen()),
           ),
         ],
       ),

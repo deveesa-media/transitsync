@@ -19,6 +19,7 @@ class AppMapStation {
     required this.latitude,
     required this.longitude,
     required this.mode,
+    this.crowdStatus,
   });
 
   final String id;
@@ -27,6 +28,7 @@ class AppMapStation {
   final double latitude;
   final double longitude;
   final String mode;
+  final String? crowdStatus;
 }
 
 class AppMapRoute {
@@ -81,6 +83,7 @@ class AppMap extends StatefulWidget {
     required this.initialZoom,
     this.stations = const [],
     this.routes = const [],
+    this.clusterStations = true,
     this.languageCode = 'ar',
     this.isOffline = false,
     this.retryToken = 0,
@@ -97,6 +100,7 @@ class AppMap extends StatefulWidget {
   final double initialZoom;
   final List<AppMapStation> stations;
   final List<AppMapRoute> routes;
+  final bool clusterStations;
   final String languageCode;
   final bool isOffline;
   final int retryToken;
@@ -169,6 +173,7 @@ class _AppMapState extends State<AppMap> {
     }
     if (oldWidget.stations != widget.stations ||
         oldWidget.routes != widget.routes ||
+        oldWidget.clusterStations != widget.clusterStations ||
         oldWidget.languageCode != widget.languageCode) {
       _scheduleSourceUpdate();
     }
@@ -395,24 +400,34 @@ class _AppMapState extends State<AppMap> {
             ],
             'circle-color': [
               'match',
-              ['get', 'mode'],
-              'user',
-              '#2F80ED',
-              'metro',
-              '#E53935',
-              'train',
-              '#EF6C00',
-              'monorail',
-              '#7E57C2',
-              'electric_train',
+              ['get', 'crowdStatus'],
+              'good',
               '#2E7D32',
-              'brt',
-              '#1976D2',
-              'tram',
+              'warning',
               '#FBC02D',
-              'meeting',
-              '#1A1A1A',
-              AppColors.tealHex,
+              'bad',
+              '#D32F2F',
+              [
+                'match',
+                ['get', 'mode'],
+                'user',
+                '#2F80ED',
+                'metro',
+                '#E53935',
+                'train',
+                '#EF6C00',
+                'monorail',
+                '#7E57C2',
+                'electric_train',
+                '#2E7D32',
+                'brt',
+                '#1976D2',
+                'tram',
+                '#FBC02D',
+                'meeting',
+                '#1A1A1A',
+                AppColors.tealHex,
+              ],
             ],
             'circle-stroke-width': 2,
             'circle-stroke-color': '#F7F3E8',
@@ -628,7 +643,10 @@ class _AppMapState extends State<AppMap> {
         ),
         if (!_ready)
           const IgnorePointer(
-            child: Center(child: CircularProgressIndicator()),
+            child: ColoredBox(
+              color: AppColors.mapTilePlaceholder,
+              child: Center(child: CircularProgressIndicator()),
+            ),
           ),
       ],
     );
@@ -636,7 +654,9 @@ class _AppMapState extends State<AppMap> {
 
   String _stationGeoJson(List<AppMapStation> stations, double zoom) {
     final features = <Map<String, Object?>>[];
-    final clusters = _clusterStations(stations, zoom);
+    final clusters = widget.clusterStations
+        ? _clusterStations(stations, zoom)
+        : stations.map((station) => [station]).toList(growable: false);
     for (final cluster in clusters) {
       final first = cluster.first;
       final latitude =
@@ -656,6 +676,7 @@ class _AppMapState extends State<AppMap> {
           'point_count': cluster.length,
           'nameArabic': first.nameArabic,
           'nameLatin': first.nameLatin,
+          'crowdStatus': isCluster ? null : first.crowdStatus,
         },
         'geometry': {
           'type': 'Point',

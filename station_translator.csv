@@ -1,0 +1,142 @@
+station_code,name_ar,name_en,line
+M1-Ain-Helwan,عين حلوان,Ain Helwan,M1
+M1-Ain-Shams,عين شمس,Ain Shams,M1
+M1-Sayeda-Zeinab,السيدة زينب,Al-Sayeda Zeinab,M1
+M1-Shohadaa,الشهداء,Al-Shohadaa,M1
+M2-Attaba,العتبة,Attaba,M2
+M2-Bohooth,البحوث,Bohooth,M2
+M2-Cairo-University,جامعة القاهرة,Cairo University,M2
+M1-Dar-El-Salam,دار السلام,Dar El-Salam,M1
+M2-Dokki,الدقي,Dokki,M2
+M1-El-Demerdash,الدمرداش,El-Demerdash,M1
+M2-El-Giza,الجيزة,El-Giza,M2
+M1-El-Maasara,المعصرة,El-Maasara,M1
+M1-El-Malek-El-Saleh,الملك الصالح,El-Malek El-Saleh,M1
+M1-El-Marg,المرج,El-Marg,M1
+M1-El-Matareyya,المطرية,El-Matareyya,M1
+M2-El-Mounib,المنيب,El-Mounib,M2
+M1-El-Zahraa,الزهراء,El-Zahraa,M1
+M1-Ezbet-El-Nakhl,عزبة النخل,Ezbet El-Nakhl,M1
+M2-Faisal,فيصل,Faisal,M2
+M1-Ghamra,غمرة,Ghamra,M1
+M1-Hadayek-El-Maadi,حدائق المعادي,Hadayek El-Maadi,M1
+M1-Hadayek-Helwan,حدائق حلوان,Hadayek Helwan,M1
+M1-Hadayeq-El-Zaitoun,حدائق الزيتون,Hadayeq El-Zaitoun,M1
+M1-Hammamat-El-Qobba,حمامات القبة,Hammamat El-Qobba,M1
+M1-Helmeyet-El-Zaitoun,حلمية الزيتون,Helmeyet El-Zaitoun,M1
+M1-Helwan,حلوان,Helwan,M1
+M1-Helwan-University,جامعة حلوان,Helwan University,M1
+M2-Khalafawy,الخلفاوي,Khalafawy,M2
+M1-Kobri-El-Qobba,كوبري القبة,Kobri El-Qobba,M1
+M2-Kolleyyet-El-Zeraa,كلية الزراعة,Kolleyyet El-Zeraa,M2
+M1-Kozzika,كوتسيكا,Kozzika,M1
+M1-Maadi,المعادي,Maadi,M1
+M1-Manshiet-El-Sadr,منشية الصدر,Manshiet El-Sadr,M1
+M1-Mar-Girgis,مار جرجس,Mar Girgis,M1
+M2-Masarra,مسرة,Masarra,M2
+M2-Mezallat,المظلات,Mezallat,M2
+M2-Mohamed-Naguib,محمد نجيب,Mohamed Naguib,M2
+M1-Nasser,جمال عبد الناصر,Nasser,M1
+M1-New-El-Marg,المرج الجديدة,New El-Marg,M1
+M2-Omm-El-Misryeen,أم المصريين,Omm El-Misryeen,M2
+M2-Opera,الأوبرا,Opera,M2
+M1-Orabi,عرابي,Orabi,M1
+M2-Rod-El-Farag,روض الفرج,Rod El Farag,M2
+M1-Saad-Zaghloul,سعد زغلول,Saad Zaghloul,M1
+M1-Sadat,السادات,Sadat,M1
+M1-Sakanat-El-Maadi,سكنات المعادي,Sakanat El-Maadi,M1
+M2-Sakiat-Mekki,ساقية مكي,Sakiat Mekki,M2
+M1-Saray-El-Qobba,سراي القبة,Saray El-Qobba,M1
+M2-Shubra-El-Kheima,شبرا الخيمة,Shubra El-Kheima,M2
+M2-St-Teresa,سانت تريزا,St. Teresa,M2
+M1-Tora-El-Asmant,طرة الأسمنت,Tora El-Asmant,M1
+M1-Tora-El-Balad,طرة البلد,Tora El-Balad,M1
+M1-Wadi-Hof,وادي حوف,Wadi Hof,M1
+ENR-RAMSES,محطة رمسيس,Ramses Station,ENR
+ENR-SHUBRA,شبرا الخيمة,Shubra El-Kheima Rail,ENR
+ENR-BANHA,بنها,Banha,ENR
+ENR-TANTA,طنطا,Tanta,ENR
+ENR-DAMANHUR,دمنهور,Damanhur,ENR
+ENR-SIDI-GABER,سيدي جابر,Sidi Gaber,ENR
+ENR-ALEXANDRIA,محطة مصر الإسكندرية,Alexandria Misr Station,ENR
+ENR-BASHTIL,محطة قطار صعيد مصر بشتيل,Bashtil Upper Egypt Station,ENR
+ENR-GIZA,محطة قطار الجيزة,Giza Railway Station,ENR
+ENR-BENI-SUEF,بني سويف,Beni Suef,ENR
+ENR-MINYA,المنيا,Al-Minya,ENR
+ENR-ASYUT,أسيوط,Asyut,ENR
+ENR-SOHAG,سوهاج,Sohag,ENR
+ENR-QENA,قنا,Qena,ENR
+ENR-LUXOR,الأقصر,Luxor,ENR
+ENR-ASWAN,أسوان,Aswan,ENR
+ENR-MANSOURA,المنصورة,Al-Mansura,ENR
+ENR-ZAQAZIQ,الزقازيق,Al-Zaqaziq,ENR
+ENR-ISMAILIA,الإسماعيلية,Al-Ismailia,ENR
+ENR-ADLY-MANSOUR,عدلي منصور سكة حديد,Adly Mansour Rail Terminal,ENR
+ENR-SUEZ,السويس,Al-Suez,ENR
+ENR-23-JULY,محطة 23 يوليو,23 July Railway Station,ENR
+ENR-SHIBIN-QANATER,شبين القناطر,Shibin Al-Qanater,ENR
+BRT-01,الإسكندرية الزراعي,Alexandria Agricultural Road BRT,BRT_RING
+BRT-02,العقيد أحمد عبد الرحيم - الشرقاوية,Al-Sharqawiya BRT,BRT_RING
+BRT-03,شبرا - بنها,Shoubra - Benha BRT,BRT_RING
+BRT-04,بهتيم,Bahtim BRT,BRT_RING
+BRT-05,مسطرد,Mostorod BRT,BRT_RING
+BRT-06,الخصوص,El-Khosos BRT,BRT_RING
+BRT-07,المرج,El-Marg BRT,BRT_RING
+BRT-08,محمد نجيب,Mohamed Naguib BRT,BRT_RING
+BRT-09,مؤسسة الزكاة,Zakat Foundation BRT,BRT_RING
+BRT-10,عرابي,Orabi Ring Road BRT,BRT_RING
+BRT-11,السلام,El-Salam BRT,BRT_RING
+BRT-12,عدلي منصور الترددي,Adly Mansour BRT,BRT_RING
+BRT-13,طريق السويس,Suez Road BRT,BRT_RING
+BRT-14,أكاديمية الشرطة,Police Academy BRT,BRT_RING
+BRT-15,المشير طنطاوي الترددي,El-Mosher Tantawy BRT,BRT_RING
+BRT-16,الجولف,Golf New Cairo BRT,BRT_RING
+BRT-17,طريق السخنة,Ain Sokhna Road BRT,BRT_RING
+BRT-18,زهراء المعادي,Zahraa El-Maadi BRT,BRT_RING
+BRT-19,كارفور المعادي,Maadi Carrefour BRT,BRT_RING
+BRT-20,المقطم / الهضبة الوسطى,Mokattam BRT,BRT_RING
+BRT-21,الأوتوستراد,Autostrad BRT,BRT_RING
+BRT-22,شارع الجزائر,Al-Jazair Street BRT,BRT_RING
+BRT-23,الإمامين,Al-Imamayn BRT,BRT_RING
+BRT-24,الزهراء الترددي,El-Zahraa BRT,BRT_RING
+BRT-25,البحر الأعظم,El-Bahr El-Azam BRT,BRT_RING
+BRT-26,العمرانية,Omraneya BRT,BRT_RING
+BRT-27,الطالبية,Talbeya BRT,BRT_RING
+BRT-28,المريوطية,Mariouteya BRT,BRT_RING
+BRT-29,المنصورية,Mansouriya BRT,BRT_RING
+BRT-30,صن كابيتال,Sun Capital BRT,BRT_RING
+MONO-E-01,استاد القاهرة,Cairo Stadium,MONO_EAST
+MONO-E-02,هشام بركات,Hisham Barakat,MONO_EAST
+MONO-E-03,جامعة الأزهر,Al-Azhar University,MONO_EAST
+MONO-E-04,الحي السابع,The 7th District,MONO_EAST
+MONO-E-05,المشير أحمد إسماعيل,El-Musheer Ahmed Ismail,MONO_EAST
+MONO-E-06,جيهان السادات,Jehan El-Sadat,MONO_EAST
+MONO-E-07,المشير طنطاوي,Marshal Tantawi,MONO_EAST
+MONO-E-08,وان ناينتي,One Ninety,MONO_EAST
+MONO-E-09,المستشفى الجوي,Air Force Hospital,MONO_EAST
+MONO-E-10,النرجس,Al-Narges District,MONO_EAST
+MONO-E-11,المستثمرين,Investors District,MONO_EAST
+MONO-E-12,اللوتس,Al-Lotus,MONO_EAST
+MONO-E-13,جولدن سكوير,Golden Square,MONO_EAST
+MONO-E-14,بيت الوطن,Beit Al-Watan,MONO_EAST
+MONO-E-15,مسجد الفتاح العليم,Al-Fattah Al-Alim Mosque,MONO_EAST
+MONO-E-16,الحي R1,R1 District,MONO_EAST
+MONO-E-17,الحي R2,R2 District,MONO_EAST
+MONO-E-18,حي المال والأعمال,Central Business District,MONO_EAST
+MONO-E-19,مدينة الفنون والثقافة,Arts and Culture City,MONO_EAST
+MONO-E-20,الحي الحكومي,Governmental District,MONO_EAST
+MONO-E-21,مسجد مصر,Misr Mosque,MONO_EAST
+MONO-E-22,مدينة العدالة,Justice City,MONO_EAST
+MONO-W-01,وادي النيل,Wadi El-Nil,MONO_WEST
+MONO-W-02,بشتيل مونوريل,Bashteel Monorail,MONO_WEST
+MONO-W-03,محطة الدائري مونوريل,Ring Road West Monorail,MONO_WEST
+MONO-W-04,المريوطية مونوريل,Mariouteya Monorail,MONO_WEST
+MONO-W-05,المنصورية مونوريل,Mansouriya Monorail,MONO_WEST
+MONO-W-06,طريق الإسكندرية الصحراوي,Alexandria Desert Road Monorail,MONO_WEST
+MONO-W-07,الشيخ زايد / هايبر وان,Sheikh Zayed / Hyper One,MONO_WEST
+MONO-W-08,جامعة النيل / جهينة,Nile University / Juhayna,MONO_WEST
+MONO-W-09,جامعة مصر للعلوم والتكنولوجيا,MUST / NUCA,MONO_WEST
+MONO-W-10,ميدان الحصري,El Hosary Square,MONO_WEST
+MONO-W-11,دار الفؤاد,Dar El Fouad,MONO_WEST
+MONO-W-12,جامعة الأهرام الكندية / المنطقة الصناعية,Al-Ahram Canadian / Industrial Zone,MONO_WEST
+MONO-W-13,محطة القطار السريع أكتوبر الجديدة,New October High-Speed Rail,MONO_WEST

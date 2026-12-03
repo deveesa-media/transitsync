@@ -31,68 +31,95 @@ class TransitMaterialApp extends ConsumerWidget {
     super.key,
     required this.router,
     this.settingsOverride,
+    this.showSplashOverlay = true,
   });
 
   final GoRouter router;
   final TransitAppSettingsOverride? settingsOverride;
+  final bool showSplashOverlay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
-    return MaterialApp.router(
-      title: 'TransitSync',
-      debugShowCheckedModeBanner: false,
-      routerConfig: router,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme.copyWith(
-        scaffoldBackgroundColor: AppColors.scaffoldDark,
-      ),
-      themeMode: settingsOverride?.themeMode ?? settings.themeMode,
-      locale: settingsOverride == null
-          ? settings.locale
-          : settingsOverride!.locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: appSupportedLocales,
-      builder: (context, child) {
-        final media = MediaQuery.of(context);
+    final lightTheme = AppTheme.lightTheme;
+    final darkTheme = AppTheme.darkTheme.copyWith(
+      scaffoldBackgroundColor: AppColors.scaffoldDark,
+    );
+    final themeMode = settingsOverride?.themeMode ?? settings.themeMode;
+    final selectedTheme = switch (themeMode) {
+      ThemeMode.light => lightTheme,
+      ThemeMode.dark => darkTheme,
+      ThemeMode.system =>
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark
+            ? darkTheme
+            : lightTheme,
+    };
+    return AnimatedTheme(
+      data: selectedTheme,
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.easeInOutCubic,
+      child: MaterialApp.router(
+        title: 'TransitSync',
+        debugShowCheckedModeBanner: false,
+        routerConfig: router,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: settingsOverride?.themeMode ?? settings.themeMode,
+        locale: settingsOverride == null
+            ? settings.locale
+            : settingsOverride!.locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: appSupportedLocales,
+        builder: (context, child) {
+          final media = MediaQuery.of(context);
 
-        // The chosen scale is applied on top of the phone's text scale.
-        final system = media.textScaler.scale(1.0);
-        final factor = transitTextScaleFactor(system, settings.textScale);
-        final iconButtonStyle = Theme.of(context).iconButtonTheme.style
-            ?.copyWith(iconSize: WidgetStatePropertyAll(24 * factor));
-        const overlayStyle = SystemUiOverlayStyle(
-          statusBarColor: AppColors.tealColor,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-          systemNavigationBarColor: AppColors.tealColor,
-          systemNavigationBarDividerColor: Colors.transparent,
-          systemNavigationBarIconBrightness: Brightness.light,
-          systemNavigationBarContrastEnforced: false,
-        );
+          // The chosen scale is applied on top of the phone's text scale.
+          final system = media.textScaler.scale(1.0);
+          final factor = transitTextScaleFactor(system, settings.textScale);
+          final iconButtonStyle = Theme.of(context).iconButtonTheme.style
+              ?.copyWith(iconSize: WidgetStatePropertyAll(24 * factor));
+          const overlayStyle = SystemUiOverlayStyle(
+            statusBarColor: AppColors.tealColor,
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
+            systemNavigationBarColor: AppColors.tealColor,
+            systemNavigationBarDividerColor: Colors.transparent,
+            systemNavigationBarIconBrightness: Brightness.light,
+            systemNavigationBarContrastEnforced: false,
+          );
 
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: overlayStyle,
-          child: MediaQuery(
-            data: media.copyWith(textScaler: TextScaler.linear(factor)),
-            child: IconButtonTheme(
-              data: IconButtonThemeData(style: iconButtonStyle),
-              child: IconTheme(
-                data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
-                child: SplashOverlay(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Positioned.fill(child: child ?? const SizedBox.shrink()),
-                      const OfflineBanner(),
-                    ],
-                  ),
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: overlayStyle,
+            child: MediaQuery(
+              data: media.copyWith(textScaler: TextScaler.linear(factor)),
+              child: IconButtonTheme(
+                data: IconButtonThemeData(style: iconButtonStyle),
+                child: IconTheme(
+                  data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
+                  child: showSplashOverlay
+                      ? SplashOverlay(child: _appContent(child))
+                      : _appContent(child),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
+
+  Widget _appContent(Widget? child) => ValueListenableBuilder<RouteInformation>(
+    valueListenable: router.routeInformationProvider,
+    builder: (context, routeInformation, _) {
+      final path = routeInformation.uri.path;
+      final showOfflineBanner = path != '/map' && path != '/search';
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(child: child ?? const SizedBox.shrink()),
+          if (showOfflineBanner) const OfflineBanner(),
+        ],
+      );
+    },
+  );
 }

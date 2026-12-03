@@ -4,7 +4,7 @@ class MotionTokens {
   MotionTokens._();
 
   static const fast = Duration(milliseconds: 180);
-  static const normal = Duration(milliseconds: 380);
+  static const normal = Duration(milliseconds: 350);
   static const slow = Duration(milliseconds: 500);
 
   static const onboardingPage = Duration(milliseconds: 220);
@@ -19,9 +19,11 @@ class MotionTokens {
   static const Curve emphasizedCurve = Curves.easeInOutCubic;
   static const Curve overshootCurve = Curves.easeOutBack;
 
-  static Duration staggerDelay(int index, {Duration initial = Duration.zero}) =>
-      Duration(
-        milliseconds:
-            initial.inMilliseconds + staggerStep.inMilliseconds * index,
-      );
+  static Duration staggerDelay(
+    int index, {
+    Duration initial = Duration.zero,
+    Duration step = staggerStep,
+  }) => Duration(
+    milliseconds: initial.inMilliseconds + step.inMilliseconds * index,
+  );
 }

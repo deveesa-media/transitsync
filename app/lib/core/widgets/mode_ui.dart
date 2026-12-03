@@ -7,6 +7,9 @@ import '../utils/context_extensions.dart';
 extension TransitModeUi on TransitMode {
   IconData get icon => switch (this) {
     TransitMode.metro => Icons.directions_subway,
+    TransitMode.monorail => Icons.tram,
+    TransitMode.electricTrain => Icons.train,
+    TransitMode.brt => Icons.directions_bus,
     TransitMode.train => Icons.train,
     TransitMode.tram => Icons.tram,
     TransitMode.bus => Icons.directions_bus,
@@ -17,6 +20,9 @@ extension TransitModeUi on TransitMode {
 
   Color color(TransitColors t) => switch (this) {
     TransitMode.metro => t.metro,
+    TransitMode.monorail => const Color(0xFF7E57C2),
+    TransitMode.electricTrain => const Color(0xFF2E7D32),
+    TransitMode.brt => const Color(0xFF1976D2),
     TransitMode.train => t.train,
     TransitMode.tram => t.metro,
     TransitMode.bus => t.bus,
@@ -27,6 +33,9 @@ extension TransitModeUi on TransitMode {
 
   String label(AppLocalizations l10n) => switch (this) {
     TransitMode.metro => l10n.modeMetro,
+    TransitMode.monorail => l10n.mapFilterMonorail,
+    TransitMode.electricTrain => l10n.mapFilterElectricTrain,
+    TransitMode.brt => l10n.mapFilterBrt,
     TransitMode.train => l10n.modeTrain,
     TransitMode.tram => l10n.modeTram,
     TransitMode.bus => l10n.modeBus,

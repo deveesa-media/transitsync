@@ -35,7 +35,7 @@ void main() {
     }
 
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(preferences.getBool('hasSeenOnboarding'), isTrue);
+    expect(preferences.getBool('isOnboardingDone_v2'), isTrue);
     expect(tester.takeException(), isNull);
   });
 }

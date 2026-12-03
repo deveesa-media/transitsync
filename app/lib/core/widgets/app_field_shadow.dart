@@ -4,9 +4,14 @@ import '../../theme/app_theme.dart';
 import 'app_card.dart';
 
 class AppFieldShadow extends StatelessWidget {
-  const AppFieldShadow({super.key, required this.child});
+  const AppFieldShadow({
+    super.key,
+    required this.child,
+    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+  });
 
   final Widget child;
+  final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +26,7 @@ class AppFieldShadow extends StatelessWidget {
     return DecoratedBox(
       decoration: cardDecoration.copyWith(
         color: theme.cardColor,
+        borderRadius: borderRadius,
         border: Border.fromBorderSide(
           BorderSide(
             color: isDark ? AppColors.borderDark : AppColors.fieldBorder,

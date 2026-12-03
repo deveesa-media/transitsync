@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forecast_export.schema.json",
+  "title": "TransitSync Forecast Export v1",
+  "description": "A versioned forecast export. Crowd level is a model-relative estimate, not real capacity or measured occupancy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "forecast_run_id",
+    "model_name",
+    "model_version",
+    "training_time",
+    "generated_at",
+    "metrics",
+    "predictions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "model_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "training_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["MAE", "RMSE", "WAPE"],
+      "properties": {
+        "MAE": {
+          "type": "number",
+          "minimum": 0
+        },
+        "RMSE": {
+          "type": "number",
+          "minimum": 0
+        },
+        "WAPE": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Weighted absolute percentage error as a ratio, not a percent."
+        }
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_id",
+          "target_start",
+          "horizon",
+          "predicted_count",
+          "crowd_level",
+          "confidence",
+          "source_id",
+          "is_synthetic",
+          "is_estimated"
+        ],
+        "properties": {
+          "line_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Must exactly match a line_id in Hamza's crosswalk_routes.csv."
+          },
+          "target_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "horizon": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "predicted_count": {
+            "type": "number",
+            "minimum": 0
+          },
+          "crowd_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Relative model estimate; not vehicle capacity or measured occupancy."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "is_synthetic": {
+            "type": "boolean"
+          },
+          "is_estimated": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

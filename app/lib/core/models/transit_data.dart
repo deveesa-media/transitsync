@@ -1,4 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
+
+import 'localized_text.dart';
+import '../utils/egypt_transit_regions.dart';
+
+final RegExp _arabicStationNamePattern = RegExp(
+  r'^[\u0621-\u064A\u064B-\u065F\u0670\u0671\u0640\s(),،.\-]+$',
+);
+final RegExp _stationNamePunctuation = RegExp(
+  r'[\p{P}\p{Z}\p{M}]',
+  unicode: true,
+);
 
 /// Typed view of `assets/data/transit_data.json` (contract v1, see
 /// `assets/data/DATA_CONTRACT.md`).
@@ -10,8 +23,10 @@ import 'package:flutter/foundation.dart';
 /// Where a fact comes from. Shown to the user as a badge.
 enum DataSource {
   official('official'),
+  googleMaps('google_maps'),
   openData('open_data'),
-  osm('osm');
+  osm('osm'),
+  unknown('unknown');
 
   const DataSource(this.json);
 
@@ -89,6 +104,51 @@ String _string(Object? value, String where) {
 String? _optionalString(Map<String, dynamic> json, String key) {
   if (!json.containsKey(key)) return null;
   return _string(json[key], key);
+}
+
+double? _optionalCoordinate(
+  Map<String, dynamic> json,
+  String key,
+  String where,
+) {
+  if (!json.containsKey(key)) return null;
+  final value = json[key];
+  if (value is! num) {
+    throw FormatException('$where: "$key" must be a number when present');
+  }
+  return value.toDouble();
+}
+
+double? _firestoreCoordinate(
+  Map<String, dynamic> json,
+  String key,
+  String alternateKey,
+  String documentId,
+) {
+  final value = json[key] ?? json[alternateKey];
+  if (value == null) return null;
+  if (value is! num) {
+    throw FormatException(
+      'station "$documentId": "$key" must be a number when present',
+    );
+  }
+  return value.toDouble();
+}
+
+List<String> _firestoreStringList(Object? value, String documentId) {
+  if (value == null) return const [];
+  if (value is! List || value.any((item) => item is! String)) {
+    throw FormatException(
+      'station "$documentId": expected a list of strings',
+    );
+  }
+  return value.cast<String>().toList(growable: false);
+}
+
+String _firestoreDate(Object? value) {
+  if (value is String) return value;
+  if (value is DateTime) return value.toIso8601String();
+  return '';
 }
 
 bool? _optionalBool(Map<String, dynamic> json, String key, String where) {
@@ -215,14 +275,21 @@ class TransitStation {
     required this.nameAr,
     required this.nameEn,
     required this.city,
+    this.governorate = '',
+    this.lastUpdated = '',
     required this.country,
-    required this.lat,
-    required this.lng,
+    required double? lat,
+    required double? lng,
     required this.types,
     required this.source,
+    this.metroLines = const [],
     this.sourceRef,
     this.lit,
-  });
+    this.isDemo = false,
+  }) : lat = lat ?? 0,
+       lng = lng ?? 0,
+       hasCoordinates =
+           lat != null && lng != null && (lat != 0 || lng != 0);
 
   factory TransitStation.fromJson(Map<String, dynamic> json) {
     final id = _required<String>(json, 'id', 'station');
@@ -235,28 +302,111 @@ class TransitStation {
         'name_ar',
         'name_en',
         'city',
+        'governorate',
+        'last_updated',
         'country',
-        'lat',
-        'lng',
         'types',
         'source',
       },
-      optional: const {'source_ref', 'lit'},
+      optional: const {'lat', 'lng', 'source_ref', 'lit', 'is_demo'},
     );
+    final nameAr = _required<String>(json, 'name_ar', where);
+    if (!_isUsableArabicStationName(nameAr)) {
+      throw FormatException(
+        '$where: a real Arabic-only station name is required',
+      );
+    }
+
+    final lat = _optionalCoordinate(json, 'lat', where);
+    final lng = _optionalCoordinate(json, 'lng', where);
+    if ((lat == null) != (lng == null)) {
+      throw FormatException('$where: latitude and longitude must be paired');
+    }
     return TransitStation(
       id: id,
-      nameAr: _required<String>(json, 'name_ar', where),
+      nameAr: nameAr,
       nameEn: _required<String>(json, 'name_en', where),
       city: _required<String>(json, 'city', where),
+      governorate: _required<String>(json, 'governorate', where),
+      lastUpdated: _required<String>(json, 'last_updated', where),
       country: _required<String>(json, 'country', where),
-      lat: _required<num>(json, 'lat', where).toDouble(),
-      lng: _required<num>(json, 'lng', where).toDouble(),
+      lat: lat,
+      lng: lng,
       types: _array(_required<Object>(json, 'types', where), '$where.types')
           .map((e) => TransportType.parse(_string(e, '$where.types[]'), where))
           .toList(),
       source: DataSource.parse(_required<String>(json, 'source', where), where),
       sourceRef: _optionalString(json, 'source_ref'),
       lit: _optionalBool(json, 'lit', where),
+      isDemo: _optionalBool(json, 'is_demo', where) ?? false,
+    );
+  }
+
+  factory TransitStation.fromFirestore(
+    String documentId,
+    Map<String, dynamic> json,
+  ) {
+    final names = json['name'];
+    final nameMap = names is Map<String, dynamic> ? names : const {};
+    final nameAr =
+        (json['name_ar'] as String?) ?? nameMap['ar'] as String? ?? '';
+    final nameEn =
+        (json['name_en'] as String?) ?? nameMap['en'] as String? ?? '';
+    final city = json['city'];
+    final governorate = json['governorate'] ?? json['governorate_name'];
+    final country = json['country'];
+    final types = json['types'] ?? json['modes'];
+    final source = json['source'];
+    if (city is! String ||
+        governorate is! String ||
+        country is! String ||
+        types is! List ||
+        types.any((type) => type is! String) ||
+        (source != null && source is! String)) {
+      throw FormatException(
+        'station "$documentId": Firestore document has invalid fields',
+      );
+    }
+
+    final lat = _firestoreCoordinate(json, 'lat', 'latitude', documentId);
+    final lng = _firestoreCoordinate(json, 'lng', 'longitude', documentId);
+    if ((lat == null) != (lng == null)) {
+      throw FormatException(
+        'station "$documentId": latitude and longitude must be paired',
+      );
+    }
+    final parsedTypes = types.map((value) {
+      final type = value as String;
+      final normalized = switch (type) {
+        'electricTrain' => 'electric_train',
+        'brt' => 'brt',
+        'ferry' => 'ferry',
+        _ => type,
+      };
+      return TransportType.parse(normalized, 'station "$documentId"');
+    }).toList(growable: false);
+    final sourceType = DataSource.values
+        .where((item) => item.json == source)
+        .firstOrNull;
+    return TransitStation(
+      id: documentId,
+      nameAr: nameAr,
+      nameEn: nameEn,
+      city: city,
+      governorate: governorate,
+      lastUpdated: _firestoreDate(json['last_updated'] ?? json['updatedAt']),
+      country: country,
+      lat: lat,
+      lng: lng,
+      types: parsedTypes,
+      source: sourceType ?? DataSource.unknown,
+      metroLines: _firestoreStringList(
+        json['metro_lines'] ?? json['metroLines'],
+        documentId,
+      ),
+      sourceRef: (json['source_ref'] ?? json['sourceRef']) as String?,
+      lit: (json['lit'] is bool) ? json['lit'] as bool : null,
+      isDemo: json['is_demo'] == true || json['isDemo'] == true,
     );
   }
 
@@ -264,20 +414,24 @@ class TransitStation {
   final String nameAr;
   final String nameEn;
   final String city;
+  final String governorate;
+  final String lastUpdated;
   final String country;
   final double lat;
   final double lng;
+  final bool hasCoordinates;
   final List<TransportType> types;
   final DataSource source;
+  final List<String> metroLines;
   final String? sourceRef;
   final bool? lit;
+  final bool isDemo;
 
-  /// Name in the app language. Falls back to the other language when empty.
-  String name(String languageCode) {
-    final preferred = languageCode == 'ar' ? nameAr : nameEn;
-    if (preferred.isNotEmpty) return preferred;
-    return nameAr.isNotEmpty ? nameAr : nameEn;
-  }
+  List<TransportType> get transportTypes => types;
+
+  /// Name in the app language, with transliteration if a translation is absent.
+  String name(String languageCode) =>
+      LocalizedText({'ar': nameAr, 'en': nameEn}).of(languageCode);
 }
 
 @immutable
@@ -429,6 +583,7 @@ class TransitRoute {
     if (json.containsKey('headway_min') && headway is! num) {
       throw FormatException('$where: "headway_min" must be a number');
     }
+
     if (headway is num && headway <= 0) {
       throw FormatException('$where: "headway_min" must be positive');
     }
@@ -464,6 +619,31 @@ class TransitRoute {
     );
   }
 
+  factory TransitRoute.fromFirestore(
+    String documentId,
+    Map<String, dynamic> json,
+  ) {
+    final normalized = <String, dynamic>{
+      'id': documentId,
+      'from_station_id': json['from_station_id'] ?? json['fromStationId'],
+      'to_station_id': json['to_station_id'] ?? json['toStationId'],
+      'transport_type': json['transport_type'] ?? json['transportType'],
+      'company': json['company'],
+      'departure': json['departure'],
+      'arrival': json['arrival'],
+      'source': json['source'] ?? 'unknown',
+      if (json.containsKey('line_id') || json.containsKey('lineId'))
+        'line_id': json['line_id'] ?? json['lineId'],
+      if (json.containsKey('headway_min') || json.containsKey('headwayMin'))
+        'headway_min': json['headway_min'] ?? json['headwayMin'],
+      if (json.containsKey('service_days') || json.containsKey('serviceDays'))
+        'service_days': json['service_days'] ?? json['serviceDays'],
+      if (json.containsKey('source_ref') || json.containsKey('sourceRef'))
+        'source_ref': json['source_ref'] ?? json['sourceRef'],
+    };
+    return TransitRoute.fromJson(normalized);
+  }
+
   final String id;
   final String? lineId;
   final String fromStationId;
@@ -483,7 +663,7 @@ class TransitRoute {
 /// The whole file, with quick lookups.
 class TransitDataset {
   TransitDataset({
-    required this.meta,
+    this.meta,
     required this.stations,
     required this.lines,
     required this.routes,
@@ -517,7 +697,16 @@ class TransitDataset {
     return dataset;
   }
 
-  final TransitMeta meta;
+  factory TransitDataset.fromFirestore({
+    required Iterable<TransitStation> stations,
+    required Iterable<TransitRoute> routes,
+  }) => TransitDataset(
+    stations: stations.toList(growable: false),
+    lines: const [],
+    routes: routes.toList(growable: false),
+  );
+
+  final TransitMeta? meta;
   final List<TransitStation> stations;
   final List<TransitLine> lines;
   final List<TransitRoute> routes;
@@ -537,7 +726,13 @@ class TransitDataset {
 
   /// Cities that have at least one station, sorted.
   List<String> get cities =>
-      (stations.map((s) => s.city).toSet().toList()..sort());
+      (stations
+          .map(
+            (station) => egyptTransitCityGroup(station.country, station.city),
+          )
+          .toSet()
+          .toList()
+        ..sort());
 
   /// Share of stations per source, 0..1. Used by the transparency screen.
   Map<DataSource, double> get stationShareBySource {
@@ -552,6 +747,7 @@ class TransitDataset {
 
 void _validateDataset(TransitDataset dataset) {
   final meta = dataset.meta;
+  if (meta == null) return;
   if (meta.sources.isEmpty) {
     throw const FormatException('meta.sources: must not be empty');
   }
@@ -626,22 +822,51 @@ void _validateDataset(TransitDataset dataset) {
   checkUniqueIds(dataset.routes, (route) => route.id, 'routes');
 
   final stationIds = dataset.stations.map((station) => station.id).toSet();
+  final stationNames = <String, List<TransitStation>>{};
   for (final station in dataset.stations) {
-    if (station.nameAr.trim().isEmpty && station.nameEn.trim().isEmpty) {
+    if (!_isUsableArabicStationName(station.nameAr) ||
+        _isPlaceholderStationName(station.nameEn)) {
       throw FormatException(
-        'station "${station.id}": at least one name is required',
+        'station "${station.id}": a real Arabic name is required',
       );
     }
+    final nameKey = _stationNameKey(station);
+    final duplicate = stationNames
+        .putIfAbsent(nameKey, () => [])
+        .where((existing) => _isDuplicateStation(existing, station))
+        .firstOrNull;
+    if (duplicate != null) {
+      throw FormatException(
+        'station "${station.id}": duplicate name in the same governorate as "${duplicate.id}"',
+      );
+    }
+    stationNames[nameKey]!.add(station);
     if (station.city.trim().isEmpty ||
         !RegExp(r'^[A-Z]{2}$').hasMatch(station.country)) {
       throw FormatException('station "${station.id}": invalid city or country');
     }
-    if (!station.lat.isFinite ||
-        !station.lng.isFinite ||
-        station.lat < -90 ||
-        station.lat > 90 ||
-        station.lng < -180 ||
-        station.lng > 180) {
+    final expectedGovernorate = egyptGovernorateName(
+      station.country,
+      station.city,
+      nameAr: station.nameAr,
+      nameEn: station.nameEn,
+    );
+    if (expectedGovernorate == null ||
+        station.governorate != expectedGovernorate) {
+      throw FormatException(
+        'station "${station.id}": invalid governorate for its city',
+      );
+    }
+    if (DateTime.tryParse(station.lastUpdated) == null) {
+      throw FormatException('station "${station.id}": invalid last_updated');
+    }
+    if (station.hasCoordinates &&
+        (!station.lat.isFinite ||
+            !station.lng.isFinite ||
+            station.lat < -90 ||
+            station.lat > 90 ||
+            station.lng < -180 ||
+            station.lng > 180)) {
       throw FormatException('station "${station.id}": invalid coordinates');
     }
     if (station.types.isEmpty ||
@@ -692,6 +917,64 @@ void _validateDataset(TransitDataset dataset) {
     }
     checkSource(route.source, route.sourceRef, 'route "${route.id}"');
   }
+}
+
+bool _isUsableArabicStationName(String value) =>
+    _arabicStationNamePattern.hasMatch(value) &&
+    !_isPlaceholderStationName(value);
+
+String _normalizedStationName(String value) => value
+    .toLowerCase()
+    .replaceAll(_stationNamePunctuation, '')
+    .replaceAll('\u0640', '')
+    .replaceAll(RegExp(r'[أإآ]'), 'ا')
+    .replaceAll('ى', 'ي');
+
+String _stationNameKey(TransitStation station) =>
+    '${station.country}|'
+    '${_normalizedStationName(station.governorate)}|'
+    '${_normalizedStationName(station.nameAr)}';
+
+bool _isDuplicateStation(TransitStation first, TransitStation second) {
+  if (!first.hasCoordinates ||
+      !second.hasCoordinates ||
+      !first.types.any(second.types.contains)) {
+    return false;
+  }
+
+  const earthRadiusMeters = 6371000.0;
+  double radians(double degrees) => degrees * math.pi / 180;
+  final latitude1 = radians(first.lat);
+  final latitude2 = radians(second.lat);
+  final deltaLatitude = latitude2 - latitude1;
+  final deltaLongitude = radians(second.lng - first.lng);
+  final haversine =
+      math.pow(math.sin(deltaLatitude / 2), 2) +
+      math.cos(latitude1) *
+          math.cos(latitude2) *
+          math.pow(math.sin(deltaLongitude / 2), 2);
+  final distanceMeters =
+      2 * earthRadiusMeters * math.asin(math.sqrt(haversine));
+  return distanceMeters < 50;
+}
+
+bool _isPlaceholderStationName(String value) {
+  final candidate = value.trim().toLowerCase();
+  if (candidate.isEmpty) return false;
+  const genericArabicNames = {
+    'محطة القطار',
+    'محطة الحافلات',
+    'محطة القطار السريع',
+  };
+  return candidate == 'null' ||
+      candidate.contains('unnamed') ||
+      candidate.contains('?') ||
+      candidate.contains('؟') ||
+      genericArabicNames.contains(candidate) ||
+      RegExp(
+        r'^(?:(?:train\s+)?station\s*#?\s*\d+)$',
+        caseSensitive: false,
+      ).hasMatch(candidate);
 }
 
 int _minutesAfterMidnight(String time) {

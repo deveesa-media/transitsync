@@ -6,14 +6,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/governorate.dart';
+import '../../core/models/enums.dart';
 import '../../core/models/network.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_providers.dart';
+import '../../core/providers/transit_data_provider.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/formatters.dart';
+import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
+import '../../core/widgets/mode_ui.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../theme/app_theme.dart';
 import '../../models/saved_place.dart';
 import '../widgets/place_picker_sheet.dart';
@@ -39,69 +44,64 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   PlaceSelection? _to;
   bool _destinationOverridden = false;
   bool _safeTripMode = false;
+  TransitMode _selectedMode = TransitMode.metro;
+  bool _showAllModes = true;
   int? _minuteOfDay; // null = leave now
-  String? _selectedFilter;
-
-  String stationDisplayName(dynamic station) {
-    if (station == null) return '';
-    if (station is String) return station;
-    if (station is Map) {
-      return (station['name'] ?? station['stationName'] ?? '').toString();
-    }
-    try {
-      return (station.name ?? '').toString();
-    } catch (_) {
-      return station.toString();
-    }
-  }
 
   @override
   void initState() {
     super.initState();
     _from = widget.initialFrom;
     if (widget.initialSavedPlace != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _applySavedPlace());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => unawaited(_applySavedPlace()),
+      );
     }
   }
 
-  void _applySavedPlace() {
+  Future<void> _applySavedPlace() async {
     final selection = widget.initialSavedPlace;
     if (selection == null || !mounted) return;
-    final stations = ref
-        .read(stationsProvider)
-        .maybeWhen(data: (value) => value, orElse: () => null);
-    final governorates = ref
-        .read(governoratesProvider)
-        .maybeWhen(data: (value) => value, orElse: () => null);
-    if (stations == null || governorates == null || stations.isEmpty) return;
-    Station? nearest;
-    var nearestDistance = double.infinity;
-    for (final station in stations) {
-      if (station.latitude == 0 && station.longitude == 0) continue;
-      final distance =
-          (station.latitude - selection.place.lat).abs() +
-          (station.longitude - selection.place.lng).abs();
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearest = station;
+    try {
+      final stations = await ref.read(metroStationsProvider.future);
+      final governorates = await ref.read(governoratesProvider.future);
+      if (!mounted || stations.isEmpty) return;
+      Station? nearest;
+      var nearestDistance = double.infinity;
+      for (final station in stations) {
+        if (!station.hasCoordinates) continue;
+        if (station.latitude == 0 && station.longitude == 0) continue;
+        final distance =
+            (station.latitude - selection.place.lat).abs() +
+            (station.longitude - selection.place.lng).abs();
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = station;
+        }
       }
+      if (nearest == null) return;
+      final governorate = governorates
+          .where((item) => item.id == nearest!.governorateId)
+          .firstOrNull;
+      if (governorate == null) return;
+      final placeSelection = PlaceSelection(
+        governorate: governorate,
+        station: nearest,
+      );
+      setState(() {
+        if (selection.isFrom) {
+          _from = placeSelection;
+        } else {
+          _to = placeSelection;
+        }
+      });
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Loading a saved metro place failed: $error\n$stackTrace');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.searchNearestMetroFailure)),
+      );
     }
-    if (nearest == null) return;
-    final governorate = governorates
-        .where((item) => item.id == nearest!.governorateId)
-        .firstOrNull;
-    if (governorate == null) return;
-    final placeSelection = PlaceSelection(
-      governorate: governorate,
-      station: nearest,
-    );
-    setState(() {
-      if (selection.isFrom) {
-        _from = placeSelection;
-      } else {
-        _to = placeSelection;
-      }
-    });
   }
 
   Future<void> _pick({required bool isFrom}) async {
@@ -109,8 +109,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (context) =>
-          appSurfaceContent(context, const PlacePickerSheet()),
+      builder: (context) => appSurfaceContent(
+        context,
+        PlacePickerSheet(
+          planTripRegionsOnly: true,
+          selectedMode: _showAllModes ? null : _selectedMode,
+        ),
+      ),
     );
     if (selection == null || !mounted) return;
     setState(() {
@@ -143,16 +148,52 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           .showSnackBar(SnackBar(content: Text(context.l10n.chooseBothPlaces)));
       return;
     }
+    final selectedMode = _showAllModes
+        ? from.station.modes.where(to.station.modes.contains).firstOrNull
+        : _selectedMode;
+    if (selectedMode == null ||
+        !from.station.modes.contains(selectedMode) ||
+        !to.station.modes.contains(selectedMode)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.searchSharedTransportChooseTwo)),
+      );
+      return;
+    }
+    late final String fromCode;
+    late final String toCode;
+    if (selectedMode == TransitMode.metro) {
+      try {
+        fromCode = await _metroTripCode(from.station);
+        toCode = await _metroTripCode(to.station);
+      } on Exception catch (error, stackTrace) {
+        debugPrint('Preparing trip station codes failed: $error\n$stackTrace');
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.searchMetroStationCodesFailure)),
+        );
+        return;
+      }
+    } else {
+      fromCode = from.station.id;
+      toCode = to.station.id;
+    }
+    if (!mounted) return;
+    final fromName = metroStationDisplayName(
+      context,
+      from.station.name.of(context.langCode),
+    );
+    final toName = metroStationDisplayName(
+      context,
+      to.station.name.of(context.langCode),
+    );
     await ref
         .read(recentTripsProvider.notifier)
         .add(
           RecentTrip(
             fromId: from.station.id,
             toId: to.station.id,
-            fromName: stationDisplayName(
-              from.station.name.of(context.langCode),
-            ),
-            toName: stationDisplayName(to.station.name.of(context.langCode)),
+            fromName: fromName,
+            toName: toName,
             usedAt: DateTime.now(),
           ),
         );
@@ -160,13 +201,30 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final uri = Uri(
       path: '/search/results',
       queryParameters: {
-        'from': from.station.id,
-        'to': to.station.id,
+        'from': fromCode,
+        'to': toCode,
+        'mode': selectedMode.name,
         if (_minuteOfDay != null) 'at': '$_minuteOfDay',
         if (_safeTripMode) 'safe': 'true',
       },
     );
     unawaited(context.push(uri.toString()));
+  }
+
+  Future<String> _metroTripCode(Station station) async {
+    if (!station.isMetro) {
+      throw const FormatException(
+        'Only metro stations can be used in trip search',
+      );
+    }
+    final gtfsStations = await ref.read(gtfsMetroStationsProvider.future);
+    final match = matchGtfsMetroStation(station, gtfsStations);
+    if (match == null) {
+      throw const FormatException(
+        'Metro station is not included in the local GTFS data',
+      );
+    }
+    return match.id;
   }
 
   @override
@@ -184,7 +242,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       _ => const <Governorate>[],
     };
     final destinationStation = stations
-        .where((station) => station.id == widget.initialToStationId)
+        .where(
+          (station) =>
+              station.id == widget.initialToStationId && station.isMetro,
+        )
         .firstOrNull;
     final destinationGovernorate = destinationStation == null
         ? null
@@ -242,15 +303,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 _PlaceField(
                   label: l10n.fromLabel,
                   icon: Icons.trip_origin,
-                  value: from?.station.name.of(lang),
-                  arabicName: from?.station.name.values['ar'],
-                  englishName: from?.station.name.values['en'],
-                  subtitle: from?.governorate.name.of(lang),
-                  englishOnly:
-                      lang == 'ar' &&
-                      from != null &&
-                      !from.station.name.values.containsKey('ar'),
-                  source: from?.station.source.json,
+                  value: from == null
+                      ? null
+                      : stationDisplayName(context, from.station.name.of(lang)),
+                  subtitle: _governorateSubtitle(from, lang),
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: true),
                 ),
@@ -258,96 +314,76 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 _PlaceField(
                   label: l10n.toLabel,
                   icon: Icons.flag,
-                  value: to?.station.name.of(lang),
-                  arabicName: to?.station.name.values['ar'],
-                  englishName: to?.station.name.values['en'],
-                  subtitle: to?.governorate.name.of(lang),
-                  englishOnly:
-                      lang == 'ar' &&
-                      to != null &&
-                      !to.station.name.values.containsKey('ar'),
-                  source: to?.station.source.json,
+                  value: to == null
+                      ? null
+                      : stationDisplayName(context, to.station.name.of(lang)),
+                  subtitle: _governorateSubtitle(to, lang),
                   hint: l10n.chooseStation,
                   onTap: () => _pick(isFrom: false),
                 ),
                 const SizedBox(height: 12),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: IconButton.filledTonal(
-                    tooltip: l10n.swapPlaces,
-                    iconSize: 28,
-                    onPressed: () => _swap(from, to),
-                    icon: const Icon(Icons.swap_vert),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 80,
-                  child: BorderedCard(
-                    margin: EdgeInsets.zero,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 4,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          l10n.leaveAt,
-                          style: TextStyle(
-                            color: isDark
-                                ? AppColors.textOnCardDark
-                                : AppColors.textOnCard,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 72,
+                        child: BorderedCard(
+                          margin: EdgeInsets.zero,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SizedBox(
-                              width: 120,
-                              height: 44,
-                              child: TextButton.icon(
-                                onPressed: () =>
-                                    setState(() => _minuteOfDay = null),
-                                icon: const Icon(Icons.bolt),
-                                label: Text(l10n.leaveNow),
-                                style: TextButton.styleFrom(
-                                  fixedSize: const Size(120, 44),
-                                  minimumSize: const Size(120, 44),
-                                  padding: EdgeInsets.zero,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                l10n.leaveAt,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? AppColors.textOnCardDark
+                                      : AppColors.textOnCard,
+                                  fontSize: 12,
+                                  height: 1,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              width: 120,
-                              height: 44,
-                              child: OutlinedButton.icon(
+                              const SizedBox(height: 2),
+                              OutlinedButton.icon(
                                 onPressed: _pickTime,
-                                icon: const Icon(Icons.schedule),
+                                icon: const Icon(Icons.schedule, size: 16),
                                 label: Text(
                                   minute == null
                                       ? l10n.chooseTime
                                       : formatClock(minute),
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  overflow: TextOverflow.visible,
+                                  softWrap: false,
                                 ),
                                 style: OutlinedButton.styleFrom(
-                                  fixedSize: const Size(120, 44),
-                                  minimumSize: const Size(120, 44),
-                                  padding: EdgeInsets.zero,
+                                  minimumSize: const Size(0, 34),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    IconButton.filledTonal(
+                      tooltip: l10n.swapPlaces,
+                      iconSize: 28,
+                      onPressed: () => _swap(from, to),
+                      icon: const Icon(Icons.swap_vert),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 12),
                 const SizedBox(height: 12),
                 BorderedCard(
                   child: Column(
@@ -362,37 +398,55 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               : AppColors.textOnCard,
                         ),
                       ),
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            for (final filter in [
-                              l10n.modeAll,
-                              l10n.mapFilterMetro,
-                              l10n.mapFilterTrain,
-                              l10n.mapFilterMonorail,
-                              l10n.mapFilterElectricTrain,
-                              l10n.mapFilterBrt,
-                              l10n.mapFilterTram,
-                            ])
-                              Padding(
-                                padding: const EdgeInsetsDirectional.only(
-                                  end: 8,
-                                ),
-                                child: ChoiceChip(
-                                  label: Text(filter),
-                                  selected: filter == l10n.modeAll
-                                      ? _selectedFilter == null
-                                      : _selectedFilter == filter,
-                                  onSelected: (_) => setState(() {
-                                    _selectedFilter = filter == l10n.modeAll
-                                        ? null
-                                        : filter;
-                                  }),
-                                ),
-                              ),
-                          ],
-                        ),
+                      Wrap(
+                        textDirection: Directionality.of(context),
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          ChoiceChip(
+                            avatar: const Icon(Icons.apps, size: 18),
+                            label: Text(l10n.modeAll),
+                            selected: _showAllModes,
+                            showCheckmark: false,
+                            onSelected: (selected) {
+                              if (!selected) return;
+                              setState(() {
+                                _showAllModes = true;
+                                _from = null;
+                                _to = null;
+                                _destinationOverridden = true;
+                              });
+                            },
+                          ),
+                          for (final mode in const [
+                            TransitMode.train,
+                            TransitMode.metro,
+                            TransitMode.monorail,
+                            TransitMode.brt,
+                            TransitMode.electricTrain,
+                          ])
+                            ChoiceChip(
+                              key: ValueKey('search-mode-${mode.name}'),
+                              avatar: Icon(mode.icon, size: 18),
+                              label: Text(switch (mode) {
+                                TransitMode.train => l10n.mapFilterTrain,
+                                TransitMode.metro => l10n.mapFilterMetro,
+                                _ => mode.label(l10n),
+                              }),
+                              selected: !_showAllModes && _selectedMode == mode,
+                              showCheckmark: false,
+                              onSelected: (selected) {
+                                if (!selected) return;
+                                setState(() {
+                                  _showAllModes = false;
+                                  _selectedMode = mode;
+                                  _from = null;
+                                  _to = null;
+                                  _destinationOverridden = true;
+                                });
+                              },
+                            ),
+                        ],
                       ),
                     ],
                   ),
@@ -446,6 +500,26 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 }
 
+String? _governorateSubtitle(PlaceSelection? selection, String languageCode) {
+  if (selection == null) return null;
+  final stationName = _placeNameKey(
+    cleanMetroStationName(
+      selection.station.name.values['ar'] ?? selection.station.name.of('ar'),
+    ),
+  );
+  final governorateNames = selection.governorate.name.values.values
+      .map(_placeNameKey)
+      .toSet();
+  return stationName.isNotEmpty && governorateNames.contains(stationName)
+      ? null
+      : selection.governorate.name.of(languageCode);
+}
+
+String _placeNameKey(String value) => value
+    .toLowerCase()
+    .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
+    .replaceAll(RegExp(r'[^a-z0-9\u0600-\u06FF]'), '');
+
 class _PlaceField extends StatelessWidget {
   const _PlaceField({
     required this.label,
@@ -453,22 +527,14 @@ class _PlaceField extends StatelessWidget {
     required this.hint,
     required this.onTap,
     this.value,
-    this.arabicName,
-    this.englishName,
     this.subtitle,
-    this.source,
-    this.englishOnly = false,
   });
 
   final String label;
   final IconData icon;
   final String hint;
   final String? value;
-  final String? arabicName;
-  final String? englishName;
   final String? subtitle;
-  final String? source;
-  final bool englishOnly;
   final VoidCallback onTap;
 
   @override
@@ -480,46 +546,44 @@ class _PlaceField extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: Tooltip(
-        message: [?subtitle, ?source].join(' · '),
-        child: SizedBox(
-          height: 60,
-          child: BorderedCard(
-            margin: EdgeInsets.zero,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            onTap: onTap,
-            child: Row(
-              children: [
-                Icon(icon, size: 22, color: foreground),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        label,
-                        maxLines: 1,
-                        style: TextStyle(color: foreground, fontSize: 16),
+      hint: subtitle,
+      child: SizedBox(
+        height: 60,
+        child: BorderedCard(
+          margin: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          onTap: onTap,
+          child: Row(
+            children: [
+              Icon(icon, size: 22, color: foreground),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(color: foreground, fontSize: 16),
+                    ),
+                    Text(
+                      hasValue ? value! : hint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: hasValue ? foreground : hintColor,
+                        fontSize: 16,
+                        fontWeight: hasValue
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
-                      Text(
-                        hasValue ? value! : hint,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: hasValue ? foreground : hintColor,
-                          fontSize: 16,
-                          fontWeight: hasValue
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                Icon(Icons.expand_more, color: foreground),
-              ],
-            ),
+              ),
+              Icon(Icons.expand_more, color: foreground),
+            ],
           ),
         ),
       ),

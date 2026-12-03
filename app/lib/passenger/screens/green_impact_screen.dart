@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/config/emission_factors.dart';
 import '../../core/providers/carbon_impact_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
@@ -17,65 +16,53 @@ class GreenImpactScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: TransitAppBar(title: Text(l10n.carbonImpactTitle)),
+      appBar: TransitAppBar(title: Text(l10n.communityImpactTitle)),
       body: SafeArea(
         top: false,
         child: ContentWidth(
           child: AsyncView(
-            value: ref.watch(carbonImpactProvider),
-            onRetry: () => ref.invalidate(carbonImpactProvider),
-            builder: (entries) {
-              final total = entries.fold<double>(
-                0,
-                (sum, entry) => sum + entry.netSavingsKgCo2e,
-              );
+            value: ref.watch(communityCarbonImpactProvider),
+            onRetry: () => ref.invalidate(communityCarbonImpactProvider),
+            builder: (summary) {
+              if (!summary.hasData) {
+                return ListView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  children: [BorderedCard(child: Text(l10n.carbonImpactEmpty))],
+                );
+              }
               return ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
                   BorderedCard(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppSpacing.sm,
                       children: [
                         Text(
-                          l10n.carbonImpactTitle,
-                          style: context.text.titleLarge,
+                          l10n.myImpactCo2Saved,
+                          style: context.text.titleMedium,
                         ),
                         Text(
-                          l10n.carbonEstimateDisclaimer,
-                          style: context.text.bodySmall,
-                        ),
-                        Text(
-                          l10n.carbonTotal(total.toStringAsFixed(2)),
+                          l10n.myImpactCo2Amount(
+                            context.localizeDigits(
+                              summary.co2SavedKg!.toStringAsFixed(1),
+                            ),
+                          ),
                           style: context.text.headlineSmall,
                         ),
-                        if (total > 0)
-                          Text(
-                            l10n.carbonTreeEquivalent(
-                              (total / EmissionFactors.urbanTreeKgCo2PerYear)
-                                  .toStringAsFixed(2),
+                        Text(
+                          l10n.carbonJourneyCount(
+                            context.localizeDigits(
+                              summary.journeyCount.toString(),
                             ),
                           ),
-                        if (entries.isEmpty) Text(l10n.carbonImpactEmpty),
-                        TextButton(
-                          onPressed: () => showDialog<void>(
-                            context: context,
-                            builder: (dialogContext) => AlertDialog(
-                              title: Text(l10n.carbonHowCalculated),
-                              content: SingleChildScrollView(
-                                child: Text(
-                                  '${l10n.carbonFormula}\n\n${l10n.carbonFactorsSource}',
-                                ),
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(dialogContext),
-                                  child: Text(l10n.cancel),
-                                ),
-                              ],
+                        ),
+                        Text(
+                          l10n.carbonDistanceTotal(
+                            context.localizeDigits(
+                              summary.distanceKm!.toStringAsFixed(1),
                             ),
                           ),
-                          child: Text(l10n.carbonHowCalculated),
                         ),
                       ],
                     ),

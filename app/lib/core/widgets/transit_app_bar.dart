@@ -76,7 +76,7 @@ class TransitAppBar extends StatelessWidget implements PreferredSizeWidget {
                   elevation: 0,
                 ),
                 icon: const Icon(
-                  Icons.arrow_back_ios,
+                  Icons.arrow_back,
                   color: Colors.white,
                   size: 22,
                 ),

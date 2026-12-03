@@ -230,6 +230,8 @@ class _TrustedContactDialogState extends State<_TrustedContactDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      constraints: const BoxConstraints(minWidth: 320, maxWidth: 520),
       title: Text(
         widget.existing == null
             ? l10n.trustedContactsAdd
@@ -280,9 +282,8 @@ class _TrustedContactDialogState extends State<_TrustedContactDialog> {
                   style: appTextFieldStyle(context),
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.done,
-                  decoration: InputDecoration(
-                    contentPadding: const EdgeInsets.all(16),
-                    helperText: l10n.trustedContactsPhoneHint,
+                  decoration: const InputDecoration(
+                    contentPadding: EdgeInsets.all(16),
                   ),
                   validator: (value) => TrustedContact.isValidPhone(value ?? '')
                       ? null
