@@ -142,8 +142,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
     if (origin == null) return null;
     final validStations = stations.where(
       (station) =>
-          station.latitude != 0 &&
-          station.longitude != 0 &&
+          station.hasCoordinates &&
           station.latitude >= -90 &&
           station.latitude <= 90 &&
           station.longitude >= -180 &&
@@ -347,7 +346,9 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
                         const Icon(Icons.train_outlined),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: StationNameLabel(name: station.name.of('ar')),
+                          child: StationNameLabel(
+                            name: station.name.of(context.langCode),
+                          ),
                         ),
                         if (_selectedStationId == station.id)
                           Icon(
@@ -361,11 +362,13 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
                 FilledButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('تم نسخ رابط نقطة التقابل')),
+                      SnackBar(
+                        content: Text(context.l10n.meetingPointLinkCopied),
+                      ),
                     );
                   },
                   icon: const Icon(Icons.share_outlined),
-                  label: const Text('مشاركة الموقع / Share Location'),
+                  label: Text(context.l10n.meetingPointShareAction),
                 ),
               const SizedBox(height: AppSpacing.md),
               Text(l10n.meetingPointIntro, style: context.text.bodyMedium),
@@ -482,7 +485,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
             AppMapStation(
               id: mapStation.id,
               nameArabic: mapStation.name.of('ar'),
-              nameLatin: mapStation.name.of('en'),
+              nameLatin: mapStation.name.of(context.langCode),
               latitude: mapStation.latitude,
               longitude: mapStation.longitude,
               mode: mapStation.modes.isEmpty
@@ -735,7 +738,7 @@ class _SuggestionCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: StationNameLabel(
-                  name: suggestion.station.name.of('ar'),
+                  name: suggestion.station.name.of(context.langCode),
                   style: context.text.titleMedium,
                 ),
               ),

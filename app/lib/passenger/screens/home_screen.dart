@@ -10,7 +10,6 @@ import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/motion/app_motion_scope.dart';
-import '../../ai/honest_features.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/async_view.dart';
@@ -97,7 +96,7 @@ const _fallbackHomeStations = <TransitStation>[
   ),
   TransitStation(
     id: 'osm-node-1060253795',
-    nameAr: 'بنى مزار',
+    nameAr: 'بني مزار',
     nameEn: 'Beni Mazar',
     city: 'Minya',
     governorate: 'المنيا',
@@ -159,18 +158,16 @@ String _homeLineTitle(BuildContext context, _HomeLineLabel label) =>
     };
 
 String _homeStationName(BuildContext context, TransitStation station) =>
-    switch (station.id) {
-      'osm-node-520514974' => 'مغاغة',
-      'osm-node-768585071' => 'محطة إشنين',
-      'osm-node-2718667239' => 'محطة أبا الوقف',
-      'osm-node-2718667236' => 'الفنت',
-      'osm-node-1060253795' => 'بني مزار',
-      _ => stationDisplayName(context, station.nameAr),
-    };
+    stationDisplayName(
+      context,
+      context.langCode == 'ar' ? station.nameAr : station.nameEn,
+    );
 
 String _homeStationCity(BuildContext context, TransitStation station) =>
-    station.governorate.trim().isNotEmpty
-    ? station.governorate
+    (context.langCode == 'ar' ? station.governorate : station.city)
+        .trim()
+        .isNotEmpty
+    ? (context.langCode == 'ar' ? station.governorate : station.city)
     : context.l10n.stationWithoutName;
 
 String _localizedNumber(BuildContext context, int value) {
@@ -222,7 +219,7 @@ class HomeScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.cardDark : null,
+      backgroundColor: isDark ? AppColors.scaffoldDark : null,
       body: AppMotionScope(
         staggerStep: const Duration(milliseconds: 60),
         staggerLimit: 6,
@@ -451,14 +448,6 @@ class HomeScreen extends ConsumerWidget {
                             );
                           },
                         ),
-                    ],
-                  ),
-                  const _Section(
-                    title: 'Delay & Carbon Estimate',
-                    children: [
-                      _TrainDelayHomeCard(),
-                      _CarbonEstimateCard(),
-                      _OsmCoverageCard(),
                     ],
                   ),
                   _Section(
@@ -1032,7 +1021,9 @@ class _OperationalPressureCardState extends State<_OperationalPressureCard> {
               ),
               IconButton(
                 key: const ValueKey('home-operational-pressure-toggle'),
-                tooltip: _expanded ? 'إخفاء التفاصيل' : 'عرض التفاصيل',
+                tooltip: _expanded
+                    ? context.l10n.homeHideDetails
+                    : context.l10n.homeShowDetails,
                 onPressed: () => setState(() => _expanded = !_expanded),
                 icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
               ),
@@ -1040,135 +1031,17 @@ class _OperationalPressureCardState extends State<_OperationalPressureCard> {
           ),
           if (_expanded) ...[
             const SizedBox(height: 12),
-            const Text('[AI تجريبي] · قائم على قواعد'),
-            const SizedBox(height: 4),
-            const Text(
-              'التوقع غير متاح حتى تتوفر مواعيد موثقة وتقارير فعلية حديثة.',
-            ),
+            Text(context.l10n.homeOperationalPressureUnavailable),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => context.push('/ai-chat'),
                 icon: const Icon(Icons.assistant_outlined),
-                label: const Text('استعلم عن رحلة موثقة'),
+                label: Text(context.l10n.homeConsultVerifiedTrip),
               ),
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _TrainDelayHomeCard extends StatefulWidget {
-  const _TrainDelayHomeCard();
-
-  @override
-  State<_TrainDelayHomeCard> createState() => _TrainDelayHomeCardState();
-}
-
-class _TrainDelayHomeCardState extends State<_TrainDelayHomeCard> {
-  int _delayMinutes = 15;
-
-  @override
-  Widget build(BuildContext context) {
-    const options = [5, 10, 15, 30];
-    final now = DateTime.now();
-    final scheduled = now.add(const Duration(minutes: 20));
-    final scenario = evaluateTrainDelayScenario(
-      scheduledDeparture: scheduled,
-      now: now,
-      walkingMinutes: 18,
-      delayMinutes: _delayMinutes,
-    );
-    final leave = TimeOfDay.fromDateTime(scenario.leaveAt).format(context);
-    final next = TimeOfDay.fromDateTime(
-      scheduled.add(Duration(minutes: 20 + _delayMinutes)),
-    ).format(context);
-    return BorderedCard(
-      child: DefaultTextStyle.merge(
-        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'What if train is 15 min late?',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-            Slider(
-              value: options.indexOf(_delayMinutes).toDouble(),
-              min: 0,
-              max: 3,
-              divisions: 3,
-              label: '$_delayMinutes min',
-              onChanged: (value) {
-                setState(() => _delayMinutes = options[value.round()]);
-              },
-            ),
-            Text(
-              'لو القطر اتأخر $_delayMinutes دقيقة، اطلع من البيت الساعة $leave',
-            ),
-            Text('هتلحق ولا لأ؟ ${scenario.canReach ? 'Yes' : 'No'}'),
-            Text('البديل: القطر اللي بعده الساعة $next'),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CarbonEstimateCard extends StatelessWidget {
-  const _CarbonEstimateCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return BorderedCard(
-      child: DefaultTextStyle.merge(
-        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Carbon Estimate',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-            SizedBox(height: 4),
-            Text('—'),
-            Text('Add distance to estimate'),
-            SizedBox(height: 4),
-            Text(
-              'Estimate, based on DEFRA factors',
-              style: TextStyle(fontSize: 11),
-            ),
-            Text('Source: DEFRA 2024, IPCC', style: TextStyle(fontSize: 11)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _OsmCoverageCard extends StatelessWidget {
-  const _OsmCoverageCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return BorderedCard(
-      child: DefaultTextStyle.merge(
-        style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              '7.4% of governorates have < 5 stations in OpenStreetMap',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-            SizedBox(height: 4),
-            Text(
-              'This is why we use passenger reports + local data, not only maps.',
-            ),
-          ],
-        ),
       ),
     );
   }

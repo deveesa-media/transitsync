@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../config/app_config.dart';
+import '../../config.dart';
 import '../models/ai_forecast.dart';
 import '../services/ai_forecast_service.dart';
 
@@ -13,7 +13,7 @@ final aiForecastHttpClientProvider = Provider<http.Client>((ref) {
 
 final aiForecastServiceProvider = Provider<AiForecastService>(
   (ref) => AiForecastService(
-    baseUrl: AppConfig.tripsApiBaseUrl,
+    baseUrl: getBaseUrl(),
     client: ref.watch(aiForecastHttpClientProvider),
   ),
 );

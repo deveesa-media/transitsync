@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/firestore_transit_service.dart';
 import '../models/gtfs_metro_station.dart';
 import '../models/transit_data.dart';
 import '../services/api_service.dart';
@@ -56,12 +58,21 @@ final stationServiceProvider = Provider<StationService>(
   (ref) => StationService(),
 );
 
-/// One cached station dataset shared by all passenger screens.
-final stationDatasetProvider = FutureProvider<TransitDataset>(
-  (ref) => ref.watch(stationServiceProvider).load(),
+final firestoreTransitServiceProvider = Provider<TransitFirestoreSource>(
+  (ref) => FirestoreTransitService(FirebaseFirestore.instance),
 );
 
-/// Compatibility providers for existing consumers, backed by the shared cache.
+/// One Firestore-backed, persistent-cache dataset shared by passenger screens.
+final stationDatasetProvider = FutureProvider<TransitDataset>(
+  (ref) => ref.watch(firestoreTransitServiceProvider).fetchDataset(),
+);
+final firestoreRoutesProvider = StreamProvider<List<Map<String, dynamic>>>(
+  (ref) => ref.watch(firestoreTransitServiceProvider).watchRoutes(),
+);
+final firestoreSchedulesProvider = StreamProvider<List<Map<String, dynamic>>>(
+  (ref) => ref.watch(firestoreTransitServiceProvider).watchSchedules(),
+);
+
 final transitDatasetProvider = FutureProvider<TransitDataset>(
   (ref) => ref.watch(stationDatasetProvider.future),
 );
@@ -93,17 +104,12 @@ final homeNearestStationsProvider = FutureProvider<List<TransitStation>>((
   ref,
 ) async {
   final dataset = await ref.watch(localTransitDatasetProvider.future);
-  final stations = dataset.stations
+  final stations = dataset.stations;
+  final nearest = stations
       .where((station) => station.types.contains(TransportType.train))
-      .where(
-        (station) =>
-            station.lat != 0 &&
-            station.lng != 0 &&
-            station.lat.isFinite &&
-            station.lng.isFinite,
-      )
+      .where((station) => station.hasCoordinates)
       .toList();
-  stations.sort((first, second) {
+  nearest.sort((first, second) {
     final firstDistance = NearestStationService.distanceMeters(
       28.65,
       30.84,
@@ -119,5 +125,5 @@ final homeNearestStationsProvider = FutureProvider<List<TransitStation>>((
     final distanceOrder = firstDistance.compareTo(secondDistance);
     return distanceOrder != 0 ? distanceOrder : first.id.compareTo(second.id);
   });
-  return stations.take(5).toList(growable: false);
+  return nearest.take(5).toList(growable: false);
 });

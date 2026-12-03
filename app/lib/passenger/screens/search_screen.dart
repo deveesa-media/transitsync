@@ -69,6 +69,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       Station? nearest;
       var nearestDistance = double.infinity;
       for (final station in stations) {
+        if (!station.hasCoordinates) continue;
         if (station.latitude == 0 && station.longitude == 0) continue;
         final distance =
             (station.latitude - selection.place.lat).abs() +
@@ -98,7 +99,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       debugPrint('Loading a saved metro place failed: $error\n$stackTrace');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تعذر تحميل أقرب محطة مترو حاليا')),
+        SnackBar(content: Text(context.l10n.searchNearestMetroFailure)),
       );
     }
   }
@@ -154,7 +155,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         !from.station.modes.contains(selectedMode) ||
         !to.station.modes.contains(selectedMode)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('اختر محطتين لوسيلة نقل مشتركة.')),
+        SnackBar(content: Text(context.l10n.searchSharedTransportChooseTwo)),
       );
       return;
     }
@@ -168,7 +169,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         debugPrint('Preparing trip station codes failed: $error\n$stackTrace');
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تعذر تجهيز بيانات محطات الرحلة حاليا')),
+          SnackBar(content: Text(context.l10n.searchMetroStationCodesFailure)),
         );
         return;
       }
@@ -179,11 +180,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     if (!mounted) return;
     final fromName = metroStationDisplayName(
       context,
-      from.station.name.values['ar'] ?? from.station.name.of('ar'),
+      from.station.name.of(context.langCode),
     );
     final toName = metroStationDisplayName(
       context,
-      to.station.name.values['ar'] ?? to.station.name.of('ar'),
+      to.station.name.of(context.langCode),
     );
     await ref
         .read(recentTripsProvider.notifier)
@@ -287,11 +288,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
             elevation: 0,
           ),
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: Colors.white,
-            size: 22,
-          ),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 22),
         ),
       ),
       body: SafeArea(
@@ -410,6 +407,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             avatar: const Icon(Icons.apps, size: 18),
                             label: Text(l10n.modeAll),
                             selected: _showAllModes,
+                            showCheckmark: false,
                             onSelected: (selected) {
                               if (!selected) return;
                               setState(() {
@@ -436,6 +434,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 _ => mode.label(l10n),
                               }),
                               selected: !_showAllModes && _selectedMode == mode,
+                              showCheckmark: false,
                               onSelected: (selected) {
                                 if (!selected) return;
                                 setState(() {

@@ -14,7 +14,6 @@ double _contrastRatio(Color first, Color second) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  // Updated: old expectation violated WCAG AA / dark palette
   test('uses the requested palette in both themes', () {
     expect(AppColors.scaffoldLight, const Color(0xFFF5F7FA));
     expect(AppColors.tealColor, const Color(0xFF0B1626));
@@ -108,7 +107,6 @@ void main() {
     );
   });
 
-  // Updated: old expectation violated WCAG AA / dark palette
   testWidgets('language option cards use readable theme-aware text', (
     tester,
   ) async {
@@ -170,7 +168,6 @@ void main() {
     }
   });
 
-  // Updated: old expectation violated WCAG AA / dark palette
   test('styles every button with a shared radius and padding', () {
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       final styles = [
@@ -345,8 +342,18 @@ void main() {
   test('light and dark themes meet WCAG AA contrast for text and actions', () {
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       final scheme = theme.colorScheme;
+      final surfaceText = theme.brightness == Brightness.dark
+          ? AppColors.textOnCardDark
+          : AppColors.textOnCard;
       final pairs = <(String, Color, Color)>[
-        ('primary text', scheme.onSurface, scheme.surface),
+        (
+          'scaffold text',
+          theme.brightness == Brightness.dark
+              ? AppColors.textOnScaffoldDark
+              : AppColors.textOnScaffoldLight,
+          theme.scaffoldBackgroundColor,
+        ),
+        ('surface text', surfaceText, theme.cardColor),
         ('muted text', scheme.onSurfaceVariant, theme.cardColor),
         ('primary action', scheme.onPrimary, scheme.primary),
         ('secondary action', scheme.onSecondary, scheme.secondary),

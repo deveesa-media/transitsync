@@ -75,10 +75,10 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                       ..sort(
                         (a, b) =>
                             cleanMetroStationName(
-                              a.name.values['ar'] ?? a.name.of('ar'),
+                              a.name.of(context.langCode),
                             ).compareTo(
                               cleanMetroStationName(
-                                b.name.values['ar'] ?? b.name.of('ar'),
+                                b.name.of(context.langCode),
                               ),
                             ),
                       );
@@ -106,7 +106,7 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                     return AppListRow(
                       title: metroStationDisplayName(
                         context,
-                        station.name.values['ar'] ?? station.name.of('ar'),
+                        station.name.of(context.langCode),
                       ),
                       icon: Icons.directions_transit_outlined,
                       onTap: () => Navigator.of(context).pop(station),

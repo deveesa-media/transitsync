@@ -1,8 +1,10 @@
 import 'package:app/core/models/backend_trip.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/trip.dart';
+import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/local_transit_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
+import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -37,6 +39,9 @@ void main() {
       overrides: [
         backendTripsProvider(query).overrideWith((ref) async => const [trip]),
         stationsProvider.overrideWith((ref) async => const <Station>[]),
+        localTransitDatasetProvider.overrideWith(
+          (ref) async => TransitDataset(stations: [], lines: [], routes: []),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
       ],
     );
@@ -65,7 +70,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     container.dispose();
     container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        stationsProvider.overrideWith((ref) async => const <Station>[]),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -83,16 +91,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('من الشهداء إلى سيدي جابر'), findsOneWidget);
-    expect(find.text('المدة: 45 دقيقة'), findsOneWidget);
+    expect(find.text('البداية: الشهداء · الوجهة: سيدي جابر'), findsOneWidget);
+    expect(find.text('45 د'), findsOneWidget);
     expect(
-      find.text('مواعيد من جداول تاريخية - قد تختلف عن جدول اليوم'),
+      find.text('هذه المواعيد من جداول تاريخية وقد تختلف عن جدول اليوم.'),
       findsOneWidget,
     );
 
     await tester.tap(find.byTooltip('إزالة من المفضلة'));
     await tester.pumpAndSettle();
-    expect(find.text('مفيش مفضلات لسه'), findsOneWidget);
+    expect(find.text('لا توجد محطات أو خطوط مفضلة بعد'), findsOneWidget);
     expect(find.text('استكشف المحطات'), findsOneWidget);
     expect(container.read(favoritesProvider).trips, isEmpty);
   });

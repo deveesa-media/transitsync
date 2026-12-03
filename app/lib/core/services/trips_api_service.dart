@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../config/app_config.dart';
+import '../../config.dart';
 import '../models/backend_trip.dart';
 import '../models/trip.dart';
 import 'api_service.dart';
@@ -19,12 +19,7 @@ class TripsApiService {
     this.onCacheWritten,
     this._timeout = const Duration(seconds: 20),
   }) : _client = client ?? http.Client(),
-       _baseUri = Uri.parse(
-         baseUrl ??
-             (AppConfig.apiBaseUrl.isEmpty
-                 ? AppConfig.tripsApiBaseUrl
-                 : AppConfig.apiBaseUrl),
-       );
+       _baseUri = Uri.parse(baseUrl ?? getBaseUrl());
 
   final http.Client _client;
   final SharedPreferences? preferences;

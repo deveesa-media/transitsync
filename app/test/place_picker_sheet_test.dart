@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:app/core/data/egypt_governorates.dart';
 import 'package:app/core/data/json_transit_repository.dart';
 import 'package:app/core/models/enums.dart';
+import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/transit_providers.dart';
@@ -40,10 +41,10 @@ void main() {
     await tester.tap(find.text('المنيا'));
     await tester.pumpAndSettle();
 
-    expect(find.text('لا توجد محطات'), findsOneWidget);
     final l10n = AppLocalizations.of(
       tester.element(find.byType(PlacePickerSheet)),
     );
+    expect(find.text(l10n.resultsNoStations), findsOneWidget);
     expect(find.text(l10n.retry), findsOneWidget);
     expect(find.byType(ListView), findsNothing);
   });
@@ -52,7 +53,7 @@ void main() {
     tester,
   ) async {
     final dataset = TransitDataset.fromJson(
-      jsonDecode(File('assets/data/stations.json').readAsStringSync())
+      jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
           as Map<String, dynamic>,
     );
     final repository = JsonTransitRepository(dataset: dataset);
@@ -99,7 +100,7 @@ void main() {
     await tester.tap(find.text('المنيا').first);
     await tester.pumpAndSettle();
     final stationSearch = find.byType(TextField).last;
-    for (final name in ['مغاغة', 'بني مزار', 'مطاي', 'سمالوط']) {
+    for (final name in ['مغاغة', 'بنى مزار', 'محطة أبا الوقف', 'محطة إشنين']) {
       await tester.enterText(stationSearch, name);
       await tester.pumpAndSettle();
       expect(
@@ -127,5 +128,40 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('قريباً'), findsNothing);
+  });
+
+  testWidgets('governorate list keeps a station without GPS', (tester) async {
+    const station = Station(
+      id: 'minya-no-gps',
+      name: LocalizedText({
+        'ar': 'محطة بلا إحداثيات',
+        'en': 'Station without GPS',
+      }),
+      governorateId: 'minya',
+    );
+    final minya = egyptGovernorates.singleWhere(
+      (governorate) => governorate.id == 'minya',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          governoratesProvider.overrideWith((ref) async => [minya]),
+          stationsProvider.overrideWith((ref) async => [station]),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: PlacePickerSheet()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المنيا'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('محطة بلا إحداثيات'), findsOneWidget);
   });
 }

@@ -1,10 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/core/models/backend_trip.dart';
 import 'package:app/core/data/egypt_governorates.dart';
+import 'package:app/core/data/firestore_transit_service.dart';
 import 'package:app/core/data/json_transit_repository.dart';
 import 'package:app/core/models/transit_data.dart';
+import 'package:app/core/models/network.dart';
+import 'package:app/core/models/trip.dart';
 import 'package:app/core/providers/transit_providers.dart';
+import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/utils/arabic_normalize.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,8 +26,8 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        transitRepositoryProvider.overrideWithValue(
-          JsonTransitRepository(dataset: dataset),
+        firestoreTransitServiceProvider.overrideWithValue(
+          _TransitStore(dataset),
         ),
       ],
     );
@@ -30,9 +35,18 @@ void main() {
 
     final governorates = await container.read(governoratesProvider.future);
     final stations = await container.read(stationsProvider.future);
+    final planTripStations = await container.read(
+      planTripStationsProvider.future,
+    );
     final ids = governorates.map((item) => item.id).toSet();
 
     expect(ids, hasLength(27));
+    expect(stations, hasLength(817));
+    expect(planTripStations, hasLength(817));
+    expect(
+      planTripStations.map((station) => station.id).toSet(),
+      hasLength(817),
+    );
     expect(ids, stations.map((station) => station.governorateId).toSet());
     for (final id in ['cairo', 'damietta', 'minya']) {
       expect(ids, contains(id));
@@ -42,6 +56,37 @@ void main() {
       );
     }
   });
+
+  test(
+    'station without GPS remains in its governorate and station list',
+    () async {
+      final data = Map<String, dynamic>.from(
+        jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
+            as Map<String, dynamic>,
+      );
+      final records = List<dynamic>.from(data['stations'] as List);
+      final missingGpsRecord =
+          Map<String, dynamic>.from(records.first as Map<String, dynamic>)
+            ..remove('lat')
+            ..remove('lng');
+      records[0] = missingGpsRecord;
+      data['stations'] = records;
+
+      final dataset = TransitDataset.fromJson(data);
+      final repository = JsonTransitRepository(dataset: dataset);
+      final stations = await repository.getStations();
+      final station = stations.firstWhere(
+        (item) => item.id == missingGpsRecord['id'],
+      );
+
+      expect(stations, hasLength(817));
+      expect(station.hasCoordinates, isFalse);
+      expect(
+        stations.where((item) => item.governorateId == station.governorateId),
+        isNotEmpty,
+      );
+    },
+  );
 
   test('both station assets cover the requested rail corridors', () {
     const corridorGovernorates = {
@@ -133,4 +178,41 @@ void main() {
     expect(matches('القاهره', 'القاهرة'), isTrue);
     expect(matches('اسكندرية', 'الإسكندرية'), isTrue);
   });
+}
+
+class _TransitStore implements TransitFirestoreSource {
+  _TransitStore(this.dataset);
+
+  final TransitDataset dataset;
+
+  @override
+  Stream<List<TransitStation>> watchStations() =>
+      Stream.value(dataset.stations);
+
+  @override
+  Stream<List<Station>> watchPassengerStations() => watchStations().map(
+    (stations) => stations.map(toNetworkStation).toList(growable: false),
+  );
+
+  @override
+  Stream<List<TransitFare>> watchFares({bool includeDeleted = false}) =>
+      Stream.value(const []);
+
+  @override
+  Stream<List<Map<String, dynamic>>> watchRoutes() => Stream.value(const []);
+
+  @override
+  Stream<List<Map<String, dynamic>>> watchSchedules() => Stream.value(const []);
+
+  @override
+  Stream<TransitDataset> watchDataset() => Stream.value(dataset);
+
+  @override
+  Future<TransitDataset> fetchDataset() async => dataset;
+
+  @override
+  Future<List<BackendTrip>> getTrips(TripQuery query) async => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

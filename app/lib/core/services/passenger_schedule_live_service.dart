@@ -3,16 +3,11 @@ import 'dart:convert';
 
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import '../config/app_config.dart';
+import '../../config.dart';
 
 class PassengerScheduleLiveService {
   PassengerScheduleLiveService({String? baseUrl})
-    : _baseUri = Uri.parse(
-        baseUrl ??
-            (AppConfig.apiBaseUrl.isEmpty
-                ? AppConfig.tripsApiBaseUrl
-                : AppConfig.apiBaseUrl),
-      );
+    : _baseUri = Uri.parse(baseUrl ?? getBaseUrl());
 
   final Uri _baseUri;
 

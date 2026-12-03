@@ -37,9 +37,7 @@ class FavoritesScreen extends ConsumerWidget {
                       children: [
                         BorderedCard(
                           child: Text(
-                            context.langCode == 'ar'
-                                ? 'مفيش مفضلات لسه'
-                                : 'No favorites yet',
+                            context.l10n.emptyFavorites,
                             style: context.text.titleLarge,
                             textAlign: TextAlign.center,
                           ),
@@ -49,9 +47,7 @@ class FavoritesScreen extends ConsumerWidget {
                           onPressed: () => context.push('/nearby'),
                           icon: const Icon(Icons.explore_outlined),
                           label: Text(
-                            context.langCode == 'ar'
-                                ? 'استكشف المحطات'
-                                : 'Explore stations',
+                            context.l10n.exploreStations,
                           ),
                         ),
                       ],

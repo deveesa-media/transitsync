@@ -18,7 +18,6 @@ import '../../core/models/localized_text.dart';
 import '../../core/models/trip.dart';
 import '../../core/data/json_transit_repository.dart';
 import '../../core/data/egypt_governorates.dart';
-import '../../core/data/demo_transit_stations.dart';
 import '../../core/config/app_config.dart';
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/local_transit_provider.dart';
@@ -367,7 +366,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         SnackBar(
           content: Text(
             widget.gtfsMetroOnly
-                ? 'الخريطة مش متاحة حاليا'
+                ? context.l10n.mapUnavailable
                 : context.l10n.safeTripLocationUnavailable,
           ),
         ),
@@ -391,7 +390,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (region == 'EG|Maghagha') {
       return station.country == 'EG' &&
           (station.nameEn.toLowerCase().contains('maghagha') ||
-              (station.lat - 28.65).abs() < 0.04 &&
+              station.hasCoordinates &&
+                  (station.lat - 28.65).abs() < 0.04 &&
                   (station.lng - 30.84).abs() < 0.04);
     }
     final parts = region.split('|');
@@ -410,7 +410,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (city == 'alexandria') return const LatLng(31.20, 29.92);
     if (city == 'maghagha') return const LatLng(28.65, 30.84);
     final cityStations = stations
-        .where((station) => _matchesRegion(station, region))
+        .where(
+          (station) =>
+              station.hasCoordinates && _matchesRegion(station, region),
+        )
         .toList(growable: false);
     if (cityStations.isEmpty) return const LatLng(26.82, 30.80);
     return LatLng(
@@ -519,7 +522,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               Text(
                 metroStationDisplayName(
                   sheetContext,
-                  suggestion.station.name.of('ar'),
+                  suggestion.station.name.of(sheetContext.langCode),
                 ),
                 style: AppTextStyles.cardTitle(color: context.colors.onSurface),
               ),
@@ -594,11 +597,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ? null
           : TransitAppBar(
               title: Text(
-                widget.gtfsMetroOnly
-                    ? context.langCode == 'ar'
-                          ? 'محطات المترو'
-                          : 'Metro stations'
-                    : l10n.mapTitle,
+                widget.gtfsMetroOnly ? l10n.mapFilterMetro : l10n.mapTitle,
               ),
               actions: widget.gtfsMetroOnly
                   ? const []
@@ -606,11 +605,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       IconButton(
                         tooltip: l10n.nearestStationButton,
                         onPressed: () => unawaited(context.push('/nearby')),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Theme.of(context).cardColor,
-                          foregroundColor: context.colors.onSurface,
-                        ),
-                        icon: const Icon(Icons.near_me_outlined),
+                        icon: const Icon(Icons.place_outlined),
                       ),
                     ],
             ),
@@ -665,7 +660,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.sm,
             children: [
-              const Text('الخريطة محتاجة انترنت'),
+              Text(context.l10n.mapNeedInternet),
               AppButton.secondary(
                 onPressed: () => ref.invalidate(gtfsMetroStationsProvider),
                 child: Text(context.l10n.retry),
@@ -729,7 +724,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       context,
                       station.nameAr,
                     ),
-                    nameLatin: '',
+                    nameLatin: station.nameEn,
                     latitude: station.latitude,
                     longitude: station.longitude,
                     mode: 'metro',
@@ -737,8 +732,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 if (location != null)
                   AppMapStation(
                     id: 'user-location',
-                    nameArabic: 'موقعي',
-                    nameLatin: 'My location',
+                    nameArabic: context.l10n.mapMyLocation,
+                    nameLatin: context.l10n.mapMyLocation,
                     latitude: location.latitude,
                     longitude: location.longitude,
                     mode: 'user',
@@ -777,13 +772,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 children: [
                   Icon(Icons.wifi_off, color: context.colors.onSurface),
                   const SizedBox(width: AppSpacing.sm),
-                  const Expanded(child: Text('الخريطة محتاجة انترنت')),
+                  Expanded(child: Text(context.l10n.mapNeedInternet)),
                   AppButton.secondary(
                     onPressed: () {
                       _retryMap();
                       unawaited(_requestGtfsMapLocation());
                     },
-                    child: const Text('إعادة المحاولة'),
+                    child: Text(context.l10n.retry),
                   ),
                 ],
               ),
@@ -794,20 +789,20 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           end: AppSpacing.sm,
           child: FloatingActionButton.small(
             heroTag: 'gtfs-map-my-location',
-            tooltip: 'موقعي',
+            tooltip: context.l10n.mapMyLocation,
             onPressed: () => unawaited(_centerOnUserLocation()),
             child: const Icon(Icons.my_location),
           ),
         ),
         if (journeySegments.any((segment) => segment.length < 2))
-          const PositionedDirectional(
+          PositionedDirectional(
             top: AppSpacing.xl + 48,
             start: AppSpacing.sm,
             end: AppSpacing.sm,
             child: BorderedCard(
-              padding: EdgeInsets.all(AppSpacing.sm),
+              padding: const EdgeInsets.all(AppSpacing.sm),
               child: Text(
-                'جزء من المسار غير متوفر في بيانات المحطات الحالية',
+                context.l10n.mapPartialRouteUnavailable,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -824,33 +819,53 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 spacing: AppSpacing.xs,
                 children: [
                   Text(
-                    metroStationDisplayName(context, station.nameAr),
+                    metroStationDisplayName(
+                      context,
+                      context.langCode == 'ar'
+                          ? station.nameAr
+                          : station.nameEn,
+                    ),
                     style: context.text.titleMedium,
                   ),
-                  Text('الخط: ${station.line}'),
+                  Text(context.l10n.mapLineLabel(station.line)),
                   FutureBuilder<BackendTrip?>(
                     future: _nearestTrip,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState != ConnectionState.done) {
-                        return const Text('جارٍ البحث عن أقرب رحلة مسجلة...');
+                        return Text(context.l10n.mapNearestTripSearching);
                       }
                       if (snapshot.hasError) {
-                        return const Text('مواعيد الرحلات غير متاحة حاليا');
+                        return Text(context.l10n.mapScheduleUnavailable);
                       }
                       final trip = snapshot.data;
                       if (trip == null) {
-                        return const Text('لا توجد رحلة مسجلة قريبة حاليا');
+                        return Text(context.l10n.mapNoNearbyTrip);
                       }
+                      final destinationStation = stations
+                          .where((candidate) => candidate.id == trip.toCode)
+                          .firstOrNull;
+                      final destinationName = destinationStation == null
+                          ? context.l10n.stationWithoutName
+                          : metroStationDisplayName(
+                              context,
+                              context.langCode == 'ar'
+                                  ? destinationStation.nameAr
+                                  : destinationStation.nameEn,
+                            );
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'أقرب رحلة مسجلة: ${trip.departureTime ?? 'الوقت غير محدد'} إلى ${metroStationDisplayName(context, trip.toNameAr)}',
+                            context.l10n.mapNearestTripInfo(
+                              trip.departureTime ??
+                                  context.l10n.mapTimeUnspecified,
+                              destinationName,
+                            ),
                             softWrap: true,
                           ),
-                          const Text(
-                            'مواعيد من جداول تاريخية - قد تختلف عن جدول اليوم',
-                            style: TextStyle(fontSize: 12),
+                          Text(
+                            context.l10n.historicalScheduleNotice,
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ],
                       );
@@ -863,12 +878,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       FilledButton.tonal(
                         onPressed: () =>
                             unawaited(_startSearchFromGtfsStation(station)),
-                        child: const Text('ابدأ من هنا'),
+                        child: Text(context.l10n.mapStartHere),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => unawaited(_openGtfsStation(station)),
                         icon: const Icon(Icons.directions),
-                        label: const Text('روح لها'),
+                        label: Text(context.l10n.mapGoThere),
                       ),
                     ],
                   ),
@@ -949,7 +964,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         final step = startIndex <= endIndex ? 1 : -1;
         for (var index = startIndex; index != endIndex + step; index += step) {
           final stop = orderedStops[index];
-          if (stop.lat.isFinite && stop.lng.isFinite) {
+          if (stop.hasCoordinates && stop.lat.isFinite && stop.lng.isFinite) {
             _appendCoordinate(coordinates, [stop.lat, stop.lng]);
           }
         }
@@ -1117,7 +1132,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تعذر فتح البحث لهذه المحطة حاليا')),
+        SnackBar(content: Text(context.l10n.mapOpenSearchFailure)),
       );
     }
   }
@@ -1131,14 +1146,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!opened && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('لا يمكن فتح تطبيق الخرائط حاليا')),
+          SnackBar(content: Text(context.l10n.mapOpenExternalMapsFailure)),
         );
       }
     } on Exception catch (error, stackTrace) {
       debugPrint('Opening station directions failed: $error\n$stackTrace');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('لا يمكن فتح تطبيق الخرائط حاليا')),
+        SnackBar(content: Text(context.l10n.mapOpenExternalMapsFailure)),
       );
     }
   }
@@ -1251,10 +1266,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           !station.types.contains(TransportType.metro) &&
           station.types.any(_supportedMapTypes.contains),
     );
-    final stations = withDemoMapStations([
+    final stations = [
       ...metroStations,
       ...otherSupportedStations,
-    ]);
+    ];
     if (stations.isEmpty) {
       return _buildMapWithoutStations(
         context,
@@ -1274,7 +1289,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (stations.any(
       (station) =>
           station.nameEn.toLowerCase().contains('maghag') ||
-          (station.lat - 28.65).abs() < 0.04 &&
+          station.hasCoordinates &&
+              (station.lat - 28.65).abs() < 0.04 &&
               (station.lng - 30.84).abs() < 0.04,
     )) {
       regionSet.add('EG|Maghagha');
@@ -1289,7 +1305,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
     const defaultRegion = 'EG|Egypt';
     final focusCandidate = stations
-        .where((station) => station.id == widget.focusStationId)
+        .where(
+          (station) =>
+              station.id == widget.focusStationId && station.hasCoordinates,
+        )
         .firstOrNull;
     final focusRegion = focusCandidate == null
         ? null
@@ -1322,7 +1341,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final stationRatings =
         ratingState.asData?.value ?? const <String, StationRatingSummary>{};
     final badRatedStations = visibleStations
-        .where((station) => stationRatings[station.id]?.requiresAlert == true)
+        .where(
+          (station) =>
+              station.hasCoordinates &&
+              stationRatings[station.id]?.requiresAlert == true,
+        )
         .toList();
     if (userPosition != null) {
       badRatedStations.sort(
@@ -1352,7 +1375,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final alertLng = alertStation.lng;
       betterRatedStations =
           visibleStations.where((station) {
-            if (station.id == alertId ||
+            if (!station.hasCoordinates ||
+                station.id == alertId ||
                 stationRatings[station.id]?.status != 'good') {
               return false;
             }
@@ -1430,6 +1454,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           retryToken: _mapRetryGeneration,
           stations: [
             for (final station in visibleStations)
+              if (station.hasCoordinates)
               AppMapStation(
                 id: station.id,
                 nameArabic: station.types.contains(TransportType.metro)
@@ -1456,7 +1481,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               AppMapStation(
                 id: 'meeting-first',
                 nameArabic: l10n.meetingPointMapFirst,
-                nameLatin: 'Point A',
+                nameLatin: l10n.meetingPointMapFirst,
                 latitude: meetingPoint.firstLocation.latitude,
                 longitude: meetingPoint.firstLocation.longitude,
                 mode: 'meeting',
@@ -1464,7 +1489,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               AppMapStation(
                 id: 'meeting-second',
                 nameArabic: l10n.meetingPointMapSecond,
-                nameLatin: 'Point B',
+                nameLatin: l10n.meetingPointMapSecond,
                 latitude: meetingPoint.secondLocation.latitude,
                 longitude: meetingPoint.secondLocation.longitude,
                 mode: 'meeting',
@@ -1475,7 +1500,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   context,
                   meetingPoint.suggestion.station.name.of('ar'),
                 ),
-                nameLatin: '',
+                nameLatin: meetingPoint.suggestion.station.name.of(
+                  context.langCode,
+                ),
                 latitude: meetingPoint.suggestion.station.latitude,
                 longitude: meetingPoint.suggestion.station.longitude,
                 mode: 'meeting',
@@ -1485,7 +1512,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               AppMapStation(
                 id: 'selected-point-a',
                 nameArabic: l10n.meetingPointMapFirst,
-                nameLatin: 'Point A',
+                nameLatin: l10n.meetingPointMapFirst,
                 latitude: firstLocation.latitude,
                 longitude: firstLocation.longitude,
                 mode: 'meeting',
@@ -1494,7 +1521,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               AppMapStation(
                 id: 'selected-point-b',
                 nameArabic: l10n.meetingPointMapSecond,
-                nameLatin: 'Point B',
+                nameLatin: l10n.meetingPointMapSecond,
                 latitude: secondLocation.latitude,
                 longitude: secondLocation.longitude,
                 mode: 'meeting',
@@ -1699,17 +1726,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               ),
             ),
           ),
-          if (visibleStations.any((station) => station.isDemo))
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Chip(
-                  avatar: const Icon(Icons.info_outline, size: 18),
-                  label: Text(l10n.demoDataBadge),
-                ),
-              ),
-            ),
         if (visibleLines.isNotEmpty)
           SizedBox(
             height: 48,
@@ -2304,6 +2320,7 @@ String _sourceLabel(AppLocalizations l10n, DataSource source) =>
       DataSource.googleMaps => l10n.mapSourceGoogleMaps,
       DataSource.openData => l10n.mapSourceOpenData,
       DataSource.osm => l10n.mapSourceOsm,
+      DataSource.unknown => l10n.sourceUnknown,
     };
 
 Color _sourceColor(BuildContext context, DataSource source) => switch (source) {
@@ -2311,4 +2328,5 @@ Color _sourceColor(BuildContext context, DataSource source) => switch (source) {
   DataSource.googleMaps => context.colors.primary,
   DataSource.openData => context.colors.primary,
   DataSource.osm => context.colors.primary,
+  DataSource.unknown => context.colors.surfaceContainerHighest,
 };

@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../config/app_config.dart';
+import '../../config.dart';
 import '../models/trip_feedback.dart';
 
 abstract interface class FeedbackRepository {
@@ -35,10 +35,7 @@ class LocalFeedbackRepository implements FeedbackRepository {
     String? baseUrl,
   }) : _client = client ?? http.Client(),
        _ratingsUri = Uri.parse(
-         baseUrl ??
-             (AppConfig.apiBaseUrl.isEmpty
-                 ? AppConfig.tripsApiBaseUrl
-                 : AppConfig.apiBaseUrl),
+         baseUrl ?? getBaseUrl(),
        ).resolve('/api/ratings');
 
   static const _storageKey = 'passenger.feedbackQueue.v1';

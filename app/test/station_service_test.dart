@@ -20,9 +20,18 @@ class _CountingTransitDataSource implements TransitDataSource {
 }
 
 void main() {
-  test('station service caches the shared stations asset dataset', () async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('default station service loads the canonical 817-station asset', () async {
+    final dataset = await StationService().load();
+
+    expect(dataset.stations, hasLength(817));
+    expect(dataset.meta!.stationCount, 817);
+  });
+
+  test('station service caches the shared canonical dataset', () async {
     final dataset = TransitDataset.fromJson(
-      jsonDecode(File('assets/data/stations.json').readAsStringSync())
+      jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
           as Map<String, dynamic>,
     );
     final source = _CountingTransitDataSource(dataset);

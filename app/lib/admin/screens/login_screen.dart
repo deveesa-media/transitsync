@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-import 'package:http/http.dart' as http;
 
 import '../../core/theme/app_spacing.dart';
+
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
@@ -22,7 +21,6 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _apiTokenController = TextEditingController();
   String? _error;
   bool _signingIn = false;
 
@@ -30,7 +28,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _apiTokenController.dispose();
     super.dispose();
   }
 
@@ -44,21 +41,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       final success = await ref
           .read(adminAuthProvider.notifier)
-          .signIn(
-            _emailController.text,
-            _passwordController.text,
-            apiToken: _apiTokenController.text,
-          );
+          .signIn(_emailController.text, _passwordController.text);
       if (!mounted) return;
       if (success) {
         context.go('/overview');
       } else {
         setState(() => _error = strings.invalidCredentials);
       }
-    } on TimeoutException {
-      if (mounted) setState(() => _error = strings.adminServerUnavailable);
-    } on http.ClientException {
-      if (mounted) setState(() => _error = strings.adminServerUnavailable);
+    } on AdminNotAuthorizedException {
+      if (mounted) setState(() => _error = 'Not authorized');
+    } on FirebaseAuthException catch (error) {
+      if (!mounted) return;
+      final invalidCredentials = {
+        'invalid-credential',
+        'user-not-found',
+        'wrong-password',
+        'invalid-email',
+      }.contains(error.code);
+      setState(() {
+        _error = invalidCredentials
+            ? strings.invalidCredentials
+            : error.message ?? error.code;
+      });
     } finally {
       if (mounted) setState(() => _signingIn = false);
     }
@@ -100,16 +104,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       obscureText: true,
                       onSubmitted: (_) => _signIn(),
                       decoration: InputDecoration(labelText: strings.password),
-                    ),
-                    TextField(
-                      key: const Key('admin_login_api_token'),
-                      controller: _apiTokenController,
-                      obscureText: true,
-                      onSubmitted: (_) => _signIn(),
-                      decoration: InputDecoration(
-                        labelText: strings.serverAdminToken,
-                        helperText: strings.serverAdminTokenHelp,
-                      ),
                     ),
                     if (_error case final error?)
                       Text(

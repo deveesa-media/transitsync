@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('dashboard identifies the experimental rule-based AI', (
+  testWidgets('dashboard omits experimental labels and keeps data limits', (
     tester,
   ) async {
     await _pumpDashboard(tester, const Locale('en'));
 
-    expect(find.textContaining('[AI تجريبي - Simulated]'), findsOneWidget);
-    expect(find.textContaining('Rule-Based'), findsOneWidget);
+    expect(find.textContaining('AI تجريبي'), findsNothing);
+    expect(find.textContaining('Rule-Based'), findsNothing);
     expect(find.textContaining('LSTM'), findsNothing);
   });
 

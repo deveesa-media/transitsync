@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../config/app_config.dart';
+import '../../config.dart';
 
 @immutable
 class CarbonImpactSummary {
@@ -62,12 +62,7 @@ class CarbonApiService {
     String? baseUrl,
     this.timeout = const Duration(seconds: 15),
   }) : _client = client ?? http.Client(),
-       _baseUri = Uri.parse(
-         baseUrl ??
-             (AppConfig.apiBaseUrl.isEmpty
-                 ? AppConfig.tripsApiBaseUrl
-                 : AppConfig.apiBaseUrl),
-       );
+       _baseUri = Uri.parse(baseUrl ?? getBaseUrl());
 
   static const _userIdKey = 'transitsync.carbon_user_id.v1';
   final SharedPreferences _preferences;

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/backend_trip.dart';
 import '../../core/models/map_journey.dart';
 import '../../core/providers/local_transit_provider.dart';
+import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/station_name_label.dart';
 import '../../core/utils/context_extensions.dart';
@@ -25,13 +26,28 @@ class BackendTripCard extends ConsumerWidget {
         .watch(favoritesProvider)
         .trips
         .any((saved) => saved.favoriteId == trip.favoriteId);
-    final favoriteActionLabel = context.langCode == 'ar'
-        ? isFavorite
-              ? 'إزالة من المفضلة'
-              : 'أضف للمفضلة'
-        : isFavorite
-        ? 'Remove from favorites'
-        : 'Add to favorites';
+    final stations = ref.watch(stationsProvider).asData?.value ?? const [];
+    String stationName(String code, String arabicFallback) {
+      final station = stations
+          .where((candidate) => candidate.id.toLowerCase() == code.toLowerCase())
+          .firstOrNull;
+      if (station != null) {
+        return stationDisplayName(context, station.name.of(context.langCode));
+      }
+      return context.langCode == 'ar'
+          ? arabicFallback
+          : l10n.stationWithoutName;
+    }
+
+    final favoriteActionLabel = isFavorite
+        ? l10n.tripFavoriteRemove
+        : l10n.tripFavoriteAdd;
+    final lineName = switch (trip.line.toUpperCase()) {
+      'M1' => l10n.adminLineOne,
+      'M2' => l10n.adminLineTwo,
+      'M3' => l10n.adminLineThree,
+      _ => trip.line,
+    };
 
     return Directionality(
       textDirection: context.langCode == 'ar'
@@ -49,8 +65,10 @@ class BackendTripCard extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'من ${metroStationDisplayName(context, trip.fromNameAr)}'
-                        ' إلى ${metroStationDisplayName(context, trip.toNameAr)}',
+                        l10n.aiChatRouteEndpoints(
+                          stationName(trip.fromCode, trip.fromNameAr),
+                          stationName(trip.toCode, trip.toNameAr),
+                        ),
                         softWrap: true,
                         textAlign: TextAlign.start,
                         style: context.text.titleMedium,
@@ -68,12 +86,12 @@ class BackendTripCard extends ConsumerWidget {
                   ],
                 ),
                 if (trip.departureTime != null)
-                  Text('وقت القيام: ${trip.departureTime}', softWrap: true),
-                Text(trip.line, softWrap: true),
-                Text(
-                  'المدة: ${trip.durationMin} ${l10n.minUnit}',
-                  softWrap: true,
-                ),
+                  Text(
+                    l10n.tripDepartureTime(trip.departureTime!),
+                    softWrap: true,
+                  ),
+                Text(lineName, softWrap: true),
+                Text(l10n.durationShort(trip.durationMin), softWrap: true),
                 Text(l10n.transfersCount(trip.transfers), softWrap: true),
                 if (onShowOnMap != null)
                   Align(
@@ -85,7 +103,7 @@ class BackendTripCard extends ConsumerWidget {
                         color: context.colors.primary,
                       ),
                       label: Text(
-                        'عرض على الخريطة',
+                        l10n.tripShowOnMap,
                         style: TextStyle(
                           color: context.colors.primary,
                           fontWeight: FontWeight.w700,
@@ -102,7 +120,7 @@ class BackendTripCard extends ConsumerWidget {
               top: AppSpacing.xs,
             ),
             child: Text(
-              'مواعيد من جداول تاريخية - قد تختلف عن جدول اليوم',
+              l10n.historicalScheduleNotice,
               softWrap: true,
               style: context.text.bodySmall?.copyWith(
                 color: context.colors.onSurfaceVariant,

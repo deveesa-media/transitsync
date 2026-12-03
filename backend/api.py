@@ -26,9 +26,11 @@ from fastapi import (
     HTTPException,
     Query,
     Request,
+    Response,
     WebSocket,
     WebSocketDisconnect,
 )
+from fastapi.responses import JSONResponse
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 
@@ -114,6 +116,109 @@ class FarePayload(StrictModel):
         return self
 
 
+class CairoFarePayload(StrictModel):
+    mode: Annotated[str, Field(min_length=1, max_length=80)]
+    min_stations: Annotated[int, Field(ge=1)]
+    max_stations: Annotated[int, Field(ge=1)]
+    price_egp: Annotated[float, Field(ge=0, allow_inf_nan=False)]
+    source: Annotated[str, Field(min_length=1, max_length=300)]
+
+    @model_validator(mode="after")
+    def validate_station_range(self):
+        if self.max_stations < self.min_stations:
+            raise ValueError("max_stations must be at least min_stations")
+        if not self.mode.strip() or not self.source.strip():
+            raise ValueError("mode and source must not be blank")
+        return self
+
+
+class CairoSchedulePayload(StrictModel):
+    mode: Annotated[str, Field(min_length=1, max_length=80)]
+    line: Annotated[str, Field(min_length=1, max_length=120)]
+    first_trip: Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
+    last_trip: Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
+    frequency_peak_min: Annotated[int, Field(ge=1)]
+    frequency_offpeak_min: Annotated[int, Field(ge=1)]
+    notes: Annotated[str, Field(max_length=500)]
+
+    @model_validator(mode="after")
+    def validate_schedule_times(self):
+        if not self.mode.strip() or not self.line.strip():
+            raise ValueError("mode and line must not be blank")
+        return self
+
+
+class TrainStopPayload(StrictModel):
+    station_name: Annotated[str, Field(min_length=1, max_length=160)]
+    station_order: Annotated[int, Field(ge=1)]
+    arrival_time: (
+        Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")] | None
+    ) = None
+    departure_time: (
+        Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")] | None
+    ) = None
+
+    @model_validator(mode="after")
+    def validate_station_name(self):
+        if not self.station_name.strip():
+            raise ValueError("station_name must not be blank")
+        return self
+
+
+class TrainRoutePayload(StrictModel):
+    transport_type: Literal["Train"]
+    train_number: Annotated[str, Field(min_length=1, max_length=80)]
+    from_station: Annotated[str, Field(min_length=1, max_length=160)]
+    to_station: Annotated[str, Field(min_length=1, max_length=160)]
+    fare_class: Literal["VIP", "Regular"]
+    price_first_egp: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    price_second_egp: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    price_min_egp: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    price_max_egp: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    booking_link: Annotated[str, Field(max_length=2048)] | None = None
+    source_url: Annotated[str, Field(max_length=2048)] | None = None
+    stops: Annotated[list[TrainStopPayload], Field(min_length=2)]
+
+    @model_validator(mode="after")
+    def validate_train_route(self):
+        if not all(
+            value.strip()
+            for value in (self.train_number, self.from_station, self.to_station)
+        ):
+            raise ValueError("train number and endpoints must not be blank")
+
+        orders = [stop.station_order for stop in self.stops]
+        if orders != list(range(1, len(self.stops) + 1)):
+            raise ValueError("stops must be ordered consecutively from 1")
+        if (
+            self.stops[0].station_name != self.from_station
+            or self.stops[-1].station_name != self.to_station
+        ):
+            raise ValueError("first and last stops must match the route endpoints")
+
+        if self.fare_class == "VIP":
+            if (
+                self.price_first_egp is None
+                or self.price_second_egp is None
+                or self.price_min_egp is not None
+                or self.price_max_egp is not None
+            ):
+                raise ValueError("VIP routes require first and second class fares")
+        elif (
+            self.price_min_egp is None
+            or self.price_max_egp is None
+            or self.price_first_egp is not None
+            or self.price_second_egp is not None
+        ):
+            raise ValueError("regular routes require minimum and maximum fares")
+
+        for field in ("booking_link", "source_url"):
+            value = getattr(self, field)
+            if value and not _valid_http_url(value):
+                raise ValueError(f"{field} must be an HTTP(S) URL")
+        return self
+
+
 class EmissionFactorPayload(StrictModel):
     mode: Annotated[str, Field(min_length=1, max_length=80)]
     kg_co2e_per_km: Annotated[float, Field(gt=0, allow_inf_nan=False)]
@@ -149,6 +254,83 @@ class AIReportPayload(StrictModel):
 class CrowdReportPayload(StrictModel):
     station_code: Annotated[str, Field(min_length=1, max_length=120)]
     crowd_level: Literal["low", "medium", "high"]
+
+
+class StationLineSchedulePayload(StrictModel):
+    line: Annotated[str, Field(min_length=1, max_length=80)]
+    station_order: Annotated[int, Field(ge=1)]
+    arrival_time: Annotated[
+        str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$")
+    ]
+    departure_time: Annotated[
+        str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$")
+    ]
+    train_number: Annotated[str, Field(min_length=1, max_length=120)]
+
+    @model_validator(mode="after")
+    def validate_line(self):
+        if not self.line.strip() or not self.train_number.strip():
+            raise ValueError("line and train_number must not be blank")
+        return self
+
+
+class StationPayload(StrictModel):
+    arabic_name: Annotated[str, Field(min_length=1, max_length=200)]
+    english_name: Annotated[str, Field(min_length=1, max_length=200)]
+    city: Annotated[str, Field(min_length=1, max_length=120)]
+    governorate: Annotated[str, Field(min_length=1, max_length=120)]
+    modes: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=80)]],
+        Field(min_length=1),
+    ]
+    is_active: bool = True
+    line: Annotated[str, Field(max_length=240)] | None = None
+    is_transfer: bool = False
+    station_order: Annotated[int, Field(ge=1)] | None = None
+    arrival_time: Annotated[
+        str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$")
+    ] | None = None
+    departure_time: Annotated[
+        str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$")
+    ] | None = None
+    line_schedules: list[StationLineSchedulePayload] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_station_names(self):
+        for field in ("arabic_name", "english_name", "city", "governorate"):
+            if not getattr(self, field).strip():
+                raise ValueError(f"{field} must not be blank")
+        if any(not mode.strip() for mode in self.modes):
+            raise ValueError("modes must not contain blank values")
+        if self.line is not None and not self.line.strip():
+            raise ValueError("line must not be blank when provided")
+        schedule_lines = [item.line.casefold() for item in self.line_schedules]
+        if len(schedule_lines) != len(set(schedule_lines)):
+            raise ValueError("line_schedules must contain one entry per line")
+        return self
+
+
+class StationMetadataPayload(StrictModel):
+    line: Annotated[str, Field(min_length=1, max_length=240)]
+    is_transfer: bool
+
+    @model_validator(mode="after")
+    def validate_line(self):
+        if not self.line.strip():
+            raise ValueError("line must not be blank")
+        return self
+
+
+class StationMetadataAssignment(StrictModel):
+    station_id: Annotated[str, Field(min_length=1, max_length=80)]
+    line: Annotated[str, Field(min_length=1, max_length=240)]
+    is_transfer: bool
+
+
+class StationMetadataBatchPayload(StrictModel):
+    items: Annotated[
+        list[StationMetadataAssignment], Field(min_length=1, max_length=1000)
+    ]
 
 
 class CarbonJourneyPayload(StrictModel):
@@ -229,6 +411,58 @@ class BackendStore:
             );
             CREATE INDEX IF NOT EXISTS schedules_next
                 ON schedules(from_code, to_code, departure_at, verified);
+            CREATE TABLE IF NOT EXISTS stations (
+                id TEXT PRIMARY KEY,
+                arabic_name TEXT NOT NULL,
+                english_name TEXT NOT NULL,
+                city TEXT NOT NULL,
+                governorate TEXT NOT NULL,
+                modes_json TEXT NOT NULL,
+                is_active INTEGER NOT NULL,
+                identity_key TEXT NOT NULL UNIQUE,
+                line TEXT,
+                is_transfer INTEGER NOT NULL DEFAULT 0,
+                station_order INTEGER,
+                arrival_time TEXT,
+                departure_time TEXT,
+                line_schedules_json TEXT NOT NULL DEFAULT '[]',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS cairo_fares (
+                id TEXT PRIMARY KEY,
+                mode TEXT NOT NULL,
+                min_stations INTEGER NOT NULL,
+                max_stations INTEGER NOT NULL,
+                price_egp REAL NOT NULL,
+                source TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                UNIQUE(mode, min_stations, max_stations)
+            );
+            CREATE TABLE IF NOT EXISTS cairo_schedules (
+                id TEXT PRIMARY KEY,
+                mode TEXT NOT NULL,
+                line TEXT NOT NULL,
+                first_trip TEXT NOT NULL,
+                last_trip TEXT NOT NULL,
+                frequency_peak_min INTEGER NOT NULL,
+                frequency_offpeak_min INTEGER NOT NULL,
+                notes TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                UNIQUE(mode, line)
+            );
+            CREATE TABLE IF NOT EXISTS train_routes (
+                id TEXT PRIMARY KEY,
+                train_number TEXT NOT NULL,
+                from_station TEXT NOT NULL,
+                to_station TEXT NOT NULL,
+                identity_key TEXT NOT NULL UNIQUE,
+                payload_json TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS train_routes_number
+                ON train_routes(train_number, from_station, to_station);
             CREATE TABLE IF NOT EXISTS fare_prices (
                 id TEXT PRIMARY KEY,
                 from_code TEXT NOT NULL,
@@ -356,6 +590,14 @@ class BackendStore:
             """
         )
         migrations = {
+            "stations": {
+                "line": "TEXT",
+                "is_transfer": "INTEGER NOT NULL DEFAULT 0",
+                "station_order": "INTEGER",
+                "arrival_time": "TEXT",
+                "departure_time": "TEXT",
+                "line_schedules_json": "TEXT NOT NULL DEFAULT '[]'",
+            },
             "schedules": {
                 "transport_type": "TEXT",
                 "line": "TEXT",
@@ -441,6 +683,484 @@ class BackendStore:
                 f"SELECT * FROM {table} ORDER BY created_at DESC, id DESC"
             ).fetchall()
         return [self._record_row(table, row) for row in rows]
+
+    def create_cairo_fare(
+        self, payload: CairoFarePayload
+    ) -> tuple[dict[str, Any], bool]:
+        body = payload.model_dump(mode="json")
+        now = _iso(_utc_now())
+        fare_id = str(uuid.uuid4())
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                """
+                INSERT OR IGNORE INTO cairo_fares (
+                    id,mode,min_stations,max_stations,price_egp,source,updated_at
+                ) VALUES (?,?,?,?,?,?,?)
+                """,
+                (
+                    fare_id,
+                    body["mode"],
+                    body["min_stations"],
+                    body["max_stations"],
+                    body["price_egp"],
+                    body["source"],
+                    now,
+                ),
+            )
+            row = connection.execute(
+                """
+                SELECT * FROM cairo_fares
+                WHERE mode = ? AND min_stations = ? AND max_stations = ?
+                """,
+                (body["mode"], body["min_stations"], body["max_stations"]),
+            ).fetchone()
+        if row is None:
+            raise RuntimeError("Fare insert did not produce a persisted record.")
+        created = cursor.rowcount == 1
+        return {**dict(row), "duplicate": not created}, created
+
+    def list_cairo_fares(self, mode: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM cairo_fares"
+        parameters: tuple[str, ...] = ()
+        if mode is not None:
+            query += " WHERE lower(mode) = lower(?)"
+            parameters = (mode,)
+        query += " ORDER BY mode, min_stations, max_stations"
+        with closing(self._connect()) as connection:
+            rows = connection.execute(query, parameters).fetchall()
+        return [dict(row) for row in rows]
+
+    def get_cairo_fare(self, fare_id: str) -> dict[str, Any] | None:
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                "SELECT * FROM cairo_fares WHERE id = ?", (fare_id,)
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def update_cairo_fare(
+        self, fare_id: str, payload: CairoFarePayload
+    ) -> dict[str, Any] | None:
+        body = payload.model_dump(mode="json")
+        now = _iso(_utc_now())
+        with closing(self._connect()) as connection, connection:
+            existing = connection.execute(
+                "SELECT id FROM cairo_fares WHERE id = ?", (fare_id,)
+            ).fetchone()
+            if existing is None:
+                return None
+            duplicate = connection.execute(
+                """
+                SELECT id FROM cairo_fares
+                WHERE mode = ? AND min_stations = ? AND max_stations = ? AND id != ?
+                """,
+                (
+                    body["mode"],
+                    body["min_stations"],
+                    body["max_stations"],
+                    fare_id,
+                ),
+            ).fetchone()
+            if duplicate is not None:
+                raise ValueError("A fare already exists for this mode and range.")
+            connection.execute(
+                """
+                UPDATE cairo_fares SET mode = ?, min_stations = ?,
+                    max_stations = ?, price_egp = ?, source = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    body["mode"],
+                    body["min_stations"],
+                    body["max_stations"],
+                    body["price_egp"],
+                    body["source"],
+                    now,
+                    fare_id,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM cairo_fares WHERE id = ?", (fare_id,)
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def delete_cairo_fare(self, fare_id: str) -> bool:
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                "DELETE FROM cairo_fares WHERE id = ?", (fare_id,)
+            )
+        return bool(cursor.rowcount)
+
+    def calculate_cairo_fare(self, mode: str, stations: int) -> dict[str, Any] | None:
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                """
+                SELECT * FROM cairo_fares
+                WHERE lower(mode) = lower(?)
+                  AND min_stations <= ? AND max_stations >= ?
+                ORDER BY min_stations
+                LIMIT 1
+                """,
+                (mode, stations, stations),
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def create_cairo_schedule(
+        self, payload: CairoSchedulePayload
+    ) -> tuple[dict[str, Any], bool]:
+        body = payload.model_dump(mode="json")
+        now = _iso(_utc_now())
+        schedule_id = str(uuid.uuid4())
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                """
+                INSERT OR IGNORE INTO cairo_schedules (
+                    id,mode,line,first_trip,last_trip,frequency_peak_min,
+                    frequency_offpeak_min,notes,updated_at
+                ) VALUES (?,?,?,?,?,?,?,?,?)
+                """,
+                (
+                    schedule_id,
+                    body["mode"],
+                    body["line"],
+                    body["first_trip"],
+                    body["last_trip"],
+                    body["frequency_peak_min"],
+                    body["frequency_offpeak_min"],
+                    body["notes"],
+                    now,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM cairo_schedules WHERE mode = ? AND line = ?",
+                (body["mode"], body["line"]),
+            ).fetchone()
+        if row is None:
+            raise RuntimeError("Schedule insert did not produce a persisted record.")
+        created = cursor.rowcount == 1
+        return {**dict(row), "duplicate": not created}, created
+
+    def get_cairo_schedule(self, schedule_id: str) -> dict[str, Any] | None:
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                "SELECT * FROM cairo_schedules WHERE id = ?", (schedule_id,)
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def update_cairo_schedule(
+        self, schedule_id: str, payload: CairoSchedulePayload
+    ) -> dict[str, Any] | None:
+        body = payload.model_dump(mode="json")
+        now = _iso(_utc_now())
+        with closing(self._connect()) as connection, connection:
+            existing = connection.execute(
+                "SELECT id FROM cairo_schedules WHERE id = ?", (schedule_id,)
+            ).fetchone()
+            if existing is None:
+                return None
+            duplicate = connection.execute(
+                """
+                SELECT id FROM cairo_schedules
+                WHERE mode = ? AND line = ? AND id != ?
+                """,
+                (body["mode"], body["line"], schedule_id),
+            ).fetchone()
+            if duplicate is not None:
+                raise ValueError("A schedule already exists for this mode and line.")
+            connection.execute(
+                """
+                UPDATE cairo_schedules SET mode = ?, line = ?, first_trip = ?,
+                    last_trip = ?, frequency_peak_min = ?,
+                    frequency_offpeak_min = ?, notes = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    body["mode"],
+                    body["line"],
+                    body["first_trip"],
+                    body["last_trip"],
+                    body["frequency_peak_min"],
+                    body["frequency_offpeak_min"],
+                    body["notes"],
+                    now,
+                    schedule_id,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM cairo_schedules WHERE id = ?", (schedule_id,)
+            ).fetchone()
+        return dict(row) if row is not None else None
+
+    def delete_cairo_schedule(self, schedule_id: str) -> bool:
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                "DELETE FROM cairo_schedules WHERE id = ?", (schedule_id,)
+            )
+        return bool(cursor.rowcount)
+
+    def list_cairo_schedules(
+        self, mode: str | None = None, line: str | None = None
+    ) -> list[dict[str, Any]]:
+        filters = []
+        parameters: list[str] = []
+        if mode is not None:
+            filters.append("lower(mode) = lower(?)")
+            parameters.append(mode)
+        if line is not None:
+            filters.append("lower(line) = lower(?)")
+            parameters.append(line)
+        query = "SELECT * FROM cairo_schedules"
+        if filters:
+            query += " WHERE " + " AND ".join(filters)
+        query += " ORDER BY mode, line"
+        with closing(self._connect()) as connection:
+            rows = connection.execute(query, parameters).fetchall()
+        return [dict(row) for row in rows]
+
+    @staticmethod
+    def _train_route_identity(body: dict[str, Any]) -> str:
+        identity = [
+            body[key].strip().casefold()
+            for key in ("train_number", "from_station", "to_station")
+        ]
+        return json.dumps(identity, ensure_ascii=False, separators=(",", ":"))
+
+    @staticmethod
+    def _train_route_row(row: sqlite3.Row) -> dict[str, Any]:
+        route = json.loads(row["payload_json"])
+        route.update(
+            id=row["id"],
+            created_at=row["created_at"],
+            updated_at=row["updated_at"],
+        )
+        return route
+
+    def create_train_route(
+        self, payload: TrainRoutePayload
+    ) -> tuple[dict[str, Any], bool]:
+        body = payload.model_dump(mode="json")
+        identity_key = self._train_route_identity(body)
+        now = _iso(_utc_now())
+        route_id = str(uuid.uuid4())
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                """
+                INSERT OR IGNORE INTO train_routes (
+                    id,train_number,from_station,to_station,identity_key,
+                    payload_json,created_at,updated_at
+                ) VALUES (?,?,?,?,?,?,?,?)
+                """,
+                (
+                    route_id,
+                    body["train_number"],
+                    body["from_station"],
+                    body["to_station"],
+                    identity_key,
+                    self._json(body),
+                    now,
+                    now,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM train_routes WHERE identity_key = ?",
+                (identity_key,),
+            ).fetchone()
+        if row is None:
+            raise RuntimeError("Train route insert did not produce a persisted record.")
+        created = cursor.rowcount == 1
+        return {**self._train_route_row(row), "duplicate": not created}, created
+
+    def list_train_routes(self) -> list[dict[str, Any]]:
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT * FROM train_routes
+                ORDER BY train_number, from_station, to_station
+                """
+            ).fetchall()
+        return [self._train_route_row(row) for row in rows]
+
+    @staticmethod
+    def _station_identity(body: dict[str, Any]) -> str:
+        identity = [
+            body[key].strip().casefold()
+            for key in ("arabic_name", "english_name", "city", "governorate")
+        ]
+        return json.dumps(identity, ensure_ascii=False, separators=(",", ":"))
+
+    @staticmethod
+    def _station_row(row: sqlite3.Row) -> dict[str, Any]:
+        station = dict(row)
+        station["modes"] = json.loads(station.pop("modes_json"))
+        station["line_schedules"] = json.loads(
+            station.pop("line_schedules_json")
+        )
+        station["is_active"] = bool(station["is_active"])
+        station["is_transfer"] = bool(station["is_transfer"])
+        station.pop("identity_key")
+        return station
+
+    def create_station(self, payload: StationPayload) -> tuple[dict[str, Any], bool]:
+        body = payload.model_dump(mode="json")
+        identity_key = self._station_identity(body)
+        now = _iso(_utc_now())
+        station_id = str(uuid.uuid4())
+        with closing(self._connect()) as connection, connection:
+            row = connection.execute(
+                "SELECT * FROM stations WHERE identity_key = ?", (identity_key,)
+            ).fetchone()
+            if row is not None:
+                return {**self._station_row(row), "duplicate": True}, False
+            cursor = connection.execute(
+                """
+                INSERT OR IGNORE INTO stations (
+                    id,arabic_name,english_name,city,governorate,modes_json,
+                    is_active,identity_key,line,is_transfer,station_order,
+                    arrival_time,departure_time,line_schedules_json,
+                    created_at,updated_at
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                (
+                    station_id,
+                    body["arabic_name"],
+                    body["english_name"],
+                    body["city"],
+                    body["governorate"],
+                    json.dumps(body["modes"], ensure_ascii=False),
+                    int(body["is_active"]),
+                    identity_key,
+                    body["line"],
+                    int(body["is_transfer"]),
+                    body["station_order"],
+                    body["arrival_time"],
+                    body["departure_time"],
+                    json.dumps(
+                        body["line_schedules"], ensure_ascii=False
+                    ),
+                    now,
+                    now,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM stations WHERE identity_key = ?", (identity_key,)
+            ).fetchone()
+        if row is None:
+            raise RuntimeError("Station insert did not produce a persisted record.")
+        created = cursor.rowcount == 1
+        return {**self._station_row(row), "duplicate": not created}, created
+
+    def update_station_metadata(
+        self, station_id: str, payload: StationMetadataPayload
+    ) -> dict[str, Any] | None:
+        now = _iso(_utc_now())
+        with closing(self._connect()) as connection, connection:
+            cursor = connection.execute(
+                """
+                UPDATE stations SET line = ?, is_transfer = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (payload.line, int(payload.is_transfer), now, station_id),
+            )
+            if not cursor.rowcount:
+                return None
+            row = connection.execute(
+                "SELECT * FROM stations WHERE id = ?", (station_id,)
+            ).fetchone()
+        return self._station_row(row) if row is not None else None
+
+    def update_station(
+        self, station_id: str, payload: StationPayload
+    ) -> dict[str, Any] | None:
+        body = payload.model_dump(mode="json")
+        identity_key = self._station_identity(body)
+        now = _iso(_utc_now())
+        with closing(self._connect()) as connection, connection:
+            existing = connection.execute(
+                "SELECT id FROM stations WHERE id = ?", (station_id,)
+            ).fetchone()
+            if existing is None:
+                return None
+            duplicate = connection.execute(
+                "SELECT id FROM stations WHERE identity_key = ? AND id != ?",
+                (identity_key, station_id),
+            ).fetchone()
+            if duplicate is not None:
+                raise ValueError("A station with the same identity already exists.")
+            connection.execute(
+                """
+                UPDATE stations SET
+                    arabic_name = ?, english_name = ?, city = ?, governorate = ?,
+                    modes_json = ?, is_active = ?, identity_key = ?, line = ?,
+                    is_transfer = ?, station_order = ?, arrival_time = ?,
+                    departure_time = ?, line_schedules_json = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    body["arabic_name"],
+                    body["english_name"],
+                    body["city"],
+                    body["governorate"],
+                    json.dumps(body["modes"], ensure_ascii=False),
+                    int(body["is_active"]),
+                    identity_key,
+                    body["line"],
+                    int(body["is_transfer"]),
+                    body["station_order"],
+                    body["arrival_time"],
+                    body["departure_time"],
+                    json.dumps(
+                        body["line_schedules"], ensure_ascii=False
+                    ),
+                    now,
+                    station_id,
+                ),
+            )
+            row = connection.execute(
+                "SELECT * FROM stations WHERE id = ?", (station_id,)
+            ).fetchone()
+        return self._station_row(row) if row is not None else None
+
+    def update_station_metadata_batch(
+        self, payload: StationMetadataBatchPayload
+    ) -> list[dict[str, Any]]:
+        updates = [
+            (
+                item.line,
+                int(item.is_transfer),
+                _iso(_utc_now()),
+                item.station_id,
+            )
+            for item in payload.items
+        ]
+        station_ids = [item.station_id for item in payload.items]
+        with closing(self._connect()) as connection, connection:
+            placeholders = ",".join("?" for _ in station_ids)
+            rows = connection.execute(
+                f"SELECT id FROM stations WHERE id IN ({placeholders})",
+                station_ids,
+            ).fetchall()
+            found = {row["id"] for row in rows}
+            missing = sorted(set(station_ids) - found)
+            if missing:
+                raise ValueError(f"Unknown station IDs: {', '.join(missing)}")
+            connection.executemany(
+                """
+                UPDATE stations SET line = ?, is_transfer = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                updates,
+            )
+            result_rows = connection.execute(
+                f"SELECT * FROM stations WHERE id IN ({placeholders})",
+                station_ids,
+            ).fetchall()
+        return [self._station_row(row) for row in result_rows]
+
+    def list_stations(self) -> list[dict[str, Any]]:
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                "SELECT * FROM stations ORDER BY created_at, id"
+            ).fetchall()
+        return [self._station_row(row) for row in rows]
 
     @staticmethod
     def _record_row(table: str, row: sqlite3.Row) -> dict[str, Any]:
@@ -1343,11 +2063,142 @@ def list_carbon_journeys(request: Request, limit: Annotated[int, Query(ge=1, le=
     return {"journeys": _store(request).list_carbon_records(limit)}
 
 
+@router.get("/api/admin/stations", dependencies=[Depends(require_admin)])
+def list_admin_stations(request: Request):
+    return {"items": _store(request).list_stations()}
+
+
+@router.post(
+    "/api/admin/stations",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def create_admin_station(payload: StationPayload, request: Request):
+    station, created = _store(request).create_station(payload)
+    if created:
+        await _emit(request, "station.created", "stations", station["id"])
+    return JSONResponse(
+        status_code=201 if created else 200,
+        content=station,
+    )
+
+
+@router.patch(
+    "/api/admin/stations/metadata",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def update_admin_station_metadata_batch(
+    payload: StationMetadataBatchPayload, request: Request
+):
+    try:
+        stations = _store(request).update_station_metadata_batch(payload)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    await _emit(request, "station.metadata_updated", "stations", None)
+    return {"items": stations}
+
+
+@router.patch(
+    "/api/admin/stations/{station_id}",
+    dependencies=[Depends(require_admin)],
+)
+async def update_admin_station(
+    station_id: str, payload: StationMetadataPayload, request: Request
+):
+    station = _store(request).update_station_metadata(station_id, payload)
+    if station is None:
+        raise HTTPException(status_code=404, detail="station_not_found")
+    await _emit(request, "station.updated", "stations", station_id)
+    return station
+
+
+@router.put(
+    "/api/admin/stations/{station_id}",
+    dependencies=[Depends(require_admin)],
+)
+async def replace_admin_station(
+    station_id: str, payload: StationPayload, request: Request
+):
+    try:
+        station = _store(request).update_station(station_id, payload)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    if station is None:
+        raise HTTPException(status_code=404, detail="station_not_found")
+    await _emit(request, "station.updated", "stations", station_id)
+    return station
+
+
+@router.get("/api/stations/transfers")
+def list_station_transfers(request: Request):
+    stations = _store(request).list_stations()
+    return {"items": [station for station in stations if station["is_transfer"]]}
+
+
+@router.get("/api/fares")
+def list_cairo_fares(
+    request: Request,
+    mode: Annotated[str | None, Query(min_length=1, max_length=80)] = None,
+):
+    return {"items": _store(request).list_cairo_fares(mode)}
+
+
+@router.get("/api/fares/calculate")
+def calculate_cairo_fare(
+    request: Request,
+    mode: Annotated[str, Query(min_length=1, max_length=80)],
+    stations: Annotated[int, Query(ge=1)],
+):
+    fare = _store(request).calculate_cairo_fare(mode, stations)
+    if fare is None:
+        raise HTTPException(status_code=404, detail="fare_not_found")
+    return {
+        "mode": fare["mode"],
+        "stations": stations,
+        "price_egp": fare["price_egp"],
+        "fare": fare,
+    }
+
+
+@router.get("/api/schedules")
+def list_cairo_schedules(
+    request: Request,
+    mode: Annotated[str | None, Query(min_length=1, max_length=80)] = None,
+    line: Annotated[str | None, Query(min_length=1, max_length=120)] = None,
+):
+    return {"items": _store(request).list_cairo_schedules(mode, line)}
+
+
+@router.get("/api/trains")
+def list_train_routes(request: Request):
+    return {"items": _store(request).list_train_routes()}
+
+
+@router.post(
+    "/api/admin/trains",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def create_admin_train_route(payload: TrainRoutePayload, request: Request):
+    route, created = _store(request).create_train_route(payload)
+    if created:
+        await _emit(request, "train_route.created", "train_routes", route["id"])
+    return JSONResponse(
+        status_code=201 if created else 200,
+        content=route,
+    )
+
+
 def _admin_crud(
     path: str,
     resource: Literal["schedules", "fare_prices", "emission_factors"],
     payload_type: type[BaseModel],
     event_name: str,
+    register_create: bool = True,
+    register_item_get: bool = True,
+    register_update: bool = True,
+    register_delete: bool = True,
 ):
     def list_items(request: Request):
         return {"items": _store(request).list_records(resource)}
@@ -1379,26 +2230,201 @@ def _admin_crud(
         path, list_items, methods=["GET"], dependencies=[Depends(require_admin)],
         name=f"list_{resource}",
     )
-    router.add_api_route(
-        path, create_item, methods=["POST"], status_code=201,
-        dependencies=[Depends(require_admin)], name=f"create_{resource}",
-    )
-    router.add_api_route(
-        f"{path}/{{record_id}}", get_item, methods=["GET"],
-        dependencies=[Depends(require_admin)], name=f"get_{resource}",
-    )
-    router.add_api_route(
-        f"{path}/{{record_id}}", update_item, methods=["PUT"],
-        dependencies=[Depends(require_admin)], name=f"update_{resource}",
-    )
-    router.add_api_route(
-        f"{path}/{{record_id}}", delete_item, methods=["DELETE"],
-        status_code=204, dependencies=[Depends(require_admin)],
-        name=f"delete_{resource}",
-    )
+    if register_create:
+        router.add_api_route(
+            path, create_item, methods=["POST"], status_code=201,
+            dependencies=[Depends(require_admin)], name=f"create_{resource}",
+        )
+    if register_item_get:
+        router.add_api_route(
+            f"{path}/{{record_id}}", get_item, methods=["GET"],
+            dependencies=[Depends(require_admin)], name=f"get_{resource}",
+        )
+    if register_update:
+        router.add_api_route(
+            f"{path}/{{record_id}}", update_item, methods=["PUT"],
+            dependencies=[Depends(require_admin)], name=f"update_{resource}",
+        )
+    if register_delete:
+        router.add_api_route(
+            f"{path}/{{record_id}}", delete_item, methods=["DELETE"],
+            status_code=204, dependencies=[Depends(require_admin)],
+            name=f"delete_{resource}",
+        )
 
-_admin_crud("/api/admin/schedules", "schedules", SchedulePayload, "schedule")
-_admin_crud("/api/admin/fares", "fare_prices", FarePayload, "fare")
+
+@router.post(
+    "/api/admin/fares",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def create_admin_fare(
+    payload: FarePayload | CairoFarePayload, request: Request
+):
+    if isinstance(payload, FarePayload):
+        record = _store(request).create_record("fare_prices", payload)
+        await _emit(request, "fare.created", "fare_prices", record["id"])
+        return JSONResponse(status_code=201, content=record)
+    record, created = _store(request).create_cairo_fare(payload)
+    if created:
+        await _emit(request, "fare.created", "cairo_fares", record["id"])
+    return JSONResponse(status_code=201 if created else 200, content=record)
+
+
+@router.post(
+    "/api/admin/schedules",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def create_admin_schedule(
+    payload: SchedulePayload | CairoSchedulePayload, request: Request
+):
+    if isinstance(payload, SchedulePayload):
+        record = _store(request).create_record("schedules", payload)
+        await _emit(request, "schedule.created", "schedules", record["id"])
+        return JSONResponse(status_code=201, content=record)
+    record, created = _store(request).create_cairo_schedule(payload)
+    if created:
+        await _emit(request, "schedule.created", "cairo_schedules", record["id"])
+    return JSONResponse(status_code=201 if created else 200, content=record)
+
+
+@router.get(
+    "/api/admin/fares/{record_id}",
+    dependencies=[Depends(require_admin)],
+)
+def get_admin_fare(record_id: str, request: Request):
+    store = _store(request)
+    record = store.get_cairo_fare(record_id) or store.get_record(
+        "fare_prices", record_id
+    )
+    return _raise_if_not_found(record, "fare")
+
+
+@router.put(
+    "/api/admin/fares/{record_id}",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def update_admin_fare(
+    record_id: str, payload: FarePayload | CairoFarePayload, request: Request
+):
+    store = _store(request)
+    try:
+        if store.get_cairo_fare(record_id) is not None:
+            if not isinstance(payload, CairoFarePayload):
+                raise HTTPException(
+                    status_code=422, detail="A fare-band payload is required."
+                )
+            record = store.update_cairo_fare(record_id, payload)
+            resource = "cairo_fares"
+        else:
+            if not isinstance(payload, FarePayload):
+                raise HTTPException(
+                    status_code=422, detail="A route-fare payload is required."
+                )
+            record = store.update_record("fare_prices", record_id, payload)
+            resource = "fare_prices"
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    _raise_if_not_found(record, "fare")
+    await _emit(request, "fare.updated", resource, record_id)
+    return record
+
+
+@router.delete(
+    "/api/admin/fares/{record_id}",
+    status_code=204,
+    dependencies=[Depends(require_admin)],
+)
+async def delete_admin_fare(record_id: str, request: Request):
+    store = _store(request)
+    if store.delete_cairo_fare(record_id):
+        resource = "cairo_fares"
+    elif store.delete_record("fare_prices", record_id):
+        resource = "fare_prices"
+    else:
+        raise HTTPException(status_code=404, detail="fare_not_found")
+    await _emit(request, "fare.deleted", resource, record_id)
+    return Response(status_code=204)
+
+
+@router.get(
+    "/api/admin/schedules/{record_id}",
+    dependencies=[Depends(require_admin)],
+)
+def get_admin_schedule(record_id: str, request: Request):
+    store = _store(request)
+    record = store.get_cairo_schedule(record_id) or store.get_record(
+        "schedules", record_id
+    )
+    return _raise_if_not_found(record, "schedule")
+
+
+@router.put(
+    "/api/admin/schedules/{record_id}",
+    dependencies=[Depends(require_admin)],
+    response_model=None,
+)
+async def update_admin_schedule(
+    record_id: str,
+    payload: SchedulePayload | CairoSchedulePayload,
+    request: Request,
+):
+    store = _store(request)
+    try:
+        if store.get_cairo_schedule(record_id) is not None:
+            if not isinstance(payload, CairoSchedulePayload):
+                raise HTTPException(
+                    status_code=422, detail="An operating-schedule payload is required."
+                )
+            record = store.update_cairo_schedule(record_id, payload)
+            resource = "cairo_schedules"
+        else:
+            if not isinstance(payload, SchedulePayload):
+                raise HTTPException(
+                    status_code=422, detail="A trip-schedule payload is required."
+                )
+            record = store.update_record("schedules", record_id, payload)
+            resource = "schedules"
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    _raise_if_not_found(record, "schedule")
+    await _emit(request, "schedule.updated", resource, record_id)
+    return record
+
+
+@router.delete(
+    "/api/admin/schedules/{record_id}",
+    status_code=204,
+    dependencies=[Depends(require_admin)],
+)
+async def delete_admin_schedule(record_id: str, request: Request):
+    store = _store(request)
+    if store.delete_cairo_schedule(record_id):
+        resource = "cairo_schedules"
+    elif store.delete_record("schedules", record_id):
+        resource = "schedules"
+    else:
+        raise HTTPException(status_code=404, detail="schedule_not_found")
+    await _emit(request, "schedule.deleted", resource, record_id)
+    return Response(status_code=204)
+
+
+_admin_crud(
+    "/api/admin/schedules", "schedules", SchedulePayload, "schedule",
+    register_create=False,
+    register_item_get=False,
+    register_update=False,
+    register_delete=False,
+)
+_admin_crud(
+    "/api/admin/fares", "fare_prices", FarePayload, "fare",
+    register_create=False,
+    register_item_get=False,
+    register_update=False,
+    register_delete=False,
+)
 _admin_crud(
     "/api/admin/emission-factors",
     "emission_factors",

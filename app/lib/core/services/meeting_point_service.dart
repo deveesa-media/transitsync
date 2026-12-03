@@ -138,6 +138,7 @@ class MeetingPointService {
       (distanceMeters / (speedKmh * 1000 / 60)).ceil();
 
   static bool _hasCoordinates(Station station) =>
+      station.hasCoordinates &&
       station.latitude.isFinite &&
       station.longitude.isFinite &&
       station.latitude >= -90 &&

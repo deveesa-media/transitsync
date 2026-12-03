@@ -175,12 +175,10 @@ void main() {
         'governorate',
         'last_updated',
         'country',
-        'lat',
-        'lng',
         'types',
         'source',
       };
-      const optional = {'source_ref', 'lit'};
+      const optional = {'lat', 'lng', 'source_ref', 'lit'};
       for (final s in raw['stations'] as List<dynamic>) {
         final keys = keysOf(s);
         expect(keys.containsAll(required), isTrue, reason: idOf(s));
@@ -190,6 +188,27 @@ void main() {
           reason: idOf(s),
         );
       }
+    });
+
+    test('station coordinates may be absent only as a pair', () {
+      final withoutCoordinates =
+          Map<String, dynamic>.from(
+              (raw['stations'] as List<dynamic>).first as Map<String, dynamic>,
+            )
+            ..remove('lat')
+            ..remove('lng');
+      expect(
+        TransitStation.fromJson(withoutCoordinates).hasCoordinates,
+        isFalse,
+      );
+
+      final incompleteCoordinates = Map<String, dynamic>.from(
+        (raw['stations'] as List<dynamic>).first as Map<String, dynamic>,
+      )..remove('lng');
+      expect(
+        () => TransitStation.fromJson(incompleteCoordinates),
+        throwsFormatException,
+      );
     });
 
     test(
@@ -255,6 +274,34 @@ void main() {
   });
 
   group('contract: integrity', () {
+    test(
+      'Cairo first and last schedule station ids resolve to the dataset',
+      () {
+        final schedules =
+            (jsonDecode(File('assets/data/schedules.json').readAsStringSync())
+                    as Map<String, dynamic>)['schedules']
+                as List<dynamic>;
+        final stationIds = dataset.stations
+            .map((station) => station.id)
+            .toSet();
+
+        expect(schedules, hasLength(29));
+        for (final value in schedules) {
+          final schedule = value as Map<String, dynamic>;
+          for (final key in ['from_station_id', 'to_station_id']) {
+            final stationId = schedule[key] as String?;
+            if (stationId != null) {
+              expect(
+                stationIds,
+                contains(stationId),
+                reason: schedule['route_id'],
+              );
+            }
+          }
+        }
+      },
+    );
+
     test('ids are unique inside each array', () {
       for (final key in ['stations', 'lines', 'routes']) {
         final ids = (raw[key] as List<dynamic>)
@@ -348,13 +395,13 @@ void main() {
     });
 
     test('meta.counts match the arrays', () {
-      expect(dataset.meta.stationCount, dataset.stations.length);
-      expect(dataset.meta.lineCount, dataset.lines.length);
-      expect(dataset.meta.routeCount, dataset.routes.length);
+      expect(dataset.meta!.stationCount, dataset.stations.length);
+      expect(dataset.meta!.lineCount, dataset.lines.length);
+      expect(dataset.meta!.routeCount, dataset.routes.length);
     });
 
     test('every source_ref starts with a source declared in meta.sources', () {
-      final ids = dataset.meta.sources.map((s) => s.id).toSet();
+      final ids = dataset.meta!.sources.map((s) => s.id).toSet();
       String? head(String? ref) => ref?.split(':').first;
       for (final s in dataset.stations) {
         expect(ids, contains(head(s.sourceRef)), reason: s.id);
@@ -490,7 +537,7 @@ void main() {
 
     test('each record source agrees with its declared source metadata', () {
       final sources = {
-        for (final source in dataset.meta.sources) source.id: source.type,
+        for (final source in dataset.meta!.sources) source.id: source.type,
       };
       void verifySource(String? sourceRef, DataSource source, String id) {
         final sourceId = sourceRef?.split(':').first;

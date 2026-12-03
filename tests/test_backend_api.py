@@ -198,6 +198,163 @@ def test_admin_auth_fails_closed_and_crud_persists(tmp_path, monkeypatch):
         ).status_code == 404
 
 
+def test_admin_stations_persist_and_duplicate_posts_are_skipped(tmp_path, monkeypatch):
+    station = {
+        "arabic_name": "محطة الاختبار",
+        "english_name": "Test Station",
+        "city": "Cairo",
+        "governorate": "Cairo",
+        "modes": ["Metro"],
+        "is_active": True,
+        "station_order": 22,
+        "arrival_time": "06:05:33",
+        "departure_time": "06:06:03",
+        "line_schedules": [
+            {
+                "line": "Line 1",
+                "station_order": 22,
+                "arrival_time": "06:05:33",
+                "departure_time": "06:06:03",
+                "train_number": "T_L1_N_summer_std",
+            }
+        ],
+    }
+    with _client(tmp_path / "backend.sqlite3", monkeypatch) as client:
+        assert client.get("/api/admin/stations").status_code == 401
+        created = client.post(
+            "/api/admin/stations", headers=_auth(), json=station
+        )
+        duplicate = client.post(
+            "/api/admin/stations",
+            headers=_auth(),
+            json={**station, "arabic_name": f" {station['arabic_name']} "},
+        )
+        updated = client.patch(
+            f"/api/admin/stations/{created.json()['id']}",
+            headers=_auth(),
+            json={"line": "Line 1 + Line 2", "is_transfer": True},
+        )
+        batch_updated = client.patch(
+            "/api/admin/stations/metadata",
+            headers=_auth(),
+            json={
+                "items": [
+                    {
+                        "station_id": created.json()["id"],
+                        "line": "Line 1 + Line 2",
+                        "is_transfer": True,
+                    }
+                ]
+            },
+        )
+        replaced = client.put(
+            f"/api/admin/stations/{created.json()['id']}",
+            headers=_auth(),
+            json={
+                **station,
+                "arabic_name": "محطة الاختبار المعدلة",
+                "line": "Line 1 + Line 2",
+                "is_transfer": True,
+            },
+        )
+        listing = client.get("/api/admin/stations", headers=_auth())
+        transfers = client.get("/api/stations/transfers")
+
+    assert created.status_code == 201
+    assert created.json()["duplicate"] is False
+    assert duplicate.status_code == 200
+    assert duplicate.json()["duplicate"] is True
+    assert updated.status_code == 200
+    assert batch_updated.status_code == 200
+    assert replaced.status_code == 200
+    assert listing.status_code == 200
+    assert len(listing.json()["items"]) == 1
+    assert listing.json()["items"][0]["modes"] == ["Metro"]
+    assert listing.json()["items"][0]["arabic_name"] == "محطة الاختبار المعدلة"
+    assert listing.json()["items"][0]["line"] == "Line 1 + Line 2"
+    assert listing.json()["items"][0]["station_order"] == 22
+    assert listing.json()["items"][0]["arrival_time"] == "06:05:33"
+    assert listing.json()["items"][0]["departure_time"] == "06:06:03"
+    assert listing.json()["items"][0]["line_schedules"] == station[
+        "line_schedules"
+    ]
+    assert len(transfers.json()["items"]) == 1
+
+
+def test_cairo_fares_and_schedules_are_idempotent_and_filterable(tmp_path, monkeypatch):
+    fare = {
+        "mode": "Metro",
+        "min_stations": 10,
+        "max_stations": 16,
+        "price_egp": 12,
+        "source": "وزارة النقل 27 مارس 2026",
+    }
+    schedule = {
+        "mode": "Metro",
+        "line": "Line 1",
+        "first_trip": "05:15",
+        "last_trip": "00:30",
+        "frequency_peak_min": 3,
+        "frequency_offpeak_min": 5,
+        "notes": "حلوان - المرج الجديدة",
+    }
+    with _client(tmp_path / "backend.sqlite3", monkeypatch) as client:
+        created_fare = client.post("/api/admin/fares", headers=_auth(), json=fare)
+        duplicate_fare = client.post("/api/admin/fares", headers=_auth(), json=fare)
+        fare_list = client.get("/api/fares")
+        calculated = client.get(
+            "/api/fares/calculate", params={"mode": "Metro", "stations": 12}
+        )
+        updated_fare = client.put(
+            f"/api/admin/fares/{created_fare.json()['id']}",
+            headers=_auth(),
+            json={**fare, "price_egp": 14},
+        )
+        updated_fare_list = client.get("/api/fares")
+        created_schedule = client.post(
+            "/api/admin/schedules", headers=_auth(), json=schedule
+        )
+        duplicate_schedule = client.post(
+            "/api/admin/schedules", headers=_auth(), json=schedule
+        )
+        schedule_list = client.get(
+            "/api/schedules", params={"mode": "Metro", "line": "Line 1"}
+        )
+        updated_schedule = client.put(
+            f"/api/admin/schedules/{created_schedule.json()['id']}",
+            headers=_auth(),
+            json={**schedule, "first_trip": "05:00"},
+        )
+        updated_schedule_list = client.get("/api/schedules")
+        deleted_fare = client.delete(
+            f"/api/admin/fares/{created_fare.json()['id']}", headers=_auth()
+        )
+        deleted_schedule = client.delete(
+            f"/api/admin/schedules/{created_schedule.json()['id']}",
+            headers=_auth(),
+        )
+        empty_fare_list = client.get("/api/fares")
+        empty_schedule_list = client.get("/api/schedules")
+
+    assert created_fare.status_code == 201
+    assert duplicate_fare.status_code == 200
+    assert duplicate_fare.json()["duplicate"] is True
+    assert len(fare_list.json()["items"]) == 1
+    assert calculated.json()["price_egp"] == 12
+    assert updated_fare.status_code == 200
+    assert updated_fare_list.json()["items"][0]["price_egp"] == 14
+    assert created_schedule.status_code == 201
+    assert duplicate_schedule.status_code == 200
+    assert duplicate_schedule.json()["duplicate"] is True
+    assert len(schedule_list.json()["items"]) == 1
+    assert updated_schedule.status_code == 200
+    assert updated_schedule_list.json()["items"][0]["first_trip"] == "05:00"
+    assert deleted_fare.status_code == 204
+    assert deleted_schedule.status_code == 204
+    assert empty_fare_list.json()["items"] == []
+    assert empty_schedule_list.json()["items"] == []
+
+
 def test_next_trips_excludes_unverified_and_unsourced_schedules(tmp_path, monkeypatch):
     now = datetime.now(timezone.utc)
     with _client(tmp_path / "backend.sqlite3", monkeypatch) as client:
@@ -580,6 +737,8 @@ def test_next_train_prediction_includes_delay_crowd_confidence_and_label(
                     ).isoformat(),
                 },
             )
+            passenger_websocket.close()
+            websocket.close()
         events = client.get("/api/admin/events", headers=_auth()).json()["events"]
         predictions = client.get(
             "/api/admin/ai/predictions", headers=_auth()
@@ -787,3 +946,93 @@ def test_bad_rating_from_miny_to_cairo_reaches_live_admin_feed(
     assert ratings[0]["tripName"] == "المنيا → القاهرة"
     assert ratings[0]["notes"] == "تأخير شديد"
     assert station["status"] == "bad"
+
+
+def _train_route_payload(train_number, fare_class="Regular"):
+    payload = {
+        "transport_type": "Train",
+        "train_number": train_number,
+        "from_station": "Cairo",
+        "to_station": "Alexandria",
+        "fare_class": fare_class,
+        "price_first_egp": None,
+        "price_second_egp": None,
+        "price_min_egp": 150,
+        "price_max_egp": 250,
+        "booking_link": "https://tickets.example/train",
+        "source_url": "https://source.example/train",
+        "stops": [
+            {
+                "station_name": "Cairo",
+                "station_order": 1,
+                "arrival_time": None,
+                "departure_time": "06:00",
+            },
+            {
+                "station_name": "Alexandria",
+                "station_order": 2,
+                "arrival_time": "08:00",
+                "departure_time": None,
+            },
+        ],
+    }
+    if fare_class == "VIP":
+        payload.update(
+            price_first_egp=300,
+            price_second_egp=200,
+            price_min_egp=None,
+            price_max_egp=None,
+        )
+    return payload
+
+
+def test_train_routes_persist_idempotently_without_changing_stations(
+    tmp_path, monkeypatch
+):
+    with _client(tmp_path / "backend.sqlite3", monkeypatch) as client:
+        station_response = client.post(
+            "/api/admin/stations",
+            headers=_auth(),
+            json={
+                "arabic_name": "القاهرة",
+                "english_name": "Cairo",
+                "city": "Cairo",
+                "governorate": "Cairo",
+                "modes": ["Metro"],
+            },
+        )
+        assert station_response.status_code == 201
+        stations_before = client.get(
+            "/api/admin/stations", headers=_auth()
+        ).json()["items"]
+
+        regular = _train_route_payload("187")
+        vip = _train_route_payload("900", fare_class="VIP")
+        unauthorized = client.post("/api/admin/trains", json=regular)
+        regular_response = client.post(
+            "/api/admin/trains", headers=_auth(), json=regular
+        )
+        duplicate_response = client.post(
+            "/api/admin/trains", headers=_auth(), json=regular
+        )
+        vip_response = client.post(
+            "/api/admin/trains", headers=_auth(), json=vip
+        )
+        listed_routes = client.get("/api/trains").json()["items"]
+        stations_after = client.get(
+            "/api/admin/stations", headers=_auth()
+        ).json()["items"]
+
+    assert unauthorized.status_code == 401
+    assert regular_response.status_code == 201
+    assert regular_response.json()["price_min_egp"] == 150
+    assert regular_response.json()["price_max_egp"] == 250
+    assert duplicate_response.status_code == 200
+    assert duplicate_response.json()["duplicate"] is True
+    assert vip_response.status_code == 201
+    assert vip_response.json()["price_first_egp"] == 300
+    assert vip_response.json()["price_second_egp"] == 200
+    assert len(listed_routes) == 2
+    assert listed_routes[0]["stops"][0]["departure_time"] == "06:00"
+    assert listed_routes[0]["stops"][1]["arrival_time"] == "08:00"
+    assert stations_after == stations_before

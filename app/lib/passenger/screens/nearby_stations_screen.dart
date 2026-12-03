@@ -134,7 +134,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
               l10n.arrivalNotification(
                 metroStationDisplayName(
                   context,
-                  station.name.values['ar'] ?? station.name.of('ar'),
+                  station.name.of(context.langCode),
                 ),
               ),
             ),
@@ -243,9 +243,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                                 children: [
                                   BorderedCard(
                                     child: Text(
-                                      context.langCode == 'ar'
-                                          ? 'مفيش محطات قريبة منك'
-                                          : l10n.noNearbyStations,
+                                      l10n.noNearbyStations,
                                       style: AppTextStyles.cardTitle(
                                         color: context.colors.onSurface,
                                       ),
@@ -256,11 +254,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                                   AppButton.secondary(
                                     onPressed: _chooseStationManually,
                                     icon: Icons.search,
-                                    child: Text(
-                                      context.langCode == 'ar'
-                                          ? 'اختار محطة يدوياً'
-                                          : l10n.manualLocationTitle,
-                                    ),
+                                    child: Text(l10n.chooseManually),
                                   ),
                                 ],
                               ),
@@ -459,13 +453,10 @@ class _StationCard extends StatelessWidget {
     return AppListRow(
       title: metroStationDisplayName(
         context,
-        station.name.values['ar'] ?? station.name.of('ar'),
+        station.name.of(context.langCode),
       ),
       titleContent: Text(
-        metroStationDisplayName(
-          context,
-          station.name.values['ar'] ?? station.name.of('ar'),
-        ),
+        metroStationDisplayName(context, station.name.of(context.langCode)),
         style: AppTextStyles.listRowTitle(color: context.colors.onSurface),
         maxLines: 2,
       ),
@@ -510,7 +501,7 @@ class _StationCard extends StatelessWidget {
               l10n.arrivalNotification(
                 metroStationDisplayName(
                   context,
-                  station.name.values['ar'] ?? station.name.of('ar'),
+                  station.name.of(context.langCode),
                 ),
               ),
               style: AppTextStyles.cardBody(color: context.colors.onSurface),
@@ -554,11 +545,9 @@ class _StationCard extends StatelessWidget {
   String _distanceLabel(BuildContext context, double distanceMeters) {
     if (distanceMeters >= 1000) {
       final distanceKm = (distanceMeters / 1000).toStringAsFixed(1);
-      return context.langCode == 'ar' ? '$distanceKm كم' : '$distanceKm km';
+      return context.l10n.mapDistanceKilometers(distanceKm);
     }
-    return context.langCode == 'ar'
-        ? '${distanceMeters.round()} م'
-        : '${distanceMeters.round()} m';
+    return context.l10n.mapDistanceMeters(distanceMeters.round());
   }
 
   IconData _modeIcon(TransitMode mode) => switch (mode) {

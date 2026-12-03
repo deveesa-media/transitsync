@@ -10,18 +10,23 @@ class Station {
     required this.id,
     required this.name,
     required this.governorateId,
+    this.city = '',
     this.metroLines = const <String>[],
     this.latitude = 0,
     this.longitude = 0,
+    bool? hasCoordinates,
     this.modes = const <TransitMode>[],
     this.source = DataSource.openData,
     this.lit,
     this.isDemo = false,
-  });
+  }) : hasCoordinates =
+           hasCoordinates ??
+           (latitude != 0 || longitude != 0);
 
   final String id;
   final LocalizedText name;
   final String governorateId;
+  final String city;
 
   /// Metro lines that stop here (for example `['M1', 'M2']`). Empty if none.
   final List<String> metroLines;
@@ -29,6 +34,7 @@ class Station {
   // Real data from transit_data.json - no mock.
   final double latitude;
   final double longitude;
+  final bool hasCoordinates;
   final List<TransitMode> modes;
   final DataSource source;
   final bool? lit;

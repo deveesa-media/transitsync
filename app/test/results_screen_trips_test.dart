@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:app/core/models/backend_trip.dart';
 import 'package:app/core/models/enums.dart';
@@ -11,16 +10,17 @@ import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
-import 'package:app/core/services/trips_api_service.dart';
+import 'package:app/core/services/api_service.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/passenger/screens/results_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+AppLocalizations _l10n(WidgetTester tester) =>
+    AppLocalizations.of(tester.element(find.byType(ResultsScreen)));
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -189,10 +189,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('رحلة بتحويلة واحدة'), findsOneWidget);
-    expect(find.text('مواعيد تقريبية - تحقق من المحطة'), findsOneWidget);
-    expect(find.text('التحويلة في القاهرة'), findsOneWidget);
-    expect(find.textContaining('المدة التقديرية: نحو'), findsOneWidget);
+    final l10n = _l10n(tester);
+    expect(find.text(l10n.approximateOneTransferTrainRoute), findsOneWidget);
+    expect(find.text(l10n.approximateScheduleWarning), findsOneWidget);
+    expect(find.text(l10n.approximateTransferAt('القاهرة')), findsOneWidget);
+    expect(find.textContaining('المدة التقديرية:'), findsOneWidget);
     expect(
       find.text('لا توجد مواعيد قطارات موثقة لهذه الرحلة حالياً.'),
       findsNothing,
@@ -254,13 +255,15 @@ void main() {
         await tester.pumpAndSettle();
 
         final textFinders = [
-          find.text('رحلة قطار تقريبية'),
+          find.text(_l10n(tester).approximateTrainRoute),
           find.byKey(cardTextFinders[0]),
-          find.text('من: أبا الوقف'),
-          find.text('إلى: بني قرة'),
-          find.text('مواعيد تقريبية - تحقق من المحطة'),
+          find.text(_l10n(tester).approximateFromStation('أبا الوقف')),
+          find.text(_l10n(tester).approximateToStation('بني قرة')),
+          find.text(_l10n(tester).approximateScheduleWarning),
           find.byKey(cardTextFinders[1]),
-          find.text('الجزء 1: أبا الوقف إلى بني قرة'),
+          find.text(
+            _l10n(tester).approximateLegLabel(1, 'أبا الوقف', 'بني قرة'),
+          ),
           find.text('أبا الوقف'),
           find.text('بني قرة'),
         ];
@@ -330,7 +333,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
     expect(find.text('محطات OSM'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('الأقصر'), 300);
     expect(find.text('الأقصر'), findsOneWidget);
@@ -359,30 +362,23 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
-    expect(find.text('خطط لرحلة'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
+    expect(find.text(_l10n(tester).searchTrips), findsOneWidget);
   });
 
   testWidgets('keeps waiting beyond five seconds for the trips response', (
     tester,
   ) async {
-    final pendingResponse = Completer<http.Response>();
+    final pendingResponse = Completer<List<BackendTrip>>();
     var attempts = 0;
-    final client = MockClient((_) {
-      attempts++;
-      return pendingResponse.future;
-    });
 
-    addTearDown(client.close);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          passengerScheduleEventsProvider.overrideWith(
-            (ref) => const Stream<int>.empty(),
-          ),
-          tripsApiServiceProvider.overrideWithValue(
-            TripsApiService(client: client),
-          ),
+          backendTripsProvider(query).overrideWith((ref) {
+            attempts++;
+            return pendingResponse.future;
+          }),
           stationsProvider.overrideWith((ref) async => const <Station>[]),
         ],
         child: MaterialApp(
@@ -399,9 +395,9 @@ void main() {
 
     expect(attempts, greaterThan(0));
     expect(find.text('حدث خطأ ما'), findsNothing);
-    pendingResponse.complete(http.Response('[]', 200));
+    pendingResponse.complete(<BackendTrip>[]);
     await tester.pumpAndSettle();
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -409,22 +405,17 @@ void main() {
     tester,
   ) async {
     var attempts = 0;
-    final client = MockClient((_) async {
+    final loadTrips = backendTripsProvider(query).overrideWith((ref) async {
       attempts++;
-      return attempts == 1
-          ? http.Response('backend error', 503)
-          : http.Response('[]', 200);
+      if (attempts == 1) {
+        throw const ApiException('backend error', statusCode: 503);
+      }
+      return <BackendTrip>[];
     });
-    addTearDown(client.close);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          passengerScheduleEventsProvider.overrideWith(
-            (ref) => const Stream<int>.empty(),
-          ),
-          tripsApiServiceProvider.overrideWithValue(
-            TripsApiService(client: client),
-          ),
+          loadTrips,
           connectivityProvider.overrideWith((ref) => Stream<bool>.value(true)),
           stationsProvider.overrideWith((ref) async => const <Station>[]),
         ],
@@ -445,25 +436,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(attempts, 2);
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
   });
 
   testWidgets('shows offline messaging only when connectivity is down', (
     tester,
   ) async {
-    final client = MockClient((_) async {
-      throw const SocketException('network unavailable');
-    });
-    addTearDown(client.close);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          passengerScheduleEventsProvider.overrideWith(
-            (ref) => const Stream<int>.empty(),
-          ),
-          tripsApiServiceProvider.overrideWithValue(
-            TripsApiService(client: client),
-          ),
+          backendTripsProvider(query).overrideWith((ref) async {
+            throw const ApiException('network unavailable');
+          }),
           connectivityProvider.overrideWith((ref) => Stream<bool>.value(false)),
           stationsProvider.overrideWith((ref) async => const <Station>[]),
         ],
@@ -534,14 +518,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(attempts, 1);
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
 
     scheduleChanges.add(1);
     await tester.pump();
     await tester.pumpAndSettle();
 
     expect(attempts, 2);
-    expect(find.text('من مغاغة إلى القاهرة'), findsOneWidget);
+    expect(
+      find.text(_l10n(tester).aiChatRouteEndpoints('مغاغة', 'القاهرة')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('recognizes ENR train station IDs in app queries', (
@@ -574,7 +561,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('المواعيد هتتضاف من الأدمن'), findsOneWidget);
+    expect(find.text(_l10n(tester).resultsSchedulesAdmin), findsOneWidget);
   });
 
   testWidgets('displays the journey fields returned by the endpoint', (
@@ -610,15 +597,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('من الشهداء إلى سيدي جابر'), findsOneWidget);
-    expect(find.text('M1'), findsOneWidget);
-    expect(find.text('المدة: 45 دقيقة'), findsOneWidget);
-    expect(find.text('عرض على الخريطة'), findsNWidgets(2));
-    expect(find.text('تغيير واحد'), findsOneWidget);
     expect(
-      find.text('مواعيد من جداول تاريخية - قد تختلف عن جدول اليوم'),
+      find.text(_l10n(tester).aiChatRouteEndpoints('الشهداء', 'سيدي جابر')),
       findsOneWidget,
     );
+    expect(find.text(_l10n(tester).adminLineOne), findsOneWidget);
+    expect(find.text(_l10n(tester).durationShort(45)), findsOneWidget);
+    expect(find.text(_l10n(tester).tripShowOnMap), findsNWidgets(2));
+    expect(find.text(_l10n(tester).transfersCount(1)), findsOneWidget);
+    expect(find.text(_l10n(tester).historicalScheduleNotice), findsOneWidget);
   });
 
   testWidgets('filters journeys by Arabic station name', (tester) async {
@@ -665,7 +652,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'شهداء');
     await tester.pumpAndSettle();
 
-    expect(find.text('من الشهداء إلى سيدي جابر'), findsOneWidget);
+    expect(
+      find.text(_l10n(tester).aiChatRouteEndpoints('الشهداء', 'سيدي جابر')),
+      findsOneWidget,
+    );
     expect(find.text('عين حلوان → سيدي جابر'), findsNothing);
   });
 

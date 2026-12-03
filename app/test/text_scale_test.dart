@@ -62,7 +62,7 @@ void main() {
       expect(find.text('Français'), findsOneWidget);
       expect(find.text('Deutsch'), findsOneWidget);
       expect(find.text('Italiano'), findsOneWidget);
-      expect(find.text('Español'), findsNothing);
+      expect(find.text('Español'), findsOneWidget);
       expect(
         IconTheme.of(tester.element(find.byIcon(Icons.brightness_auto))).size,
         24,

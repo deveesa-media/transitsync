@@ -1,10 +1,11 @@
 import 'package:app/core/providers/settings_provider.dart';
+import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
 import 'package:app/core/providers/carbon_impact_provider.dart';
 import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
-import 'package:app/core/services/carbon_api_service.dart';
+import 'package:app/core/services/carbon_impact_service.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/passenger/router.dart';
@@ -24,6 +25,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  final emptyTransitDataset = TransitDataset(
+    stations: const [],
+    lines: const [],
+    routes: const [],
+  );
+  List<dynamic> dataOverrides({List<Station> stations = const []}) => [
+    stationDatasetProvider.overrideWith((ref) async => emptyTransitDataset),
+    transitDatasetProvider.overrideWith((ref) async => emptyTransitDataset),
+    localTransitDatasetProvider.overrideWith(
+      (ref) async => emptyTransitDataset,
+    ),
+    stationsProvider.overrideWith((ref) async => stations),
+  ];
+
   testWidgets('meeting point and impact actions open and respond', (
     tester,
   ) async {
@@ -40,13 +55,14 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
-        stationsProvider.overrideWith((ref) async => const [maghagha]),
+        ...dataOverrides(stations: const [maghagha]),
         personalCarbonImpactProvider.overrideWith(
-          (ref) async => const CarbonImpactSummary(
+          (ref) async => const GreenImpactSummary(
             journeyCount: 1,
+            moneySavedEgp: 30,
             co2SavedKg: 1.2,
             distanceKm: 10,
-            tripIds: {},
+            durationMinutes: 45,
           ),
         ),
       ],
@@ -81,9 +97,9 @@ void main() {
 
     await tester.tap(find.text('مغاغة'));
     await tester.pump();
-    await tester.tap(find.text('مشاركة الموقع / Share Location'));
+    await tester.tap(find.text('مشاركة الموقع'));
     await tester.pump();
-    expect(find.text('تم نسخ رابط نقطة التقابل'), findsOneWidget);
+    expect(find.text('تم نسخ رابط نقطة التقابل.'), findsOneWidget);
 
     ScaffoldMessenger.of(tester.element(find.byType(MeetingPointScreen)))
         .clearSnackBars();
@@ -98,9 +114,11 @@ void main() {
     final l10n = AppLocalizations.of(
       tester.element(find.byType(MyImpactScreen)),
     );
-    expect(find.text(l10n.myImpactCo2Amount('١٫٢')), findsOneWidget);
+    expect(find.text(l10n.carbonMoneySaved('٣٠٫٠٠')), findsOneWidget);
+    expect(find.text(l10n.carbonCo2Saved('١٫٢٠')), findsOneWidget);
     expect(find.text(l10n.carbonJourneyCount('١')), findsOneWidget);
     expect(find.text(l10n.carbonDistanceTotal('١٠٫٠')), findsOneWidget);
+    expect(find.text(l10n.carbonTripDuration('٤٥')), findsOneWidget);
 
     await tester.ensureVisible(find.text(l10n.carbonShareAction));
     await tester.tap(find.text(l10n.carbonShareAction));
@@ -114,7 +132,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...dataOverrides(),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(passengerRouterProvider);
@@ -147,10 +168,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.byType(SavedScreen), findsOneWidget);
-    expect(find.text('محطة مغاغة'), findsOneWidget);
-    expect(find.text('Line 1'), findsOneWidget);
-    expect(find.text('Dahlaou - New Market'), findsOneWidget);
-    expect(find.text('الخطوط المفضلة'), findsOneWidget);
+    final savedL10n = AppLocalizations.of(
+      tester.element(find.byType(SavedScreen)),
+    );
+    expect(find.text(savedL10n.savedExampleStationMaghagheh), findsWidgets);
+    expect(find.text(savedL10n.savedExampleLineOne), findsOneWidget);
+    expect(find.text(savedL10n.savedExampleLineRoute), findsOneWidget);
+    expect(find.text(savedL10n.favoritesTitle), findsOneWidget);
     expect(find.textContaining('Page Not Found'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -161,7 +185,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...dataOverrides(),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(passengerRouterProvider);
@@ -224,7 +251,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...dataOverrides(),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(passengerRouterProvider);
@@ -257,7 +287,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...dataOverrides(),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(passengerRouterProvider);
@@ -297,7 +330,10 @@ void main() {
     });
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...dataOverrides(),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(passengerRouterProvider);
@@ -330,7 +366,10 @@ void main() {
       });
       final preferences = await SharedPreferences.getInstance();
       final container = ProviderContainer(
-        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          ...dataOverrides(),
+        ],
       );
       addTearDown(container.dispose);
       final router = container.read(passengerRouterProvider)..go('/settings');

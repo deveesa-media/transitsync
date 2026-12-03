@@ -6,8 +6,6 @@ import '../utils/metro_station_utils.dart';
 final _stationLetters = RegExp(r'\p{L}', unicode: true);
 final _stationNumbersOnly = RegExp(r'^\p{N}+$', unicode: true);
 final _stationSymbols = RegExp(r'\p{S}', unicode: true);
-final _arabicStationLetters = RegExp(r'[\u0600-\u06FF]');
-final _latinStationLetters = RegExp(r'[A-Za-z]');
 
 bool isUsableStationName(String name) {
   final candidate = name.trim();
@@ -70,22 +68,10 @@ class StationNameLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      _arabicStationDisplayName(context, name),
+      stationDisplayName(context, name),
       style: style,
       maxLines: maxLines,
       overflow: TextOverflow.ellipsis,
     );
   }
-}
-
-String _arabicStationDisplayName(BuildContext context, String name) {
-  final stationTypeName = _knownStationTypeName(context, name);
-  if (stationTypeName != null) return stationTypeName;
-  final candidate = name.trim();
-  if (isUsableStationName(candidate) &&
-      _arabicStationLetters.hasMatch(candidate) &&
-      !_latinStationLetters.hasMatch(candidate)) {
-    return candidate;
-  }
-  return context.l10n.stationWithoutName;
 }

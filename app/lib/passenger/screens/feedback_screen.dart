@@ -407,7 +407,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 DropdownMenuItem(
                   value: station.id,
                   child: StationNameLabel(
-                    name: station.name.of('ar'),
+                    name: station.name.of(context.langCode),
                     style: _onSurfaceTextStyle(context),
                   ),
                 ),
@@ -522,4 +522,5 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       color: Theme.of(context).colorScheme.onSurface,
     );
   }
+
 }

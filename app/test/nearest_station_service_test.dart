@@ -63,6 +63,22 @@ void main() {
     },
   );
 
+  test('does not use a station without coordinates for distance searches', () {
+    final result = service.findNearest(
+      stations: [
+        _station('no-gps', 0, 0),
+        _station('located', 0, 0.001),
+      ],
+      origin: const LatLng(0, 0),
+      walkingSpeedKmh: 5,
+      maxWalkingDistanceMeters: 600,
+      limit: 1,
+    );
+
+    expect(result, hasLength(1));
+    expect(result.single.station.id, 'located');
+  });
+
   test('includes nearest stations beyond 10 kilometers', () {
     final result = service.findNearest(
       stations: [_station('distant', 0, 1)],

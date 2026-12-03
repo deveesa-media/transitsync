@@ -79,8 +79,9 @@ class JsonTransitRepository implements TransitRepository {
           name: existing.name,
           governorateId: existing.governorateId,
           metroLines: existing.metroLines,
-          latitude: existing.latitude,
-          longitude: existing.longitude,
+          latitude: existing.hasCoordinates ? existing.latitude : m.lat,
+          longitude: existing.hasCoordinates ? existing.longitude : m.lng,
+          hasCoordinates: existing.hasCoordinates || m.hasCoordinates,
           modes: merged,
           source: _preferredSource(existing.source, m.source),
           lit: _mergeLighting(existing.lit, m.lit),
@@ -104,6 +105,7 @@ class JsonTransitRepository implements TransitRepository {
         governorateId: govId,
         latitude: m.lat,
         longitude: m.lng,
+        hasCoordinates: m.hasCoordinates,
         modes: modes,
         source: m.source,
         lit: m.lit,
@@ -152,6 +154,7 @@ class JsonTransitRepository implements TransitRepository {
       DataSource.googleMaps: 1,
       DataSource.openData: 2,
       DataSource.osm: 3,
+      DataSource.unknown: 4,
     };
     return priority[first]! <= priority[second]! ? first : second;
   }

@@ -26,8 +26,8 @@ final carbonApiServiceProvider = Provider<CarbonApiService>(
   ),
 );
 
-final personalCarbonImpactProvider = FutureProvider<CarbonImpactSummary>(
-  (ref) => ref.watch(carbonApiServiceProvider).getPersonalSummary(),
+final personalCarbonImpactProvider = FutureProvider<GreenImpactSummary>(
+  (ref) => ref.watch(carbonImpactServiceProvider).summarize(),
 );
 
 final communityCarbonImpactProvider = FutureProvider<CarbonImpactSummary>(

@@ -69,6 +69,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      tester
+          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+          .every((chip) => chip.showCheckmark == false),
+      isTrue,
+    );
     ChoiceChip chip(String key) =>
         tester.widget<ChoiceChip>(find.byKey(ValueKey('search-mode-$key')));
     final allChip = tester.widget<ChoiceChip>(
@@ -80,26 +86,34 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('search-mode-train')));
     await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+          .every((chip) => chip.showCheckmark == false),
+      isTrue,
+    );
     expect(chip('train').selected, isTrue);
     expect(chip('metro').selected, isFalse);
     expect(
       tester
-          .widget<ChoiceChip>(
-            find.widgetWithText(ChoiceChip, 'الكل').first,
-          )
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'الكل').first)
           .selected,
       isFalse,
     );
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'الكل').first);
     await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+          .every((chip) => chip.showCheckmark == false),
+      isTrue,
+    );
     expect(chip('train').selected, isFalse);
     expect(chip('metro').selected, isFalse);
     expect(
       tester
-          .widget<ChoiceChip>(
-            find.widgetWithText(ChoiceChip, 'الكل').first,
-          )
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'الكل').first)
           .selected,
       isTrue,
     );

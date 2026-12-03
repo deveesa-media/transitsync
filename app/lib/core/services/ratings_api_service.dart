@@ -2,17 +2,14 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../config/app_config.dart';
+import '../../config.dart';
 import '../models/rating_record.dart';
 
 class RatingsApiService {
   RatingsApiService({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
       _ratingsUri = Uri.parse(
-        baseUrl ??
-            (AppConfig.apiBaseUrl.isEmpty
-                ? AppConfig.tripsApiBaseUrl
-                : AppConfig.apiBaseUrl),
+        baseUrl ?? getBaseUrl(),
       ).resolve('/api/ratings');
 
   final http.Client _client;

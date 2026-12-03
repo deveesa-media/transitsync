@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../config/app_config.dart';
+import '../../config.dart';
 
 @immutable
 class StationRatingSummary {
@@ -60,12 +60,7 @@ class StationRatingService {
     String? baseUrl,
     this.timeout = const Duration(seconds: 15),
   }) : _client = client ?? http.Client(),
-       _baseUri = Uri.parse(
-         baseUrl ??
-             (AppConfig.apiBaseUrl.isEmpty
-                 ? AppConfig.tripsApiBaseUrl
-                 : AppConfig.apiBaseUrl),
-       );
+       _baseUri = Uri.parse(baseUrl ?? getBaseUrl());
 
   final http.Client _client;
   final Uri _baseUri;

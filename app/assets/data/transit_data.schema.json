@@ -56,7 +56,11 @@
     "station": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name_ar", "name_en", "city", "governorate", "last_updated", "country", "lat", "lng", "types", "source"],
+      "required": ["id", "name_ar", "name_en", "city", "governorate", "last_updated", "country", "types", "source"],
+      "dependencies": {
+        "lat": ["lng"],
+        "lng": ["lat"]
+      },
       "properties": {
         "id": { "$ref": "#/definitions/id" },
         "name_ar": {

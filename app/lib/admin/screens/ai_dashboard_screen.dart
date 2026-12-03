@@ -19,15 +19,7 @@ class AiDashboardScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.sm,
             children: [
-              Text(
-                '[AI تجريبي - Simulated] · Rule-Based',
-                style: context.text.titleLarge,
-              ),
-              const Text(
-                'يعتمد على متوسط بلاغات التأخير الفعلية التي يرسلها المستخدمون '
-                'خلال آخر 7 أيام، ولا يعرض توقعًا قبل توفر جدول موثق وبلاغات '
-                'حديثة للمسار.',
-              ),
+              Text(l10n.adminAiDashboardDisclosure),
               Text(
                 l10n.aiForecastUnavailable,
                 style: context.text.bodySmall?.copyWith(

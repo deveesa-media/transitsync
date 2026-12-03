@@ -53,7 +53,9 @@ class NearestStationService {
 
     final candidates = <String, Station>{
       for (final station in stations)
-        if (mode == null || station.modes.contains(mode)) station.id: station,
+        if (station.hasCoordinates &&
+            (mode == null || station.modes.contains(mode)))
+          station.id: station,
     }.values.toList();
     if (candidates.isEmpty) return const [];
 

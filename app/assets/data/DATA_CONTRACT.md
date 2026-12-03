@@ -3,16 +3,15 @@
 **للـ Backend:** الملف `transit_data.json` هو المصدر المرجعي، والـ endpoint يرجّع **نفس الشكل تماماً**. أسماء الحقول جزء ثابت من العقد. الـ JSON Schema في `transit_data.schema.json` (draft-07).
 
 Files in this folder
-- `transit_data.json`: the data (this contract).
-- `stations.json`: the bundled local-only rail-mode station set used by Nearby and map markers.
+- `transit_data.json`: the canonical station source used by the app's station service, governorate lists, trip planning, and main map.
+- `stations.json`: a smaller legacy/local station set; it is not the default station source.
 - `transit_data.schema.json`: machine-checkable schema.
 - `DATA_CONTRACT.md`: this file.
 
-`stations.json` preserves sourced station records and metadata from this
-contract, excludes ordinary bus and other non-rail stops, adds map-specific
-OpenStreetMap monorail and BRT records, and contains Google Maps-verified rail
-stations in Menoufia, Dakahlia, Sharqia, Kafr El Sheikh, and Damietta.
-Maghagha train is pinned to `28.65, 30.84` for the Minya fallback location.
+`stations.json` preserves selected sourced station records and metadata from
+this contract, excludes ordinary bus and other non-rail stops, and includes
+map-specific OpenStreetMap and Google Maps-verified rail records. It must not be
+treated as a replacement for the canonical 817-station governorate dataset.
 
 ## 1. Rules (no exceptions)
 
@@ -59,8 +58,8 @@ Maghagha train is pinned to `28.65, 30.84` for the Minya fallback location.
 | `governorate` | string | yes | Arabic name of the Egyptian governorate containing the station. |
 | `last_updated` | string | yes | ISO date from the station's source `retrieved_at` value. |
 | `country` | string | yes | ISO 3166-1 alpha-2, upper case; this dataset currently permits only `EG` |
-| `lat` | number | yes | -90 to 90 |
-| `lng` | number | yes | -180 to 180 |
+| `lat` | number | no | -90 to 90; omit together with `lng` when coordinates are unavailable |
+| `lng` | number | no | -180 to 180; omit together with `lat` when coordinates are unavailable |
 | `types` | string[] | yes | The station's transport type(s): one or more of `metro, train, monorail, electric_train, brt, tram, bus, microbus, ferry` |
 | `source` | string | yes | see section 3 |
 | `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
@@ -174,11 +173,15 @@ contains required non-negative integer fields `stations`, `lines`, and `routes`.
 3. `routes[].line_id`, when present, exists in `lines`.
 4. The part of `source_ref` before `:` (or the whole value) is an `id` in `meta.sources`.
 5. `meta.counts` equals the array lengths.
-6. No text containing `demo`, `mock`, `fake`, `dummy` or `sample`.
+6. Coordinates are either both present and valid WGS84 numbers or both absent.
+   A station without coordinates remains a valid station record; it is listed
+   normally but is not placed on maps or used for distance calculations.
+7. No text containing `demo`, `mock`, `fake`, `dummy` or `sample`.
 
 Run the app tests from `app\` with `flutter test`. The model parser additionally
-rejects unknown fields, invalid WGS84 coordinates, invalid source values, and
-malformed source/line/route references before data reaches the repository.
+rejects unknown fields, invalid or unpaired WGS84 coordinates, invalid source
+values, and malformed source/line/route references before data reaches the
+repository.
 
 ## 9. How the backend serves it
 

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app/core/data/demo_transit_stations.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/utils/metro_station_utils.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
@@ -23,13 +22,34 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late TransitDataset dataset;
+  const mapTypes = {
+    TransportType.metro,
+    TransportType.monorail,
+    TransportType.electricTrain,
+    TransportType.brt,
+    TransportType.train,
+    TransportType.tram,
+  };
 
   setUpAll(() {
     final json = jsonDecode(
-      File('assets/data/stations.json').readAsStringSync(),
+      File('assets/data/transit_data.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     dataset = TransitDataset.fromJson(json);
   });
+
+  List<TransitStation> stationsEligibleForMap(TransitDataset source) {
+    final metroStations = metroTransitStationsOnly(source.stations);
+    final otherSupportedStations = source.stations.where(
+      (station) =>
+          !station.types.contains(TransportType.metro) &&
+          station.types.any(mapTypes.contains),
+    );
+    return [
+      ...metroStations,
+      ...otherSupportedStations,
+    ].where((station) => station.hasCoordinates).toList();
+  }
 
   Future<SharedPreferences> setupPreferences({
     Map<String, Object> initialValues = const {},
@@ -63,19 +83,33 @@ void main() {
     await tester.pumpAndSettle();
 
     final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
+    final nearestStationButton = tester.widget<IconButton>(
+      find
+          .descendant(
+            of: find.byType(AppBar),
+            matching: find.byType(IconButton),
+          )
+          .last,
+    );
+    expect((nearestStationButton.icon as Icon).icon, Icons.place_outlined);
+    expect(nearestStationButton.onPressed, isNotNull);
     final map = tester.widget<AppMap>(find.byType(AppMap));
+    final expectedMapStationIds = stationsEligibleForMap(dataset)
+        .map((station) => station.id)
+        .toSet();
+    expect(
+      map.stations.map((station) => station.id).toSet(),
+      expectedMapStationIds,
+    );
+    expect(
+      map.stations.every(
+        (station) => dataset.stations.any((source) => source.id == station.id),
+      ),
+      isTrue,
+    );
     expect(map.initialLatitude, closeTo(26.82, 0.02));
     expect(map.initialLongitude, closeTo(30.80, 0.02));
     expect(map.initialZoom, 5);
-    expect(
-      map.stations.where((station) => station.mode == 'train'),
-      hasLength(96),
-    );
-    expect(
-      map.stations.where((station) => station.mode == 'metro'),
-      hasLength(61),
-    );
-    expect(map.stations, hasLength(163));
     final mapFrame = tester.widget<Container>(
       find.byKey(const ValueKey<String>('map-frame')),
     );
@@ -172,7 +206,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('partial modes disclose their exact available station counts', (
+  testWidgets('unavailable modes show empty states without demo markers', (
     tester,
   ) async {
     final preferences = await setupPreferences();
@@ -195,20 +229,17 @@ void main() {
     await tester.pumpAndSettle();
 
     final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
-    for (final (label, count) in [
-      (l10n.mapFilterMonorail, 4),
-      (l10n.mapFilterBrt, 2),
-    ]) {
+    for (final label in [l10n.mapFilterMonorail, l10n.mapFilterBrt]) {
       final filter = find.text(label).first;
       await tester.ensureVisible(filter);
       await tester.pumpAndSettle();
       await tester.tap(filter);
       await tester.pumpAndSettle();
+      expect(tester.widget<AppMap>(find.byType(AppMap)).stations, isEmpty);
       expect(
-        tester.widget<AppMap>(find.byType(AppMap)).stations,
-        hasLength(count),
+        find.text(l10n.mapNoStationsForType(label, l10n.mapRegionEgypt)),
+        findsOneWidget,
       );
-      expect(find.text(l10n.mapPartialStationsNotice(count)), findsOneWidget);
     }
     expect(tester.takeException(), isNull);
   });
@@ -251,36 +282,18 @@ void main() {
     await tester.tap(find.text(l10n.greaterCairo).last);
     await tester.pumpAndSettle();
 
-    final cairoStations =
-        withDemoMapStations([
-              ...metroTransitStationsOnly(dataset.stations),
-              ...dataset.stations.where(
-                (station) =>
-                    !station.types.contains(TransportType.metro) &&
-                    station.types.any(
-                      (type) => [
-                        TransportType.metro,
-                        TransportType.train,
-                        TransportType.monorail,
-                        TransportType.electricTrain,
-                        TransportType.brt,
-                        TransportType.tram,
-                      ].contains(type),
-                    ),
-              ),
-            ])
-            .where(
-              (station) =>
-                  station.country == 'EG' &&
-                  egyptTransitCityGroup(station.country, station.city) ==
-                      greaterCairoRegionName,
-            )
-            .toList();
+    final cairoStations = stationsEligibleForMap(dataset)
+        .where(
+          (station) =>
+              station.country == 'EG' &&
+              egyptTransitCityGroup(station.country, station.city) ==
+                  greaterCairoRegionName,
+        )
+        .toList();
     var map = tester.widget<AppMap>(find.byType(AppMap));
-    expect(map.stations.length, cairoStations.length);
     expect(
-      map.stations.map((station) => station.mode).toSet(),
-      containsAll({'metro', 'train', 'monorail', 'brt'}),
+      map.stations.map((station) => station.id).toSet(),
+      cairoStations.map((station) => station.id).toSet(),
     );
 
     final filters = [
@@ -303,15 +316,17 @@ void main() {
           .where((station) => station.types.contains(type))
           .length;
       expect(map.stations.length, expectedCount);
-      if (type == TransportType.electricTrain) {
-        expect(expectedCount, 0);
+      if (expectedCount == 0) {
+        expect(
+          find.text(l10n.mapNoStationsForType(label, l10n.greaterCairo)),
+          findsOneWidget,
+        );
       } else {
-        expect(expectedCount, greaterThan(0));
+        expect(
+          find.textContaining(l10n.mapStationCount(expectedCount)).evaluate(),
+          isNotEmpty,
+        );
       }
-      expect(
-        find.textContaining(l10n.mapStationCount(expectedCount)).evaluate(),
-        isNotEmpty,
-      );
     }
     expect(tester.takeException(), isNull);
   });
@@ -360,42 +375,38 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'missing modes render labeled demo stations instead of a blank page',
-    (tester) async {
-      final preferences = await setupPreferences();
-      final emptyDataset = TransitDataset(
-        meta: dataset.meta,
-        stations: const [],
-        lines: const [],
-        routes: const [],
-      );
+  testWidgets('empty reference data does not generate demo map stations', (
+    tester,
+  ) async {
+    final preferences = await setupPreferences();
+    final emptyDataset = TransitDataset(
+      meta: dataset.meta,
+      stations: const [],
+      lines: const [],
+      routes: const [],
+    );
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            localTransitDatasetProvider.overrideWith(
-              (ref) async => emptyDataset,
-            ),
-            connectivityProvider.overrideWith((ref) => Stream.value(true)),
-            sharedPreferencesProvider.overrideWithValue(preferences),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.darkTheme,
-            locale: const Locale('ar'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const MapScreen(),
-          ),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localTransitDatasetProvider.overrideWith((ref) async => emptyDataset),
+          connectivityProvider.overrideWith((ref) => Stream.value(true)),
+          sharedPreferencesProvider.overrideWithValue(preferences),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const MapScreen(),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
-      expect(find.text(l10n.mapNoStations), findsNothing);
-      expect(find.text(l10n.demoDataBadge), findsOneWidget);
-      expect(tester.widget<AppMap>(find.byType(AppMap)).stations, isNotEmpty);
-      expect(tester.takeException(), isNull);
-    },
-  );
+    final l10n = AppLocalizations.of(tester.element(find.byType(MapScreen)));
+    expect(find.text(l10n.mapNoStations), findsOneWidget);
+    expect(tester.widget<AppMap>(find.byType(AppMap)).stations, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
 }

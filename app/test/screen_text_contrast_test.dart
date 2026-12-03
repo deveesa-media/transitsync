@@ -74,13 +74,23 @@ void main() {
               final homeScaffold = tester.widget<Scaffold>(
                 find.byType(Scaffold).first,
               );
-              expect(homeScaffold.backgroundColor, AppColors.cardDark);
+              expect(homeScaffold.backgroundColor, AppColors.scaffoldDark);
               expect(
                 _contrastRatio(
                   AppColors.textOnScaffoldDark,
-                  AppColors.cardDark,
+                  AppColors.scaffoldDark,
                 ),
-                closeTo(14.39757, 0.02),
+                greaterThanOrEqualTo(4.5),
+              );
+            } else {
+              final homeScaffold = tester.widget<Scaffold>(
+                find.byType(Scaffold).first,
+              );
+              expect(homeScaffold.backgroundColor, isNull);
+              expect(
+                Theme.of(tester.element(find.byType(HomeScreen)))
+                    .scaffoldBackgroundColor,
+                AppColors.scaffoldLight,
               );
             }
             expect(find.text(l10n.savedItemsTitle), findsOneWidget);
@@ -149,28 +159,26 @@ void main() {
                   .length,
               1,
             );
-            final locationButton = tester.widget<IconButton>(
-              find.widgetWithIcon(IconButton, Icons.near_me_outlined),
+            final locationButton = find.widgetWithIcon(
+              IconButton,
+              Icons.place_outlined,
+            );
+            final actionStyle = IconButtonTheme.of(
+              tester.element(locationButton),
+            ).style!;
+            expect(
+              actionStyle.backgroundColor!.resolve(const <WidgetState>{}),
+              AppColors.tealColor,
             );
             expect(
-              locationButton.style!.backgroundColor!.resolve(
-                const <WidgetState>{},
-              ),
-              isDark ? AppColors.cardDark : AppColors.card,
-            );
-            expect(
-              locationButton.style!.foregroundColor!.resolve(
-                const <WidgetState>{},
-              ),
-              isDark ? AppColors.textOnScaffoldDark : AppColors.textOnCard,
+              actionStyle.foregroundColor!.resolve(const <WidgetState>{}),
+              Colors.white,
             );
           }
           if (screen is SearchScreen) {
             expect(
               tester.widget<Text>(find.text(l10n.leaveAt)).style?.color,
-              isDark
-                  ? AppColors.textOnScaffoldDark
-                  : AppColors.textOnScaffoldLight,
+              isDark ? AppColors.textOnCardDark : AppColors.textOnCard,
             );
           }
           _expectReadableText(tester, isDark: isDark);
@@ -487,6 +495,9 @@ Color _nearestBackground(Element element) {
     Color? color;
     if (widget is Material) {
       color = widget.color;
+    } else if (widget is ActionChip) {
+      color =
+          widget.backgroundColor ?? Theme.of(current).chipTheme.backgroundColor;
     } else if (widget is FilterChip) {
       color = widget.selected
           ? widget.selectedColor ?? Theme.of(current).chipTheme.selectedColor

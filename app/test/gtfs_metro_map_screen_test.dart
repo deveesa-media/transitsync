@@ -1,4 +1,5 @@
 import 'package:app/core/models/gtfs_metro_station.dart';
+import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/theme/app_theme.dart';
@@ -19,6 +20,10 @@ void main() {
       ProviderScope(
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(false)),
+          homeNearestStationsProvider.overrideWith((ref) async => []),
+          localTransitDatasetProvider.overrideWith(
+            (ref) async => TransitDataset(stations: [], lines: [], routes: []),
+          ),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -35,7 +40,7 @@ void main() {
     expect(map.stations, hasLength(53));
     expect(map.clusterStations, isFalse);
     expect(map.stations.every((station) => station.mode == 'metro'), isTrue);
-    expect(find.text('الخريطة محتاجة انترنت'), findsOneWidget);
+    expect(find.text('الخريطة تحتاج إلى اتصال بالإنترنت.'), findsOneWidget);
 
     final shohadaa = map.stations.singleWhere(
       (station) => station.id == 'M1-Shohadaa',
@@ -55,6 +60,10 @@ void main() {
       ProviderScope(
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(true)),
+          homeNearestStationsProvider.overrideWith((ref) async => []),
+          localTransitDatasetProvider.overrideWith(
+            (ref) async => TransitDataset(stations: [], lines: [], routes: []),
+          ),
           gtfsMetroStationsProvider.overrideWith(
             (ref) async => throw StateError('asset load failed'),
           ),
@@ -70,7 +79,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('الخريطة محتاجة انترنت'), findsOneWidget);
+    expect(find.text('الخريطة تحتاج إلى اتصال بالإنترنت.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -81,6 +90,10 @@ void main() {
       ProviderScope(
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(true)),
+          homeNearestStationsProvider.overrideWith((ref) async => []),
+          localTransitDatasetProvider.overrideWith(
+            (ref) async => TransitDataset(stations: [], lines: [], routes: []),
+          ),
           gtfsMetroStationsProvider.overrideWith(
             (ref) async => const [
               GtfsMetroStation(
@@ -110,7 +123,7 @@ void main() {
     map.onFallbackChanged!(true);
     await tester.pump();
 
-    expect(find.text('الخريطة محتاجة انترنت'), findsOneWidget);
+    expect(find.text('الخريطة تحتاج إلى اتصال بالإنترنت.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

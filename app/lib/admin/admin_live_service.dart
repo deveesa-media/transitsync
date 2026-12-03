@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import '../core/config/app_config.dart';
+import '../config.dart';
 
 class AdminLiveEvent {
   const AdminLiveEvent({
@@ -108,11 +108,7 @@ class AdminApiException implements Exception {
 class AdminLiveService {
   AdminLiveService({required http.Client httpClient})
     : _client = httpClient,
-      _baseUri = Uri.parse(
-        AppConfig.apiBaseUrl.isEmpty
-            ? AppConfig.tripsApiBaseUrl
-            : AppConfig.apiBaseUrl,
-      );
+      _baseUri = Uri.parse(getBaseUrl());
 
   final http.Client _client;
   final Uri _baseUri;

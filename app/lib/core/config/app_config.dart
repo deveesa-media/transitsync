@@ -11,6 +11,10 @@ abstract final class AppConfig {
     'API_BASE_URL',
     defaultValue: '',
   );
+  static const String tripsApiBaseUrlOverride = String.fromEnvironment(
+    'TRIPS_API_BASE_URL',
+    defaultValue: '',
+  );
   static const String backendLanHost = String.fromEnvironment(
     'BACKEND_LAN_HOST',
     defaultValue: '192.168.1.8',

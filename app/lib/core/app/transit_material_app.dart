@@ -108,11 +108,18 @@ class TransitMaterialApp extends ConsumerWidget {
     );
   }
 
-  Widget _appContent(Widget? child) => Stack(
-    fit: StackFit.expand,
-    children: [
-      Positioned.fill(child: child ?? const SizedBox.shrink()),
-      const OfflineBanner(),
-    ],
+  Widget _appContent(Widget? child) => ValueListenableBuilder<RouteInformation>(
+    valueListenable: router.routeInformationProvider,
+    builder: (context, routeInformation, _) {
+      final path = routeInformation.uri.path;
+      final showOfflineBanner = path != '/map' && path != '/search';
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(child: child ?? const SizedBox.shrink()),
+          if (showOfflineBanner) const OfflineBanner(),
+        ],
+      );
+    },
   );
 }

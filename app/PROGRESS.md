@@ -1,5 +1,53 @@
 # TransitSync Flutter completion log
 
+## Firestore admin and live passenger fares — 2026-12-02
+
+- [x] Extended the existing `lib/admin/` application; connected station, route,
+  schedule, and price reads to Firestore and added station add/edit/soft-hide
+  actions plus the `/prices` management screen.
+- [x] Passenger station/dataset and trip reads now use Firestore; Firestore
+  persistent cache is enabled for offline reads. Fare snapshots update live
+  and show the localized `تم التحديث Live` notice when a server update arrives.
+- [x] Price changes record the authenticated admin label, server timestamp,
+  previous price, and before/after history. Price entry requires a date,
+  HTTPS source link, and confirmation that the fare was checked against a
+  current official source. No fare, schedule, or GPS records are seeded.
+- [x] Added localized admin and fare strings in all six ARB locales and
+  regenerated localization files. Admin colors use the app theme.
+- [x] Updated Firestore-backed admin and passenger tests. Validation:
+  `flutter analyze` is clean; the full `flutter test` suite passes
+  (**314 passed, 0 failed**), including the focused passenger, localization,
+  nearby-stations, and profile-action tests.
+- [ ] Live Firebase verification is pending project configuration: supply
+  `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID`, and
+  `FIREBASE_PROJECT_ID` via `--dart-define`, create Firebase Auth admin
+  credentials, and configure Firestore security rules for the four collections.
+
+## ربط محطات المحافظات — 2026-12-02
+
+- [x] غُيّر مصدر `StationService` الافتراضي إلى `assets/data/transit_data.json`؛ مزوّدا المحطات وتخطيط الرحلة يعرضان سجلاته الـ817 الحقيقية بدل مجموعة `stations.json` الأصغر أو إضافة محطات تجريبية.
+- [x] أزيلت إضافة المحطات التجريبية من بيانات الخريطة، وأصبحت المحطات غير المطابقة لمجموعة GTFS لا تُسقط من اختيار المترو. محطة بلا GPS تبقى بالقوائم ولا تُستخدم في العلامات أو حسابات القرب والمسافة.
+- [x] أضيف دعم غياب إحداثيي المحطة معًا في النماذج والمخطط والعقد؛ لا يُقبل غياب واحد فقط. بيانات الملف الحالي نفسها تحتوي GPS لكل المحطات الـ817.
+- [x] رُبطت معرّفات `schedules.json` القديمة بمعرّفات المحطات المطابقة في الملف المرجعي، دون تعديل الأوقات أو بقية حقول المواعيد. معرّف «العبور الجديدة (المعرفة)» غير موجود في المرجع، لذلك بقيت نهايته بلا station ID ولم تُربط تخمينًا.
+- [x] حُدّث `DATA_AUDIT.md` بحالة الربط والنواقص محافظةً محافظة، ووُثّق أن الملف المرجعي لا يحتوي أسعارًا أو مسارات كاملة وأن المواعيد المنفصلة جزئية وغير معروضة في التطبيق.
+- أضيفت اختبارات تغطي تحميل 817 محطة، وصولها لمزوّد تخطيط الرحلة، ظهور محطة بلا GPS في قائمة المحافظة، استبعادها من حساب المسافة، وصحة معرفات المواعيد غير الفارغة.
+- اختبارات الخريطة تستخدم الآن ملف الـ817 محطة المرجعي، وتثبت أن علامات الخريطة كلها من المصدر ولا تظهر علامات تجريبية لأنواع النقل غير الموجودة.
+- Validation: `flutter analyze` بلا مشاكل؛ الاختبارات المستهدفة نجحت؛ مجموعة `flutter test` كاملة: **315 ناجحًا، 0 فاشل**.
+
+## Trip assistant and demo-data labels — 2026-12-01
+
+- [x] Trip assistant (item 7): removed the introductory unverified-schedules
+  explanation; kept the simulated AI result badge and example prompt. The
+  exact requested wording was not present verbatim; its equivalent explanation
+  was hard-coded in the intro, with no assistant-specific ARB key to remove.
+  Validation: `flutter gen-l10n` completed and `flutter analyze` reported no
+  issues.
+- [x] Demo-data labels (item 4): removed the journey note and station/map
+  badges, their widget and call sites, and the `demoDataBadge` and
+  `demoDataNote` keys from all six ARB locales. AI simulation badges remain.
+  Validation: `flutter gen-l10n` completed and `flutter analyze` reported no
+  issues.
+
 ## On-device AI Part 2 — 2026-12-01
 
 - Updated `test/ai_service_test.dart` to remove the intentional 85% confidence-percentage reply expectation.
@@ -664,4 +712,150 @@
 - [x] Added Admin coverage for source data, CRUD persistence, the station form,
   empty Users state, and login. `flutter analyze` is clean; the requested Admin
   and Home tests passed (7 total). No Git commands were used.
+
+## Dark screen backgrounds
+
+- [x] Set the light-theme screen scaffold background to the existing map navy
+  (`#0B1626`) while retaining existing card and button surfaces.
+- [x] Kept text on dark backgrounds white and corrected text on light cards,
+  fields, and overlays for readable contrast.
+- [x] Validation: `flutter analyze` reported no issues, the app-wide screen
+  contrast audit passed, and full `flutter test` passed (293 tests).
+
+## Light-theme background correction
+
+- [x] Restored the light scaffold to the theme's original light background and
+  kept the map-navy scaffold exclusive to dark mode on Home and Onboarding.
+- [x] Added Home screen checks for both light and dark scaffold backgrounds;
+  retained the existing light-card and button colors.
+- [x] Validation: `flutter analyze` reported no issues, targeted theme tests
+  passed (38 tests), and the full `flutter test` suite passed (293 tests).
+
+## Egyptian trip assistant improvements
+
+- [x] Added Egyptian Arabic normalization, common station and area aliases,
+  colloquial travel intents, short-route parsing, and one-place follow-ups.
+- [x] Passed the last two chat messages to the assistant so concise fare and
+  time questions retain the prior route. Nearest-station requests use current
+  location and local station coordinates when permission and location data are
+  available.
+- [x] Kept answers grounded in verified route data: unavailable fares,
+  schedules, interchange details, and live line status are not invented. The
+  existing AI simulation badge remains unchanged.
+- [x] Added localized assistant responses in all six ARB locales and focused
+  NLU, service, and chat-context tests.
+- [x] Validation: `flutter gen-l10n` completed; `flutter analyze` reported no
+  issues; all 24 assistant-focused tests and the full 301-test suite passed.
+
+## Map and plan-trip banner cleanup
+
+- [x] Hid the app-level offline banner on only the map (`/map`) and plan-trip
+  (`/search`) routes; retained it on other routes and added route-change test
+  coverage.
+- [x] Replaced the map's plane-like nearest-station glyph with a place icon,
+  removed its explicit light card styling, and kept its existing navigation.
+- [x] `flutter analyze` reported no issues after each item; all 13 targeted
+  app-root, map, and plan-trip tests passed. The full `flutter test` suite
+  passed (302 tests).
+
+## Plan-trip transport chip checkmarks
+
+- [x] Disabled ChoiceChip checkmarks for every transport option while leaving
+  selected-state colors, icons, and unselected styling unchanged.
+- [x] Validation: `flutter analyze` reported no issues and both search-screen
+  widget tests passed.
+
+## Removing simulated-data disclosures
+
+- [x] Removed user-facing simulated/synthetic-data notices, badges, and
+  experimental AI labels from Passenger and Admin screens, without changing
+  their underlying data or features.
+- [x] Removed the related unused keys from the six locale ARB files and
+  regenerated localization classes.
+- [x] `flutter analyze` reported no issues and 27 focused UI/localization tests
+  passed.
+- [!] The full suite reported one `plan_trip_ar_dark` golden mismatch
+  (224 pixels); the Plan Trip screen was not changed in this task.
+
+## Full application localization
+
+- [x] Enabled Arabic, English, Spanish, French, German, and Italian together,
+  completed the six ARB catalogs, and regenerated the localization classes.
+- [x] Connected passenger and admin UI text to the active locale, including
+  runtime language switching and the remaining station/map labels.
+- [x] Added active-script fallback for station names, repaired the empty English
+  name for Port Fouad, corrected Nozha's English name, and corrected the
+  fallback spelling of Beni Mazar.
+- [x] Added coverage for switching among all six locales and for station-name
+  fallback and map-picker localization; updated affected translated UI
+  expectations and the dark Arabic settings golden. Added an active-dataset
+  check for all 817 station names and strip tatweel from Latin transliteration.
+- [x] Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and the full `flutter test` suite passed (307 tests).
+- [!] In `transit_data.json`, 172 `name_en` values still contain Arabic. The
+  UI detects the wrong script and displays a Latin transliteration instead;
+  those source values have not been individually reviewed as English names.
+
+## Completed journey Green Impact
+
+- [x] Replaced the fixed per-kilometre CO2 estimate with a completed-journey
+  flow that records actual distance, duration, ticket fare, and comparable
+  car/taxi cost entered by the user, then stores the result locally.
+- [x] Calculated money saved as comparable car/taxi cost minus ticket fare.
+  Calculated CO2 saved from actual entered distance and the existing 2024
+  transport emission factors; unsupported modes show CO2 as unavailable.
+- [x] Added localized entry, result, and empty-state text in all six ARB
+  locales, plus service and widget tests. No fixed savings are shown when no
+  completed journey has been recorded.
+- [!] The app currently has no verified actual fare, GPS distance, or trip
+  completion source. Values must be entered after the journey; emission
+  factors are estimates based on the entered distance, not measured emissions.
+- [x] Validation: `flutter gen-l10n` completed, `flutter analyze` reported no
+  issues, and the full `flutter test` suite passed (309 tests).
+
+## Removing delay and estimate cards
+
+- [x] Removed the train-delay slider card, carbon-estimate card, and OpenStreetMap
+  coverage card from the home screen, along with their section heading, leaving
+  no empty section or replacement copy.
+- [x] Added home-screen assertions that the removed card titles do not render.
+- [x] Validation: `flutter analyze` reported no issues and all 9
+  `home_screen_test.dart` tests passed.
+
+## Egypt transit data inventory
+
+- [x] Audited the canonical station, line, and route data by the 27 governorate
+  fields without changing any source data; documented station counts, name
+  fields, mapped transport types, prices, timetables, GPS, and the scoring
+  rubric in `DATA_AUDIT.md`.
+- [x] Distinguished the bundled canonical dataset from map, GTFS, schedule,
+  OSM, legacy, and backup files; documented the absence of fare records and
+  complete canonical routes.
+
+## Localization and station-name language audit
+
+- [x] Compared all six ARB locales against the 743 English reference strings;
+  recorded missing-key and exact-English counts plus feature-specific findings
+  in `LANG_AUDIT.md`.
+- [x] Audited the 817 canonical station records without changing station data:
+  all have nonempty Arabic and English fields, but 172 `name_en` values contain
+  Arabic text; no Spanish, French, German, or Italian station-name fields exist.
+- [x] Recorded locale fallback behavior and the available governorate, map,
+  trip-planning, fare, and timetable text/data coverage.
+
+## Manual data entry templates
+
+- [x] Created `manual_data/README.md` and 27 county templates in the requested
+  order, with only the requested fixed-route modes and blank fare/schedule
+  tables.
+- [x] Checked the 817 canonical station records without editing them: no
+  GPS-missing records for the selected modes; listed 172 Arabic-only
+  `name_en` values as empty English-name slots without inventing translations.
+- [x] Recorded the manual-template scope and source limitations in
+  `DATA_AUDIT.md` and `LANG_AUDIT.md`.
+- [x] Removed the ticket-fare column from the station tables in all 27
+  governorate files and added a blank governorate-to-governorates fare table
+  with source and fare-date columns. No prices were invented.
+- [x] Documented that fares must come from an official source, include their
+  date, and must not be outdated in the root and manual-data READMEs.
 

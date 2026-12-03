@@ -33,7 +33,7 @@ void main() {
     expect(find.text('Maghagheh'), findsNothing);
   });
 
-  testWidgets('English-only station names use the missing-name placeholder', (
+  testWidgets('valid English station names remain readable in the label', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -46,8 +46,7 @@ void main() {
       ),
     );
 
-    expect(find.text('محطة بدون اسم'), findsOneWidget);
-    expect(find.text('Sudan'), findsNothing);
+    expect(find.text('Sudan'), findsOneWidget);
   });
 
   testWidgets('missing Arabic names do not fall back to English', (

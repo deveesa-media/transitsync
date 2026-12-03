@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from fastapi import FastAPI, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api import (
     attach_backend,
@@ -34,6 +35,13 @@ def _load_station_names() -> dict[str, str]:
 _STATION_NAMES = _load_station_names()
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 ratings_db_path = Path(
     os.environ.get(
         "TRANSITSYNC_RATINGS_DB",
@@ -49,7 +57,6 @@ backend_db_path = Path(
 )
 attach_backend(app, backend_db_path)
 app.include_router(ratings_router)
-app.include_router(backend_router)
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -240,3 +247,6 @@ def get_trips(
         journeys.setdefault(key, trip)
 
     return [journeys[key] for key in sorted(journeys)]
+
+
+app.include_router(backend_router)

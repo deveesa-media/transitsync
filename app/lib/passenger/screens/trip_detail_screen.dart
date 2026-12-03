@@ -20,7 +20,6 @@ import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/crowd_badge.dart';
-import '../../core/widgets/demo_data_note.dart';
 import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/carbon_impact_card.dart';
@@ -268,8 +267,6 @@ class _TripBody extends ConsumerWidget {
           ),
           child: const RideFeedback(),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        const DemoDataNote(),
       ],
     );
   }

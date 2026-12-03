@@ -2,10 +2,39 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
 
-import '../core/config/app_config.dart';
-import '../core/data/governorate_stations.dart';
+import '../config.dart';
+import '../core/models/transit_data.dart';
+import '../core/services/location_service.dart';
+import '../core/services/nearest_station_service.dart';
+import '../core/services/station_service.dart';
 import '../core/utils/arabic_normalize.dart';
+import 'transit_assistant_nlu.dart';
+
+enum AssistantReplyKind {
+  needRoute,
+  singlePlace,
+  currentPlaceNeedsDestination,
+  needDestination,
+  clarifyFareOrTime,
+  nearestLocationRequired,
+  nearestStation,
+  nearestUnavailable,
+  lineStatusUnavailable,
+}
+
+class AiConversationMessage {
+  const AiConversationMessage({
+    required this.text,
+    required this.isUser,
+    this.route,
+  });
+
+  final String text;
+  final bool isUser;
+  final RouteChatResponse? route;
+}
 
 class RouteChatStep {
   const RouteChatStep({
@@ -116,6 +145,9 @@ class RouteChatResponse {
     this.comparisonOptions = const [],
     this.recommendedMode,
     this.recommendationReason,
+    this.assistantReplyKind,
+    this.nearestStationName,
+    this.nearestDistanceMeters,
   });
 
   final bool routeFound;
@@ -145,6 +177,9 @@ class RouteChatResponse {
   final List<TransportCompareOption> comparisonOptions;
   final String? recommendedMode;
   final String? recommendationReason;
+  final AssistantReplyKind? assistantReplyKind;
+  final String? nearestStationName;
+  final int? nearestDistanceMeters;
 
   factory RouteChatResponse.fromJson(Map<String, dynamic> json) {
     final routeFound = json['route_found'];
@@ -233,12 +268,18 @@ class AiService {
     http.Client? client,
     Uri? tripsBaseUri,
     this.timeout = const Duration(seconds: 15),
+    Future<LatLng> Function()? currentLocation,
+    Future<TransitDataset> Function()? loadTransitDataset,
   }) : _client = client ?? http.Client(),
-       _tripsBaseUri = tripsBaseUri ?? Uri.parse(AppConfig.tripsApiBaseUrl);
+       _tripsBaseUri = tripsBaseUri ?? Uri.parse(getBaseUrl()),
+       _currentLocation = currentLocation ?? LocationService().currentLocation,
+       _loadTransitDataset = loadTransitDataset ?? StationService().load;
 
   final http.Client _client;
   final Uri _tripsBaseUri;
   final Duration timeout;
+  final Future<LatLng> Function() _currentLocation;
+  final Future<TransitDataset> Function() _loadTransitDataset;
 
   Future<void> reportActualArrival({
     required String scheduleId,
@@ -315,9 +356,24 @@ class AiService {
     }
   }
 
-  Future<RouteChatResponse> askRoute(String question) async {
+  Future<RouteChatResponse> askRoute(
+    String question, {
+    List<AiConversationMessage> conversationContext = const [],
+  }) async {
     final normalizedQuestion = normalizeArabic(question);
     final isEnglish = RegExp(r'[A-Za-z]').hasMatch(question);
+    final intent = TransitAssistantNlu.intentFor(question);
+    if (intent == TransitAssistantIntent.nearestStation) {
+      return _findNearestStation();
+    }
+    if (intent == TransitAssistantIntent.lineStatus) {
+      final previousRoute = _lastCompleteRoute(conversationContext);
+      return _assistantReply(
+        AssistantReplyKind.lineStatusUnavailable,
+        origin: previousRoute?.origin,
+        destination: previousRoute?.destination,
+      );
+    }
     if (RegExp(
       r'best\s+(train|metro)|best\s+.*(train|metro)|'
       r'احسن\s+(قطار|مترو)|افضل\s+(قطار|مترو)|ايه\s+احسن',
@@ -339,27 +395,10 @@ class AiService {
         source: 'assistant',
       );
     }
-    final currentLocation = RegExp(r'^(?:انا\s+في|انا\s+ب|أنا\s+في)\s*(.+)$')
-        .firstMatch(normalizedQuestion);
-    if (currentLocation != null) {
-      final city = currentLocation.group(1)!.trim();
-      final isEnglish = RegExp(r'[A-Za-z]').hasMatch(question);
-      return RouteChatResponse(
-        routeFound: false,
-        reply: isEnglish
-            ? 'You are in $city. Where do you want to go?'
-            : 'انت في $city، عايز تروح فين؟ اكتب الوجهة بالاسم.',
-        origin: city,
-        destination: null,
-        lines: const [],
-        stationsCount: null,
-        durationMin: null,
-        transfers: null,
-        steps: const [],
-        durationNote: null,
-        source: 'assistant',
-      );
-    }
+    final currentPlace = TransitAssistantNlu.singlePlace(question);
+    final saysCurrentPlace = RegExp(r'^(?:انا\s+في|انا\s+ب|i\s+am\s+in)')
+        .hasMatch(normalizedQuestion);
+    final saysFromOnly = RegExp(r'^(?:من|from)\s').hasMatch(normalizedQuestion);
     final trimmedQuestion = question.trim();
     final requestedTime = _requestedTimePattern.firstMatch(trimmedQuestion);
     final routeQuestion = requestedTime == null
@@ -371,20 +410,66 @@ class AiService {
             int.parse(requestedTime.group(1)!),
             int.parse(requestedTime.group(2)!),
           );
-    final endpoints = _parseRouteQuestion(routeQuestion);
+    var endpoints = TransitAssistantNlu.parseRoute(routeQuestion);
+    if (endpoints == null && currentPlace != null) {
+      if (saysCurrentPlace) {
+        final pendingDestination = _pendingDestination(conversationContext);
+        if (pendingDestination != null) {
+          endpoints = (currentPlace, pendingDestination);
+        } else {
+          return _assistantReply(
+            AssistantReplyKind.currentPlaceNeedsDestination,
+            origin: currentPlace,
+          );
+        }
+      } else {
+        final pendingOrigin = _pendingOrigin(conversationContext);
+        final pendingDestination = _pendingDestination(conversationContext);
+        if (pendingOrigin != null) {
+          endpoints = (pendingOrigin, currentPlace);
+        } else if (pendingDestination != null) {
+          endpoints = (currentPlace, pendingDestination);
+        } else if (saysFromOnly) {
+          return _assistantReply(
+            AssistantReplyKind.needDestination,
+            origin: currentPlace,
+          );
+        } else {
+          return _assistantReply(
+            AssistantReplyKind.singlePlace,
+            destination: currentPlace,
+          );
+        }
+      }
+    }
+    final previousRoute = _lastCompleteRoute(conversationContext);
+    if (endpoints == null && intent == TransitAssistantIntent.vagueAmount) {
+      final previousMetric = _lastMetricIntent(conversationContext);
+      if (previousMetric == null) {
+        return _assistantReply(
+          AssistantReplyKind.clarifyFareOrTime,
+          origin: previousRoute?.origin,
+          destination: previousRoute?.destination,
+        );
+      }
+    }
+    if (endpoints == null &&
+        previousRoute != null &&
+        intent != TransitAssistantIntent.general) {
+      endpoints = (previousRoute.origin!, previousRoute.destination!);
+    }
+    final pendingOrigin = _pendingOrigin(conversationContext);
+    if (endpoints == null && pendingOrigin != null) {
+      return _assistantReply(
+        AssistantReplyKind.needDestination,
+        origin: pendingOrigin,
+      );
+    }
     if (endpoints == null) {
-      return const RouteChatResponse(
-        routeFound: false,
-        reply: 'منين لفين بالظبط؟ انت فين وعايز تروح فين؟ اكتب مثلا "من المنيا إلى القاهرة"',
-        origin: null,
-        destination: null,
-        lines: [],
-        stationsCount: null,
-        durationMin: null,
-        transfers: null,
-        steps: [],
-        durationNote: null,
-        source: null,
+      return _assistantReply(
+        AssistantReplyKind.needRoute,
+        origin: previousRoute?.origin,
+        destination: previousRoute?.destination,
       );
     }
 
@@ -622,6 +707,130 @@ class AiService {
     }
   }
 
+  Future<RouteChatResponse> _findNearestStation() async {
+    final LatLng location;
+    try {
+      location = await _currentLocation();
+    } on LocationAccessException {
+      return _assistantReply(AssistantReplyKind.nearestLocationRequired);
+    }
+
+    final TransitDataset dataset;
+    try {
+      dataset = await _loadTransitDataset();
+    } on FormatException {
+      return _assistantReply(AssistantReplyKind.nearestUnavailable);
+    }
+
+    final candidates =
+        dataset.stations
+            .where(
+              (station) =>
+                  station.country == 'EG' &&
+                  !station.isDemo &&
+                  station.types.isNotEmpty &&
+                  station.hasCoordinates,
+            )
+            .map(
+              (station) => (
+                station: station,
+                distance: NearestStationService.distanceMeters(
+                  location.latitude,
+                  location.longitude,
+                  station.lat,
+                  station.lng,
+                ),
+              ),
+            )
+            .toList()
+          ..sort((first, second) => first.distance.compareTo(second.distance));
+    if (candidates.isEmpty) {
+      return _assistantReply(AssistantReplyKind.nearestUnavailable);
+    }
+
+    final nearest = candidates.first;
+    return RouteChatResponse(
+      routeFound: false,
+      reply: '',
+      origin: null,
+      destination: null,
+      lines: const [],
+      stationsCount: null,
+      durationMin: null,
+      transfers: null,
+      steps: const [],
+      durationNote: null,
+      source: 'local_station_dataset',
+      assistantReplyKind: AssistantReplyKind.nearestStation,
+      nearestStationName: nearest.station.nameAr,
+      nearestDistanceMeters: nearest.distance.round(),
+    );
+  }
+
+  RouteChatResponse _assistantReply(
+    AssistantReplyKind kind, {
+    String? origin,
+    String? destination,
+  }) => RouteChatResponse(
+    routeFound: false,
+    reply: '',
+    origin: origin,
+    destination: destination,
+    lines: const [],
+    stationsCount: null,
+    durationMin: null,
+    transfers: null,
+    steps: const [],
+    durationNote: null,
+    source: 'assistant',
+    assistantReplyKind: kind,
+  );
+
+  RouteChatResponse? _lastCompleteRoute(List<AiConversationMessage> context) {
+    for (final message in context.reversed) {
+      final route = message.route;
+      if (route?.origin != null && route?.destination != null) return route;
+    }
+    return null;
+  }
+
+  String? _pendingDestination(List<AiConversationMessage> context) {
+    for (final message in context.reversed) {
+      final route = message.route;
+      if (route?.assistantReplyKind == AssistantReplyKind.singlePlace) {
+        return route?.destination;
+      }
+    }
+    return null;
+  }
+
+  String? _pendingOrigin(List<AiConversationMessage> context) {
+    for (final message in context.reversed) {
+      final route = message.route;
+      if (route?.assistantReplyKind ==
+          AssistantReplyKind.currentPlaceNeedsDestination) {
+        return route?.origin;
+      }
+    }
+    return null;
+  }
+
+  TransitAssistantIntent? _lastMetricIntent(
+    List<AiConversationMessage> context,
+  ) {
+    for (final message in context.reversed) {
+      if (!message.isUser) continue;
+      final intent = TransitAssistantNlu.intentFor(message.text);
+      if ({
+        TransitAssistantIntent.fare,
+        TransitAssistantIntent.arrivalTime,
+      }.contains(intent)) {
+        return intent;
+      }
+    }
+    return null;
+  }
+
   RouteChatResponse _unavailableRoute(
     String origin,
     String destination,
@@ -658,101 +867,5 @@ class AiService {
   static DateTime _todayAt(int hour, int minute) {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day, hour, minute).toUtc();
-  }
-
-  (String, String)? _parseRouteQuestion(String question) {
-    final trimmedQuestion = question.trim().replaceFirst(
-      RegExp(r'[?؟!.,،]+$'),
-      '',
-    );
-    final arrowTrip = RegExp(r'^(.+?)\s*(?:->|→|➡)\s*(.+)$')
-        .firstMatch(trimmedQuestion);
-    if (arrowTrip != null) {
-      return (arrowTrip.group(1)!.trim(), arrowTrip.group(2)!.trim());
-    }
-    final rawArabicPatterns = <RegExp>[
-      RegExp(r'^عايز\s+(?:اروح|أروح|روح)\s+من\s+(.+?)\s+ل\s*(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+(?:إلى|الى|الي|اليه|ل)\s*(.+)$'),
-    ];
-    for (final pattern in rawArabicPatterns) {
-      final match = pattern.firstMatch(trimmedQuestion);
-      if (match != null) {
-        return (match.group(1)!.trim(), match.group(2)!.trim());
-      }
-    }
-
-    final normalized = normalizeArabic(question);
-    if (normalized.isEmpty) return null;
-    final englishTrip = RegExp(
-      r'^(?:from\s+)?(.+?)\s+(?:to|from)\s+(.+)$',
-      caseSensitive: false,
-    ).firstMatch(trimmedQuestion);
-    if (englishTrip != null) {
-      return (englishTrip.group(1)!.trim(), englishTrip.group(2)!.trim());
-    }
-    final fromPrefixed = RegExp(r'^عايز\s+اروح\s+من\s+(.+?)\s+ل\s*(.+)$')
-        .firstMatch(normalized);
-    if (fromPrefixed != null) {
-      return (fromPrefixed.group(1)!.trim(), fromPrefixed.group(2)!.trim());
-    }
-
-    final patterns = <RegExp>[
-      RegExp(r'^(.+?)\s+(?:ل|لل)\s*(.+)$'),
-      RegExp(r'^عايز\s+اروح\s+من\s+(.+?)\s+ل\s*(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+(?:الي|اليه|ل)\s+(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+الي\s+(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+الي\s+(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+الي\s+(.+)$'),
-      RegExp(r'^عايز\s+اروح\s+(.+?)\s+وانا\s+في\s+(.+)$'),
-      RegExp(r'^عايز\s+اروح\s+(.+?)\s+من\s+(.+)$'),
-      RegExp(r'^ازاي\s+اروح\s+(.+?)\s+من\s+(.+)$'),
-      RegExp(r'^اروح\s+(.+?)\s+ازاي\s+من\s+(.+)$'),
-      RegExp(r'^من\s+(.+?)\s+الي\s+(.+)$'),
-    ];
-
-    for (final pattern in patterns) {
-      final match = pattern.firstMatch(normalized);
-      if (match != null) {
-        if (normalized.startsWith('عايز اروح')) {
-          final destination = match.group(1)!.trim();
-          final origin = match.group(2)!.trim();
-          if (normalized.contains('وانا في')) return (origin, destination);
-          return (origin, destination);
-        }
-        if (normalized.startsWith('ازاي اروح') ||
-            normalized.startsWith('اروح')) {
-          final destination = match.group(1)!.trim();
-          final origin = match.group(2)!.trim();
-          return (origin, destination);
-        }
-        return (match.group(1)!.trim(), match.group(2)!.trim());
-      }
-    }
-
-    final exactStationNames = <String>{
-      for (final station in governorateStations.values)
-        normalizeArabic(station),
-    };
-    final normalizedStationNames = exactStationNames
-        .where((station) => normalized.contains(station))
-        .toList();
-    if (normalizedStationNames.length == 2) {
-      return (normalizedStationNames[0], normalizedStationNames[1]);
-    }
-
-    final tokens = normalized
-        .split(' ')
-        .where((part) => part.isNotEmpty)
-        .toList();
-    if (tokens.length == 2) {
-      final origin = defaultStationForGovernorate(tokens[0]);
-      final destination = defaultStationForGovernorate(tokens[1]);
-      if (origin != null && destination != null) {
-        final rawTokens = trimmedQuestion.split(RegExp(r'\s+'));
-        if (rawTokens.length == 2) return (rawTokens[0], rawTokens[1]);
-        return (tokens[0], tokens[1]);
-      }
-    }
-    return null;
   }
 }

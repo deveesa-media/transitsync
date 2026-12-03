@@ -96,8 +96,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 _MyPlacesTile(onTap: () => context.push('/my-places')),
                 const SizedBox(height: 12),
                 OptionTile(
-                  label: 'تنبيهات الرحلات',
-                  subtitle: 'إدارة تذكيرات الرحلات المفضلة',
+                  label: context.l10n.settingsNotificationsTitle,
+                  subtitle: context.l10n.settingsNotificationsSubtitle,
                   icon: Icons.notifications_active_outlined,
                   selected: false,
                   onTap: () => context.push('/settings/notifications'),
@@ -138,7 +138,7 @@ class _SafetySection extends StatelessWidget {
         style: AppTextStyles.sectionHeader(
           color: Theme.of(context).brightness == Brightness.dark
               ? Colors.white
-              : AppColors.tealColor,
+              : AppColors.textOnScaffoldLight,
         ).copyWith(fontSize: 18, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 12),
@@ -203,17 +203,17 @@ class _MoreSection extends StatelessWidget {
     final l10n = context.l10n;
     final items = <({String title, IconData icon, VoidCallback onTap})>[
       (
-        title: 'مساعد الرحلات الذكي',
+        title: l10n.settingsAiAssistantTitle,
         icon: Icons.chat_bubble_outline,
         onTap: onAiChat,
       ),
       (
-        title: 'نقطة التقابل / Meeting Point',
+        title: l10n.settingsMeetingPointTitle,
         icon: Icons.people_outline,
         onTap: onMeetingPoint,
       ),
       (
-        title: 'أثري الأخضر / My Impact',
+        title: l10n.settingsGreenImpactTitle,
         icon: Icons.eco_outlined,
         onTap: onImpact,
       ),
@@ -247,7 +247,7 @@ class _MoreSection extends StatelessWidget {
           style: AppTextStyles.sectionHeader(
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors.white
-                : AppColors.tealColor,
+                : AppColors.textOnScaffoldLight,
           ).copyWith(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),

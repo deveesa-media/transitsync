@@ -30,7 +30,14 @@ void main() {
         ),
       ],
     );
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router,
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(AiChatScreen), findsNothing);
@@ -98,6 +105,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AiChatScreen(
           aiService: AiService(
             client: client,
@@ -109,7 +119,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(requestCount, 0);
-    expect(find.textContaining('[AI تجريبي - Simulated]'), findsOneWidget);
+    expect(find.textContaining('AI تجريبي'), findsNothing);
+    expect(find.textContaining('من مغاغة لمطاي'), findsOneWidget);
     final fromRect = tester.getRect(find.byKey(const ValueKey('ai-chat-from')));
     final toRect = tester.getRect(find.byKey(const ValueKey('ai-chat-to')));
     expect(toRect.top - fromRect.bottom, 16);
@@ -139,6 +150,9 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AiChatScreen(
           aiService: AiService(
             client: client,
@@ -169,6 +183,9 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AiChatScreen(
           aiService: AiService(
             client: client,
@@ -186,6 +203,56 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('غير متاحة'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    client.close();
+  });
+
+  testWidgets('uses the previous route for a concise fare follow-up', (
+    tester,
+  ) async {
+    final requests = <Uri>[];
+    final client = MockClient((request) async {
+      requests.add(request.url);
+      return http.Response(
+        request.url.path == '/api/trips/compare'
+            ? '{"status":"unavailable","modes":[],"recommendation":null}'
+            : '{"status":"unavailable","schedules":[]}',
+        200,
+        headers: const {'content-type': 'application/json'},
+      );
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AiChatScreen(
+          aiService: AiService(
+            client: client,
+            tripsBaseUri: Uri.parse('http://localhost:8001'),
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('ai-chat-input')),
+      'من مغاغه لمطاي',
+    );
+    await tester.tap(find.byKey(const ValueKey('ai-chat-send')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const ValueKey('ai-chat-input')),
+      'كام الأجرة؟',
+    );
+    await tester.tap(find.byKey(const ValueKey('ai-chat-send')));
+    await tester.pumpAndSettle();
+
+    expect(requests, hasLength(4));
+    expect(requests[2].queryParameters['from'], 'مغاغة');
+    expect(requests[2].queryParameters['to'], 'مطاي');
+    expect(find.textContaining('مواعيد موثقة غير متاحة'), findsNWidgets(2));
     await tester.pumpWidget(const SizedBox.shrink());
     client.close();
   });

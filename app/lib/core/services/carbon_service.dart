@@ -1,97 +1,29 @@
-import 'dart:math' as math;
-
-import 'package:flutter/foundation.dart';
-
-import '../config/emission_factors.dart';
+import '../../ai/savings.dart';
 import '../models/enums.dart';
-import '../models/localized_text.dart';
-import '../models/network.dart';
 import '../models/trip.dart';
-
-@immutable
-class CarbonEstimate {
-  const CarbonEstimate({required this.distanceMeters});
-
-  final double distanceMeters;
-
-  double get netSavingsKgCo2e => distanceMeters / 1000 * 0.12;
-
-  double? get treeYearsEquivalent {
-    final factor = EmissionFactors.urbanTreeKgCo2PerYear;
-    if (factor == null || factor <= 0 || netSavingsKgCo2e <= 0) return null;
-    return netSavingsKgCo2e / factor;
-  }
-}
 
 class CarbonService {
   const CarbonService();
 
-  /// Uses exact, unique station-name matches from the sourced station dataset.
-  CarbonEstimate? estimate(Trip trip, {required List<Station> stations}) {
-    if (trip.legs.isEmpty) return null;
-
-    var distanceMeters = 0.0;
-    for (final leg in trip.legs) {
-      if (leg.mode == TransitMode.walk) return null;
-      final from = _findStation(leg.from, stations);
-      final to = _findStation(leg.to, stations);
-      if (from == null || to == null) return null;
-      final fromCoordinate = TripCoordinate(
-        latitude: from.latitude,
-        longitude: from.longitude,
-      );
-      final toCoordinate = TripCoordinate(
-        latitude: to.latitude,
-        longitude: to.longitude,
-      );
-      if (!_hasStationCoordinates(fromCoordinate) ||
-          !_hasStationCoordinates(toCoordinate)) {
-        return null;
-      }
-
-      final legDistanceMeters = _distanceMeters(fromCoordinate, toCoordinate);
-      distanceMeters += legDistanceMeters;
+  double? co2SavedKg({required Trip trip, required double actualDistanceKm}) {
+    if (!actualDistanceKm.isFinite ||
+        actualDistanceKm <= 0 ||
+        trip.legs.isEmpty ||
+        trip.modes.length != 1) {
+      return null;
     }
 
-    return CarbonEstimate(distanceMeters: distanceMeters);
+    final modeFactor = switch (trip.modes.single) {
+      TransitMode.train => EmissionFactors2024.train,
+      TransitMode.metro => EmissionFactors2024.metro,
+      TransitMode.bus => EmissionFactors2024.bus,
+      _ => null,
+    };
+    final result = calculateSavings(
+      km: actualDistanceKm,
+      carFactor: EmissionFactors2024.car,
+      modeFactor: modeFactor,
+    );
+    return result.savedCo2Kg;
   }
-
-  Station? _findStation(LocalizedText name, List<Station> stations) {
-    final matches = stations
-        .where((station) => _namesMatch(name, station.name))
-        .toList();
-    return matches.length == 1 ? matches.single : null;
-  }
-
-  bool _namesMatch(LocalizedText first, LocalizedText second) {
-    for (final entry in first.values.entries) {
-      final otherName = second.values[entry.key];
-      if (otherName != null &&
-          entry.value.trim().isNotEmpty &&
-          entry.value.trim() == otherName.trim()) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  bool _hasStationCoordinates(TripCoordinate coordinate) =>
-      coordinate.isValid &&
-      (coordinate.latitude != 0 || coordinate.longitude != 0);
-
-  double _distanceMeters(TripCoordinate from, TripCoordinate to) {
-    const earthRadiusMeters = 6371000.0;
-    final latitudeDelta = _radians(to.latitude - from.latitude);
-    final longitudeDelta = _radians(to.longitude - from.longitude);
-    final haversine =
-        math.pow(math.sin(latitudeDelta / 2), 2) +
-        math.cos(_radians(from.latitude)) *
-            math.cos(_radians(to.latitude)) *
-            math.pow(math.sin(longitudeDelta / 2), 2);
-    return earthRadiusMeters *
-        2 *
-        math.asin(math.sqrt(haversine.clamp(0.0, 1.0)));
-  }
-
-  double _radians(double degrees) => degrees * math.pi / 180;
 }

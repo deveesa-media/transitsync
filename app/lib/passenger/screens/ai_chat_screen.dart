@@ -74,13 +74,13 @@ class _AiChatScreenState extends State<AiChatScreen> {
     final from = _fromController.text.trim();
     final to = _toController.text.trim();
     if (from.isEmpty || to.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('اكتب مدينة البداية والوجهة.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.aiChatStartRequired)));
       return;
     }
     await _submitQuestion(
-      'من $from إلى $to',
+      context.l10n.aiChatRouteEndpoints(from, to),
       clearChatInput: false,
       clearRouteFields: true,
     );
@@ -94,6 +94,17 @@ class _AiChatScreenState extends State<AiChatScreen> {
     if (_sending) return;
     final question = rawQuestion.trim();
     if (question.isEmpty) return;
+    final firstContextIndex = _messages.length > 2 ? _messages.length - 2 : 0;
+    final conversationContext = _messages
+        .skip(firstContextIndex)
+        .map(
+          (message) => AiConversationMessage(
+            text: message.text,
+            isUser: message.isUser,
+            route: message.route,
+          ),
+        )
+        .toList(growable: false);
 
     setState(() {
       _messages.add(_ChatMessage(text: question, isUser: true));
@@ -107,10 +118,15 @@ class _AiChatScreenState extends State<AiChatScreen> {
     _scrollToEnd();
 
     try {
-      final response = await _aiService.askRoute(question);
+      final response = await _aiService.askRoute(
+        question,
+        conversationContext: conversationContext,
+      );
       if (!mounted) return;
       setState(() {
-        _messages.add(_ChatMessage(text: response.reply, route: response));
+        _messages.add(
+          _ChatMessage(text: _assistantText(response), route: response),
+        );
       });
       _scrollToEnd();
     } on AiServiceException catch (error) {
@@ -121,13 +137,41 @@ class _AiChatScreenState extends State<AiChatScreen> {
       if (!mounted) return;
       setState(
         () => _messages.add(
-          const _ChatMessage(text: 'تعذر فهم رد الخادم. حاول مرة أخرى.'),
+          _ChatMessage(text: context.l10n.aiChatServerResponseUnreadable),
         ),
       );
       _scrollToEnd();
     } finally {
       if (mounted) setState(() => _sending = false);
     }
+  }
+
+  String _assistantText(RouteChatResponse response) {
+    final l10n = context.l10n;
+    return switch (response.assistantReplyKind) {
+      AssistantReplyKind.needRoute => l10n.aiChatNeedRoute,
+      AssistantReplyKind.singlePlace => l10n.aiChatSinglePlaceDestination(
+        response.destination ?? '',
+      ),
+      AssistantReplyKind.currentPlaceNeedsDestination =>
+        l10n.aiChatCurrentPlaceNeedsDestination(response.origin ?? ''),
+      AssistantReplyKind.needDestination => l10n.aiChatNeedDestination(
+        response.origin ?? '',
+      ),
+      AssistantReplyKind.clarifyFareOrTime => l10n.aiChatClarifyFareOrTime,
+      AssistantReplyKind.nearestLocationRequired =>
+        l10n.aiChatNearestLocationRequired,
+      AssistantReplyKind.nearestStation => l10n.aiChatNearestStation(
+        response.nearestStationName ?? '',
+        context.localizeDigits(
+          response.nearestDistanceMeters?.toString() ?? '',
+        ),
+      ),
+      AssistantReplyKind.nearestUnavailable => l10n.aiChatNearestUnavailable,
+      AssistantReplyKind.lineStatusUnavailable =>
+        l10n.aiChatLineStatusUnavailable,
+      null => response.reply,
+    };
   }
 
   Future<void> _reportActualArrival(String scheduleId) async {
@@ -239,14 +283,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final appBarColor = isDark ? AppColors.scaffoldDark : AppColors.cardLight;
-    final appBarForeground = isDark
-        ? AppColors.textOnScaffoldDark
-        : AppColors.textOnScaffoldLight;
+    final appBarColor = AppColors.scaffoldDark;
+    final appBarForeground = AppColors.textOnScaffoldDark;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('مساعد الرحلات'),
+        title: Text(context.l10n.aiChatTitle),
         toolbarHeight: kToolbarHeight,
         foregroundColor: appBarForeground,
         backgroundColor: appBarColor,
@@ -262,15 +303,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 controller: _scrollController,
                 padding: const EdgeInsets.all(16),
                 children: [
-                  const _MessageBubble(
-                    message: _ChatMessage(
-                      text:
-                          '[AI تجريبي - Simulated] · Rule-Based\n'
-                          'يستخدم تقارير التأخير الفعلية للمستخدمين، ولا يعرض '
-                          'مواعيد أو مسارات غير موثقة.\n'
-                          'اكتب سؤالك عن مسار المترو، مثل: '
-                          'عايز اروح من الشهداء لمصر الجديدة',
-                    ),
+                  _MessageBubble(
+                    message: _ChatMessage(text: context.l10n.aiChatWelcome),
                   ),
                   for (final message in _messages) _buildMessageBubble(message),
                 ],
@@ -287,15 +321,15 @@ class _AiChatScreenState extends State<AiChatScreen> {
                     controller: _fromController,
                     textDirection: Directionality.of(context),
                     textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
-                      labelText: 'من',
-                      hintText: 'مدينة البداية',
-                      prefixIcon: Icon(Icons.trip_origin),
-                      contentPadding: EdgeInsets.symmetric(
+                    decoration: InputDecoration(
+                      labelText: context.l10n.fromLabel,
+                      hintText: context.l10n.aiChatFromHint,
+                      prefixIcon: const Icon(Icons.trip_origin),
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 16,
                       ),
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -305,15 +339,15 @@ class _AiChatScreenState extends State<AiChatScreen> {
                     textDirection: Directionality.of(context),
                     textInputAction: TextInputAction.go,
                     onSubmitted: (_) => _sendRouteFromFields(),
-                    decoration: const InputDecoration(
-                      labelText: 'إلى',
-                      hintText: 'مدينة الوجهة',
-                      prefixIcon: Icon(Icons.flag_outlined),
-                      contentPadding: EdgeInsets.symmetric(
+                    decoration: InputDecoration(
+                      labelText: context.l10n.toLabel,
+                      hintText: context.l10n.aiChatToHint,
+                      prefixIcon: const Icon(Icons.flag_outlined),
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 16,
                       ),
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -321,7 +355,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                     key: const ValueKey('ai-chat-route-submit'),
                     onPressed: _sending ? null : _sendRouteFromFields,
                     icon: const Icon(Icons.route_outlined),
-                    label: const Text('اعرض مسار الرحلة'),
+                    label: Text(context.l10n.aiChatRouteButton),
                   ),
                 ],
               ),
@@ -340,16 +374,16 @@ class _AiChatScreenState extends State<AiChatScreen> {
                       maxLines: 4,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
-                      decoration: const InputDecoration(
-                        hintText: 'اكتب سؤالك عن الرحلة',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        hintText: context.l10n.aiChatQuestionHint,
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   IconButton.filled(
                     key: const ValueKey('ai-chat-send'),
-                    tooltip: 'إرسال السؤال',
+                    tooltip: context.l10n.aiChatSendQuestion,
                     onPressed: _sending ? null : _send,
                     icon: const Icon(Icons.send),
                   ),
@@ -517,6 +551,14 @@ class _RouteSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (route.origin != null && route.destination != null)
+            Text(
+              context.l10n.aiChatRouteEndpoints(
+                route.origin!,
+                route.destination!,
+              ),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
           if (route.comparisonOptions.isNotEmpty) ...[
             Text(
               context.l10n.transportCompareTitle,
@@ -544,13 +586,32 @@ class _RouteSummary extends StatelessWidget {
             runSpacing: 4,
             children: [
               if (route.stationsCount != null)
-                Chip(label: Text('المحطات: ${route.stationsCount}')),
+                Chip(
+                  label: Text(
+                    context.l10n.aiChatStationsCount(route.stationsCount!),
+                  ),
+                ),
               if (route.durationMin != null)
-                Chip(label: Text('المدة: ${route.durationMin} دقيقة')),
+                Chip(
+                  label: Text(
+                    context.l10n.aiChatDurationLabel(route.durationMin!),
+                  ),
+                ),
               if (route.transfers != null)
-                Chip(label: Text('التبديل: ${route.transfers}')),
+                Chip(
+                  label: Text(
+                    context.l10n.aiChatTransfersLabel(route.transfers!),
+                  ),
+                ),
             ],
           ),
+          if (route.routeFound &&
+              route.steps.isEmpty &&
+              route.transfers == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(context.l10n.aiChatRouteDetailsUnavailable),
+            ),
           for (final step in route.steps)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -565,11 +626,14 @@ class _RouteSummary extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'الخط ${step.line}',
+                        context.l10n.aiChatLineLabel(step.line),
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      Text('من ${step.from} إلى ${step.to}', softWrap: true),
-                      Text('${step.stations} محطة'),
+                      Text(
+                        context.l10n.aiChatRouteLeg(step.from, step.to),
+                        softWrap: true,
+                      ),
+                      Text(context.l10n.aiChatStationsOnLeg(step.stations)),
                     ],
                   ),
                 ),
@@ -624,7 +688,7 @@ class _RouteSummary extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
               ),
               label: Text(
-                'عرض المسار على الخريطة',
+                context.l10n.aiChatShowRouteOnMap,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.primary,
                   fontWeight: FontWeight.w700,

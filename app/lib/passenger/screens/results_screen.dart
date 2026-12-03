@@ -9,6 +9,7 @@ import '../../core/models/network.dart';
 import '../../core/models/transit_data.dart';
 import '../../core/models/trip.dart';
 import '../../core/providers/connectivity_provider.dart';
+import '../../core/providers/firestore_fares_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/services/api_service.dart';
@@ -90,6 +91,13 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     final tripsValue = ref.watch(backendTripsProvider(query));
     final connectivity = ref.watch(connectivityProvider);
     final localDataset = ref.watch(localTransitDatasetProvider).asData?.value;
+    final stations = ref.watch(stationsProvider).asData?.value ?? const [];
+    final fromStation = stations
+        .where((station) => station.id == query.fromId)
+        .firstOrNull;
+    final toStation = stations
+        .where((station) => station.id == query.toId)
+        .firstOrNull;
     final osmStations =
         localDataset?.stations
             .where(
@@ -105,7 +113,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         title: Text(l10n.resultsTitle),
         actions: [
           IconButton(
-            tooltip: context.langCode == 'ar' ? 'المفضلة' : 'Favorites',
+            tooltip: l10n.favoritesTitle,
             onPressed: () => context.push('/favorites'),
             icon: const Icon(Icons.favorite_border),
           ),
@@ -114,15 +122,23 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
       body: SafeArea(
         top: false,
         child: ContentWidth(
-          child: AsyncView<List<BackendTrip>>(
-            value: tripsValue,
-            onRetry: _retryTrips,
-            errorBuilder: (context, error, stackTrace) => _TripsErrorView(
-              error: error,
-              isOnline: connectivity.asData?.value,
-              onRetry: _retryTrips,
-            ),
-            builder: (trips) {
+          child: Column(
+            children: [
+              if (fromStation != null && toStation != null)
+                _LiveFarePanel(
+                  fromGovernorateId: fromStation.governorateId,
+                  toGovernorateId: toStation.governorateId,
+                ),
+              Expanded(
+                child: AsyncView<List<BackendTrip>>(
+                  value: tripsValue,
+                  onRetry: _retryTrips,
+                  errorBuilder: (context, error, stackTrace) => _TripsErrorView(
+                    error: error,
+                    isOnline: connectivity.asData?.value,
+                    onRetry: _retryTrips,
+                  ),
+                  builder: (trips) {
               if (trips.isEmpty) {
                 return ListView(
                   padding: const EdgeInsets.all(AppSpacing.lg),
@@ -153,9 +169,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                           children: [
                             BorderedCard(
                               child: Text(
-                                context.langCode == 'ar'
-                                    ? 'المواعيد هتتضاف من الأدمن'
-                                    : 'Schedules will be added by the admin.',
+                                l10n.resultsSchedulesAdmin,
                                 style: context.text.titleLarge,
                                 textAlign: TextAlign.center,
                               ),
@@ -165,9 +179,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                               onPressed: () => context.go('/search'),
                               icon: const Icon(Icons.route_outlined),
                               label: Text(
-                                context.langCode == 'ar'
-                                    ? 'خطط لرحلة'
-                                    : l10n.searchTrips,
+                                l10n.searchTrips,
                               ),
                             ),
                           ],
@@ -178,9 +190,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                         child: Text(
-                          context.langCode == 'ar'
-                              ? 'محطات OSM'
-                              : 'OSM stations',
+                          l10n.resultsOsmStations,
                           style: context.text.titleMedium,
                         ),
                       ),
@@ -194,8 +204,16 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                         ),
                         child: ListTile(
                           leading: const Icon(Icons.train_outlined),
-                          title: Text(station.nameAr),
-                          subtitle: Text(station.governorate),
+                          title: Text(
+                            context.langCode == 'ar'
+                                ? station.nameAr
+                                : station.nameEn,
+                          ),
+                          subtitle: Text(
+                            context.langCode == 'ar'
+                                ? station.governorate
+                                : station.city,
+                          ),
                         ),
                       ),
                   ],
@@ -258,9 +276,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                       child: Center(
                         child: BorderedCard(
                           child: Text(
-                            context.langCode == 'ar'
-                                ? 'مفيش رحلات'
-                                : l10n.noTrips,
+                            l10n.noTrips,
                             style: context.text.titleLarge,
                             textAlign: TextAlign.center,
                           ),
@@ -278,7 +294,10 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                     ],
                 ],
               );
-            },
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -297,7 +316,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             builder: (stations) {
               if (stations.isEmpty) {
                 return _TrainPlanMessage(
-                  message: 'لا توجد محطات',
+                  message: context.l10n.resultsNoStations,
                   onRetry: () => ref.invalidate(stationsProvider),
                 );
               }
@@ -309,7 +328,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                   .firstOrNull;
               if (from == null || to == null) {
                 return _TrainPlanMessage(
-                  message: 'اختر مكاناً',
+                  message: context.l10n.chooseStation,
                   onRetry: () => context.go('/search'),
                   retryLabel: context.l10n.searchTrips,
                 );
@@ -320,6 +339,94 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 stations: stations,
               );
             },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LiveFarePanel extends ConsumerWidget {
+  const _LiveFarePanel({
+    required this.fromGovernorateId,
+    required this.toGovernorateId,
+  });
+
+  final String fromGovernorateId;
+  final String toGovernorateId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final route = FareRoute(
+      fromGovernorateId: fromGovernorateId,
+      toGovernorateId: toGovernorateId,
+    );
+    final provider = passengerFaresProvider(route);
+    ref.listen(provider, (previous, next) {
+      final before = previous?.asData?.value;
+      final after = next.asData?.value;
+      if (before == null || after == null) return;
+      final previousById = {for (final fare in before) fare.id: fare};
+      final updatedFromServer = after.any((fare) {
+        final oldFare = previousById[fare.id];
+        return !fare.isFromCache &&
+            (oldFare == null || !fare.hasSameFare(oldFare));
+      });
+      if (updatedFromServer) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.adminPriceUpdatedLive)),
+        );
+      }
+    });
+    final fares = ref.watch(provider);
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        0,
+      ),
+      child: BorderedCard(
+        margin: EdgeInsets.zero,
+        child: fares.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stackTrace) {
+            debugPrint(
+              'Loading passenger Firestore fare failed: $error\n$stackTrace',
+            );
+            return Text(l10n.errorTitle);
+          },
+          data: (items) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.transportCompareTitle,
+                style: context.text.titleMedium,
+              ),
+              if (items.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xs),
+                  child: Text(l10n.transportCompareNoFare),
+                ),
+              for (final fare in items)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '${fare.mode} · ${fare.grade}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    '${l10n.adminFareDate}: '
+                    '${MaterialLocalizations.of(context).formatMediumDate(fare.fareDate.toLocal())}',
+                  ),
+                  trailing: Text(
+                    fare.price.toStringAsFixed(2),
+                    style: context.text.titleMedium,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -351,7 +458,7 @@ class _ApproximateTrainRoute extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
         Text(
-          'رحلة قطار تقريبية',
+          context.l10n.approximateTrainRoute,
           style: context.text.titleLarge?.copyWith(color: textColor),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -360,37 +467,45 @@ class _ApproximateTrainRoute extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                transfer == null ? 'رحلة مباشرة تقريبية' : 'رحلة بتحويلة واحدة',
+                transfer == null
+                    ? context.l10n.approximateDirectTrainRoute
+                    : context.l10n.approximateOneTransferTrainRoute,
                 key: const ValueKey<String>('approximate_train_route_type'),
                 style: context.text.titleMedium?.copyWith(color: textColor),
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'من: ${from.name.of('ar')}',
+                context.l10n.approximateFromStation(
+                  from.name.of(context.langCode),
+                ),
                 style: context.text.bodyMedium?.copyWith(color: textColor),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'إلى: ${to.name.of('ar')}',
+                context.l10n.approximateToStation(to.name.of(context.langCode)),
                 style: context.text.bodyMedium?.copyWith(color: textColor),
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'مواعيد تقريبية - تحقق من المحطة',
+                context.l10n.approximateScheduleWarning,
                 style: context.text.bodyMedium?.copyWith(color: textColor),
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 estimatedMinutes == null
-                    ? 'المدة التقديرية غير متاحة لغياب إحداثيات المحطات'
-                    : 'المدة التقديرية: ${_formatApproximateDuration(estimatedMinutes)}',
+                    ? context.l10n.approximateDurationUnavailable
+                    : context.l10n.approximateDurationLabel(
+                        _formatApproximateDuration(context, estimatedMinutes),
+                      ),
                 key: const ValueKey<String>('approximate_train_duration'),
                 style: context.text.bodyMedium?.copyWith(color: textColor),
               ),
               if (transfer != null) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'التحويلة في ${transfer.name.of('ar')}',
+                  context.l10n.approximateTransferAt(
+                    transfer.name.of(context.langCode),
+                  ),
                   style: context.text.bodyMedium?.copyWith(color: textColor),
                 ),
               ],
@@ -438,7 +553,11 @@ class _ApproximateTrainLegCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'الجزء ${index + 1}: ${leg.from.name.of('ar')} إلى ${leg.to.name.of('ar')}',
+            context.l10n.approximateLegLabel(
+              index + 1,
+              leg.from.name.of(context.langCode),
+              leg.to.name.of(context.langCode),
+            ),
             style: context.text.titleMedium?.copyWith(color: textColor),
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -448,8 +567,7 @@ class _ApproximateTrainLegCard extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    stationIndex == 0 ||
-                            stationIndex == leg.stations.length - 1
+                    stationIndex == 0 || stationIndex == leg.stations.length - 1
                         ? Icons.train_outlined
                         : Icons.circle,
                     size:
@@ -461,7 +579,7 @@ class _ApproximateTrainLegCard extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      station.name.of('ar'),
+                      station.name.of(context.langCode),
                       style: context.text.bodyMedium?.copyWith(
                         color: textColor,
                       ),
@@ -615,7 +733,7 @@ int? _estimatedMinutes(Station from, [Station? transfer, Station? to]) {
 }
 
 bool _hasCoordinates(Station station) =>
-    station.latitude != 0 && station.longitude != 0;
+    station.hasCoordinates;
 
 double _distanceKm(Station first, Station second) {
   const earthRadiusKm = 6371.0;
@@ -631,23 +749,19 @@ double _distanceKm(Station first, Station second) {
 
 double _radians(double degrees) => degrees * math.pi / 180;
 
-String _formatApproximateDuration(int minutes) {
-  final hours = minutes ~/ 60;
-  final remainingMinutes = minutes % 60;
-  if (remainingMinutes == 0) return 'نحو $hours ساعات';
-  return 'نحو $hours ساعات و$remainingMinutes دقيقة';
-}
+String _formatApproximateDuration(BuildContext context, int minutes) =>
+    context.l10n.durationShort(minutes);
 
 class _TrainPlanMessage extends StatelessWidget {
   const _TrainPlanMessage({
     required this.message,
     required this.onRetry,
-    this.retryLabel = 'إعادة المحاولة',
+    this.retryLabel,
   });
 
   final String message;
   final VoidCallback onRetry;
-  final String retryLabel;
+  final String? retryLabel;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -661,7 +775,7 @@ class _TrainPlanMessage extends StatelessWidget {
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh),
-            label: Text(retryLabel),
+            label: Text(retryLabel ?? context.l10n.retry),
           ),
         ],
       ),

@@ -42,6 +42,33 @@ flutter run -t lib/main_admin.dart -d chrome
 
 In VS Code use the ready-made launch configurations (Run and Debug panel).
 
+## iOS Simulator
+
+iOS builds require macOS with Xcode installed. From the repository root:
+
+```bash
+cd app
+flutter clean
+flutter pub get
+cd ios
+pod install
+cd ..
+flutter devices
+flutter run -t lib/main_passenger.dart -d <simulator-id>
+```
+
+The local API URL is selected by platform: Android Emulator uses
+`http://10.0.2.2:8000`, iOS Simulator uses `http://localhost:8000`, and a
+physical iPhone uses `BACKEND_LAN_HOST`. Set that define to the computer's LAN
+IP (for example `--dart-define=BACKEND_LAN_HOST=192.168.1.50`) and keep the
+iPhone and computer on the same network. For a physical Android device, use
+`--dart-define=ANDROID_EMULATOR=false` or set `API_BASE_URL` to the computer's
+LAN address. `API_BASE_URL` and `TRIPS_API_BASE_URL` override platform defaults.
+
+Debug iOS builds permit local HTTP for development; release builds do not enable
+arbitrary HTTP. The app uses the same Flutter splash animation on iOS, preceded
+by the native launch screen and TransitSync logo.
+
 ## Structure
 
 ```

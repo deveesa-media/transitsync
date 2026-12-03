@@ -39,15 +39,23 @@ class MyImpactScreen extends ConsumerWidget {
                   ],
                 );
               }
-              final amount = context.localizeDigits(
-                summary.co2SavedKg!.toStringAsFixed(1),
+              final money = context.localizeDigits(
+                summary.moneySavedEgp.abs().toStringAsFixed(2),
               );
               final count = context.localizeDigits(
                 summary.journeyCount.toString(),
               );
               final distance = context.localizeDigits(
-                summary.distanceKm!.toStringAsFixed(1),
+                summary.distanceKm.toStringAsFixed(1),
               );
+              final duration = context.localizeDigits(
+                summary.durationMinutes.toString(),
+              );
+              final co2 = summary.co2SavedKg == null
+                  ? null
+                  : context.localizeDigits(
+                      summary.co2SavedKg!.toStringAsFixed(2),
+                    );
               return ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
@@ -63,17 +71,24 @@ class MyImpactScreen extends ConsumerWidget {
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: AppSpacing.xs,
                             children: [
                               Text(
-                                l10n.myImpactCo2Saved,
+                                l10n.carbonTitle,
                                 style: context.text.bodyMedium,
                               ),
                               Text(
-                                l10n.myImpactCo2Amount(amount),
+                                summary.moneySavedEgp >= 0
+                                    ? l10n.carbonMoneySaved(money)
+                                    : l10n.carbonMoneyExtra(money),
                                 style: context.text.headlineSmall?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
+                              if (co2 != null)
+                                Text(l10n.carbonCo2Saved(co2))
+                              else
+                                Text(l10n.carbonCo2Unavailable),
                             ],
                           ),
                         ),
@@ -87,16 +102,18 @@ class MyImpactScreen extends ConsumerWidget {
                       children: [
                         Text(l10n.carbonJourneyCount(count)),
                         Text(l10n.carbonDistanceTotal(distance)),
+                        Text(l10n.carbonTripDuration(duration)),
                       ],
                     ),
                   ),
-                  FilledButton.icon(
-                    onPressed: () => SharePlus.instance.share(
-                      ShareParams(text: l10n.carbonShareText(amount)),
+                  if (co2 != null)
+                    FilledButton.icon(
+                      onPressed: () => SharePlus.instance.share(
+                        ShareParams(text: l10n.carbonShareText(co2)),
+                      ),
+                      icon: const Icon(Icons.share_outlined),
+                      label: Text(l10n.carbonShareAction),
                     ),
-                    icon: const Icon(Icons.share_outlined),
-                    label: Text(l10n.carbonShareAction),
-                  ),
                 ],
               );
             },

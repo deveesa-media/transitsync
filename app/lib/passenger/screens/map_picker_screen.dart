@@ -57,6 +57,7 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
       final matches = stations
           .where(
             (station) =>
+                station.hasCoordinates &&
                 station.latitude >= 22 &&
                 station.latitude <= 31.5 &&
                 station.longitude >= 24 &&
@@ -70,13 +71,9 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
       if (matches.isNotEmpty) {
         final station = matches.first;
         final point = LatLng(station.latitude, station.longitude);
-        final arabicName = station.name.values['ar'];
-        final englishName = station.name.values['en'];
         setState(() {
           _center = point;
-          _address = arabicName != null && englishName != null
-              ? '$arabicName / $englishName'
-              : station.name.of(context.langCode);
+          _address = station.name.of(context.langCode);
         });
         await AppMapControllerStore.instance.moveTo(
           latitude: point.latitude,

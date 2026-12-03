@@ -327,12 +327,12 @@ class _StationStep extends ConsumerWidget {
               candidates.sort((a, b) {
                 final firstName = showMetroNames
                     ? cleanMetroStationName(
-                        a.name.values['ar'] ?? a.name.of('ar'),
+                        a.name.of(lang),
                       )
                     : a.name.of(lang);
                 final secondName = showMetroNames
                     ? cleanMetroStationName(
-                        b.name.values['ar'] ?? b.name.of('ar'),
+                        b.name.of(lang),
                       )
                     : b.name.of(lang);
                 return firstName.compareTo(secondName);
@@ -341,7 +341,7 @@ class _StationStep extends ConsumerWidget {
               if (stations.isEmpty) {
                 if (all.isEmpty) {
                   return _NoStations(
-                    message: 'لا توجد محطات',
+                    message: l10n.resultsNoStations,
                     retryLabel: l10n.retry,
                     onRetry: retryStations,
                   );
@@ -360,9 +360,7 @@ class _StationStep extends ConsumerWidget {
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: BorderedCard(
                       child: Text(
-                        lang == 'ar'
-                            ? 'لا توجد محطات مطابقة'
-                            : l10n.noNearbyStations,
+                        l10n.noNearbyStations,
                         style: AppTextStyles.cardTitle(
                           color: context.colors.onSurface,
                         ),
@@ -375,17 +373,6 @@ class _StationStep extends ConsumerWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (stations.any((station) => station.isDemo))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Chip(
-                          avatar: const Icon(Icons.info_outline, size: 18),
-                          label: Text(l10n.demoDataBadge),
-                        ),
-                      ),
-                    ),
                   Expanded(
                     child: ListView.separated(
                       itemCount: stations.length,
@@ -402,14 +389,12 @@ class _StationStep extends ConsumerWidget {
                                 if (onMetro)
                                   '${TransitMode.metro.label(l10n)} · '
                                       '${station.metroLines.join(' · ')}',
-                                if (station.isDemo) l10n.demoDataBadge,
                               ].join(' · ');
                         return AppListRow(
                           title: showMetroNames
                               ? metroStationDisplayName(
                                   context,
-                                  station.name.values['ar'] ??
-                                      station.name.of('ar'),
+                                  station.name.of(lang),
                                 )
                               : stationDisplayName(
                                   context,
@@ -494,6 +479,7 @@ class _NoRegionalStations extends StatelessWidget {
     final longitude = region.governorate.longitude;
     final candidates = stations.where(
       (station) =>
+          station.hasCoordinates &&
           station.latitude.isFinite &&
           station.longitude.isFinite &&
           station.latitude >= -90 &&
@@ -539,10 +525,6 @@ class _NoRegionalStations extends StatelessWidget {
               '${stationDisplayName(context, nearest.name.of(languageCode))}',
               textAlign: TextAlign.center,
             ),
-            if (nearest.isDemo) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(context.l10n.demoDataBadge),
-            ],
           ],
         ],
       ),

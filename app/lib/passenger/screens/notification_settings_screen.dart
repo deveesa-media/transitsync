@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/local_transit_services.dart';
 import '../../core/services/notification_service.dart';
+import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/transit_app_bar.dart';
 
 class NotificationSettingsScreen extends ConsumerStatefulWidget {
@@ -30,11 +31,7 @@ class _NotificationSettingsScreenState
         await NotificationService.cancelBackgroundChecks();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'اسمح بإشعارات التطبيق والتنبيهات الدقيقة لتفعيلها',
-              ),
-            ),
+            SnackBar(content: Text(context.l10n.notificationPermissionNotice)),
           );
         }
         return;
@@ -65,7 +62,7 @@ class _NotificationSettingsScreenState
               _preferences.getBool(NotificationService.enabledKey) ?? false;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تعذر تحديث إعدادات التنبيهات حاليا')),
+          SnackBar(content: Text(context.l10n.notificationSettingsUpdateFailed)),
         );
       }
     } finally {
@@ -91,7 +88,7 @@ class _NotificationSettingsScreenState
       debugPrint('Updating the trip reminder time failed: $error\n$stackTrace');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تعذر حفظ وقت التذكير حاليا')),
+          SnackBar(content: Text(context.l10n.notificationReminderSaveFailed)),
         );
       }
     } finally {
@@ -101,8 +98,9 @@ class _NotificationSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: const TransitAppBar(title: Text('تنبيهات الرحلات')),
+      appBar: TransitAppBar(title: Text(l10n.notificationsSettingsTitle)),
       body: SafeArea(
         top: false,
         child: ListView(
@@ -110,16 +108,14 @@ class _NotificationSettingsScreenState
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('تشغيل التنبيهات'),
-              subtitle: const Text(
-                'تذكيرات محلية يومية حسب موعد القيام المحفوظ، وتعمل عند إغلاق التطبيق.',
-              ),
+              title: Text(l10n.notificationsEnabled),
+              subtitle: Text(l10n.notificationsEnabledSubtitle),
               value: _enabled,
               onChanged: _saving ? null : _setEnabled,
             ),
             const SizedBox(height: 20),
             Text(
-              'التذكير قبل موعد الرحلة',
+              l10n.notificationReminderBeforeTrip,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
@@ -128,7 +124,7 @@ class _NotificationSettingsScreenState
               children: [
                 for (final minutes in const [5, 10, 30])
                   ChoiceChip(
-                    label: Text('$minutes دقائق'),
+                    label: Text(l10n.notificationReminderMinutes(minutes)),
                     selected: _reminderMinutes == minutes,
                     onSelected: !_enabled || _saving
                         ? null
@@ -137,15 +133,11 @@ class _NotificationSettingsScreenState
               ],
             ),
             const SizedBox(height: 20),
-            const Card(
+            Card(
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  'المواعيد المحفوظة تاريخية وقد تختلف عن جدول اليوم. '
-                  'تنبيه الزحام لا يصدر إلا عند تكرار بلاغات محلية عن خط مفضل. '
-                  'لا يتوفر حاليا مصدر موثوق للتأخير أو تغييرات الخط أو الضغط الحي؛ '
-                  'لن نرسل تنبيهات تخمينية عنها. على هواتف شاومي قد يلزم تفعيل '
-                  'التشغيل التلقائي واستثناء التطبيق من توفير البطارية.',
+                  l10n.notificationScheduleDisclaimer,
                 ),
               ),
             ),

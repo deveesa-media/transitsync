@@ -91,8 +91,11 @@ List<Station> metroStationsOnly(
   final unique = <Station>[];
   for (final station in candidates) {
     if (deduplicate &&
+        station.hasCoordinates &&
         unique.any(
-          (existing) => _sameMetroStop(
+          (existing) =>
+              existing.hasCoordinates &&
+              _sameMetroStop(
             firstName: existing.name.values['ar'] ?? existing.name.of('ar'),
             firstLatitude: existing.latitude,
             firstLongitude: existing.longitude,
@@ -112,6 +115,7 @@ List<Station> metroStationsOnly(
         metroLines: station.metroLines,
         latitude: station.latitude,
         longitude: station.longitude,
+        hasCoordinates: station.hasCoordinates,
         modes: const [TransitMode.metro],
         source: station.source,
         lit: station.lit,
@@ -132,7 +136,10 @@ List<TransitStation> metroTransitStationsOnly(
   final unique = <TransitStation>[];
   for (final station in candidates) {
     if (unique.any(
-      (existing) => _sameMetroStop(
+      (existing) =>
+          existing.hasCoordinates &&
+          station.hasCoordinates &&
+          _sameMetroStop(
         firstName: existing.nameAr,
         firstLatitude: existing.lat,
         firstLongitude: existing.lng,

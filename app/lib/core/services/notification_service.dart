@@ -162,24 +162,25 @@ class NotificationService {
     final now = DateTime.now();
 
     final stationsDataset = await ApiService(
-      source: AssetTransitDataSource(path: 'assets/data/stations.json'),
+      source: AssetTransitDataSource(path: 'assets/data/transit_data.json'),
     ).fetchDataset();
     final stationLocations = {
       for (final station in stationsDataset.stations)
-        if (station.lat.isFinite &&
-            station.lng.isFinite &&
-            (station.lat != 0 || station.lng != 0))
+        if (station.hasCoordinates)
           station.id: LatLng(station.lat, station.lng),
     };
     final alerts = const FeedbackAlertService().findRepeatedIssues(
       feedback: feedback.where(
-        (item) => item.createdAt.isAfter(now.subtract(const Duration(minutes: 60))),
+        (item) =>
+            item.createdAt.isAfter(now.subtract(const Duration(minutes: 60))),
       ),
       stationLocations: stationLocations,
       minimumReports: AppConfig.feedbackAlertMinimumReports,
       maximumDiameterMeters: AppConfig.feedbackAlertMaximumDiameterMeters,
     );
-    final favoriteLines = trips.map((trip) => _normalizeLine(trip.line)).toSet();
+    final favoriteLines = trips
+        .map((trip) => _normalizeLine(trip.line))
+        .toSet();
     final sentKeys =
         preferences.getStringList(_sentCrowdAlertsKey) ?? <String>[];
     for (final alert in alerts) {
@@ -236,16 +237,17 @@ class NotificationService {
     _localPluginInitialized = true;
   }
 
-  static NotificationDetails _notificationDetails() => const NotificationDetails(
-    android: AndroidNotificationDetails(
-      _channelId,
-      _channelName,
-      channelDescription: _channelDescription,
-      importance: Importance.high,
-      priority: Priority.high,
-    ),
-    iOS: DarwinNotificationDetails(),
-  );
+  static NotificationDetails _notificationDetails() =>
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          _channelName,
+          channelDescription: _channelDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      );
 
   static Future<void> _saveStringList(
     SharedPreferences preferences,

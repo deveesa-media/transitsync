@@ -81,6 +81,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      Theme.of(tester.element(find.byType(HomeScreen))).scaffoldBackgroundColor,
+      AppColors.background,
+    );
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
+      isNull,
+    );
     expect(find.text('TransitSync'), findsOneWidget);
     final logo = find.byKey(const ValueKey<String>('logo-mark-circle'));
     expect(logo, findsOneWidget);
@@ -113,6 +121,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
+    expect(find.text(l10n.homeDelayCarbonEstimate), findsNothing);
+    expect(find.text(l10n.homeDelayScenarioTitle), findsNothing);
+    expect(find.text(l10n.homeCarbonEstimateTitle), findsNothing);
+    expect(find.text(l10n.homeOsmCoverageTitle), findsNothing);
     expect(find.text('TransitSync'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('home-operational-pressure')),
@@ -185,6 +198,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
+      AppColors.scaffoldDark,
+    );
     final darkRouteCard = find.byWidgetPredicate(
       (widget) =>
           widget.key is ValueKey<String> &&
@@ -499,11 +516,18 @@ void main() {
     await tester.ensureVisible(toggle);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(find.text('[AI تجريبي] · قائم على قواعد'), findsOneWidget);
+    expect(find.textContaining('تجريبي'), findsNothing);
+    expect(
+      find.text(
+        AppLocalizations.of(tester.element(find.byType(HomeScreen)))
+            .homeOperationalPressureUnavailable,
+      ),
+      findsOneWidget,
+    );
     expect(find.byIcon(Icons.expand_less), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(find.text('[AI تجريبي] · قائم على قواعد'), findsNothing);
+    expect(find.textContaining('التوقع غير متاح'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

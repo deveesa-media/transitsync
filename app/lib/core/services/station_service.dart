@@ -5,7 +5,7 @@ class StationService {
   StationService({TransitDataSource? source})
     : _source =
           source ??
-          AssetTransitDataSource(path: 'assets/data/stations.json');
+          AssetTransitDataSource(path: 'assets/data/transit_data.json');
 
   final TransitDataSource _source;
   Future<TransitDataset>? _dataset;

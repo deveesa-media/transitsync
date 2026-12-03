@@ -221,9 +221,16 @@ class SafetyScoringService {
       );
     }
     final sources = {originStation.source, destinationStation.source}.toList();
+    final knownScores = sources.map(_sourceScore).toList();
+    if (knownScores.any((score) => score == null)) {
+      return const SafetyFactorResult(
+        kind: SafetyFactorKind.stationSource,
+        score: null,
+      );
+    }
     final score =
-        sources.map(_sourceScore).reduce((first, second) => first + second) /
-        sources.length;
+        knownScores.cast<int>().reduce((first, second) => first + second) /
+        knownScores.length;
     return SafetyFactorResult(
       kind: SafetyFactorKind.stationSource,
       score: score.round(),
@@ -258,14 +265,16 @@ class SafetyScoringService {
     SafetyFactorKind.lighting => AppConfig.safetyLightingWeight,
   };
 
-  int _sourceScore(DataSource source) => switch (source) {
+  int? _sourceScore(DataSource source) => switch (source) {
     DataSource.official => AppConfig.safetyOfficialStationScore,
     DataSource.googleMaps => AppConfig.safetyOpenDataStationScore,
     DataSource.openData => AppConfig.safetyOpenDataStationScore,
     DataSource.osm => AppConfig.safetyOsmStationScore,
+    DataSource.unknown => null,
   };
 
   bool _hasCoordinates(Station station) =>
+      station.hasCoordinates &&
       station.latitude.isFinite &&
       station.longitude.isFinite &&
       station.latitude >= -90 &&

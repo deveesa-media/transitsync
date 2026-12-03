@@ -200,9 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comingSoon => 'Coming soon';
 
   @override
-  String get demoDataBadge => 'Demo data';
-
-  @override
   String mapPartialStationsNotice(int count) {
     return '$count stations available — more stations coming soon.';
   }
@@ -636,15 +633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get simulatedNote =>
-      'Results come from a simulated network, not live data.';
-
-  @override
   String get modeTrain => 'Train';
-
-  @override
-  String get demoDataNote =>
-      'This journey has no verified live timetable or crowding information.';
 
   @override
   String get chooseGovernorate => 'Choose a governorate';
@@ -1012,9 +1001,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectionStatusUnavailable => 'Network status is unavailable.';
 
   @override
-  String get simulationBadge => 'Simulation · synthetic data';
-
-  @override
   String get savedItemsTitle => 'Saved';
 
   @override
@@ -1142,6 +1128,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiArrivalReportButton => 'The train arrived';
 
   @override
+  String get aiChatWelcome =>
+      'Ask briefly, for example: “Maghagha to Matay” or “nearest station to me”.';
+
+  @override
+  String get aiChatNeedRoute =>
+      'Where are you starting and where do you want to go? Enter both places.';
+
+  @override
+  String aiChatSinglePlaceDestination(String place) {
+    return 'I’ll treat $place as your destination. Where are you starting from?';
+  }
+
+  @override
+  String aiChatCurrentPlaceNeedsDestination(String place) {
+    return 'Got it. Your starting point is $place. Where do you want to go?';
+  }
+
+  @override
+  String aiChatNeedDestination(String place) {
+    return 'Got it. Your starting point is $place. Enter your destination.';
+  }
+
+  @override
+  String aiChatRouteEndpoints(String origin, String destination) {
+    return 'Start: $origin · Destination: $destination';
+  }
+
+  @override
+  String get aiChatRouteDetailsUnavailable =>
+      'Verified line and transfer details are not available for this route.';
+
+  @override
+  String get aiChatClarifyFareOrTime =>
+      'Do you mean the fare or the arrival time?';
+
+  @override
+  String get aiChatNearestLocationRequired =>
+      'To find the actual nearest station, enable location permission so the app can use your current location.';
+
+  @override
+  String aiChatNearestStation(String station, String distance) {
+    return 'Nearest station in the app data: $station, about $distance m away in a straight line.';
+  }
+
+  @override
+  String get aiChatNearestUnavailable =>
+      'There is not enough station data to identify the nearest station right now.';
+
+  @override
+  String get aiChatLineStatusUnavailable =>
+      'There is no verified live line-status data, so I can’t confirm service or suggest an alternative without reliable data.';
+
+  @override
   String get aiArrivalReportSuccess =>
       'Thanks, your actual arrival report was sent.';
 
@@ -1163,10 +1202,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiReportSubmit => 'Send report';
-
-  @override
-  String get aiSyntheticNotice =>
-      'AI results are from synthetic data, not real passenger counts.';
 
   @override
   String aiBestModel(String model) {
@@ -1240,9 +1275,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiForecastSyntheticBadge => 'Synthetic data';
-
-  @override
   String get aiForecastRealBadge => 'Real data';
 
   @override
@@ -1264,12 +1296,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiHourlyUnavailable =>
       'Hourly, line-level forecast rows are not available yet.';
-
-  @override
-  String get aiPeakHoursTitle => 'Synthetic peak hours by line';
-
-  @override
-  String get aiRouteRankingTitle => 'Synthetic passenger totals by line';
 
   @override
   String get aiRouteFilter => 'Line';
@@ -1301,10 +1327,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparisonTitle => 'Traditional vs. TransitSync';
 
   @override
-  String get comparisonUnavailable =>
-      'No simulation comparison results were provided. No improvement figures can be shown.';
-
-  @override
   String get transparencyTitle => 'Data transparency';
 
   @override
@@ -1324,10 +1346,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceAttribution => 'Attribution';
-
-  @override
-  String get aiSourceNote =>
-      'The AI result files identify their data source as synthetic. They do not contain real passenger observations.';
 
   @override
   String get shareTrip => 'Share trip';
@@ -1389,17 +1407,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pitchSolutionTitle => 'The solution';
 
   @override
-  String get pitchSolutionBody =>
-      'Source-labeled data, nearby-station discovery, offline access, and a clear separation between transit records and simulated AI results.';
-
-  @override
-  String get pitchImpactTitle => 'What the experiment shows';
-
-  @override
-  String get pitchImpactBody =>
-      'This is a model comparison on synthetic data only, not a measured outcome for real passengers.';
-
-  @override
   String pitchBaseline(String model, String wape) {
     return 'Strongest baseline: $model · WAPE $wape%';
   }
@@ -1417,10 +1424,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pitchNoComparison =>
       'No comparable test rows are available in the result files.';
-
-  @override
-  String get pitchSyntheticFootnote =>
-      'All AI figures here come from synthetic simulation data.';
 
   @override
   String get pitchViewAi => 'View AI insights';
@@ -1442,11 +1445,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carbonEstimateDisclaimer =>
-      'Estimated savings: station distance × 0.12 kg CO2 per km.';
+      'The savings shown use the actual values you enter after your trip.';
 
   @override
   String get carbonUnavailable =>
-      'Could not calculate distance from the available station data.';
+      'Enter the actual trip details to calculate its impact.';
 
   @override
   String carbonSavings(String amount) {
@@ -1464,14 +1467,77 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get carbonRecordTitle => 'Record completed trip?';
+  String get carbonRecordTitle => 'Record a completed trip';
 
   @override
   String get carbonRecordConfirmation =>
-      'Record this estimate in Green Impact on this device only? Continue only if you completed this trip.';
+      'Enter the actual distance, duration, ticket fare, and car or taxi fare for the same distance.';
 
   @override
   String get carbonRecordTrip => 'I completed this trip';
+
+  @override
+  String get carbonActualValuesHint =>
+      'After finishing the trip, enter the actual values. Missing values are never estimated.';
+
+  @override
+  String get carbonActualDistance => 'Actual distance traveled (km)';
+
+  @override
+  String get carbonActualDuration => 'Actual trip time (minutes)';
+
+  @override
+  String get carbonTicketFare => 'Ticket fare paid (EGP)';
+
+  @override
+  String get carbonAlternativeFareInput =>
+      'Car/taxi fare for the same distance (EGP)';
+
+  @override
+  String get carbonSaveCompletedTrip => 'Save trip impact';
+
+  @override
+  String carbonMoneySaved(String amount) {
+    return 'Money saved vs car/taxi: $amount EGP';
+  }
+
+  @override
+  String carbonMoneyExtra(String amount) {
+    return 'Spent $amount EGP more than the car/taxi fare';
+  }
+
+  @override
+  String carbonCo2Saved(String amount) {
+    return 'CO2 saved: $amount kg';
+  }
+
+  @override
+  String get carbonCo2Unavailable =>
+      'CO2 savings are unavailable because this mode has no verified emission factor.';
+
+  @override
+  String carbonTripDuration(String minutes) {
+    return 'Trip time: $minutes minutes';
+  }
+
+  @override
+  String carbonTicketPaid(String amount) {
+    return 'Ticket paid: $amount EGP';
+  }
+
+  @override
+  String carbonAlternativeFare(String amount) {
+    return 'Car/taxi comparison: $amount EGP';
+  }
+
+  @override
+  String get carbonPositiveValueRequired => 'Enter a number greater than zero.';
+
+  @override
+  String get carbonFareValueRequired => 'Enter a valid fare of zero or more.';
+
+  @override
+  String get carbonDurationValueRequired => 'Enter a whole number of minutes.';
 
   @override
   String get carbonRecordSuccess =>
@@ -1493,11 +1559,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carbonFormula =>
-      'The calculation method will be shown after verified emission factors and a sourced journey distance are configured.';
+      'Money saved = car/taxi fare − ticket fare. CO2 saved = actual distance × (car emission factor − transit emission factor).';
 
   @override
   String get carbonFactorsSource =>
-      'No locally verified emission factors have been configured.';
+      'CO2 estimate uses UK DESNZ / DEFRA 2024 per-passenger-kilometre factors.';
 
   @override
   String get carbonImpactTitle => 'My Green Impact';
@@ -2122,4 +2188,620 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safeTripLateMessage => 'Still on the way; everything is okay.';
+
+  @override
+  String get adminStationsLabel => 'Stations';
+
+  @override
+  String get adminUsersLabel => 'Users';
+
+  @override
+  String get adminSettingsTitle => 'Admin settings';
+
+  @override
+  String get adminCairoMetroStations => 'Cairo Metro stations';
+
+  @override
+  String get adminAddRealStation => 'Add real station';
+
+  @override
+  String get adminEditStation => 'Edit station';
+
+  @override
+  String get adminDeleteStationTitle => 'Delete station?';
+
+  @override
+  String get adminRealStationName => 'Real station name';
+
+  @override
+  String get adminEnterStationName => 'Enter a station name';
+
+  @override
+  String get adminMetroLine => 'Metro line';
+
+  @override
+  String get adminNoStations => 'No stations yet.';
+
+  @override
+  String get adminRealStationsLabel => 'Real stations';
+
+  @override
+  String get adminMetroLinesLabel => 'Metro lines';
+
+  @override
+  String get adminNoUsers =>
+      'No users yet. User accounts will appear after the backend is connected.';
+
+  @override
+  String get adminServerAdminToken => 'Server admin access token';
+
+  @override
+  String get adminServerAdminTokenHelp =>
+      'Enter the token configured as TRANSITSYNC_ADMIN_TOKEN on the server.';
+
+  @override
+  String get adminInvalidCredentials => 'Invalid admin credentials';
+
+  @override
+  String get adminServerUnavailable =>
+      'Could not reach the admin server. Check your connection and try again.';
+
+  @override
+  String get adminLiveEventsTitle => 'Live updates';
+
+  @override
+  String get adminLiveFeedUnavailable =>
+      'Live updates are unavailable. Check the server token and connection.';
+
+  @override
+  String get adminLiveFeedEmpty => 'No recent updates.';
+
+  @override
+  String get adminNewEventBadge => 'NEW';
+
+  @override
+  String get adminAiReportsTitle => 'Trip and delay reports';
+
+  @override
+  String get adminAiReportDelay => 'Reported delay';
+
+  @override
+  String get adminAiReportArrival => 'Actual arrival';
+
+  @override
+  String get adminAiReportNoNote => 'No note';
+
+  @override
+  String get adminMinuteSingular => 'minute';
+
+  @override
+  String get adminMinuteDual => 'minutes';
+
+  @override
+  String get adminMinutePlural => 'minutes';
+
+  @override
+  String get adminEventNewRating => 'New rating';
+
+  @override
+  String get adminEventNewTripReport => 'New trip report';
+
+  @override
+  String get adminEventNewCrowdReport => 'New crowd report';
+
+  @override
+  String get adminEventNewJourney => 'New journey';
+
+  @override
+  String get adminEventNewUpdate => 'New update';
+
+  @override
+  String get adminCouldNotLoadStations =>
+      'Could not load stations; please try again.';
+
+  @override
+  String get adminCouldNotLoadStationData =>
+      'Could not load station data; please try again.';
+
+  @override
+  String get adminCairoMetroThreeLines => 'Cairo Metro · 3 lines';
+
+  @override
+  String adminStationCount(int count) {
+    return '$count stations';
+  }
+
+  @override
+  String adminRealStationCount(int count) {
+    return '$count real stations';
+  }
+
+  @override
+  String get adminLineOne => 'Line 1';
+
+  @override
+  String get adminLineTwo => 'Line 2';
+
+  @override
+  String get adminLineThree => 'Line 3';
+
+  @override
+  String get homeDelayCarbonEstimate => 'Delay & carbon estimate';
+
+  @override
+  String get homeConsultVerifiedTrip => 'Check a verified trip';
+
+  @override
+  String get homeCanCatchTrainYes => 'Yes, you should make it.';
+
+  @override
+  String get homeCanCatchTrainNo => 'No, you may miss it.';
+
+  @override
+  String homeNextTrainAlternative(String time) {
+    return 'Alternative: the next train is at $time.';
+  }
+
+  @override
+  String get homeAddDistanceToEstimate => 'Add distance to estimate';
+
+  @override
+  String get homeEstimateSource => 'Source: DEFRA 2024, IPCC';
+
+  @override
+  String get homeShowDetails => 'Show details';
+
+  @override
+  String get homeHideDetails => 'Hide details';
+
+  @override
+  String get mapNeedInternet => 'The map needs an internet connection.';
+
+  @override
+  String get mapMyLocation => 'My location';
+
+  @override
+  String mapLineLabel(String line) {
+    return 'Line: $line';
+  }
+
+  @override
+  String get mapNearestTripSearching =>
+      'Searching for the nearest recorded trip...';
+
+  @override
+  String get mapScheduleUnavailable =>
+      'Trip schedules are currently unavailable.';
+
+  @override
+  String get mapNoNearbyTrip =>
+      'No nearby recorded trip is currently available.';
+
+  @override
+  String get mapStartHere => 'Start here';
+
+  @override
+  String get mapGoThere => 'Go there';
+
+  @override
+  String get mapOpenSearchFailure =>
+      'Could not open search for this station right now.';
+
+  @override
+  String get mapOpenExternalMapsFailure =>
+      'Could not open the maps app right now.';
+
+  @override
+  String get mapPartialRouteUnavailable =>
+      'Part of this route is missing from the current station data.';
+
+  @override
+  String mapNearestTripInfo(String time, String destination) {
+    return 'Nearest recorded trip: $time to $destination';
+  }
+
+  @override
+  String get mapTimeUnspecified => 'Time not specified';
+
+  @override
+  String get historicalScheduleNotice =>
+      'These times come from historical schedules and may differ from today\'s timetable.';
+
+  @override
+  String get aiChatStartRequired => 'Enter the starting city and destination.';
+
+  @override
+  String get aiChatTitle => 'Trip assistant';
+
+  @override
+  String get aiChatFromHint => 'Starting city';
+
+  @override
+  String get aiChatToHint => 'Destination city';
+
+  @override
+  String get aiChatRouteButton => 'Show trip route';
+
+  @override
+  String get aiChatQuestionHint => 'Ask a question about your trip';
+
+  @override
+  String get aiChatSendQuestion => 'Send question';
+
+  @override
+  String aiChatStationsCount(int count) {
+    return 'Stations: $count';
+  }
+
+  @override
+  String aiChatDurationLabel(int minutes) {
+    return 'Duration: $minutes min';
+  }
+
+  @override
+  String aiChatTransfersLabel(int count) {
+    return 'Transfers: $count';
+  }
+
+  @override
+  String aiChatLineLabel(String line) {
+    return 'Line $line';
+  }
+
+  @override
+  String aiChatRouteLeg(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String aiChatStationsOnLeg(int count) {
+    return '$count stations';
+  }
+
+  @override
+  String get notificationsSettingsTitle => 'Trip notifications';
+
+  @override
+  String get notificationsEnabled => 'Enable notifications';
+
+  @override
+  String get notificationsEnabledSubtitle =>
+      'Daily local reminders based on saved departure times. They can run while the app is closed.';
+
+  @override
+  String get notificationReminderBeforeTrip => 'Reminder before the trip';
+
+  @override
+  String notificationReminderMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get notificationSettingsUpdateFailed =>
+      'Could not update notification settings right now.';
+
+  @override
+  String get notificationReminderSaveFailed =>
+      'Could not save the reminder time right now.';
+
+  @override
+  String get notificationScheduleDisclaimer =>
+      'Saved times are historical and may differ from today\'s timetable. Crowd alerts are sent only after repeated local reports on a favorite line. There is currently no reliable source for delays, line changes, or live crowding, so speculative alerts are not sent. On Xiaomi phones, you may need to enable autostart and exclude the app from battery optimization.';
+
+  @override
+  String get meetingPointShareAction => 'Share location';
+
+  @override
+  String get meetingPointLinkCopied => 'Meeting point link copied.';
+
+  @override
+  String get searchNearestMetroFailure =>
+      'Could not load the nearest metro station right now.';
+
+  @override
+  String get searchSharedTransportChooseTwo =>
+      'Choose two stations for shared transport.';
+
+  @override
+  String get searchMetroStationCodesFailure =>
+      'Could not prepare station details for this trip right now.';
+
+  @override
+  String get settingsNotificationsTitle => 'Trip notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Manage reminders for favorite trips';
+
+  @override
+  String get settingsAiAssistantTitle => 'Trip assistant';
+
+  @override
+  String get settingsMeetingPointTitle => 'Meeting point';
+
+  @override
+  String get settingsGreenImpactTitle => 'My Green Impact';
+
+  @override
+  String get tripFavoriteAdd => 'Add to favorites';
+
+  @override
+  String get tripFavoriteRemove => 'Remove from favorites';
+
+  @override
+  String tripDepartureTime(String time) {
+    return 'Departure time: $time';
+  }
+
+  @override
+  String get tripShowOnMap => 'Show on map';
+
+  @override
+  String get resultsSchedulesAdmin =>
+      'Schedules will be added by the administrator.';
+
+  @override
+  String get resultsOsmStations => 'OSM stations';
+
+  @override
+  String get approximateTrainRoute => 'Approximate train trip';
+
+  @override
+  String get approximateDirectTrainRoute => 'Approximate direct trip';
+
+  @override
+  String get approximateOneTransferTrainRoute =>
+      'Approximate trip with one transfer';
+
+  @override
+  String approximateFromStation(String station) {
+    return 'From: $station';
+  }
+
+  @override
+  String approximateToStation(String station) {
+    return 'To: $station';
+  }
+
+  @override
+  String get approximateScheduleWarning =>
+      'Approximate times - check at the station.';
+
+  @override
+  String get approximateDurationUnavailable =>
+      'Estimated duration is unavailable because station coordinates are missing.';
+
+  @override
+  String approximateDurationLabel(String duration) {
+    return 'Estimated duration: $duration';
+  }
+
+  @override
+  String approximateTransferAt(String station) {
+    return 'Transfer at $station';
+  }
+
+  @override
+  String approximateLegLabel(int index, String from, String to) {
+    return 'Leg $index: $from to $to';
+  }
+
+  @override
+  String get savedExampleStationMaghagheh => 'Maghagheh Station';
+
+  @override
+  String get savedExampleStationIshnin => 'Ishnin Halt';
+
+  @override
+  String get savedExampleLineOne => 'Line 1';
+
+  @override
+  String get savedExampleLineRoute => 'Dahlaou - New Market';
+
+  @override
+  String get savedExampleSavedRoute => 'Maghagheh Station → Ishnin Halt';
+
+  @override
+  String get savedExampleSavedRouteSubtitle => 'Saved route';
+
+  @override
+  String get homeOperationalPressureUnavailable =>
+      'Forecasts are unavailable until verified timetables and recent real reports are available.';
+
+  @override
+  String get homeDelayScenarioTitle => 'What if the train is 15 minutes late?';
+
+  @override
+  String homeDelayLeaveAt(int minutes, String time) {
+    return 'If the train is $minutes minutes late, leave home at $time.';
+  }
+
+  @override
+  String get homeCarbonEstimateTitle => 'Carbon estimate';
+
+  @override
+  String get homeCarbonEstimateDescription => 'Estimate based on DEFRA factors';
+
+  @override
+  String get homeOsmCoverageTitle =>
+      '7.4% of governorates have fewer than 5 stations in OpenStreetMap';
+
+  @override
+  String get homeOsmCoverageDescription =>
+      'This is why we use passenger reports and local data, not maps alone.';
+
+  @override
+  String get resultsNoStations => 'No stations are available.';
+
+  @override
+  String get aiChatServerResponseUnreadable =>
+      'Could not understand the server response. Try again.';
+
+  @override
+  String get aiChatShowRouteOnMap => 'Show route on map';
+
+  @override
+  String get exploreStations => 'Explore stations';
+
+  @override
+  String get notificationPermissionNotice =>
+      'Allow app notifications and precise alerts to enable reminders.';
+
+  @override
+  String get adminAiDashboardDisclosure =>
+      'This uses average user-reported real delays from the last 7 days. It does not show a forecast until a verified timetable and recent reports are available for the route.';
+
+  @override
+  String get adminPricesTitle => 'Ticket prices';
+
+  @override
+  String get adminAddPrice => 'Add price';
+
+  @override
+  String get adminEditPrice => 'Edit price';
+
+  @override
+  String get adminFrom => 'From';
+
+  @override
+  String get adminTo => 'To';
+
+  @override
+  String get adminTransportMode => 'Transport mode';
+
+  @override
+  String get adminGrade => 'Class / type';
+
+  @override
+  String get adminPrice => 'Price';
+
+  @override
+  String get adminFareDate => 'Fare effective date';
+
+  @override
+  String get adminPriceSource => 'Official price source (URL)';
+
+  @override
+  String get adminConfirmCurrentOfficialPrice =>
+      'I confirm this is a current fare from an official source';
+
+  @override
+  String get adminNoPrices => 'No prices have been added.';
+
+  @override
+  String get adminDeletePrice => 'Delete price';
+
+  @override
+  String get adminDeletePriceConfirm => 'Delete this price?';
+
+  @override
+  String get adminArabicName => 'Arabic name';
+
+  @override
+  String get adminEnglishName => 'English name';
+
+  @override
+  String get adminCity => 'City';
+
+  @override
+  String get adminGovernorate => 'Governorate';
+
+  @override
+  String get adminSelectGovernorate => 'Select a governorate';
+
+  @override
+  String get adminTransportTypes => 'Transport modes';
+
+  @override
+  String get adminSelectTransportType => 'Select at least one transport mode';
+
+  @override
+  String get adminHideStation => 'Hide station';
+
+  @override
+  String get adminHideStationConfirm =>
+      'This station will be hidden from passengers. Continue?';
+
+  @override
+  String get adminRequiredField => 'This field is required';
+
+  @override
+  String get adminFareInvalid =>
+      'Check the price, date, official source URL, and current-fare confirmation.';
+
+  @override
+  String get adminFareSameGovernorate => 'Choose two different governorates.';
+
+  @override
+  String get adminPriceUpdatedLive => 'Updated live';
+
+  @override
+  String get adminFaresLabel => 'Fares';
+
+  @override
+  String get adminSchedulesLabel => 'Schedules';
+
+  @override
+  String get adminMinStations => 'Minimum stations';
+
+  @override
+  String get adminMaxStations => 'Maximum stations';
+
+  @override
+  String get adminSource => 'Source';
+
+  @override
+  String get adminFirstTrip => 'First trip';
+
+  @override
+  String get adminLastTrip => 'Last trip';
+
+  @override
+  String get adminPeakFrequency => 'Peak frequency (min)';
+
+  @override
+  String get adminOffpeakFrequency => 'Off-peak frequency (min)';
+
+  @override
+  String get adminNotes => 'Notes';
+
+  @override
+  String get adminLineLabel => 'Line';
+
+  @override
+  String get adminTransferStation => 'Transfer station';
+
+  @override
+  String get adminStationArabicName => 'Arabic station name';
+
+  @override
+  String get adminStationEnglishName => 'English station name';
+
+  @override
+  String get adminNoSchedules => 'No schedules have been added.';
+
+  @override
+  String get adminAddSchedule => 'Add schedule';
+
+  @override
+  String get adminEditSchedule => 'Edit schedule';
+
+  @override
+  String get adminDeleteSchedule => 'Delete schedule';
+
+  @override
+  String get adminDeleteScheduleConfirm => 'Delete this schedule?';
+
+  @override
+  String get adminBackendTokenRequired =>
+      'Sign in with the backend admin token to edit this data.';
+
+  @override
+  String get modeMonorail => 'Monorail';
+
+  @override
+  String get modeElectricTrain => 'Electric train';
+
+  @override
+  String get modeBrt => 'Bus rapid transit';
 }
