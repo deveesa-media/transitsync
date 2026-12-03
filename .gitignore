@@ -137,3 +137,7 @@ ai/models/*.pkl
 **/obj/
 **/.vs/
 *.csproj.user
+
+*.sqlite3
+**/firebase_options.dart
+service-account.json
