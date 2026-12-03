@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /stations/{stationId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'name', 'lineId', 'order', 'isActive', 'updatedAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.lineId is string
+        && (!('lat' in request.resource.data)
+          || request.resource.data.lat == null
+          || request.resource.data.lat is number)
+        && (!('lng' in request.resource.data)
+          || request.resource.data.lng == null
+          || request.resource.data.lng is number)
+        && request.resource.data.order is int
+        && (!('StationOrder' in request.resource.data)
+          || request.resource.data.StationOrder is int)
+        && (!('governorate' in request.resource.data)
+          || request.resource.data.governorate is string)
+        && (!('transportType' in request.resource.data)
+          || request.resource.data.transportType in ['train', 'metro'])
+        && (!('transportTypes' in request.resource.data)
+          || request.resource.data.transportTypes is list)
+        && (!('lineIds' in request.resource.data)
+          || request.resource.data.lineIds is list)
+        && request.resource.data.isActive is bool
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+
+    match /lines/{lineId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'name', 'mode', 'transport_type', 'color', 'isActive', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'mode', 'transport_type', 'color', 'isActive', 'updatedAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.mode is string
+        && request.resource.data.transport_type is string
+        && request.resource.data.color is string
+        && request.resource.data.isActive is bool
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+  }
+}
