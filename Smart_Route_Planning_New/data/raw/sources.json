@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "source_id": "cairo_metro_gtfs",
+      "name": "Cairo Metro GTFS Schedule Feed (Lines 1 & 2)",
+      "publisher": "Transport for Cairo / National Authority for Tunnels (NAT)",
+      "url": "https://cairometro.gov.eg/",
+      "retrieval_date": "2025-10-27",
+      "license": "Open Transit Feed (Transport for Cairo)",
+      "verification_level": "official_gtfs",
+      "is_estimated": false,
+      "is_synthetic": false,
+      "notes": "GTFS v1.1.1 covering Cairo Metro Lines 1 & 2 (2024-10-28 to 2025-10-27). Queries outside this range use historical weekday alignment and dynamically set is_estimated=true while keeping is_synthetic=false and is_realtime=false."
+    }
+  ]
+}

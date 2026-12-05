@@ -1,0 +1,11 @@
+canonical_route_id,mode,short_name,long_name,route_type,gtfs_route_id,flutter_route_id,ai_route_id,operational_status,data_source_id
+BRT_RING,BRT,Ring Road BRT,Cairo Ring Road BRT (Alexandria Agricultural Rd - Sun Capital),700,,,,operational,garblt_brt_osm
+L1,Metro,M1,Metro Line 1,1,L1,,,operational,cairo_metro_gtfs
+L2,Metro,M2,Metro Line 2,1,L2,,,operational,cairo_metro_gtfs
+MONO_EAST,Monorail,East Nile Monorail,Cairo Stadium - New Administrative Capital Monorail,12,,,,operational,nat_monorail_osm
+MONO_WEST,Monorail,West Nile Monorail,Wadi El-Nil (Mohandessin) - 6th of October Monorail,12,,,,testing,nat_monorail_osm
+ENR_ADLY_SUEZ,Rail,ENR Adly Mansour-Suez,Adly Mansour - Suez Railway,2,,,,operational,enr_published_timetables
+ENR_CAIRO_ALEX,Rail,ENR Cairo-Alex,Cairo - Alexandria Railway,2,,,,operational,enr_published_timetables
+ENR_CAIRO_ASWAN,Rail,ENR Cairo-Aswan,Cairo - Upper Egypt - Aswan Railway,2,,,,operational,enr_published_timetables
+ENR_CAIRO_MANSOURA,Rail,ENR Cairo-Mansoura,Cairo - Al-Mansura Railway,2,,,,operational,enr_published_timetables
+ENR_CAIRO_SHIBIN,Rail,ENR Cairo-Shibin,Cairo - Shibin Al-Qanater Suburban Rail,2,,,,operational,enr_published_timetables

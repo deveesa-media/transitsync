@@ -104,6 +104,7 @@ class JourneyBuilder:
                     "schedule_source": first.schedule_source,
                     "data_source_id": first.data_source_id,
                     "is_estimated": any(c.is_estimated for c in current_ride_group),
+                    "is_synthetic": any(c.is_synthetic for c in current_ride_group),
                     "service_label": first.service_label,
                 }
             )

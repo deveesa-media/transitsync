@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, Optional
@@ -92,20 +93,34 @@ class GTFSProvider(TransitDataProvider):
             self._parsers_by_date[effective_date] = parser
         return self._parsers_by_date[effective_date]
 
+    def _load_source_flags(self) -> Dict[str, object]:
+        sources_path = self.gtfs_dir / "sources.json"
+        if sources_path.exists():
+            raw = json.loads(sources_path.read_text(encoding="utf-8"))
+            for item in raw.get("sources", []):
+                if item.get("source_id") == self.source_id or len(raw.get("sources", [])) == 1:
+                    return item
+        return {}
+
     def load(self, service_date: str) -> ModeDataset:
         effective_date, aligned = self._resolve_effective_date(service_date)
         parser = self.get_parser(service_date)
         summary = self._schedule_manager.summary
+        source_meta = self._load_source_flags()
+        is_synthetic = bool(source_meta.get("is_synthetic", False))
 
         data_source = DataSource(
-            source_id=self.source_id,
-            name="Cairo Metro GTFS Schedule Feed (Lines 1 & 2)",
-            publisher=summary.publisher_name or "Transport for Cairo / NAT",
-            url="https://cairometro.gov.eg/",
-            retrieval_date="2025-10-27",
-            license="Open Transit Feed (Transport for Cairo)",
-            verification_level=VerificationLevel.OFFICIAL_GTFS,
-            is_estimated=aligned,
+            source_id=str(source_meta.get("source_id") or self.source_id),
+            name=str(source_meta.get("name") or "Cairo Metro GTFS Schedule Feed (Lines 1 & 2)"),
+            publisher=str(source_meta.get("publisher") or summary.publisher_name or "Transport for Cairo / NAT"),
+            url=str(source_meta.get("url") or "https://cairometro.gov.eg/"),
+            retrieval_date=str(source_meta.get("retrieval_date") or "2025-10-27"),
+            license=str(source_meta.get("license") or "Open Transit Feed (Transport for Cairo)"),
+            verification_level=VerificationLevel(
+                str(source_meta.get("verification_level") or VerificationLevel.OFFICIAL_GTFS.value)
+            ),
+            is_estimated=aligned or bool(source_meta.get("is_estimated", False)),
+            is_synthetic=is_synthetic,
             notes=(
                 f"Historical GTFS calendar {summary.start_date}..{summary.end_date}; "
                 + (
@@ -164,19 +179,21 @@ class GTFSProvider(TransitDataProvider):
                     if aligned
                     else conn.schedule_source
                 ),
-                data_source_id=self.source_id,
+                data_source_id=data_source.source_id,
                 is_estimated=aligned,
+                is_synthetic=is_synthetic,
                 operational_status=OperationalStatus.OPERATIONAL.value,
             )
             tagged_connections.append(conn_copy)
 
         schedule = Schedule(
-            schedule_id=f"{self.source_id}:{effective_date}",
+            schedule_id=f"{data_source.source_id}:{effective_date}",
             mode=self.mode,
             service_date=service_date,
             calendar_start=summary.start_date,
             calendar_end=summary.end_date,
             is_estimated=aligned,
+            is_synthetic=is_synthetic,
             schedule_source=(
                 "historical_gtfs_weekday_aligned" if aligned else "static_gtfs_schedule"
             ),

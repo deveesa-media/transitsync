@@ -1,0 +1,197 @@
+stop_id,stop_name,stop_name_ar,stop_lat,stop_lon,zone_id,parent_station,mode,operational_status,data_source_id
+BRT_ADLY_MANSOUR,Adly Mansour BRT,عدلي منصور الترددي,30.148125,31.419936,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_AIN_SOKHNA,Ain Sokhna Road BRT,طريق السخنة,29.982576,31.366125,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_ALEX_AG,Alexandria Agricultural Road BRT,الإسكندرية الزراعي,30.149146,31.229829,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_AL_IMAMAYN,Al-Imamayn BRT,الإمامين,29.992245,31.251612,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_AL_JAZAIR,Al-Jazair Street BRT,شارع الجزائر,29.990446,31.266502,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_AUTOSTRAD,Autostrad BRT,الأوتوستراد,29.98539,31.288532,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_BAHR_EL_AZAM,El-Bahr El-Azam BRT,البحر الأعظم,29.986404,31.213937,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_BAHTIM,Bahtim BRT,بهتيم,30.157626,31.281262,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_CARREFOUR_MAADI,Maadi Carrefour BRT,كارفور المعادي,29.983843,31.316448,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_EL_MARG,El-Marg BRT,المرج,30.163466,31.341414,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_EL_SALAM,El-Salam BRT,السلام,30.155056,31.408369,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_EL_ZAHRAA,El-Zahraa BRT,الزهراء الترددي,29.991734,31.234257,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_GOLF,Golf New Cairo BRT,الجولف,29.993173,31.384232,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_KHOSOS,El-Khosos BRT,الخصوص,30.163147,31.323193,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_MANSOURIYA,Mansouriya BRT,المنصورية,29.974258,31.145098,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_MARIOUTEYA,Mariouteya BRT,المريوطية,29.977478,31.164022,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_MARSHAL_TANTAWI,El-Mosher Tantawy BRT,المشير طنطاوي الترددي,30.014777,31.400594,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_MOHAMED_NAGUIB,Mohamed Naguib BRT,محمد نجيب,30.165548,31.358491,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_MOKATTAM,Mokattam BRT,المقطم / الهضبة الوسطى,29.987796,31.303762,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_MOSTOROD,Mostorod BRT,مسطرد,30.163441,31.303573,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_OMRANEYA,Omraneya BRT,العمرانية,29.985136,31.206284,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_ORABI,Orabi Ring Road BRT,عرابي,30.161768,31.406277,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_POLICE_ACADEMY,Police Academy BRT,أكاديمية الشرطة,30.038638,31.402876,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_SHARQAWIYA,Al-Sharqawiya BRT,العقيد أحمد عبد الرحيم - الشرقاوية,30.149754,31.23727,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_SHOUBRA_BENHA,Shoubra - Benha BRT,شبرا - بنها,30.149726,31.253715,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_SUEZ_RD,Suez Road BRT,طريق السويس,30.079447,31.43535,Phase 1,,BRT,operational,garblt_brt_osm
+BRT_SUN_CAPITAL,Sun Capital BRT,صن كابيتال,29.96414,31.109545,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_TALBEYA,Talbeya BRT,الطالبية,29.986638,31.188599,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_ZAHRAA_MAADI,Zahraa El-Maadi BRT,زهراء المعادي,29.981314,31.347168,Phase 2,,BRT,operational,garblt_brt_osm
+BRT_ZAKAT,Zakat Foundation BRT,مؤسسة الزكاة,30.16565,31.383202,Phase 1,,BRT,operational,garblt_brt_osm
+ENR_23_JULY,23 July Railway Station,محطة 23 يوليو,30.164559,31.339337,Cairo,,Rail,operational,enr_osm_stations
+ENR_ADLY_MANSOUR,Adly Mansour Rail Terminal,عدلي منصور سكة حديد,30.146402,31.421271,Cairo,,Rail,operational,enr_osm_stations
+ENR_ALEXANDRIA,Alexandria Misr Station,محطة مصر الإسكندرية,31.193363,29.906759,Alexandria,,Rail,operational,enr_osm_stations
+ENR_ASWAN,Aswan,أسوان,24.099795,32.902525,Aswan,,Rail,operational,enr_osm_stations
+ENR_ASYUT,Asyut,أسيوط,27.180376,31.188188,Asyut,,Rail,operational,enr_osm_stations
+ENR_BANHA,Banha,بنها,30.456075,31.180968,Qalyubia,,Rail,operational,enr_osm_stations
+ENR_BASHTIL,Bashtil Upper Egypt Station,محطة قطار صعيد مصر بشتيل,30.066312,31.189009,Giza,,Rail,operational,enr_osm_stations
+ENR_BENI_SUEF,Beni Suef,بني سويف,29.076272,31.094783,Beni Suef,,Rail,operational,enr_osm_stations
+ENR_DAMANHUR,Damanhur,دمنهور,31.034291,30.468469,Beheira,,Rail,operational,enr_osm_stations
+ENR_GIZA,Giza Railway Station,محطة قطار الجيزة,30.009234,31.207899,Giza,,Rail,operational,enr_osm_stations
+ENR_ISMAILIA,Al-Ismailia,الإسماعيلية,30.593331,32.270059,Ismailia,,Rail,operational,enr_osm_stations
+ENR_LUXOR,Luxor,الأقصر,25.696542,32.644966,Luxor,,Rail,operational,enr_osm_stations
+ENR_MANSOURA,Al-Mansura,المنصورة,31.045433,31.388626,Dakahlia,,Rail,operational,enr_osm_stations
+ENR_MINYA,Al-Minya,المنيا,28.096798,30.753486,Minya,,Rail,operational,enr_osm_stations
+ENR_QENA,Qena,قنا,26.162585,32.727124,Qena,,Rail,operational,enr_osm_stations
+ENR_RAMSES,Ramses Station,محطة رمسيس,30.062978,31.246053,Cairo,,Rail,operational,enr_osm_stations
+ENR_SHIBIN_QANATER,Shibin Al-Qanater,شبين القناطر,30.31299,31.315438,Qalyubia,,Rail,operational,enr_osm_stations
+ENR_SHUBRA,Shubra El-Kheima Rail,شبرا الخيمة,30.122484,31.244609,Qalyubia,,Rail,operational,enr_osm_stations
+ENR_SIDI_GABER,Sidi Gaber,سيدي جابر,31.218991,29.942465,Alexandria,,Rail,operational,enr_osm_stations
+ENR_SOHAG,Sohag,سوهاج,26.551439,31.699088,Sohag,,Rail,operational,enr_osm_stations
+ENR_SUEZ,Al-Suez,السويس,29.989176,32.527669,Suez,,Rail,operational,enr_osm_stations
+ENR_TANTA,Tanta,طنطا,30.781334,30.994211,Gharbia,,Rail,operational,enr_osm_stations
+ENR_ZAQAZIQ,Al-Zaqaziq,الزقازيق,30.582203,31.502011,Sharqia,,Rail,operational,enr_osm_stations
+MONO_E_01,Cairo Stadium,استاد القاهرة,30.071579,31.317643,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_02,Hisham Barakat,هشام بركات,30.06347,31.321813,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_03,Al-Azhar University,جامعة الأزهر,30.053777,31.324722,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_04,The 7th District,الحي السابع,30.043768,31.330912,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_05,El-Musheer Ahmed Ismail,المشير أحمد إسماعيل,30.045452,31.346393,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_06,Jehan El-Sadat,جيهان السادات,30.039235,31.355478,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_07,Marshal Tantawi,المشير طنطاوي,30.019161,31.383307,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_08,One Ninety,وان ناينتي,30.016193,31.408974,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_09,Air Force Hospital,المستشفى الجوي,30.01625,31.433885,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_10,Al-Narges District,النرجس,30.025445,31.459911,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_11,Investors District,المستثمرين,30.02531,31.490655,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_12,Al-Lotus,اللوتس,30.013222,31.519531,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_13,Golden Square,جولدن سكوير,30.026963,31.533036,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_14,Beit Al-Watan,بيت الوطن,30.026838,31.56059,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_15,Al-Fattah Al-Alim Mosque,مسجد الفتاح العليم,30.024724,31.598901,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_16,R1 District,الحي R1,30.016903,31.631,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_17,R2 District,الحي R2,30.018235,31.663366,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_18,Central Business District,حي المال والأعمال,30.017251,31.689148,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_19,Arts and Culture City,مدينة الفنون والثقافة,30.008035,31.725583,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_20,Governmental District,الحي الحكومي,30.007939,31.744813,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_21,Misr Mosque,مسجد مصر,29.995276,31.750057,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_E_22,Justice City,مدينة العدالة,30.005941,31.77011,MONO_EAST,,Monorail,operational,nat_monorail_osm
+MONO_W_01,Wadi El-Nil,وادي النيل,30.060465,31.199655,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_02,Bashteel Monorail,بشتيل مونوريل,30.062127,31.187217,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_03,Ring Road West Monorail,محطة الدائري مونوريل,30.06287,31.169781,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_04,Mariouteya Monorail,المريوطية مونوريل,30.065516,31.131181,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_05,Mansouriya Monorail,المنصورية مونوريل,30.06251,31.099547,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_06,Alexandria Desert Road Monorail,طريق الإسكندرية الصحراوي,30.046746,31.054185,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_07,Sheikh Zayed / Hyper One,الشيخ زايد / هايبر وان,30.026906,31.019702,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_08,Nile University / Juhayna,جامعة النيل / جهينة,30.009175,30.985929,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_09,MUST / NUCA,جامعة مصر للعلوم والتكنولوجيا,29.998006,30.965436,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_10,El Hosary Square,ميدان الحصري,29.974786,30.941812,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_11,Dar El Fouad,دار الفؤاد,29.963245,30.925965,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_12,Al-Ahram Canadian / Industrial Zone,جامعة الأهرام الكندية / المنطقة الصناعية,29.937,30.883776,MONO_WEST,,Monorail,testing,nat_monorail_osm
+MONO_W_13,New October High-Speed Rail,محطة القطار السريع أكتوبر الجديدة,29.92109,30.859987,MONO_WEST,,Monorail,testing,nat_monorail_osm
+ahead.loads.pixel,Kozzika,,29.936178,31.281712,ahead.loads.pixel,,Metro,operational,cairo_metro_gtfs
+amplifier.motorist.fancy,Hadayek Helwan,,29.897203,31.304096,amplifier.motorist.fancy,,Metro,operational,cairo_metro_gtfs
+amused.extremes.flagpole,El-Mounib,,29.980957,31.212038,amused.extremes.flagpole,,Metro,operational,cairo_metro_gtfs
+another.second.swooning,Wadi Hof,,29.879438,31.313383,another.second.swooning,,Metro,operational,cairo_metro_gtfs
+approach.throat.schematic,El-Maasara,,29.906183,31.29962,approach.throat.schematic,,Metro,operational,cairo_metro_gtfs
+arriving.arranges.wolves,Helmeyet El-Zaitoun,,30.113253,31.313995,arriving.arranges.wolves,,Metro,operational,cairo_metro_gtfs
+automate.pylons.bandstand,Hammamat El-Qobba,,30.091175,31.299006,automate.pylons.bandstand,,Metro,operational,cairo_metro_gtfs
+backpacks.donor.likening,New El-Marg,,30.163568,31.338224,backpacks.donor.likening,,Metro,operational,cairo_metro_gtfs
+badminton.justifies.lunge,El-Giza,,30.010649,31.207119,badminton.justifies.lunge,,Metro,operational,cairo_metro_gtfs
+bags.shortcuts.bead,Maadi,,29.960009,31.257984,bags.shortcuts.bead,,Metro,operational,cairo_metro_gtfs
+bead.mimic.name,Helwan University,,29.869253,31.320244,bead.mimic.name,,Metro,operational,cairo_metro_gtfs
+blink.accent.photo,El-Malek El-Saleh,,30.01768,31.23123,blink.accent.photo,,Metro,operational,cairo_metro_gtfs
+booth.police.nanny,Hadayek El-Maadi,,29.970165,31.250591,booth.police.nanny,,Metro,operational,cairo_metro_gtfs
+breaches.cubic.qualify,Bohooth,,30.035769,31.200365,breaches.cubic.qualify,,Metro,operational,cairo_metro_gtfs
+bridge.struck.greyhound,Faisal,,30.017384,31.203978,bridge.struck.greyhound,,Metro,operational,cairo_metro_gtfs
+burying.bordering.aura,Tora El-Balad,,29.946705,31.272858,burying.bordering.aura,,Metro,operational,cairo_metro_gtfs
+cabs.drank.muddle,Manshiet El-Sadr,,30.081985,31.287535,cabs.drank.muddle,,Metro,operational,cairo_metro_gtfs
+cake.otter.croutons,Wadi Hof,,29.879457,31.313412,cake.otter.croutons,,Metro,operational,cairo_metro_gtfs
+castle.actors.hurricane,Mar Girgis,,30.00615,31.229551,castle.actors.hurricane,,Metro,operational,cairo_metro_gtfs
+childcare.drop.scam,Kolleyyet El-Zeraa,,30.113703,31.248636,childcare.drop.scam,,Metro,operational,cairo_metro_gtfs
+clays.earphones.perfumes,Maadi,,29.959965,31.257961,clays.earphones.perfumes,,Metro,operational,cairo_metro_gtfs
+clinic.talent.merely,Helmeyet El-Zaitoun,,30.113255,31.313942,clinic.talent.merely,,Metro,operational,cairo_metro_gtfs
+code.dazzling.pixel,Kobri El-Qobba,,30.086945,31.293816,code.dazzling.pixel,,Metro,operational,cairo_metro_gtfs
+contain.parsnip.organisms,El-Zahraa,,29.995539,31.231236,contain.parsnip.organisms,,Metro,operational,cairo_metro_gtfs
+conveys.vesting.ideas,Khalafawy,,30.097881,31.24541,conveys.vesting.ideas,,Metro,operational,cairo_metro_gtfs
+courtyard.brightens.recapture,Cairo University,,30.026001,31.201183,courtyard.brightens.recapture,,Metro,operational,cairo_metro_gtfs
+cowering.deploying.clauses,Helwan University,,29.869083,31.320303,cowering.deploying.clauses,,Metro,operational,cairo_metro_gtfs
+crackled.nickname.groomed,Faisal,,30.017395,31.204023,crackled.nickname.groomed,,Metro,operational,cairo_metro_gtfs
+crashing.universal.crows,Saad Zaghloul,,30.03692,31.238148,crashing.universal.crows,,Metro,operational,cairo_metro_gtfs
+degrading.surnames.hardly,Sakiat Mekki,,29.99557,31.208584,degrading.surnames.hardly,,Metro,operational,cairo_metro_gtfs
+detriment.gadgets.unfocused,Ain Helwan,,29.862598,31.325024,detriment.gadgets.unfocused,,Metro,operational,cairo_metro_gtfs
+dishes.shower.educates,Hadayek El-Maadi,,29.970186,31.250628,dishes.shower.educates,,Metro,operational,cairo_metro_gtfs
+divorcing.gossip.rankings,Al-Sayeda Zeinab,,30.029293,31.235329,divorcing.gossip.rankings,,Metro,operational,cairo_metro_gtfs
+dramatic.added.fiery,El-Matareyya,,30.121166,31.3138,dramatic.added.fiery,,Metro,operational,cairo_metro_gtfs
+driveways.referral.occupy,El-Malek El-Saleh,,30.017712,31.231182,driveways.referral.occupy,,Metro,operational,cairo_metro_gtfs
+duet.living.early,Masarra,,30.070887,31.245071,duet.living.early,,Metro,operational,cairo_metro_gtfs
+extent.shorter.remark,Sadat,,30.043879,31.23563,extent.shorter.remark,,Metro,operational,cairo_metro_gtfs
+fabric.inch.spurted,Mezallat,,30.10391,31.246056,fabric.inch.spurted,,Metro,operational,cairo_metro_gtfs
+fidelity.asking.cheek,Al-Shohadaa,,30.061058,31.246288,fidelity.asking.cheek,,Metro,operational,cairo_metro_gtfs
+finishing.myself.spaceship,Rod El Farag,,30.08059,31.245426,finishing.myself.spaceship,,Metro,operational,cairo_metro_gtfs
+fittingly.burst.octopus,Helwan,,29.849207,31.334427,fittingly.burst.octopus,,Metro,operational,cairo_metro_gtfs
+forgotten.flattery.premiums,Ezbet El-Nakhl,,30.139273,31.324512,forgotten.flattery.premiums,,Metro,operational,cairo_metro_gtfs
+grant.courts.extremes,St. Teresa,,30.087948,31.24548,grant.courts.extremes,,Metro,operational,cairo_metro_gtfs
+grazes.skewing.grocers,New El-Marg,,30.163507,31.338375,grazes.skewing.grocers,,Metro,operational,cairo_metro_gtfs
+grit.grins.examiner,Hammamat El-Qobba,,30.091154,31.299032,grit.grins.examiner,,Metro,operational,cairo_metro_gtfs
+headers.tunes.otters,Tora El-Asmant,,29.925982,31.2876,headers.tunes.otters,,Metro,operational,cairo_metro_gtfs
+hindering.thatched.library,Mohamed Naguib,,30.04532,31.244211,hindering.thatched.library,,Metro,operational,cairo_metro_gtfs
+hostels.grounded.flocking,El-Demerdash,,30.077274,31.277815,hostels.grounded.flocking,,Metro,operational,cairo_metro_gtfs
+icons.handyman.sweat,Omm El-Misryeen,,30.005342,31.20792,icons.handyman.sweat,,Metro,operational,cairo_metro_gtfs
+immune.runners.limit,Orabi,,30.056992,31.242352,immune.runners.limit,,Metro,operational,cairo_metro_gtfs
+indeed.stands.endearing,Dokki,,30.038206,31.212105,indeed.stands.endearing,,Metro,operational,cairo_metro_gtfs
+interlude.melts.scrubbing,Ghamra,,30.06894,31.26467,interlude.melts.scrubbing,,Metro,operational,cairo_metro_gtfs
+intervene.jigsaw.bloodshot,Dar El-Salam,,29.982098,31.242212,intervene.jigsaw.bloodshot,,Metro,operational,cairo_metro_gtfs
+intruders.justifies.pulps,Tora El-Asmant,,29.925983,31.287632,intruders.justifies.pulps,,Metro,operational,cairo_metro_gtfs
+investors.spill.give,Manshiet El-Sadr,,30.081959,31.287563,investors.spill.give,,Metro,operational,cairo_metro_gtfs
+irrigated.snake.dynamics,Bohooth,,30.035902,31.200325,irrigated.snake.dynamics,,Metro,operational,cairo_metro_gtfs
+isolating.awaited.shun,El-Demerdash,,30.077248,31.277828,isolating.awaited.shun,,Metro,operational,cairo_metro_gtfs
+mango.taller.vine,Saray El-Qobba,,30.097717,31.304464,mango.taller.vine,,Metro,operational,cairo_metro_gtfs
+manhole.melts.sunflower,Masarra,,30.070887,31.245031,manhole.melts.sunflower,,Metro,operational,cairo_metro_gtfs
+manual.diplomas.deranged,Saray El-Qobba,,30.097694,31.304495,manual.diplomas.deranged,,Metro,operational,cairo_metro_gtfs
+marble.processor.culminate,Dar El-Salam,,29.98204,31.242134,marble.processor.culminate,,Metro,operational,cairo_metro_gtfs
+marketing.dribble.gossiped,Attaba,,30.052423,31.246843,marketing.dribble.gossiped,,Metro,operational,cairo_metro_gtfs
+marmalade.albums.galloped,Hadayeq El-Zaitoun,,30.105936,31.310436,marmalade.albums.galloped,,Metro,operational,cairo_metro_gtfs
+mash.flagging.rigs,Kolleyyet El-Zeraa,,30.113691,31.24867,mash.flagging.rigs,,Metro,operational,cairo_metro_gtfs
+mentioned.meanest.incurs,Al-Sayeda Zeinab,,30.029215,31.235464,mentioned.meanest.incurs,,Metro,operational,cairo_metro_gtfs
+messy.deprives.barn,Tora El-Balad,,29.946764,31.27292,messy.deprives.barn,,Metro,operational,cairo_metro_gtfs
+music.lighten.sprouted,Sakiat Mekki,,29.995577,31.208635,music.lighten.sprouted,,Metro,operational,cairo_metro_gtfs
+november.defensive.panthers,Ain Helwan,,29.862606,31.325073,november.defensive.panthers,,Metro,operational,cairo_metro_gtfs
+ombudsman.hazy.equivocal,Ain Shams,,30.131042,31.319027,ombudsman.hazy.equivocal,,Metro,operational,cairo_metro_gtfs
+overcomes.constants.foggy,Cairo University,,30.026182,31.20112,overcomes.constants.foggy,,Metro,operational,cairo_metro_gtfs
+pigs.total.shunning,El-Mounib,,29.981007,31.212156,pigs.total.shunning,,Metro,operational,cairo_metro_gtfs
+polar.feels.goose,Kobri El-Qobba,,30.086975,31.293787,polar.feels.goose,,Metro,operational,cairo_metro_gtfs
+pony.reporter.ruling,St. Teresa,,30.087955,31.245514,pony.reporter.ruling,,Metro,operational,cairo_metro_gtfs
+proposals.commander.optimally,Shubra El-Kheima,,30.122551,31.244772,proposals.commander.optimally,,Metro,operational,cairo_metro_gtfs
+quick.bathtubs.kiosk,El-Zahraa,,29.995565,31.231274,quick.bathtubs.kiosk,,Metro,operational,cairo_metro_gtfs
+reconnect.reserve.providing,Hadayek Helwan,,29.897186,31.304033,reconnect.reserve.providing,,Metro,operational,cairo_metro_gtfs
+redeemed.camped.dunk,Ain Shams,,30.131008,31.3191,redeemed.camped.dunk,,Metro,operational,cairo_metro_gtfs
+regime.scarred.truckload,Nasser,,30.053375,31.238632,regime.scarred.truckload,,Metro,operational,cairo_metro_gtfs
+rivals.worldwide.revolting,Ghamra,,30.068975,31.264656,rivals.worldwide.revolting,,Metro,operational,cairo_metro_gtfs
+scared.sometimes.standing,El-Marg,,30.152117,31.33574,scared.sometimes.standing,,Metro,operational,cairo_metro_gtfs
+scooped.duet.rushed,Sadat,,30.04392,31.235615,scooped.duet.rushed,,Metro,operational,cairo_metro_gtfs
+secretly.luckier.relishes,Hadayeq El-Zaitoun,,30.105907,31.310476,secretly.luckier.relishes,,Metro,operational,cairo_metro_gtfs
+selects.unloaded.shark,Ezbet El-Nakhl,,30.139303,31.324486,selects.unloaded.shark,,Metro,operational,cairo_metro_gtfs
+shop.sinkhole.courage,Opera,,30.041948,31.22498,shop.sinkhole.courage,,Metro,operational,cairo_metro_gtfs
+shrug.reporting.bootleg,Mohamed Naguib,,30.045311,31.244265,shrug.reporting.bootleg,,Metro,operational,cairo_metro_gtfs
+sideboard.axed.redouble,Helwan,,29.849146,31.334108,sideboard.axed.redouble,,Metro,operational,cairo_metro_gtfs
+smashes.dwell.prevented,Khalafawy,,30.097885,31.245378,smashes.dwell.prevented,,Metro,operational,cairo_metro_gtfs
+smiling.limelight.fast,El-Matareyya,,30.12115,31.313957,smiling.limelight.fast,,Metro,operational,cairo_metro_gtfs
+spouse.camp.wicked,El-Maasara,,29.906315,31.299704,spouse.camp.wicked,,Metro,operational,cairo_metro_gtfs
+spruced.yards.formed,Shubra El-Kheima,,30.122568,31.244804,spruced.yards.formed,,Metro,operational,cairo_metro_gtfs
+sundial.downcast.untruth,Opera,,30.041887,31.225021,sundial.downcast.untruth,,Metro,operational,cairo_metro_gtfs
+surpassed.legwork.alerting,Omm El-Misryeen,,30.005344,31.207975,surpassed.legwork.alerting,,Metro,operational,cairo_metro_gtfs
+survived.badge.backtrack,Sadat,,30.043865,31.23577,survived.badge.backtrack,,Metro,operational,cairo_metro_gtfs
+survived.birthing.timer,Dokki,,30.03847,31.212038,survived.birthing.timer,,Metro,operational,cairo_metro_gtfs
+taped.plums.prance,Sakanat El-Maadi,,29.952854,31.263474,taped.plums.prance,,Metro,operational,cairo_metro_gtfs
+trouser.public.chatters,El-Marg,,30.152107,31.335814,trouser.public.chatters,,Metro,operational,cairo_metro_gtfs
+trusts.imperious.tarnished,Al-Shohadaa,,30.061108,31.245897,trusts.imperious.tarnished,,Metro,operational,cairo_metro_gtfs
+uncle.trees.clipped,Nasser,,30.053394,31.23861,uncle.trees.clipped,,Metro,operational,cairo_metro_gtfs
+unframed.regaining.district,Orabi,,30.057024,31.242321,unframed.regaining.district,,Metro,operational,cairo_metro_gtfs
+upper.displays.scorecard,Mar Girgis,,30.006151,31.229603,upper.displays.scorecard,,Metro,operational,cairo_metro_gtfs
+void.anguished.squeaks,El-Giza,,30.010635,31.207077,void.anguished.squeaks,,Metro,operational,cairo_metro_gtfs
+volcano.choppers.slings,Saad Zaghloul,,30.0369,31.238207,volcano.choppers.slings,,Metro,operational,cairo_metro_gtfs
+voltage.budgeted.encoder,Mezallat,,30.103922,31.246038,voltage.budgeted.encoder,,Metro,operational,cairo_metro_gtfs
+wedding.painter.apparatus,Sadat,,30.043856,31.235708,wedding.painter.apparatus,,Metro,operational,cairo_metro_gtfs
+wink.driftwood.shredding,Attaba,,30.05242,31.246881,wink.driftwood.shredding,,Metro,operational,cairo_metro_gtfs
+worthy.fizzled.foreheads,Sakanat El-Maadi,,29.952873,31.263409,worthy.fizzled.foreheads,,Metro,operational,cairo_metro_gtfs
+writings.combos.flop,Rod El Farag,,30.08059,31.245459,writings.combos.flop,,Metro,operational,cairo_metro_gtfs
+yummy.transit.oath,Kozzika,,29.93617,31.281673,yummy.transit.oath,,Metro,operational,cairo_metro_gtfs

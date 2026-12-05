@@ -153,6 +153,7 @@ class MultiModalCatalogBuilder:
                 "routes": len(dataset.routes),
                 "connections": len(dataset.connections),
                 "is_estimated": bool(dataset.schedule.is_estimated) if dataset.schedule else False,
+                "is_synthetic": bool(dataset.schedule.is_synthetic) if dataset.schedule else False,
                 "schedule_source": dataset.schedule.schedule_source if dataset.schedule else None,
             }
 
