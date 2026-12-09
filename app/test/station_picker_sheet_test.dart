@@ -41,8 +41,8 @@ void main() {
         ProviderScope(
           key: ValueKey(governorateId),
           overrides: [
-            localNearbyStationsProvider.overrideWith(
-              (ref) async => governorateStations,
+            passengerFinalStationsProvider.overrideWith(
+              (ref) => Stream.value(governorateStations),
             ),
           ],
           child: MaterialApp(
@@ -82,7 +82,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          localNearbyStationsProvider.overrideWith((ref) async => stations),
+          passengerFinalStationsProvider.overrideWith(
+            (ref) => Stream.value(stations),
+          ),
         ],
         child: MaterialApp(
           theme: AppTheme.light,
@@ -104,11 +106,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pumpAndSettle();
-    expect(find.text('القاهرة'), findsOneWidget);
+    expect(find.text('القاهرة'), findsNWidgets(2));
 
     tester.widget<TextField>(find.byType(TextField)).onChanged!('Cairo Metro');
     await tester.pump();
-    expect(find.text('القاهرة'), findsOneWidget);
+    expect(find.text('القاهرة'), findsNWidgets(2));
     expect(find.text('ترام الإسكندرية'), findsNothing);
 
     tester.widget<TextField>(find.byType(TextField)).onChanged!('الإسكندرية');

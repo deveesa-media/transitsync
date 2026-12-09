@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/models/enums.dart';
 import '../../core/models/network.dart';
 import '../../core/providers/connectivity_provider.dart';
 import '../../core/providers/location_provider.dart';
@@ -21,6 +22,7 @@ import '../../core/services/trip_safety_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/app_map.dart';
 import '../../core/widgets/data_source_badge.dart';
@@ -198,16 +200,21 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
 
   Future<void> _chooseDepartureTime() async {
     final now = DateTime.now();
-    final date = await showDatePicker(
+    final date = await showDialog<DateTime>(
       context: context,
-      initialDate: _departureTime,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: DateTime(now.year + 2),
+      animationStyle: AnimationStyle.noAnimation,
+      builder: (context) => DatePickerDialog(
+        initialDate: _departureTime,
+        firstDate: DateTime(now.year, now.month, now.day),
+        lastDate: DateTime(now.year + 2),
+      ),
     );
     if (date == null || !mounted) return;
-    final time = await showTimePicker(
+    final time = await showDialog<TimeOfDay>(
       context: context,
-      initialTime: TimeOfDay.fromDateTime(_departureTime),
+      animationStyle: AnimationStyle.noAnimation,
+      builder: (context) =>
+          TimePickerDialog(initialTime: TimeOfDay.fromDateTime(_departureTime)),
     );
     if (time == null || !mounted) return;
     setState(
@@ -234,13 +241,16 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
         '${location.longitude.toStringAsFixed(5)}';
   }
 
-  String _stationName(BuildContext context, Station station) =>
-      station.name.of(context.langCode);
+  String _stationName(Station station) => stationDisplayName(
+    context,
+    station.name.of(context.langCode),
+    fallbackName: station.name.of('en'),
+  );
 
   String _shareText(BuildContext context, MeetingPointSuggestion suggestion) {
     final arrival = _formatDateTime(context, suggestion.latestArrival);
     return context.l10n.meetingPointShareText(
-      _stationName(context, suggestion.station),
+      _stationName(suggestion.station),
       arrival,
     );
   }
@@ -343,11 +353,15 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
                     borderRadius: BorderRadius.circular(12),
                     child: Row(
                       children: [
-                        const Icon(Icons.train_outlined),
+                        ModeIcon(
+                          mode: station.modes.firstOrNull ?? TransitMode.train,
+                          size: 32,
+                        ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: StationNameLabel(
                             name: station.name.of(context.langCode),
+                            fallbackName: station.name.of('en'),
                           ),
                         ),
                         if (_selectedStationId == station.id)
@@ -484,7 +498,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
         : [
             AppMapStation(
               id: mapStation.id,
-              nameArabic: mapStation.name.of('ar'),
+              nameArabic: mapStation.name.of(context.langCode),
               nameLatin: mapStation.name.of(context.langCode),
               latitude: mapStation.latitude,
               longitude: mapStation.longitude,
@@ -739,6 +753,7 @@ class _SuggestionCard extends StatelessWidget {
               Expanded(
                 child: StationNameLabel(
                   name: suggestion.station.name.of(context.langCode),
+                  fallbackName: suggestion.station.name.of('en'),
                   style: context.text.titleMedium,
                 ),
               ),

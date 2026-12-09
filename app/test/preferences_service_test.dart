@@ -23,8 +23,8 @@ void main() {
       expect(container.read(settingsProvider).onboardingDone, isFalse);
       expect(container.read(settingsProvider).walkingSpeedKmh, 5);
       expect(container.read(settingsProvider).maxWalkingDistanceMeters, 600);
-      await notifier.setLocale(const Locale('fr'));
-      expect(prefs.getString('settings.locale_v2'), 'fr');
+      await notifier.setLocale(const Locale('en'));
+      expect(prefs.getString('app_language'), 'en');
       expect(prefs.getString('settings.locale'), isNull);
       await notifier.setThemeMode(ThemeMode.dark);
       await notifier.setTextScale(1.3);
@@ -52,7 +52,7 @@ void main() {
       addTearDown(restored.dispose);
       final settings = restored.read(settingsProvider);
       expect(settings.onboardingDone, isTrue);
-      expect(settings.locale?.languageCode, 'fr');
+      expect(settings.locale.languageCode, 'en');
       expect(settings.themeMode, ThemeMode.dark);
       expect(settings.textScale, 1.3);
       expect(settings.walkingSpeedKmh, 6);
@@ -68,8 +68,8 @@ void main() {
           .completeOnboarding(useDefaults: true);
       final defaults = restored.read(settingsProvider);
       expect(defaults.onboardingDone, isTrue);
-      expect(defaults.locale, isNull);
-      expect(defaults.themeMode, ThemeMode.system);
+      expect(defaults.locale, const Locale('ar'));
+      expect(defaults.themeMode, ThemeMode.dark);
       expect(defaults.textScale, 1);
       expect(defaults.walkingSpeedKmh, 5);
       expect(defaults.maxWalkingDistanceMeters, 600);
@@ -94,6 +94,81 @@ void main() {
     expect(preferences.getBool('settings.onboardingDone'), isNull);
     expect(preferences.getBool('hasSeenOnboarding'), isNull);
     expect(service.onboardingDone, isFalse);
+  });
+
+  test(
+    'English language and theme selections use the requested keys',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final service = PreferencesService(preferences);
+
+      await service.setLocale(const Locale('en'));
+      await service.setThemeMode(ThemeMode.light);
+
+      expect(preferences.getString('app_language'), 'en');
+      expect(preferences.getString('app_theme'), 'light');
+      expect(service.localeCode, 'en');
+      expect(service.themeMode, ThemeMode.light);
+    },
+  );
+
+  test('admin legacy language and theme preferences remain readable', () async {
+    SharedPreferences.setMockInitialValues({
+      'admin.settings.locale': 'en',
+      'admin.settings.themeMode': 'light',
+    });
+    final preferences = await SharedPreferences.getInstance();
+    final service = PreferencesService(preferences);
+
+    expect(service.localeCode, 'en');
+    expect(service.themeMode, ThemeMode.light);
+  });
+
+  test(
+    'invalid stored setting types fall back without blocking app startup',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'app_theme': 1,
+        'app_language': 1,
+        'settings.textScale': 1,
+        'settings.walkingSpeedKmh': 'fast',
+        'settings.maxWalkingDistanceMeters': '600',
+        'isOnboardingDone_v2': 'yes',
+        'settings.homePlace': '{"invalid":true}',
+      });
+      final preferences = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      );
+      addTearDown(container.dispose);
+
+      final settings = container.read(settingsProvider);
+
+      expect(settings.themeMode, ThemeMode.dark);
+      expect(settings.locale, const Locale('ar'));
+      expect(settings.textScale, 1);
+      expect(settings.walkingSpeedKmh, 5);
+      expect(settings.maxWalkingDistanceMeters, 600);
+      expect(settings.onboardingDone, isFalse);
+      expect(settings.homePlace, isNull);
+    },
+  );
+
+  test('startup resets unsupported saved languages to Arabic', () async {
+    for (final language in ['es', 'it', 'tr']) {
+      SharedPreferences.setMockInitialValues({'app_language': language});
+      final preferences = await PreferencesService.loadForStartup();
+      expect(preferences.getString('app_language'), 'ar');
+      expect(PreferencesService(preferences).localeCode, 'ar');
+    }
+  });
+
+  test('startup defaults to Arabic when no language is saved', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await PreferencesService.loadForStartup();
+
+    expect(preferences.getString('app_language'), 'ar');
   });
 
   test(

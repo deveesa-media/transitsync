@@ -27,6 +27,7 @@ class _ProfessionalFadeSlideState extends State<ProfessionalFadeSlide>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) return;
     if (_controller.status == AnimationStatus.dismissed) {
       if (widget.delay == Duration.zero) {
         _controller.forward();
@@ -46,6 +47,7 @@ class _ProfessionalFadeSlideState extends State<ProfessionalFadeSlide>
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
     final value = _controller.value;
     return AnimatedBuilder(
       animation: _controller,
@@ -68,9 +70,7 @@ class ScaleOnAppear extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) {
-      return Transform.scale(scale: 1.0, child: child);
-    }
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.98, end: 1.0),
       duration: const Duration(milliseconds: 300),
@@ -94,6 +94,7 @@ class SelectedIconScale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     return AnimatedScale(
       scale: selected ? 1.18 : 1.0,
       duration: const Duration(milliseconds: 250),

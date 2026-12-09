@@ -29,14 +29,19 @@ class BackendTripCard extends ConsumerWidget {
     final stations = ref.watch(stationsProvider).asData?.value ?? const [];
     String stationName(String code, String arabicFallback) {
       final station = stations
-          .where((candidate) => candidate.id.toLowerCase() == code.toLowerCase())
+          .where(
+            (candidate) => candidate.id.toLowerCase() == code.toLowerCase(),
+          )
           .firstOrNull;
       if (station != null) {
-        return stationDisplayName(context, station.name.of(context.langCode));
+        return stationDisplayName(
+          context,
+          station.name.of(context.langCode),
+          fallbackName: station.name.of('en'),
+        );
       }
-      return context.langCode == 'ar'
-          ? arabicFallback
-          : l10n.stationWithoutName;
+      final name = arabicFallback.trim();
+      return stationDisplayName(context, name.isNotEmpty ? name : code);
     }
 
     final favoriteActionLabel = isFavorite

@@ -1,34 +1,37 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app/core/models/backend_trip.dart';
 import 'package:app/core/data/egypt_governorates.dart';
-import 'package:app/core/data/firestore_transit_service.dart';
-import 'package:app/core/data/json_transit_repository.dart';
 import 'package:app/core/models/transit_data.dart';
-import 'package:app/core/models/network.dart';
-import 'package:app/core/models/trip.dart';
-import 'package:app/core/providers/transit_providers.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
-import 'package:app/core/utils/arabic_normalize.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:app/core/providers/transit_providers.dart';
+import 'package:app/core/services/api_service.dart';
+import 'package:app/core/utils/egypt_transit_regions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('Egypt has exactly 27 administrative governorates', () {
     expect(egyptGovernorates, hasLength(27));
   });
 
-  test('station choices contain only governorates with sourced data', () async {
-    final dataset = TransitDataset.fromJson(
-      jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
-          as Map<String, dynamic>,
+  test('station picker gets all 27 governorates regardless of data coverage', (
+    ) async {
+    final source = await BundledTransitDataSource().load();
+    final dataset = TransitDataset(
+      meta: source.meta,
+      stations: [
+        source.stations.firstWhere((station) => station.governorate == 'Minya'),
+        source.stations.firstWhere((station) => station.governorate == 'Cairo'),
+      ],
+      lines: const [],
+      routes: const [],
     );
     final container = ProviderContainer(
       overrides: [
-        firestoreTransitServiceProvider.overrideWithValue(
-          _TransitStore(dataset),
-        ),
+        stationDatasetProvider.overrideWith((ref) async => dataset),
       ],
     );
     addTearDown(container.dispose);
@@ -38,181 +41,63 @@ void main() {
     final planTripStations = await container.read(
       planTripStationsProvider.future,
     );
-    final ids = governorates.map((item) => item.id).toSet();
 
-    expect(ids, hasLength(27));
-    expect(stations, hasLength(817));
-    expect(planTripStations, hasLength(817));
     expect(
-      planTripStations.map((station) => station.id).toSet(),
-      hasLength(817),
+      governorates.map((item) => item.id).toSet(),
+      egyptGovernorates.map((item) => item.id).toSet(),
     );
-    expect(ids, stations.map((station) => station.governorateId).toSet());
-    for (final id in ['cairo', 'damietta', 'minya']) {
-      expect(ids, contains(id));
-      expect(
-        stations.where((station) => station.governorateId == id),
-        isNotEmpty,
-      );
-    }
+    expect(stations, hasLength(2));
+    expect(planTripStations, hasLength(2));
   });
 
-  test(
-    'station without GPS remains in its governorate and station list',
-    () async {
-      final data = Map<String, dynamic>.from(
-        jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
-            as Map<String, dynamic>,
-      );
-      final records = List<dynamic>.from(data['stations'] as List);
-      final missingGpsRecord =
-          Map<String, dynamic>.from(records.first as Map<String, dynamic>)
-            ..remove('lat')
-            ..remove('lng');
-      records[0] = missingGpsRecord;
-      data['stations'] = records;
+  test('all FINAL stations map to one of the Egyptian governorates', () {
+    final dataset = parseTransitDataset(
+      File('assets/data/egypt_transit_FINAL.json').readAsStringSync(),
+    );
+    final governorateNames = egyptGovernorates
+        .map((item) => item.name.of('en'))
+        .toSet();
 
-      final dataset = TransitDataset.fromJson(data);
-      final repository = JsonTransitRepository(dataset: dataset);
-      final stations = await repository.getStations();
-      final station = stations.firstWhere(
-        (item) => item.id == missingGpsRecord['id'],
-      );
-
-      expect(stations, hasLength(817));
-      expect(station.hasCoordinates, isFalse);
+    expect(dataset.stations, hasLength(415));
+    for (final station in dataset.stations) {
       expect(
-        stations.where((item) => item.governorateId == station.governorateId),
-        isNotEmpty,
-      );
-    },
-  );
-
-  test('both station assets cover the requested rail corridors', () {
-    const corridorGovernorates = {
-      'القاهرة',
-      'الجيزة',
-      'القليوبية',
-      'المنوفية',
-      'الغربية',
-      'الدقهلية',
-      'الشرقية',
-      'كفر الشيخ',
-      'دمياط',
-      'الإسكندرية',
-      'بني سويف',
-      'المنيا',
-      'أسيوط',
-      'سوهاج',
-      'قنا',
-      'الأقصر',
-      'أسوان',
-    };
-
-    for (final path in [
-      'assets/data/stations.json',
-      'assets/data/transit_data.json',
-    ]) {
-      final dataset = TransitDataset.fromJson(
-        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
-      );
-      for (final governorate in corridorGovernorates) {
-        expect(
-          dataset.stations.where(
-            (station) =>
-                station.governorate == governorate &&
-                station.types.contains(TransportType.train),
-          ),
-          isNotEmpty,
-          reason: '$path should contain train stations in $governorate',
-        );
-      }
-
-      expect(
-        dataset.stations
-            .singleWhere((station) => station.nameAr == 'مغاغة')
-            .governorate,
-        'المنيا',
-        reason: path,
-      );
-      expect(
-        dataset.stations
-            .singleWhere((station) => station.nameAr == 'الفنت')
-            .governorate,
-        'بني سويف',
-        reason: path,
+        governorateNames,
+        contains(station.governorate),
+        reason: '${station.nameAr} should map to an Egyptian governorate',
       );
     }
+    expect(egyptGovernorateName('EG', 'Maghagha'), 'المنيا');
+    expect(egyptGovernorateName('EG', 'Samalut'), 'المنيا');
+    expect(egyptGovernorateName('EG', 'Beni Mazar'), 'المنيا');
   });
 
-  test('Menoufia rail stations have verified names and coordinates', () {
-    final dataset = TransitDataset.fromJson(
-      jsonDecode(File('assets/data/stations.json').readAsStringSync())
+  test('FINAL station without GPS remains in its mapped governorate', () {
+    final data = Map<String, dynamic>.from(
+      jsonDecode(
+            File('assets/data/egypt_transit_FINAL.json').readAsStringSync(),
+          )
           as Map<String, dynamic>,
     );
-    final stations = dataset.stations
-        .where(
-          (station) =>
-              station.governorate == 'المنوفية' &&
-              station.types.contains(TransportType.train),
-        )
-        .toList();
-
-    expect(stations, hasLength(6));
-    expect(
-      stations.map((station) => station.nameAr),
-      containsAll(['منوف', 'أشمون', 'شبين الكوم', 'قويسنا', 'تلا', 'الباجور']),
+    final records = List<dynamic>.from(data['stations'] as List);
+    final stationIndex = records.indexWhere(
+      (record) =>
+          (record as Map<String, dynamic>)['name'] == 'مغاغة',
     );
-    for (final station in stations) {
-      expect(station.source, DataSource.googleMaps, reason: station.id);
-      expect(station.sourceRef, startsWith('google_maps_egypt_rail_stations:'));
-      expect(station.lastUpdated, '2026-11-30');
-      expect(station.lat, inInclusiveRange(30, 31));
-      expect(station.lng, inInclusiveRange(30, 32));
-    }
+    final stationData = Map<String, dynamic>.from(
+      records[stationIndex] as Map<String, dynamic>,
+    )
+      ..remove('lat')
+      ..remove('lng');
+    records[stationIndex] = stationData;
+    data['stations'] = records;
+
+    final dataset = parseTransitDataset(jsonEncode(data));
+    final station = dataset.stations.singleWhere(
+      (item) => item.nameAr == 'مغاغة',
+    );
+
+    expect(dataset.stations, hasLength(415));
+    expect(station.hasCoordinates, isFalse);
+    expect(station.governorate, 'Minya');
   });
-
-  test('governorate search normalizes Cairo and Alexandria spellings', () {
-    bool matches(String query, String name) =>
-        normalizeArabic(name).contains(normalizeArabic(query));
-    expect(matches('القاهره', 'القاهرة'), isTrue);
-    expect(matches('اسكندرية', 'الإسكندرية'), isTrue);
-  });
-}
-
-class _TransitStore implements TransitFirestoreSource {
-  _TransitStore(this.dataset);
-
-  final TransitDataset dataset;
-
-  @override
-  Stream<List<TransitStation>> watchStations() =>
-      Stream.value(dataset.stations);
-
-  @override
-  Stream<List<Station>> watchPassengerStations() => watchStations().map(
-    (stations) => stations.map(toNetworkStation).toList(growable: false),
-  );
-
-  @override
-  Stream<List<TransitFare>> watchFares({bool includeDeleted = false}) =>
-      Stream.value(const []);
-
-  @override
-  Stream<List<Map<String, dynamic>>> watchRoutes() => Stream.value(const []);
-
-  @override
-  Stream<List<Map<String, dynamic>>> watchSchedules() => Stream.value(const []);
-
-  @override
-  Stream<TransitDataset> watchDataset() => Stream.value(dataset);
-
-  @override
-  Future<TransitDataset> fetchDataset() async => dataset;
-
-  @override
-  Future<List<BackendTrip>> getTrips(TripQuery query) async => const [];
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

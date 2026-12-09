@@ -3,9 +3,7 @@ import 'api_service.dart';
 
 class StationService {
   StationService({TransitDataSource? source})
-    : _source =
-          source ??
-          AssetTransitDataSource(path: 'assets/data/transit_data.json');
+    : _source = source ?? AssetTransitDataSource(path: ApiConfig.assetPath);
 
   final TransitDataSource _source;
   Future<TransitDataset>? _dataset;

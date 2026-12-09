@@ -11,6 +11,7 @@ class Station {
     required this.name,
     required this.governorateId,
     this.city = '',
+    this.region,
     this.metroLines = const <String>[],
     this.latitude = 0,
     this.longitude = 0,
@@ -18,15 +19,15 @@ class Station {
     this.modes = const <TransitMode>[],
     this.source = DataSource.openData,
     this.lit,
+    this.verificationStatus,
     this.isDemo = false,
-  }) : hasCoordinates =
-           hasCoordinates ??
-           (latitude != 0 || longitude != 0);
+  }) : hasCoordinates = hasCoordinates ?? (latitude != 0 || longitude != 0);
 
   final String id;
   final LocalizedText name;
   final String governorateId;
   final String city;
+  final String? region;
 
   /// Metro lines that stop here (for example `['M1', 'M2']`). Empty if none.
   final List<String> metroLines;
@@ -38,6 +39,7 @@ class Station {
   final List<TransitMode> modes;
   final DataSource source;
   final bool? lit;
+  final String? verificationStatus;
   final bool isDemo;
 
   bool get isMetro => modes.contains(TransitMode.metro);

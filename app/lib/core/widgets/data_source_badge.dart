@@ -4,9 +4,10 @@ import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';
 
 class DataSourceBadge extends StatelessWidget {
-  const DataSourceBadge({super.key, required this.source});
+  const DataSourceBadge({super.key, required this.source, this.textColor});
 
   final String source;
+  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class DataSourceBadge extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final foreground = context.colors.onPrimary;
+    final foreground = textColor ?? context.colors.onPrimary;
     final label = switch (source) {
       'official' => context.l10n.mapSourceOfficial,
       'google_maps' => context.l10n.mapSourceGoogleMaps,

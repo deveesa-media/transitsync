@@ -1,8 +1,66 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() {
+    // Assumed data models:
+    // admins/{uid}: role (string); readable by its admin or another admin.
+    // trip_feedback/{feedbackId}: trip identifiers/names, station and issue
+    //   details, 1-5 rating, optional note/email, auth UID/name, createdAt
+    //   (timestamp) and server-set submittedAt (timestamp); creates only.
+    // stations/{id}: name/lineId (string), order (int), isActive (bool),
+    //   updatedAt (timestamp); optional coordinates, transport types and IDs.
+    // lines/{id}: name/mode/transport_type/color (string), isActive (bool),
+    //   updatedAt (timestamp).
+    // transport_settings/{mode}: transportType/updatedBy (string), priceEgp
+    //   (number or null), firstTrip/lastTrip (time string or null),
+    //   frequencyPeakMin/frequencyOffpeakMin (int or null), lastUpdated
+    //   (timestamp), optional list of bounded fare-band maps.
+    // governorates/{id}: OSM relation ID, nullable Arabic/English names,
+    //   OSM source reference/URL and needs_review.
+    // routes/{id}: OSM route-relation metadata, estimated/not-live flags,
+    //   nullable endpoints, duration and prices, plus bounded fare-band maps;
+    //   seed routes remain needs_review.
+    // trips/{id}: nullable trip/tariff details and OSM source reference;
+    //   no trips are seeded without source data.
+    // train_schedules/{id}: train identifiers/names/times/grade/source and
+    //   updater (bounded strings), price_egp (number), service_days (list),
+    //   source_verified (bool), updatedAt (timestamp).
+    // train_routes/{id}: from/to/station IDs/type/number/class/times/duration
+    //   (bounded strings; type/number/class may be the pending sentinel),
+    //   price (number or null while pending), stops (int),
+    //   stopNames (optional list of bounded strings), nullable timetable and
+    //   operation fields while unverified, isVerified (bool), and an optional
+    //   HTTPS verificationSource restricted to the ENR domain. Optional
+    //   firstClassPrice/secondClassPrice (bounded numbers) and stopsStatus
+    //   ('verified'/'pending') distinguish fare evidence from stop evidence.
+    // prices/{id}: governorates/names/mode/grade/source/updater (strings),
+    //   price (number), fare_date/updated_at/lastUpdated (timestamps),
+    //   is_deleted (bool); history records updater and change timestamp.
+    // system_metadata/transit_seed: dataset_id/status (strings), updatedAt
+    //   (timestamp); network_metadata/seed: status (string), datasetVersion
+    //   (int), updatedAt (timestamp).
+    // metro_lines/{id}: id/name/color, nullable trip times and frequencies.
+    // {metro,lrt,monorail,brt}_stations/{membershipId}: id/lineId/name
+    //   (bounded strings), order (int), nullable coordinate pair.
+    // Urban network records contain public transit information, not user data.
+    function isAuthenticated() {
       return request.auth != null;
+    }
+
+    function signedIn() {
+      return isAuthenticated();
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged(data, expectedUid) {
+      return !('uid' in data) || data.uid == expectedUid;
+    }
+
+    function uidNotModified(newData, oldData) {
+      return !('uid' in newData)
+        || newData.uid == oldData.uid;
     }
 
     function isAdmin() {
@@ -11,39 +69,933 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
     }
 
+    function validTripFeedback(data, feedbackId) {
+      return data.keys().hasOnly([
+          'tripId', 'tripName', 'fromStationId', 'toStationId', 'stationId',
+          'regionId', 'lineId', 'rating', 'driverFeedback', 'issue', 'note',
+          'userId', 'userName', 'email', 'createdAt', 'submittedAt'
+        ])
+        && data.keys().hasAll([
+          'tripId', 'tripName', 'fromStationId', 'toStationId', 'stationId',
+          'regionId', 'lineId', 'rating', 'driverFeedback', 'issue', 'note',
+          'userId', 'userName', 'email', 'createdAt', 'submittedAt'
+        ])
+        && feedbackId is string
+        && feedbackId.size() > 0
+        && feedbackId.size() <= 200
+        && data.tripId is string
+        && data.tripId.size() > 0
+        && data.tripId.size() <= 200
+        && data.tripName is string
+        && data.tripName.size() <= 200
+        && data.fromStationId is string
+        && data.fromStationId.size() > 0
+        && data.fromStationId.size() <= 100
+        && data.toStationId is string
+        && data.toStationId.size() > 0
+        && data.toStationId.size() <= 100
+        && data.stationId is string
+        && data.stationId.size() > 0
+        && data.stationId.size() <= 100
+        && data.regionId is string
+        && data.regionId.size() <= 80
+        && (data.lineId == null
+          || (data.lineId is string && data.lineId.size() <= 120))
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.driverFeedback in ['good', 'no', 'notApplicable']
+        && data.issue in [
+          'crowded', 'recklessDriver', 'airConditioning', 'darkStation',
+          'newRoute'
+        ]
+        && (data.note == null
+          || (data.note is string && data.note.size() <= 280))
+        && data.userId == request.auth.uid
+        && data.userName is string
+        && data.userName.size() > 0
+        && data.userName.size() <= 120
+        && (data.userName == request.auth.token.get('email', '')
+          || data.userName == request.auth.token.get('name', '')
+          || (request.auth.token.firebase.sign_in_provider == 'anonymous'
+            && data.userName == 'Anonymous rider'))
+        && (data.email == null
+          || (data.email is string
+            && data.email.size() <= 254
+            && data.email == request.auth.token.get('email', null)))
+        && data.createdAt is timestamp
+        && data.createdAt <= request.time
+        && data.submittedAt is timestamp
+        && data.submittedAt == request.time;
+    }
+
+    function isTransitSeedWriter() {
+      return isAuthenticated()
+        && request.auth.token.email == 'deveesa.media@gmail.com';
+    }
+
+    function supportedTransportType(value) {
+      return value in [
+        'train', 'metro', 'brt', 'monorail', 'lrt', 'cta',
+        'electric_train', 'electricTrain', 'tram', 'bus',
+        'ferry'
+      ];
+    }
+
+    function validOsmText(data, field, maxSize) {
+      return data[field] == null
+        || (data[field] is string && data[field].size() <= maxSize);
+    }
+
+    function validOsmSource(data) {
+      return data.source_ref is string
+        && data.source_ref.size() > 0
+        && data.source_ref.size() <= 120
+        && data.source_url is string
+        && data.source_url.size() <= 256
+        && data.source_url.matches(
+          '^https://www\\.openstreetmap\\.org/(node|way|relation)/[0-9]+$'
+        );
+    }
+
+    function validOsmGovernorate() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'id', 'name_ar', 'name_en', 'osm_relation_id', 'source_ref',
+          'source_url', 'needs_review'
+        ])
+        && data.keys().hasAll([
+          'id', 'name_ar', 'name_en', 'osm_relation_id', 'source_ref',
+          'source_url', 'needs_review'
+        ])
+        && data.id is string
+        && data.id.size() <= 40
+        && validOsmText(data, 'name_ar', 120)
+        && validOsmText(data, 'name_en', 120)
+        && data.osm_relation_id is int
+        && data.osm_relation_id > 0
+        && data.needs_review is bool
+        && validOsmSource(data);
+    }
+
+    function validOsmStation(data) {
+      return data.keys().hasOnly([
+          'id', 'name_ar', 'name_en', 'lat', 'lng', 'governorate_id',
+          'transport_types', 'osm_element_type', 'osm_id', 'source_ref',
+          'source_url', 'coordinate_status', 'needs_review', 'name',
+          'lineId', 'lineIds', 'order', 'order_scope', 'isActive',
+          'is_hidden', 'governorate', 'country', 'transportType',
+          'transportTypes', 'types', 'coord_pending', 'source', 'updatedAt',
+          'possible_governorates'
+        ])
+        && data.keys().hasAll([
+          'id', 'name_ar', 'name_en', 'lat', 'lng', 'governorate_id',
+          'transport_types', 'osm_element_type', 'osm_id', 'source_ref',
+          'source_url', 'coordinate_status', 'needs_review', 'name',
+          'lineId', 'lineIds', 'order', 'order_scope', 'isActive',
+          'is_hidden', 'governorate', 'country', 'transportType',
+          'transportTypes', 'types', 'coord_pending', 'source', 'updatedAt'
+        ])
+        && data.id is string
+        && data.id.size() <= 60
+        && validOsmText(data, 'name_ar', 200)
+        && validOsmText(data, 'name_en', 200)
+        && data.name is string
+        && data.name.size() <= 200
+        && ((data.governorate_id is string
+            && data.governorate_id.size() <= 60
+            && !('possible_governorates' in data))
+          || (data.governorate_id == null
+            && data.needs_review == true
+            && 'possible_governorates' in data
+            && data.possible_governorates is list
+            && data.possible_governorates.size() == 2
+            && data.possible_governorates[0] is string
+            && data.possible_governorates[0].matches(
+              '^osm-relation-[0-9]+$'
+            )
+            && data.possible_governorates[1] is string
+            && data.possible_governorates[1].matches(
+              '^osm-relation-[0-9]+$'
+            )
+            && data.possible_governorates[0]
+              != data.possible_governorates[1]))
+        && data.country == 'EG'
+        && ((data.lat == null && data.lng == null)
+          || (data.lat is number && data.lng is number
+            && data.lat >= 22 && data.lat <= 32.5
+            && data.lng >= 24 && data.lng <= 37.5))
+        && data.transport_types is list
+        && data.transport_types.size() >= 1
+        && data.transport_types.size() <= 5
+        && data.transport_types.hasOnly([
+          'train', 'metro', 'tram', 'bus'
+        ])
+        && data.transportTypes == data.transport_types
+        && data.types == data.transport_types
+        && data.transportType in [
+          'train', 'metro', 'tram', 'bus'
+        ]
+        && data.osm_element_type in ['node', 'way', 'relation']
+        && data.osm_id is int
+        && data.osm_id > 0
+        && data.source == 'osm'
+        && validOsmSource(data)
+        && data.coordinate_status in ['verified_osm', 'needs_review']
+        && ((data.lat == null && data.coordinate_status == 'needs_review')
+          || (data.lat != null && data.coordinate_status == 'verified_osm'))
+        && data.needs_review is bool
+        && data.is_hidden is bool
+        && data.coord_pending is bool
+        && data.coord_pending == (data.lat == null)
+        && (data.lat != null || data.needs_review)
+        && data.lineId == 'osm-unassigned'
+        && data.lineIds is list
+        && data.lineIds.size() == 0
+        && data.order is int
+        && data.order >= 1
+        && data.order_scope == 'catalogue'
+        && data.isActive is bool
+        && data.governorate is string
+        && data.governorate.size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    function validOsmFareBand(band) {
+      return band is map
+        && band.keys().hasOnly([
+          'min_stations', 'max_stations', 'price_egp'
+        ])
+        && band.keys().hasAll([
+          'min_stations', 'max_stations', 'price_egp'
+        ])
+        && band.min_stations is int
+        && band.min_stations >= 1
+        && (band.max_stations == null
+          || (band.max_stations is int
+            && band.max_stations >= band.min_stations
+            && band.max_stations <= 1000))
+        && band.price_egp is number
+        && band.price_egp >= 0
+        && band.price_egp <= 10000;
+    }
+
+    function validOsmFareBands(data) {
+      let bands = data.fare_bands;
+      return !('fare_bands' in data)
+        || (bands is list
+          && bands.size() <= 4
+          && (bands.size() == 0 || validOsmFareBand(bands[0]))
+          && (bands.size() <= 1 || validOsmFareBand(bands[1]))
+          && (bands.size() <= 2 || validOsmFareBand(bands[2]))
+          && (bands.size() <= 3 || validOsmFareBand(bands[3])));
+    }
+
+    function validOsmRoute() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'id', 'transport_type', 'name_ar', 'name_en', 'from_station',
+          'to_station', 'duration', 'price_first', 'price_second',
+          'schedule_template', 'osm_route_type', 'osm_relation_id',
+          'source_ref', 'source_url', 'needs_review', 'from_station_id',
+          'to_station_id', 'company', 'source', 'is_estimated', 'is_live',
+          'fare_bands', 'price_source_ref'
+        ])
+        && data.keys().hasAll([
+          'id', 'transport_type', 'name_ar', 'name_en', 'from_station',
+          'to_station', 'duration', 'price_first', 'price_second',
+          'schedule_template', 'osm_route_type', 'osm_relation_id',
+          'source_ref', 'source_url', 'needs_review', 'from_station_id',
+          'to_station_id', 'company', 'source', 'is_estimated', 'is_live'
+        ])
+        && data.id is string
+        && data.id.size() <= 60
+        && data.transport_type in ['train', 'metro', 'tram', 'bus']
+        && validOsmText(data, 'name_ar', 200)
+        && validOsmText(data, 'name_en', 200)
+        && validOsmText(data, 'from_station', 200)
+        && validOsmText(data, 'to_station', 200)
+        && validOsmText(data, 'duration', 120)
+        && validOsmText(data, 'schedule_template', 120)
+        && (data.price_first == null
+          || (data.price_first is number && data.price_first >= 0
+            && data.price_first <= 10000))
+        && (data.price_second == null
+          || (data.price_second is number && data.price_second >= 0
+            && data.price_second <= 10000))
+        && data.osm_route_type in ['train', 'subway', 'tram', 'bus']
+        && data.osm_relation_id is int
+        && data.osm_relation_id > 0
+        && data.needs_review == true
+        && data.is_estimated == true
+        && data.is_live == false
+        && validOsmFareBands(data)
+        && (!('price_source_ref' in data)
+          || (data.price_source_ref is string
+            && data.price_source_ref.size() > 0
+            && data.price_source_ref.size() <= 200))
+        && ((data.price_first == null
+            && data.price_second == null
+            && !('fare_bands' in data))
+          || ('price_source_ref' in data))
+        && data.from_station_id == null
+        && data.to_station_id == null
+        && data.company is string
+        && data.company.size() <= 120
+        && data.source == 'osm'
+        && validOsmSource(data);
+    }
+
+    function validOsmTrip() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'id', 'route_id', 'from_station', 'to_station', 'departure_time',
+          'arrival_time', 'duration', 'price', 'source_ref', 'source_url',
+          'needs_review'
+        ])
+        && data.keys().hasAll([
+          'id', 'route_id', 'from_station', 'to_station', 'departure_time',
+          'arrival_time', 'duration', 'price', 'source_ref', 'source_url',
+          'needs_review'
+        ])
+        && data.id is string
+        && data.id.size() <= 120
+        && validOsmText(data, 'route_id', 60)
+        && validOsmText(data, 'from_station', 200)
+        && validOsmText(data, 'to_station', 200)
+        && validOsmText(data, 'departure_time', 20)
+        && validOsmText(data, 'arrival_time', 20)
+        && validOsmText(data, 'duration', 120)
+        && (data.price == null
+          || (data.price is number && data.price >= 0 && data.price <= 10000))
+        && data.needs_review is bool
+        && data.source_ref is string
+        && data.source_ref.size() <= 120
+        && data.source_url is string
+        && data.source_url.size() <= 256
+        && data.source_url.matches(
+          '^https://www\\.openstreetmap\\.org/(node|way|relation)/[0-9]+$'
+        );
+    }
+
+    function validStation(data) {
+      return data.keys().hasAll([
+          'name', 'lineId', 'order', 'isActive', 'updatedAt'
+        ])
+        && data.name is string
+        && data.lineId is string
+        && (!('lat' in data) || data.lat == null || data.lat is number)
+        && (!('lng' in data) || data.lng == null || data.lng is number)
+        && data.order is int
+        && (!('StationOrder' in data) || data.StationOrder is int)
+        && (!('region' in data) || data.region is string)
+        && (!('governorate' in data) || data.governorate is string)
+        && (!('city' in data) || data.city is string)
+        && (!('coord_pending' in data) || data.coord_pending is bool)
+        && (!('transportType' in data)
+          || supportedTransportType(data.transportType))
+        && (!('transportTypes' in data) || data.transportTypes is list)
+        && (!('transportSettings' in data)
+          || data.transportSettings is map)
+        && (!('lineIds' in data) || data.lineIds is list)
+        && data.isActive is bool
+        && data.updatedAt is timestamp
+        && (!('source' in data)
+          || data.source != 'osm'
+          || validOsmStation(data));
+    }
+
+    function validStationAliasMetadataUpdate(stationId) {
+      let data = request.resource.data;
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return changedKeys.hasOnly([
+          'alias', 'alias_of', 'is_alias', 'isDuplicate', 'is_duplicate',
+          'is_hidden', 'isHidden', 'mergedInto', 'merged_into',
+          'updatedAt', 'updated_at', 'updated_by'
+        ])
+        && changedKeys.hasAny([
+          'alias', 'alias_of', 'is_alias', 'isDuplicate', 'is_duplicate',
+          'is_hidden', 'isHidden', 'mergedInto', 'merged_into'
+        ])
+        && (!('alias' in data)
+          || (data.alias is string && data.alias.size() <= 200))
+        && (!('alias_of' in data)
+          || (data.alias_of is string
+            && data.alias_of.size() > 0
+            && data.alias_of.size() <= 120
+            && data.alias_of != stationId))
+        && (!('is_alias' in data) || data.is_alias is bool)
+        && (!('isDuplicate' in data) || data.isDuplicate is bool)
+        && (!('is_duplicate' in data) || data.is_duplicate is bool)
+        && (!('is_hidden' in data) || data.is_hidden is bool)
+        && (!('isHidden' in data) || data.isHidden is bool)
+        && (!('mergedInto' in data)
+          || (data.mergedInto is string
+            && data.mergedInto.size() > 0
+            && data.mergedInto.size() <= 120
+            && data.mergedInto != stationId))
+        && (!('merged_into' in data)
+          || (data.merged_into is string
+            && data.merged_into.size() > 0
+            && data.merged_into.size() <= 120
+            && data.merged_into != stationId))
+        && (!('updatedAt' in data) || data.updatedAt == request.time)
+        && (!('updated_at' in data) || data.updated_at == request.time)
+        && (!('updated_by' in data)
+          || data.updated_by == request.auth.uid);
+    }
+
+    function validStationAliasHistory(data, stationId) {
+      return data.keys().hasOnly([
+          'changed_by', 'changed_at', 'before', 'after'
+        ])
+        && data.keys().hasAll([
+          'changed_by', 'changed_at', 'before', 'after'
+        ])
+        && data.changed_by == request.auth.uid
+        && data.changed_at is timestamp
+        && data.before is map
+        && data.before.keys().hasOnly(['is_hidden'])
+        && data.after is map
+        && data.after.keys().hasOnly([
+          'is_hidden', 'alias_of', 'name', 'coordinates'
+        ])
+        && data.after.keys().hasAll([
+          'is_hidden', 'alias_of', 'name', 'coordinates'
+        ])
+        && data.after.is_hidden == true
+        && data.after.alias_of is string
+        && data.after.alias_of.size() > 0
+        && data.after.alias_of.size() <= 120
+        && data.after.alias_of != stationId
+        && data.after.name is string
+        && data.after.name.size() > 0
+        && data.after.name.size() <= 200
+        && data.after.coordinates is map
+        && data.after.coordinates.keys().hasOnly(['lat', 'lng'])
+        && data.after.coordinates.keys().hasAll(['lat', 'lng'])
+        && (data.after.coordinates.lat == null
+          || (data.after.coordinates.lat is number
+            && data.after.coordinates.lat >= -90
+            && data.after.coordinates.lat <= 90))
+        && (data.after.coordinates.lng == null
+          || (data.after.coordinates.lng is number
+            && data.after.coordinates.lng >= -180
+            && data.after.coordinates.lng <= 180));
+    }
+
+    function validTransportSettings(mode) {
+      return request.resource.data.keys().hasOnly([
+          'transportType', 'priceEgp', 'firstTrip', 'lastTrip',
+          'frequencyPeakMin', 'frequencyOffpeakMin', 'lastUpdated',
+          'updatedBy', 'fareBands'
+        ])
+        && request.resource.data.keys().hasAll([
+          'transportType', 'priceEgp', 'firstTrip', 'lastTrip',
+          'frequencyPeakMin', 'frequencyOffpeakMin', 'lastUpdated',
+          'updatedBy'
+        ])
+        && request.resource.data.transportType == mode
+        && (request.resource.data.priceEgp == null
+          || (request.resource.data.priceEgp is number
+            && request.resource.data.priceEgp >= 0))
+        && (request.resource.data.firstTrip == null
+          || (request.resource.data.firstTrip is string
+            && request.resource.data.firstTrip.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.lastTrip == null
+          || (request.resource.data.lastTrip is string
+            && request.resource.data.lastTrip.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.frequencyPeakMin == null
+          || (request.resource.data.frequencyPeakMin is int
+            && request.resource.data.frequencyPeakMin >= 1
+            && request.resource.data.frequencyPeakMin <= 180))
+        && (request.resource.data.frequencyOffpeakMin == null
+          || (request.resource.data.frequencyOffpeakMin is int
+            && request.resource.data.frequencyOffpeakMin >= 1
+            && request.resource.data.frequencyOffpeakMin <= 180))
+        && request.resource.data.lastUpdated is timestamp
+        && request.resource.data.updatedBy is string
+        && request.resource.data.updatedBy.size() <= 120
+        && validFareBands(request.resource.data);
+    }
+
+    function validFareBand(band) {
+      return band is map
+        && band.keys().hasOnly(['minStations', 'maxStations', 'priceEgp'])
+        && band.keys().hasAll(['minStations', 'maxStations', 'priceEgp'])
+        && band.minStations is int
+        && band.minStations >= 1
+        && band.minStations <= 250
+        && (band.maxStations == null
+          || (band.maxStations is int
+            && band.maxStations >= band.minStations
+            && band.maxStations <= 250))
+        && band.priceEgp is number
+        && band.priceEgp >= 0
+        && band.priceEgp <= 10000;
+    }
+
+    function validFareBands(data) {
+      return !('fareBands' in data)
+        || (data.fareBands is list
+          && data.fareBands.size() >= 1
+          && data.fareBands.size() <= 8
+          && validFareBand(data.fareBands[0])
+          && (data.fareBands.size() < 2 || validFareBand(data.fareBands[1]))
+          && (data.fareBands.size() < 3 || validFareBand(data.fareBands[2]))
+          && (data.fareBands.size() < 4 || validFareBand(data.fareBands[3]))
+          && (data.fareBands.size() < 5 || validFareBand(data.fareBands[4]))
+          && (data.fareBands.size() < 6 || validFareBand(data.fareBands[5]))
+          && (data.fareBands.size() < 7 || validFareBand(data.fareBands[6]))
+          && (data.fareBands.size() < 8 || validFareBand(data.fareBands[7])));
+    }
+
+    function validMetroLine(lineId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'name', 'color', 'firstTrip', 'lastTrip',
+          'peakFrequency', 'offPeakFrequency'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'name', 'color', 'firstTrip', 'lastTrip',
+          'peakFrequency', 'offPeakFrequency'
+        ])
+        && request.resource.data.id == lineId
+        && request.resource.data.id is string
+        && request.resource.data.id.matches('^m[1-3]$')
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.color is string
+        && request.resource.data.color.matches('^#[0-9A-Fa-f]{6}$')
+        && (request.resource.data.firstTrip == null
+          || (request.resource.data.firstTrip is string
+            && request.resource.data.firstTrip.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.lastTrip == null
+          || (request.resource.data.lastTrip is string
+            && request.resource.data.lastTrip.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.peakFrequency == null
+          || (request.resource.data.peakFrequency is int
+            && request.resource.data.peakFrequency >= 1
+            && request.resource.data.peakFrequency <= 180))
+        && (request.resource.data.offPeakFrequency == null
+          || (request.resource.data.offPeakFrequency is int
+            && request.resource.data.offPeakFrequency >= 1
+            && request.resource.data.offPeakFrequency <= 180));
+    }
+
+    function validNetworkStation(stationId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'lineId', 'name', 'order', 'lat', 'lng',
+          'lineName', 'lineColor', 'stationListStatus',
+          'expectedStationCount', 'coordinateSource',
+          'coordinateSourceUrl', 'coordinateSourceRef', 'isVerified'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'lineId', 'name', 'order', 'lat', 'lng'
+        ])
+        && request.resource.data.id is string
+        && request.resource.data.id.size() > 0
+        && request.resource.data.id.size() <= 128
+        && request.resource.data.lineId is string
+        && request.resource.data.lineId.size() > 0
+        && request.resource.data.lineId.size() <= 80
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.order is int
+        && request.resource.data.order >= 0
+        && request.resource.data.order <= 250
+        && ((request.resource.data.lat == null
+            && request.resource.data.lng == null)
+          || (request.resource.data.lat is number
+            && request.resource.data.lat >= -90
+            && request.resource.data.lat <= 90
+            && request.resource.data.lng is number
+            && request.resource.data.lng >= -180
+            && request.resource.data.lng <= 180))
+        && (!('lineName' in request.resource.data)
+          || request.resource.data.lineName == null
+          || (request.resource.data.lineName is string
+            && request.resource.data.lineName.size() > 0
+            && request.resource.data.lineName.size() <= 120))
+        && (!('lineColor' in request.resource.data)
+          || request.resource.data.lineColor == null
+          || (request.resource.data.lineColor is string
+            && request.resource.data.lineColor.matches(
+              '^#[0-9A-Fa-f]{6}$'
+            )))
+        && (!('stationListStatus' in request.resource.data)
+          || request.resource.data.stationListStatus == null
+          || (request.resource.data.stationListStatus is string
+            && request.resource.data.stationListStatus.size() <= 300))
+        && (!('expectedStationCount' in request.resource.data)
+          || request.resource.data.expectedStationCount == null
+          || (request.resource.data.expectedStationCount is int
+            && request.resource.data.expectedStationCount >= 1
+            && request.resource.data.expectedStationCount <= 250))
+        && (!('coordinateSource' in request.resource.data)
+          || request.resource.data.coordinateSource == null
+          || request.resource.data.coordinateSource == 'openstreetmap')
+        && (!('coordinateSourceUrl' in request.resource.data)
+          || request.resource.data.coordinateSourceUrl == null
+          || (request.resource.data.coordinateSourceUrl is string
+            && request.resource.data.coordinateSourceUrl.size() <= 2048
+            && request.resource.data.coordinateSourceUrl.matches(
+              '^https://www\\.openstreetmap\\.org(/.*)?$'
+            )))
+        && (!('coordinateSourceRef' in request.resource.data)
+          || request.resource.data.coordinateSourceRef == null
+          || (request.resource.data.coordinateSourceRef is string
+            && request.resource.data.coordinateSourceRef.size() <= 2048))
+        && (!('isVerified' in request.resource.data)
+          || request.resource.data.isVerified is bool)
+        && (!('isVerified' in request.resource.data)
+          || !request.resource.data.isVerified
+          || (request.resource.data.lat is number
+            && request.resource.data.lng is number
+            && request.resource.data.coordinateSource == 'openstreetmap'
+            && request.resource.data.coordinateSourceUrl is string
+            && request.resource.data.coordinateSourceUrl.matches(
+              '^https://www\\.openstreetmap\\.org(/.*)?$'
+            )
+            && request.resource.data.expectedStationCount is int
+            && request.resource.data.lineName is string))
+        && stationId.size() <= 250;
+    }
+
+    function validNetworkSeedMarker() {
+      return request.resource.data.keys().hasOnly([
+          'status', 'datasetVersion', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'status', 'datasetVersion', 'updatedAt'
+        ])
+        && request.resource.data.status == 'complete'
+        && request.resource.data.datasetVersion == 1
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validTransitSeedMarker() {
+      return request.resource.data.keys().hasOnly([
+          'dataset_id', 'status', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'dataset_id', 'status', 'updatedAt'
+        ])
+        && request.resource.data.dataset_id == 'transitsync-transit-data'
+        && request.resource.data.status in ['in_progress', 'complete']
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validTrainSchedule() {
+      return request.resource.data.keys().hasOnly([
+          'train_number', 'origin_station_id', 'destination_station_id',
+          'origin_name_ar', 'destination_name_ar', 'departure_time',
+          'arrival_time', 'grade', 'price_egp', 'service_days',
+          'source_url', 'source_verified', 'updated_by', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'train_number', 'origin_station_id', 'destination_station_id',
+          'origin_name_ar', 'destination_name_ar', 'departure_time',
+          'arrival_time', 'grade', 'price_egp', 'service_days',
+          'source_url', 'source_verified', 'updated_by', 'updatedAt'
+        ])
+        && request.resource.data.train_number is string
+        && request.resource.data.train_number.size() > 0
+        && request.resource.data.train_number.size() <= 20
+        && request.resource.data.origin_station_id is string
+        && request.resource.data.origin_station_id.size() > 0
+        && request.resource.data.origin_station_id.size() <= 120
+        && request.resource.data.destination_station_id is string
+        && request.resource.data.destination_station_id.size() > 0
+        && request.resource.data.destination_station_id.size() <= 120
+        && request.resource.data.origin_station_id
+          != request.resource.data.destination_station_id
+        && request.resource.data.origin_name_ar is string
+        && request.resource.data.origin_name_ar.size() > 0
+        && request.resource.data.origin_name_ar.size() <= 120
+        && request.resource.data.destination_name_ar is string
+        && request.resource.data.destination_name_ar.size() > 0
+        && request.resource.data.destination_name_ar.size() <= 120
+        && request.resource.data.departure_time is string
+        && request.resource.data.departure_time.matches(
+          '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+        )
+        && request.resource.data.arrival_time is string
+        && request.resource.data.arrival_time.matches(
+          '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+        )
+        && request.resource.data.grade is string
+        && request.resource.data.grade.size() > 0
+        && request.resource.data.grade.size() <= 60
+        && request.resource.data.price_egp is number
+        && request.resource.data.price_egp >= 0
+        && request.resource.data.price_egp <= 10000
+        && request.resource.data.service_days is list
+        && request.resource.data.service_days.size() > 0
+        && request.resource.data.service_days.size() <= 7
+        && request.resource.data.service_days.hasOnly([
+          'sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'
+        ])
+        && request.resource.data.source_url is string
+        && request.resource.data.source_url.size() > 0
+        && request.resource.data.source_url.size() <= 1000
+        && request.resource.data.source_url.matches('^https?://.*')
+        && request.resource.data.source_verified is bool
+        && (!request.resource.data.source_verified
+          || request.resource.data.source_url.matches(
+            '^https://(www\\.)?enr\\.gov\\.eg(/|$).*'
+          ))
+        && request.resource.data.updated_by is string
+        && request.resource.data.updated_by.size() > 0
+        && request.resource.data.updated_by.size() <= 120
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validTrainRouteStop(stopNames, index) {
+      return stopNames.size() <= index
+        || (stopNames[index] is string
+          && stopNames[index].size() > 0
+          && stopNames[index].size() <= 120);
+    }
+
+    function validTrainRouteStops(data) {
+      return !('stopNames' in data)
+        || (data.stopNames is list
+          && data.stopNames.size() <= 30
+          && validTrainRouteStop(data.stopNames, 0)
+          && validTrainRouteStop(data.stopNames, 1)
+          && validTrainRouteStop(data.stopNames, 2)
+          && validTrainRouteStop(data.stopNames, 3)
+          && validTrainRouteStop(data.stopNames, 4)
+          && validTrainRouteStop(data.stopNames, 5)
+          && validTrainRouteStop(data.stopNames, 6)
+          && validTrainRouteStop(data.stopNames, 7)
+          && validTrainRouteStop(data.stopNames, 8)
+          && validTrainRouteStop(data.stopNames, 9)
+          && validTrainRouteStop(data.stopNames, 10)
+          && validTrainRouteStop(data.stopNames, 11)
+          && validTrainRouteStop(data.stopNames, 12)
+          && validTrainRouteStop(data.stopNames, 13)
+          && validTrainRouteStop(data.stopNames, 14)
+          && validTrainRouteStop(data.stopNames, 15)
+          && validTrainRouteStop(data.stopNames, 16)
+          && validTrainRouteStop(data.stopNames, 17)
+          && validTrainRouteStop(data.stopNames, 18)
+          && validTrainRouteStop(data.stopNames, 19)
+          && validTrainRouteStop(data.stopNames, 20)
+          && validTrainRouteStop(data.stopNames, 21)
+          && validTrainRouteStop(data.stopNames, 22)
+          && validTrainRouteStop(data.stopNames, 23)
+          && validTrainRouteStop(data.stopNames, 24)
+          && validTrainRouteStop(data.stopNames, 25)
+          && validTrainRouteStop(data.stopNames, 26)
+          && validTrainRouteStop(data.stopNames, 27)
+          && validTrainRouteStop(data.stopNames, 28)
+          && validTrainRouteStop(data.stopNames, 29));
+    }
+
+    function validTrainRouteVerification(data) {
+      return (!('isVerified' in data) || data.isVerified is bool)
+        && (!('verificationSource' in data)
+          || (data.verificationSource is string
+            && data.verificationSource.size() <= 2048
+            && data.verificationSource.matches(
+              '^https://([A-Za-z0-9-]+\\.)*enr\\.gov\\.eg(/|$).*'
+            )))
+        && (!('isVerified' in data)
+          || !data.isVerified
+          || ('verificationSource' in data
+            && data.verificationSource.matches(
+              '^https://([A-Za-z0-9-]+\\.)*enr\\.gov\\.eg(/|$).*'
+            )
+            && data.trainType != 'بانتظار التأكيد'
+            && data.trainNumber != 'بانتظار التأكيد'
+            && (data.price is number
+              || ('firstClassPrice' in data
+                && data.firstClassPrice is number)
+              || ('secondClassPrice' in data
+                && data.secondClassPrice is number))
+            && data.departureTime is string
+            && data.arrivalTime is string
+            && data.duration is string
+            && data.isAC is bool
+            && data.isActive is bool
+            && 'stopsStatus' in data
+            && ((data.stopsStatus == 'verified'
+                && data.stopNames is list
+                && data.stopNames.size() == data.stops)
+              || (data.stopsStatus == 'pending'
+                && data.stopNames is list
+                && data.stopNames.size() == 0
+                && data.stops == 0))));
+    }
+
+    function validTrainRoute() {
+      return request.resource.data.keys().hasOnly([
+          'from', 'to', 'fromStationId', 'toStationId', 'trainType',
+          'trainNumber', 'classType', 'price', 'departureTime',
+          'arrivalTime', 'duration', 'stops', 'stopNames', 'isAC',
+          'isActive', 'isVerified', 'verificationSource',
+          'firstClassPrice', 'secondClassPrice', 'stopsStatus'
+        ])
+        && request.resource.data.keys().hasAll([
+          'from', 'to', 'fromStationId', 'toStationId', 'trainType',
+          'trainNumber', 'classType', 'price', 'departureTime',
+          'arrivalTime', 'duration', 'stops', 'isAC', 'isActive'
+        ])
+        && request.resource.data.from is string
+        && request.resource.data.from.size() > 0
+        && request.resource.data.from.size() <= 100
+        && request.resource.data.to is string
+        && request.resource.data.to.size() > 0
+        && request.resource.data.to.size() <= 100
+        && request.resource.data.fromStationId is string
+        && request.resource.data.fromStationId.size() > 0
+        && request.resource.data.fromStationId.size() <= 120
+        && request.resource.data.toStationId is string
+        && request.resource.data.toStationId.size() > 0
+        && request.resource.data.toStationId.size() <= 120
+        && request.resource.data.fromStationId
+          != request.resource.data.toStationId
+        && request.resource.data.trainType in [
+          'بانتظار التأكيد', 'روسي', 'تحيا مصر', 'إسباني', 'فرنساوي', 'خاص',
+          'VIP', 'تالجو', 'نوم'
+        ]
+        && request.resource.data.trainNumber is string
+        && request.resource.data.trainNumber.size() > 0
+        && request.resource.data.trainNumber.size() <= 20
+        && (request.resource.data.trainNumber == 'بانتظار التأكيد'
+          || request.resource.data.trainNumber.matches('^[0-9]{1,8}$'))
+        && request.resource.data.classType in [
+          'بانتظار التأكيد', 'أولى', 'ثانية', 'ثالثة مكيفة', 'ثالثة عادية',
+          'VIP', 'نوم'
+        ]
+        && (request.resource.data.price == null
+          || (request.resource.data.price is number
+            && request.resource.data.price >= 0
+            && request.resource.data.price <= 10000))
+        && (!('firstClassPrice' in request.resource.data)
+          || request.resource.data.firstClassPrice == null
+          || (request.resource.data.firstClassPrice is number
+            && request.resource.data.firstClassPrice >= 0
+            && request.resource.data.firstClassPrice <= 10000))
+        && (!('secondClassPrice' in request.resource.data)
+          || request.resource.data.secondClassPrice == null
+          || (request.resource.data.secondClassPrice is number
+            && request.resource.data.secondClassPrice >= 0
+            && request.resource.data.secondClassPrice <= 10000))
+        && (request.resource.data.departureTime == null
+          || (request.resource.data.departureTime is string
+            && request.resource.data.departureTime.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.arrivalTime == null
+          || (request.resource.data.arrivalTime is string
+            && request.resource.data.arrivalTime.matches(
+              '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+            )))
+        && (request.resource.data.duration == null
+          || (request.resource.data.duration is string
+            && request.resource.data.duration.matches(
+              '^[0-9]{1,3}h [0-5][0-9]m$'
+            )))
+        && request.resource.data.stops is int
+        && request.resource.data.stops >= 0
+        && request.resource.data.stops <= 100
+        && (request.resource.data.isAC == null
+          || request.resource.data.isAC is bool)
+        && (request.resource.data.isActive == null
+          || request.resource.data.isActive is bool)
+        && (!('stopsStatus' in request.resource.data)
+          || request.resource.data.stopsStatus in ['verified', 'pending'])
+        && validTrainRouteStops(request.resource.data)
+        && validTrainRouteVerification(request.resource.data);
+    }
+
     match /admins/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create, update, delete: if isAdmin();
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAdmin()
+        && uidUnchanged(request.resource.data, uid);
+      allow update: if isAdmin()
+        && uidNotModified(request.resource.data, resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /trip_feedback/{feedbackId} {
+      allow get: if isAdmin()
+        || (isAuthenticated()
+          && (!exists(
+            /databases/$(database)/documents/trip_feedback/$(feedbackId)
+          )
+            || get(
+              /databases/$(database)/documents/trip_feedback/$(feedbackId)
+            ).data.userId == request.auth.uid));
+      allow list: if isAdmin();
+      allow create: if isAuthenticated()
+        && validTripFeedback(request.resource.data, feedbackId);
+      allow update, delete: if false;
     }
 
     match /stations/{stationId} {
       allow read: if signedIn();
-      allow create, update: if isAdmin()
-        && request.resource.data.keys().hasAll([
-          'name', 'lineId', 'order', 'isActive', 'updatedAt'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.lineId is string
-        && (!('lat' in request.resource.data)
-          || request.resource.data.lat == null
-          || request.resource.data.lat is number)
-        && (!('lng' in request.resource.data)
-          || request.resource.data.lng == null
-          || request.resource.data.lng is number)
-        && request.resource.data.order is int
-        && (!('StationOrder' in request.resource.data)
-          || request.resource.data.StationOrder is int)
-        && (!('governorate' in request.resource.data)
-          || request.resource.data.governorate is string)
-        && (!('transportType' in request.resource.data)
-          || request.resource.data.transportType in ['train', 'metro'])
-        && (!('transportTypes' in request.resource.data)
-          || request.resource.data.transportTypes is list)
-        && (!('lineIds' in request.resource.data)
-          || request.resource.data.lineIds is list)
-        && request.resource.data.isActive is bool
-        && request.resource.data.updatedAt is timestamp;
+      allow create: if (isAdmin() || isTransitSeedWriter())
+        && validStation(request.resource.data)
+        && (!('source' in request.resource.data)
+          || request.resource.data.source != 'osm'
+          || request.resource.data.id == stationId);
+      allow update: if (isAdmin() || isTransitSeedWriter())
+        && (validStation(request.resource.data)
+          || (isTransitSeedWriter()
+            && validStationAliasMetadataUpdate(stationId))
+          || request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['transportSettings']))
+        && (!('source' in request.resource.data)
+          || request.resource.data.source != 'osm'
+          || request.resource.data.id == stationId);
       allow delete: if isAdmin();
+
+      match /history/{historyId} {
+        allow read: if isAdmin();
+        allow create: if (isAdmin()
+            && request.resource.data.changed_by is string
+            && request.resource.data.changed_at is timestamp)
+          || (isTransitSeedWriter()
+            && validStationAliasHistory(request.resource.data, stationId));
+        allow update, delete: if false;
+      }
+    }
+
+    match /governorates/{governorateId} {
+      allow read: if true;
+      allow create: if (isAdmin() || isTransitSeedWriter())
+        && validOsmGovernorate()
+        && request.resource.data.id == governorateId;
+      allow update, delete: if false;
+    }
+
+    match /routes/{routeId} {
+      allow read: if true;
+      allow create: if (isAdmin() || isTransitSeedWriter())
+        && validOsmRoute()
+        && request.resource.data.id == routeId;
+      allow update, delete: if false;
+    }
+
+    match /trips/{tripId} {
+      allow read: if true;
+      allow create: if (isAdmin() || isTransitSeedWriter())
+        && validOsmTrip()
+        && request.resource.data.id == tripId;
+      allow update, delete: if false;
     }
 
     match /lines/{lineId} {
@@ -62,6 +1014,107 @@ service cloud.firestore {
         && request.resource.data.isActive is bool
         && request.resource.data.updatedAt is timestamp;
       allow delete: if isAdmin();
+    }
+
+    match /metro_lines/{lineId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validMetroLine(lineId);
+      allow delete: if isAdmin();
+    }
+
+    match /metro_stations/{stationId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validNetworkStation(stationId);
+      allow delete: if isAdmin();
+    }
+
+    match /lrt_stations/{stationId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validNetworkStation(stationId);
+      allow delete: if isAdmin();
+    }
+
+    match /monorail_stations/{stationId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validNetworkStation(stationId);
+      allow delete: if isAdmin();
+    }
+
+    match /brt_stations/{stationId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validNetworkStation(stationId);
+      allow delete: if isAdmin();
+    }
+
+    match /transport_settings/{mode} {
+      allow read: if signedIn()
+        || mode in ['metro', 'lrt', 'monorail', 'brt'];
+      allow create, update: if isAdmin()
+        && mode in ['train', 'metro', 'brt', 'monorail', 'lrt', 'cta']
+        && validTransportSettings(mode);
+      allow delete: if isAdmin();
+    }
+
+    match /network_metadata/{metadataId} {
+      allow read: if metadataId == 'seed';
+      allow create, update: if isAdmin()
+        && metadataId == 'seed'
+        && validNetworkSeedMarker();
+      allow delete: if false;
+    }
+
+    match /train_schedules/{scheduleId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && validTrainSchedule();
+      allow delete: if isAdmin();
+    }
+
+    match /train_routes/{routeId} {
+      // Train timetable data is public and contains no user information.
+      allow read: if true;
+      allow create, update: if (isAdmin() || isTransitSeedWriter())
+        && validTrainRoute();
+      allow delete: if isAdmin();
+    }
+
+    match /system_metadata/{metadataId} {
+      allow read: if isAdmin() && metadataId == 'transit_seed';
+      allow create, update: if isAdmin()
+        && metadataId == 'transit_seed'
+        && validTransitSeedMarker();
+      allow delete: if false;
+    }
+
+    match /prices/{priceId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'from_governorate_id', 'to_governorate_id', 'from_name_ar',
+          'to_name_ar', 'mode', 'grade', 'price', 'fare_date', 'source_url',
+          'updated_by', 'updated_at', 'lastUpdated', 'is_deleted'
+        ])
+        && request.resource.data.from_governorate_id is string
+        && request.resource.data.to_governorate_id is string
+        && request.resource.data.from_name_ar is string
+        && request.resource.data.to_name_ar is string
+        && request.resource.data.mode is string
+        && request.resource.data.grade is string
+        && request.resource.data.price is number
+        && request.resource.data.fare_date is timestamp
+        && request.resource.data.source_url is string
+        && request.resource.data.updated_by is string
+        && request.resource.data.updated_at is timestamp
+        && request.resource.data.lastUpdated is timestamp
+        && request.resource.data.is_deleted is bool;
+      allow delete: if false;
+
+      match /history/{historyId} {
+        allow read: if isAdmin();
+        allow create: if isAdmin()
+          && request.resource.data.changed_by is string
+          && request.resource.data.changed_at is timestamp;
+        allow update, delete: if false;
+      }
     }
   }
 }

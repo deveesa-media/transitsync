@@ -3,7 +3,7 @@
 **للـ Backend:** الملف `transit_data.json` هو المصدر المرجعي، والـ endpoint يرجّع **نفس الشكل تماماً**. أسماء الحقول جزء ثابت من العقد. الـ JSON Schema في `transit_data.schema.json` (draft-07).
 
 Files in this folder
-- `transit_data.json`: the canonical station source used by the app's station service, governorate lists, trip planning, and main map.
+- `transit_data.json`: the full structured dataset used by the main map and `GET /api/v1/transit-data`.
 - `stations.json`: a smaller legacy/local station set; it is not the default station source.
 - `transit_data.schema.json`: machine-checkable schema.
 - `DATA_CONTRACT.md`: this file.
@@ -11,7 +11,14 @@ Files in this folder
 `stations.json` preserves selected sourced station records and metadata from
 this contract, excludes ordinary bus and other non-rail stops, and includes
 map-specific OpenStreetMap and Google Maps-verified rail records. It must not be
-treated as a replacement for the canonical 817-station governorate dataset.
+treated as a replacement for the canonical 818-station governorate dataset.
+
+The passenger place picker uses a separate `GET /stations` endpoint. That
+endpoint returns IDs, names, and coordinates from the repository-root
+`stations.json` (360 records); it does not merge records from
+`transit_data.json`. Descriptive metadata is matched only from this folder's
+`stations.json`, while coordinate values always come from the root file. This
+does not change the `GET /api/v1/transit-data` contract above.
 
 ## 1. Rules (no exceptions)
 
@@ -60,10 +67,11 @@ treated as a replacement for the canonical 817-station governorate dataset.
 | `country` | string | yes | ISO 3166-1 alpha-2, upper case; this dataset currently permits only `EG` |
 | `lat` | number | no | -90 to 90; omit together with `lng` when coordinates are unavailable |
 | `lng` | number | no | -180 to 180; omit together with `lat` when coordinates are unavailable |
-| `types` | string[] | yes | The station's transport type(s): one or more of `metro, train, monorail, electric_train, brt, tram, bus, microbus, ferry` |
+| `types` | string[] | yes | The station's transport type(s): one or more of `metro, train, monorail, electric_train, lrt, brt, cta, tram, bus, ferry` |
 | `source` | string | yes | see section 3 |
 | `source_ref` | string | no | `"<meta.sources[].id>:<id inside that source>"`, for traceability |
 | `lit` | boolean | no | station lighting status only when explicitly verified by the source; absent means unknown |
+| `approx` | boolean | no | true when coordinates are approximate; map pins are amber and labeled "موقع تقريبي - جاري التأكد". false marks an explicitly supplied coordinate as non-approximate and uses a blue pin. |
 
 ```json
 {
@@ -142,7 +150,7 @@ The current file has no real record that satisfies all these fields. Its `routes
   "generator": "free text",
   "sources": [ { "id": "...", "name": "...", "publisher": "...", "url": "...",
                  "license": "...", "type": "open_data", "retrieved_at": "2026-11-23", "notes": "..." } ],
-  "counts": { "stations": 817, "lines": 8, "routes": 0 }
+  "counts": { "stations": 818, "lines": 8, "routes": 0 }
 }
 ```
 

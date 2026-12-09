@@ -18,6 +18,7 @@ class LinesScreen extends ConsumerWidget {
   ]) async {
     final values = await showDialog<_LineFormValue>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) => _LineEditorDialog(line: line),
     );
     if (values == null || !context.mounted) return;
@@ -37,8 +38,9 @@ class LinesScreen extends ConsumerWidget {
   ) async {
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete line'),
+        title: Text(context.l10n.adminLinesDelete),
         content: Text(line.name),
         actions: [
           TextButton(
@@ -73,12 +75,12 @@ class LinesScreen extends ConsumerWidget {
             key: const ValueKey<String>('admin_add_line'),
             onPressed: () => _editLine(context, ref),
             icon: const Icon(Icons.add),
-            label: const Text('Add line'),
+            label: Text(l10n.adminLinesAdd),
           ),
         ),
         lines.when(
           data: (items) => items.isEmpty
-              ? const Text('No lines')
+              ? Text(l10n.adminLinesEmpty)
               : Column(
                   children: [
                     for (final line in items)
@@ -88,7 +90,9 @@ class LinesScreen extends ConsumerWidget {
                         padding: EdgeInsets.zero,
                         child: ListTile(
                           title: Text(line.name),
-                          subtitle: Text('${line.mode} · ${line.color}'),
+                          subtitle: Text(
+                            '${_lineModeLabel(context, line.mode)} · ${line.color}',
+                          ),
                           trailing: Wrap(
                             spacing: 0,
                             children: [
@@ -96,7 +100,7 @@ class LinesScreen extends ConsumerWidget {
                                 key: ValueKey<String>(
                                   'admin_line_edit_${line.id}',
                                 ),
-                                tooltip: 'Edit line',
+                                tooltip: l10n.adminLinesEdit,
                                 onPressed: () => _editLine(context, ref, line),
                                 icon: const Icon(Icons.edit_outlined),
                               ),
@@ -104,7 +108,7 @@ class LinesScreen extends ConsumerWidget {
                                 key: ValueKey<String>(
                                   'admin_line_delete_${line.id}',
                                 ),
-                                tooltip: 'Delete line',
+                                tooltip: l10n.adminLinesDelete,
                                 onPressed: () =>
                                     _deleteLine(context, ref, line),
                                 icon: const Icon(Icons.delete_outline),
@@ -117,7 +121,7 @@ class LinesScreen extends ConsumerWidget {
                 ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, _) => Text(
-            'Could not load lines: $error',
+            l10n.adminOperationFailed,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ),
@@ -200,7 +204,7 @@ class _LineEditorDialogState extends State<_LineEditorDialog> {
     final l10n = context.l10n;
     final isEditing = widget.line != null;
     return AlertDialog(
-      title: Text(isEditing ? 'Edit line' : 'Add line'),
+      title: Text(isEditing ? l10n.adminLinesEdit : l10n.adminLinesAdd),
       content: SizedBox(
         width: 440,
         child: Form(
@@ -211,7 +215,7 @@ class _LineEditorDialogState extends State<_LineEditorDialog> {
             children: [
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: InputDecoration(labelText: l10n.adminLineName),
                 validator: _required,
               ),
               TextFormField(
@@ -221,12 +225,12 @@ class _LineEditorDialogState extends State<_LineEditorDialog> {
               ),
               TextFormField(
                 controller: _colorController,
-                decoration: const InputDecoration(labelText: 'Color'),
+                decoration: InputDecoration(labelText: l10n.adminLineColor),
                 validator: _required,
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Active'),
+                title: Text(l10n.adminLineActive),
                 value: _isActive,
                 onChanged: (value) => setState(() => _isActive = value),
               ),
@@ -254,7 +258,17 @@ class _LineEditorDialogState extends State<_LineEditorDialog> {
 }
 
 void _showError(BuildContext context, Object error) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('Firestore operation failed: $error')));
+  debugPrint('Firestore line operation failed: $error');
+  ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(context.l10n.adminOperationFailed)));
 }
+
+String _lineModeLabel(BuildContext context, String mode) => switch (mode) {
+  'train' => context.l10n.modeTrain,
+  'metro' => context.l10n.modeMetro,
+  'monorail' => context.l10n.modeMonorail,
+  'lrt' => context.l10n.modeElectricTrain,
+  'brt' => context.l10n.modeBrt,
+  'tram' => context.l10n.modeTram,
+  _ => mode,
+};

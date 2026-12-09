@@ -14,6 +14,7 @@ import '../models/trip_feedback.dart';
 import 'api_service.dart';
 import 'feedback_alert_service.dart';
 import 'local_transit_services.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 class NotificationService {
   NotificationService._();
@@ -25,9 +26,7 @@ class NotificationService {
   static const _backgroundTaskName = 'transitsync-alert-check';
   static const _backgroundUniqueName = 'transitsync-background-alerts';
   static const _channelId = 'transitsync_trip_alerts';
-  static const _channelName = 'تنبيهات الرحلات';
-  static const _channelDescription =
-      'تذكيرات المواعيد والتنبيهات المحلية للرحلات المفضلة';
+  static const _languagePreferenceKey = 'app_language';
 
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
@@ -81,6 +80,7 @@ class NotificationService {
     required SharedPreferences preferences,
     required List<BackendTrip> trips,
   }) async {
+    final l10n = _localizations(preferences);
     final previousIds =
         preferences.getStringList(_scheduledTripIdsKey) ?? const <String>[];
     if (preferences.getBool(enabledKey) != true) {
@@ -123,10 +123,10 @@ class NotificationService {
         nextIds.add(id);
         await _plugin.zonedSchedule(
           id,
-          'تذكير برحلتك المفضلة',
-          'موعد مسجل إلى ${trip.toNameAr} الساعة $departureTime. قد يختلف عن جدول اليوم.',
+          l10n.notificationsFavoriteTripTitle,
+          l10n.notificationsFavoriteTripBody(trip.toNameAr, departureTime),
           timezone.TZDateTime.from(reminder, timezone.local),
-          _notificationDetails(),
+          _notificationDetails(l10n),
           uiLocalNotificationDateInterpretation:
               UILocalNotificationDateInterpretation.absoluteTime,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -155,6 +155,7 @@ class NotificationService {
     SharedPreferences preferences,
   ) async {
     if (preferences.getBool(enabledKey) != true) return;
+    final l10n = _localizations(preferences);
 
     final feedback = await LocalFeedbackRepository(preferences).loadAll();
     final trips = FavoritesService(preferences).loadTrips();
@@ -162,7 +163,7 @@ class NotificationService {
     final now = DateTime.now();
 
     final stationsDataset = await ApiService(
-      source: AssetTransitDataSource(path: 'assets/data/transit_data.json'),
+      source: AssetTransitDataSource(path: ApiConfig.assetPath),
     ).fetchDataset();
     final stationLocations = {
       for (final station in stationsDataset.stations)
@@ -197,9 +198,9 @@ class NotificationService {
       final id = _stableId(key);
       await _plugin.show(
         id,
-        'بلاغات ازدحام على خط مفضل',
-        'وردت ${alert.count} بلاغات محلية عن ازدحام في ${alert.lineId}.',
-        _notificationDetails(),
+        l10n.notificationsCrowdTitle,
+        l10n.notificationsCrowdBody('${alert.count}', alert.lineId!),
+        _notificationDetails(l10n),
         payload: alert.lineId,
       );
       sentKeys.add(key);
@@ -213,40 +214,52 @@ class NotificationService {
   }
 
   static Future<void> _initializeLocalPlugin() async {
-    if (_localPluginInitialized) return;
-    timezone_data.initializeTimeZones();
-    timezone.setLocalLocation(timezone.getLocation('Africa/Cairo'));
-    await _plugin.initialize(
-      const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(),
-      ),
-    );
+    final preferences = await SharedPreferences.getInstance();
+    final l10n = _localizations(preferences);
+    if (!_localPluginInitialized) {
+      timezone_data.initializeTimeZones();
+      timezone.setLocalLocation(timezone.getLocation('Africa/Cairo'));
+      await _plugin.initialize(
+        const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          iOS: DarwinInitializationSettings(),
+        ),
+      );
+      _localPluginInitialized = true;
+    }
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >();
     await android?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         _channelId,
-        _channelName,
-        description: _channelDescription,
+        l10n.notificationsChannelName,
+        description: l10n.notificationsChannelDescription,
         importance: Importance.high,
       ),
     );
-    _localPluginInitialized = true;
   }
 
-  static NotificationDetails _notificationDetails() =>
-      const NotificationDetails(
+  static AppLocalizations _localizations(SharedPreferences preferences) {
+    final languageCode = preferences.getString(_languagePreferenceKey);
+    final supportedLanguage =
+        const {'ar', 'en', 'fr', 'de'}.contains(languageCode)
+        ? languageCode!
+        : 'ar';
+    return lookupAppLocalizations(Locale(supportedLanguage));
+  }
+
+  static NotificationDetails _notificationDetails(AppLocalizations l10n) =>
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          _channelName,
-          channelDescription: _channelDescription,
+          l10n.notificationsChannelName,
+          channelDescription: l10n.notificationsChannelDescription,
           importance: Importance.high,
           priority: Priority.high,
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       );
 
   static Future<void> _saveStringList(

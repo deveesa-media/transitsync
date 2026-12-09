@@ -518,7 +518,6 @@ def test_trip_comparison_only_uses_verified_fares_and_never_guesses_best(
     assert result["options"][0]["crowd"]["status"] == "medium"
     assert [mode["transport_type"] for mode in result["modes"]] == [
         "train",
-        "microbus",
         "bus",
     ]
     assert result["recommendation"]["transport_type"] == "train"

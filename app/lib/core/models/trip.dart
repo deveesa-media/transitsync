@@ -159,6 +159,7 @@ class TripQuery {
     required this.fromId,
     required this.toId,
     this.departMinuteOfDay,
+    this.regionId,
   });
 
   final String fromId;
@@ -166,14 +167,16 @@ class TripQuery {
 
   /// Minutes since midnight. `null` means "leave now".
   final int? departMinuteOfDay;
+  final String? regionId;
 
   @override
   bool operator ==(Object other) =>
       other is TripQuery &&
       other.fromId == fromId &&
       other.toId == toId &&
-      other.departMinuteOfDay == departMinuteOfDay;
+      other.departMinuteOfDay == departMinuteOfDay &&
+      other.regionId == regionId;
 
   @override
-  int get hashCode => Object.hash(fromId, toId, departMinuteOfDay);
+  int get hashCode => Object.hash(fromId, toId, departMinuteOfDay, regionId);
 }

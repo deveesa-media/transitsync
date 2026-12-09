@@ -88,11 +88,46 @@ void main() {
   late String body;
   late Map<String, dynamic> raw;
   late TransitDataset dataset;
+  late String finalBody;
+  late Map<String, dynamic> finalRaw;
 
   setUpAll(() {
     body = file.readAsStringSync();
     raw = jsonDecode(body) as Map<String, dynamic>;
-    dataset = parseTransitDataset(body);
+    dataset = TransitDataset.fromJson(raw);
+    finalBody = File(ApiConfig.assetPath).readAsStringSync();
+    finalRaw = jsonDecode(finalBody) as Map<String, dynamic>;
+  });
+
+  test('transit_data.json contains the declared station and line arrays', () {
+    final stations = raw['stations'] as List<dynamic>;
+    expect(dataset.stations, hasLength(816));
+    expect(dataset.lines, hasLength(8));
+    expect(dataset.routes, isEmpty);
+    expect(
+      stations.every((item) {
+        final station = item as Map<String, dynamic>;
+        return station['id'] is String &&
+            (station['name_ar'] as String?)?.isNotEmpty == true &&
+            (station['name_en'] as String?)?.isNotEmpty == true &&
+            (station['governorate'] as String?)?.isNotEmpty == true &&
+            (station['types'] as List<dynamic>).isNotEmpty;
+      }),
+      isTrue,
+    );
+  });
+
+  test('Firestore transportType supports LRT and CTA station records', () {
+    TransitStation station(String id, String transportType) =>
+        TransitStation.fromFirestore(id, {
+          'country': 'EG',
+          'city': 'Cairo',
+          'governorate': 'القاهرة',
+          'transportType': transportType,
+        });
+
+    expect(station('lrt-station', 'lrt').types, [TransportType.lrt]);
+    expect(station('cta-station', 'cta').types, [TransportType.cta]);
   });
 
   Set<String> keysOf(Object? record) =>
@@ -178,7 +213,7 @@ void main() {
         'types',
         'source',
       };
-      const optional = {'lat', 'lng', 'source_ref', 'lit'};
+      const optional = {'lat', 'lng', 'source_ref', 'lit', 'approx'};
       for (final s in raw['stations'] as List<dynamic>) {
         final keys = keysOf(s);
         expect(keys.containsAll(required), isTrue, reason: idOf(s));
@@ -224,6 +259,27 @@ void main() {
         expect(() => TransitStation.fromJson(station), throwsFormatException);
       },
     );
+
+    test('optional station approximation is an explicit boolean', () {
+      final station = Map<String, dynamic>.from(
+        (raw['stations'] as List<dynamic>).first as Map<String, dynamic>,
+      );
+      station['approx'] = true;
+      expect(TransitStation.fromJson(station).approx, isTrue);
+
+      station['approx'] = false;
+      expect(TransitStation.fromJson(station).approx, isFalse);
+
+      station['approx'] = 'yes';
+      expect(() => TransitStation.fromJson(station), throwsFormatException);
+    });
+
+    test('nullable source references from the master data are accepted', () {
+      final station = Map<String, dynamic>.from(
+        (raw['stations'] as List<dynamic>).first as Map<String, dynamic>,
+      )..['source_ref'] = null;
+      expect(TransitStation.fromJson(station).sourceRef, isNull);
+    });
 
     test('lines use only contract fields', () {
       const required = {
@@ -731,7 +787,10 @@ void main() {
 
     test('loads the bundled asset through the local data source', () async {
       final loaded = await AssetTransitDataSource().load();
-      expect(loaded.stations, hasLength(dataset.stations.length));
+      expect(
+        loaded.stations,
+        hasLength((finalRaw['stations'] as List<dynamic>).length),
+      );
     });
 
     test('repository loads typed stations through ApiService', () async {
@@ -804,7 +863,7 @@ void main() {
     test('HTTP source parses a 200 answer', () async {
       final client = MockClient((request) async {
         expect(request.url, endpoint);
-        return http.Response.bytes(utf8.encode(body), 200);
+        return http.Response.bytes(utf8.encode(finalBody), 200);
       });
       final service = ApiService(
         source: HttpTransitDataSource(endpoint: endpoint, client: client),
@@ -837,8 +896,8 @@ void main() {
     });
 
     test('HTTP source rejects semantically invalid coordinates', () async {
-      final invalid = Map<String, dynamic>.from(raw);
-      final stations = (raw['stations'] as List<dynamic>)
+      final invalid = Map<String, dynamic>.from(finalRaw);
+      final stations = (finalRaw['stations'] as List<dynamic>)
           .map(
             (item) => Map<String, dynamic>.from(item as Map<String, dynamic>),
           )
@@ -862,5 +921,6 @@ class _StringSource implements TransitDataSource {
   final String body;
 
   @override
-  Future<TransitDataset> load() async => parseTransitDataset(body);
+  Future<TransitDataset> load() async =>
+      TransitDataset.fromJson(jsonDecode(body) as Map<String, dynamic>);
 }

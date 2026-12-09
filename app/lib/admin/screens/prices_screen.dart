@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/data/egypt_governorates.dart';
 import '../../core/data/firestore_transit_service.dart';
@@ -17,6 +18,50 @@ import '../widgets/admin_page.dart';
 class PricesScreen extends ConsumerWidget {
   const PricesScreen({super.key});
 
+  Future<void> _saveInlineFarePrice(
+    BuildContext context,
+    WidgetRef ref,
+    TransitFare fare,
+    double price,
+  ) async {
+    try {
+      await ref
+          .read(firestoreTransitServiceProvider)
+          .saveFare(
+            id: fare.id,
+            fromGovernorateId: fare.fromGovernorateId,
+            toGovernorateId: fare.toGovernorateId,
+            fromNameAr: fare.fromNameAr,
+            toNameAr: fare.toNameAr,
+            mode: fare.mode,
+            grade: fare.grade,
+            price: price,
+            fareDate: fare.fareDate,
+            sourceUrl: fare.sourceUrl,
+            changedBy: ref.read(adminAuthProvider.notifier).currentAdminLabel,
+          );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.adminPriceUpdatedLive)),
+        );
+      }
+    } on FirebaseException catch (error, stackTrace) {
+      debugPrint('Saving inline Firestore price failed: $error\n$stackTrace');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.adminCouldNotLoadStationData)),
+        );
+      }
+    } on FormatException catch (error, stackTrace) {
+      debugPrint('Invalid inline Firestore price: $error\n$stackTrace');
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.adminFareInvalid)));
+      }
+    }
+  }
+
   Future<void> _editFare(
     BuildContext context,
     WidgetRef ref, [
@@ -24,23 +69,27 @@ class PricesScreen extends ConsumerWidget {
   ]) async {
     final saved = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => _FareEditorDialog(
         fare: fare,
         onSave: (values) async {
-          await ref.read(firestoreTransitServiceProvider).saveFare(
-            id: fare?.id,
-            fromGovernorateId: values.from.id,
-            toGovernorateId: values.to.id,
-            fromNameAr: values.from.name.of('ar'),
-            toNameAr: values.to.name.of('ar'),
-            mode: values.mode,
-            grade: values.grade,
-            price: values.price,
-            fareDate: values.fareDate,
-            sourceUrl: values.sourceUrl,
-            changedBy:
-                ref.read(adminAuthProvider.notifier).currentAdminLabel,
-          );
+          await ref
+              .read(firestoreTransitServiceProvider)
+              .saveFare(
+                id: fare?.id,
+                fromGovernorateId: values.from.id,
+                toGovernorateId: values.to.id,
+                fromNameAr: values.from.name.of('ar'),
+                toNameAr: values.to.name.of('ar'),
+                mode: values.mode,
+                grade: values.grade,
+                price: values.price,
+                fareDate: values.fareDate,
+                sourceUrl: values.sourceUrl,
+                changedBy: ref
+                    .read(adminAuthProvider.notifier)
+                    .currentAdminLabel,
+              );
         },
       ),
     );
@@ -59,6 +108,7 @@ class PricesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.adminDeletePrice),
         content: Text(l10n.adminDeletePriceConfirm),
@@ -76,10 +126,12 @@ class PricesScreen extends ConsumerWidget {
     );
     if (confirmed != true || !context.mounted) return;
     try {
-      await ref.read(firestoreTransitServiceProvider).deleteFare(
-        id: fare.id,
-        changedBy: ref.read(adminAuthProvider.notifier).currentAdminLabel,
-      );
+      await ref
+          .read(firestoreTransitServiceProvider)
+          .deleteFare(
+            id: fare.id,
+            changedBy: ref.read(adminAuthProvider.notifier).currentAdminLabel,
+          );
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.adminPriceUpdatedLive)),
@@ -102,14 +154,23 @@ class PricesScreen extends ConsumerWidget {
     return AdminPage(
       title: l10n.adminPricesTitle,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: FilledButton.icon(
-            key: const ValueKey<String>('admin_add_price'),
-            onPressed: () => _editFare(context, ref),
-            icon: const Icon(Icons.add),
-            label: Text(l10n.adminAddPrice),
-          ),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            FilledButton.icon(
+              key: const ValueKey<String>('admin_add_price'),
+              onPressed: () => _editFare(context, ref),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.adminAddPrice),
+            ),
+            FilledButton.tonalIcon(
+              key: const ValueKey<String>('admin_add_station_fare'),
+              onPressed: () => context.push('/fares/add'),
+              icon: const Icon(Icons.train_outlined),
+              label: Text(context.l10n.adminAddPrice),
+            ),
+          ],
         ),
         fares.when(
           data: (items) => items.isEmpty
@@ -139,13 +200,25 @@ class PricesScreen extends ConsumerWidget {
                               DataCell(Text(fare.toNameAr)),
                               DataCell(Text(fare.mode)),
                               DataCell(Text(fare.grade)),
-                              DataCell(Text(fare.price.toStringAsFixed(2))),
+                              DataCell(
+                                _InlineFarePriceCell(
+                                  key: ValueKey<String>(
+                                    'admin_price_inline_${fare.id}',
+                                  ),
+                                  fare: fare,
+                                  onSave: (price) => _saveInlineFarePrice(
+                                    context,
+                                    ref,
+                                    fare,
+                                    price,
+                                  ),
+                                ),
+                              ),
                               DataCell(
                                 Text(
-                                  MaterialLocalizations.of(context)
-                                      .formatMediumDate(
-                                        fare.fareDate.toLocal(),
-                                      ),
+                                  MaterialLocalizations.of(
+                                    context,
+                                  ).formatMediumDate(fare.fareDate.toLocal()),
                                 ),
                               ),
                               DataCell(
@@ -185,6 +258,93 @@ class PricesScreen extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _InlineFarePriceCell extends StatefulWidget {
+  const _InlineFarePriceCell({
+    super.key,
+    required this.fare,
+    required this.onSave,
+  });
+
+  final TransitFare fare;
+  final Future<void> Function(double price) onSave;
+
+  @override
+  State<_InlineFarePriceCell> createState() => _InlineFarePriceCellState();
+}
+
+class _InlineFarePriceCellState extends State<_InlineFarePriceCell> {
+  late final TextEditingController _controller;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: widget.fare.price.toStringAsFixed(2),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final price = double.tryParse(_controller.text.trim());
+    if (_saving) return;
+    if (price == null || !price.isFinite || price <= 0) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.adminFareInvalid)));
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      await widget.onSave(price);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 140,
+    child: Row(
+      children: [
+        Expanded(
+          child: TextField(
+            key: ValueKey<String>('admin_price_amount_${widget.fare.id}'),
+            controller: _controller,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+            ],
+            decoration: const InputDecoration(
+              isDense: true,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 10,
+              ),
+            ),
+          ),
+        ),
+        IconButton(
+          key: ValueKey<String>('admin_price_save_${widget.fare.id}'),
+          tooltip: context.l10n.trustedContactsSave,
+          onPressed: _saving ? null : _save,
+          icon: _saving
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.check_circle_outline),
+        ),
+      ],
+    ),
+  );
 }
 
 class _FareValues {
@@ -313,23 +473,22 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final fromValue = _fromId != null &&
-            egyptGovernorates.any((item) => item.id == _fromId)
+    final fromValue =
+        _fromId != null && egyptGovernorates.any((item) => item.id == _fromId)
         ? _fromId
         : null;
-    final toValue = _toId != null &&
-            egyptGovernorates.any((item) => item.id == _toId)
+    final toValue =
+        _toId != null && egyptGovernorates.any((item) => item.id == _toId)
         ? _toId
         : null;
     final modeValues = _fareModes(l10n);
-    final modeValue =
-        modeValues.any((item) => item.$1 == _mode) ? _mode : null;
+    final modeValue = modeValues.any((item) => item.$1 == _mode) ? _mode : null;
     return AlertDialog(
       title: Text(
         widget.fare == null ? l10n.adminAddPrice : l10n.adminEditPrice,
       ),
       content: SizedBox(
-        width: 440,
+        width: MediaQuery.sizeOf(context).width < 700 ? null : 600,
         child: SingleChildScrollView(
           child: Form(
             key: _formKey,
@@ -391,10 +550,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
                   ),
                   items: [
                     for (final item in modeValues)
-                      DropdownMenuItem(
-                        value: item.$1,
-                        child: Text(item.$2),
-                      ),
+                      DropdownMenuItem(value: item.$1, child: Text(item.$2)),
                   ],
                   validator: (value) =>
                       value == null ? l10n.adminRequiredField : null,
@@ -441,9 +597,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
                   key: const ValueKey<String>('admin_price_source'),
                   controller: _sourceController,
                   keyboardType: TextInputType.url,
-                  decoration: InputDecoration(
-                    labelText: l10n.adminPriceSource,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.adminPriceSource),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return l10n.adminRequiredField;
@@ -470,12 +624,16 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
                 if (_fareDate == null)
                   Text(
                     l10n.adminRequiredField,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 if (_saveError != null)
                   Text(
                     _saveError!,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
               ],
             ),
@@ -498,18 +656,20 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
     );
   }
 
-  String? _required(String? value) =>
-      value == null || value.trim().isEmpty
+  String? _required(String? value) => value == null || value.trim().isEmpty
       ? context.l10n.adminRequiredField
       : null;
 
   Future<void> _selectDate() async {
     final now = DateTime.now();
-    final selected = await showDatePicker(
+    final selected = await showDialog<DateTime>(
       context: context,
-      initialDate: _fareDate ?? now,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(now.year + 1),
+      animationStyle: AnimationStyle.noAnimation,
+      builder: (context) => DatePickerDialog(
+        initialDate: _fareDate ?? now,
+        firstDate: DateTime(2000),
+        lastDate: DateTime(now.year + 1),
+      ),
     );
     if (selected != null && mounted) setState(() => _fareDate = selected);
   }
@@ -523,6 +683,5 @@ List<(String, String)> _fareModes(AppLocalizations l10n) => [
   ('brt', l10n.modeBrt),
   ('tram', l10n.modeTram),
   ('bus', l10n.modeBus),
-  ('microbus', l10n.modeMicrobus),
   ('ferry', l10n.modeFerry),
 ];

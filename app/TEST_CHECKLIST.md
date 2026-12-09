@@ -22,7 +22,7 @@ platform, and any failing step when reporting results.
 - [ ] Set the system text size to its largest setting and check for clipped
       controls or inaccessible actions.
 - [ ] Set the app language to Arabic and verify right-to-left layout; repeat
-      basic navigation in English, French, and Spanish.
+      basic navigation in English.
 
 ## Map and offline tiles
 

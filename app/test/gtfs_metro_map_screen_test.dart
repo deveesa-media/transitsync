@@ -1,6 +1,7 @@
 import 'package:app/core/models/gtfs_metro_station.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/connectivity_provider.dart';
+import 'package:app/core/providers/nearby_stations_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/core/widgets/app_map.dart';
@@ -13,7 +14,15 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('renders all bundled GTFS metro stations and pin details', (
+  test('metro stations are limited to stations in FINAL', () async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final stations = await container.read(gtfsMetroStationsProvider.future);
+    expect(stations, isEmpty);
+  });
+
+  testWidgets('shows no metro stations when FINAL contains none', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -21,7 +30,10 @@ void main() {
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(false)),
           homeNearestStationsProvider.overrideWith((ref) async => []),
-          localTransitDatasetProvider.overrideWith(
+          stationDatasetProvider.overrideWith(
+            (ref) async => TransitDataset(stations: [], lines: [], routes: []),
+          ),
+          mapReferenceDatasetProvider.overrideWith(
             (ref) async => TransitDataset(stations: [], lines: [], routes: []),
           ),
         ],
@@ -36,20 +48,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final map = tester.widget<AppMap>(find.byType(AppMap));
-    expect(map.stations, hasLength(53));
-    expect(map.clusterStations, isFalse);
-    expect(map.stations.every((station) => station.mode == 'metro'), isTrue);
-    expect(find.text('الخريطة تحتاج إلى اتصال بالإنترنت.'), findsOneWidget);
-
-    final shohadaa = map.stations.singleWhere(
-      (station) => station.id == 'M1-Shohadaa',
+    expect(find.byType(AppMap), findsNothing);
+    expect(
+      find.text('لا توجد محطات لهذا النوع في هذه المنطقة.'),
+      findsOneWidget,
     );
-    map.onTap!(shohadaa.latitude, shohadaa.longitude);
-    await tester.pumpAndSettle();
-
-    expect(find.text('الشهداء'), findsOneWidget);
-    expect(find.text('الخط: M1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -61,7 +64,7 @@ void main() {
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(true)),
           homeNearestStationsProvider.overrideWith((ref) async => []),
-          localTransitDatasetProvider.overrideWith(
+          mapReferenceDatasetProvider.overrideWith(
             (ref) async => TransitDataset(stations: [], lines: [], routes: []),
           ),
           gtfsMetroStationsProvider.overrideWith(
@@ -91,7 +94,7 @@ void main() {
         overrides: [
           connectivityProvider.overrideWith((ref) => Stream.value(true)),
           homeNearestStationsProvider.overrideWith((ref) async => []),
-          localTransitDatasetProvider.overrideWith(
+          mapReferenceDatasetProvider.overrideWith(
             (ref) async => TransitDataset(stations: [], lines: [], routes: []),
           ),
           gtfsMetroStationsProvider.overrideWith(

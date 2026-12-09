@@ -31,91 +31,86 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   void _scrollTo(GlobalKey key) {
     final target = key.currentContext;
     if (target != null) {
-      unawaited(
-        Scrollable.ensureVisible(
-          target,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeInOut,
-        ),
-      );
+      unawaited(Scrollable.ensureVisible(target, duration: Duration.zero));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final settingsAppBarTextColor =
-        AppColors.scaffoldDark.computeLuminance() < 0.5
-        ? Colors.white
-        : AppColors.textOnScaffoldLight;
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: kToolbarHeight,
-        backgroundColor: AppColors.scaffoldDark,
-        foregroundColor: settingsAppBarTextColor,
-        systemOverlayStyle: const SystemUiOverlayStyle(
-          statusBarColor: AppColors.scaffoldDark,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-          systemNavigationBarColor: AppColors.scaffoldDark,
-          systemNavigationBarDividerColor: Colors.transparent,
-          systemNavigationBarIconBrightness: Brightness.light,
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: context.l10n.settings,
+      child: Scaffold(
+        appBar: AppBar(
+          toolbarHeight: kToolbarHeight,
+          backgroundColor: AppColors.scaffoldDark,
+          foregroundColor: Colors.white,
+          systemOverlayStyle: const SystemUiOverlayStyle(
+            statusBarColor: AppColors.scaffoldDark,
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
+            systemNavigationBarColor: AppColors.scaffoldDark,
+            systemNavigationBarDividerColor: Colors.transparent,
+            systemNavigationBarIconBrightness: Brightness.light,
+          ),
+          title: Text(
+            '${context.l10n.appName} · ${context.l10n.settings}',
+            style: AppTextStyles.appBarTitle(color: Colors.white)
+                .copyWith(fontSize: 18),
+          ),
         ),
-        title: Text(
-          '${context.l10n.appName} · ${context.l10n.settings}',
-          style: AppTextStyles.appBarTitle(color: settingsAppBarTextColor)
-              .copyWith(fontSize: 18),
-        ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: ContentWidth(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              100,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SettingsPanel(
-                  showTrustedContacts: true,
-                  appearanceSectionKey: _appearanceKey,
-                  languageSectionKey: _languageKey,
-                  trustedContactsKey: _trustedContactsKey,
-                  onPickPlace: (isHome) async {
-                    final place = await showPreferredPlacePicker(context);
-                    if (!context.mounted || place == null) return;
-                    await ref
-                        .read(settingsProvider.notifier)
-                        .setPreferredPlace(isHome: isHome, place: place);
-                  },
-                ),
-                const SizedBox(height: 12),
-                _MyPlacesTile(onTap: () => context.push('/my-places')),
-                const SizedBox(height: 12),
-                OptionTile(
-                  label: context.l10n.settingsNotificationsTitle,
-                  subtitle: context.l10n.settingsNotificationsSubtitle,
-                  icon: Icons.notifications_active_outlined,
-                  selected: false,
-                  onTap: () => context.push('/settings/notifications'),
-                ),
-                const SizedBox(height: 12),
-                _SafetySection(onFakeCall: () => context.push('/fake-call')),
-                const SizedBox(height: 12),
-                _MoreSection(
-                  onAiChat: () => context.push('/ai-chat'),
-                  onSaved: () => context.push('/saved'),
-                  onMeetingPoint: () => context.push('/meeting-point'),
-                  onImpact: () => context.push('/my-impact'),
-                  onTrustedContacts: () => _scrollTo(_trustedContactsKey),
-                  onAppearance: () => _scrollTo(_appearanceKey),
-                  onLanguage: () => _scrollTo(_languageKey),
-                  onFeedback: () => context.push('/settings/feedback'),
-                ),
-              ],
+        body: SafeArea(
+          top: false,
+          child: ContentWidth(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                100,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SettingsPanel(
+                    showTrustedContacts: true,
+                    appearanceSectionKey: _appearanceKey,
+                    languageSectionKey: _languageKey,
+                    trustedContactsKey: _trustedContactsKey,
+                    onPickPlace: (isHome) async {
+                      final place = await showPreferredPlacePicker(context);
+                      if (!context.mounted || place == null) return;
+                      await ref
+                          .read(settingsProvider.notifier)
+                          .setPreferredPlace(isHome: isHome, place: place);
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  _MyPlacesTile(onTap: () => context.push('/my-places')),
+                  const SizedBox(height: 12),
+                  OptionTile(
+                    label: context.l10n.settingsNotificationsTitle,
+                    subtitle: context.l10n.settingsNotificationsSubtitle,
+                    icon: Icons.notifications_active_outlined,
+                    selected: false,
+                    onTap: () => context.push('/settings/notifications'),
+                  ),
+                  const SizedBox(height: 12),
+                  _SafetySection(onFakeCall: () => context.push('/fake-call')),
+                  const SizedBox(height: 12),
+                  _MoreSection(
+                    onAiChat: () => context.push('/ai-chat'),
+                    onSaved: () => context.push('/saved'),
+                    onMeetingPoint: () => context.push('/meeting-point'),
+                    onImpact: () => context.push('/my-impact'),
+                    onTrustedContacts: () => _scrollTo(_trustedContactsKey),
+                    onAppearance: () => _scrollTo(_appearanceKey),
+                    onLanguage: () => _scrollTo(_languageKey),
+                    onFeedback: () => context.push('/settings/feedback'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

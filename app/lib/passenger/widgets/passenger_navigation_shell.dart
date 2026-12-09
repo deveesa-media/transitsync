@@ -29,46 +29,56 @@ class AppBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ColoredBox(
-      color: AppColors.navBar,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          key: const ValueKey('passenger-navigation-bar'),
-          height: 72,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: Row(
-              children: [
-                _NavigationItem(
-                  label: l10n.navigationHome,
-                  icon: Icons.home_outlined,
-                  selectedIcon: Icons.home,
-                  selected: navigationShell.currentIndex == 0,
-                  onTap: () => _goToBranch(navigationShell, 0),
-                ),
-                _NavigationItem(
-                  label: l10n.navigationMap,
-                  icon: Icons.map_outlined,
-                  selectedIcon: Icons.map,
-                  selected: navigationShell.currentIndex == 1,
-                  onTap: () => _goToBranch(navigationShell, 1),
-                ),
-                _NavigationItem(
-                  label: l10n.navigationPlanTrip,
-                  icon: Icons.route_outlined,
-                  selectedIcon: Icons.route,
-                  selected: navigationShell.currentIndex == 2,
-                  onTap: () => _goToBranch(navigationShell, 2),
-                ),
-                _NavigationItem(
-                  label: l10n.navigationProfile,
-                  icon: Icons.person_outline,
-                  selectedIcon: Icons.person,
-                  selected: navigationShell.currentIndex == 3,
-                  onTap: () => _goToBranch(navigationShell, 3),
-                ),
-              ],
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surface,
+      elevation: 8,
+      shadowColor: Colors.black26,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: theme.colorScheme.outlineVariant),
+          ),
+        ),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            key: const ValueKey('passenger-navigation-bar'),
+            height: 72,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Row(
+                children: [
+                  _NavigationItem(
+                    label: l10n.navigationHome,
+                    icon: Icons.home_outlined,
+                    selectedIcon: Icons.home,
+                    selected: navigationShell.currentIndex == 0,
+                    onTap: () => _goToBranch(navigationShell, 0),
+                  ),
+                  _NavigationItem(
+                    label: l10n.navigationMap,
+                    icon: Icons.map_outlined,
+                    selectedIcon: Icons.map,
+                    selected: navigationShell.currentIndex == 1,
+                    onTap: () => _goToBranch(navigationShell, 1),
+                  ),
+                  _NavigationItem(
+                    label: l10n.navigationPlanTrip,
+                    icon: Icons.route_outlined,
+                    selectedIcon: Icons.route,
+                    selected: navigationShell.currentIndex == 2,
+                    onTap: () => _goToBranch(navigationShell, 2),
+                  ),
+                  _NavigationItem(
+                    label: l10n.navigationProfile,
+                    icon: Icons.person_outline,
+                    selectedIcon: Icons.person,
+                    selected: navigationShell.currentIndex == 3,
+                    onTap: () => _goToBranch(navigationShell, 3),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -77,7 +87,10 @@ class AppBottomNav extends StatelessWidget {
   }
 
   void _goToBranch(StatefulNavigationShell shell, int index) {
-    shell.goBranch(index, initialLocation: index == shell.currentIndex);
+    shell.goBranch(
+      index,
+      initialLocation: index == 0 || index == shell.currentIndex,
+    );
   }
 }
 
@@ -98,15 +111,6 @@ class PassengerBranchContainer extends StatefulWidget {
 
 class _PassengerBranchContainerState extends State<PassengerBranchContainer> {
   final Set<int> _visitedBranches = {0};
-  int _homeVisit = 0;
-
-  @override
-  void didUpdateWidget(covariant PassengerBranchContainer oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentIndex != 0 && widget.currentIndex == 0) {
-      _homeVisit++;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -131,12 +135,7 @@ class _PassengerBranchContainerState extends State<PassengerBranchContainer> {
                       opacity: index == widget.currentIndex ? 1 : 0,
                       duration: MotionTokens.normal,
                       curve: MotionTokens.standardCurve,
-                      child: index == 0
-                          ? KeyedSubtree(
-                              key: ValueKey('home-visit-$_homeVisit'),
-                              child: widget.children[index],
-                            )
-                          : widget.children[index],
+                      child: widget.children[index],
                     ),
                   ),
                 ),

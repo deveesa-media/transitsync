@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/preferred_place.dart';
 import '../../core/models/transit_data.dart';
+import '../../core/models/enums.dart';
 import '../../core/motion/appear_builder.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/providers/transit_data_provider.dart';
@@ -16,8 +17,9 @@ import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_list_row.dart';
 import '../../core/widgets/data_source_badge.dart';
 import '../../core/widgets/station_name_label.dart';
-import '../../core/widgets/transit_app_bar.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../../core/widgets/app_field_shadow.dart';
+import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 
@@ -28,6 +30,7 @@ class SavedItemsScreen extends ConsumerWidget {
     final controller = TextEditingController(text: initialValue);
     final name = await showDialog<String>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (context) => AlertDialog(
         title: Text(context.l10n.placeName),
         content: AppFieldShadow(
@@ -59,6 +62,7 @@ class SavedItemsScreen extends ConsumerWidget {
   Future<void> _addPlace(BuildContext context, WidgetRef ref) async {
     final selection = await showModalBottomSheet<PlaceSelection>(
       context: context,
+      sheetAnimationStyle: AnimationStyle.noAnimation,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetContext) =>
@@ -87,6 +91,7 @@ class SavedItemsScreen extends ConsumerWidget {
         .toSet();
     final route = await showDialog<SavedRoute>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) =>
           _ImportSavedRouteDialog(existingRouteIds: existingRouteIds),
     );
@@ -310,7 +315,8 @@ class SavedItemsScreen extends ConsumerWidget {
                       ),
                       icon: Icons.history,
                       title:
-                          '${recent[index].fromName} → ${recent[index].toName}',
+                          '${_savedRouteStationName(context, dataset, recent[index].fromId, recent[index].fromName)} → '
+                          '${_savedRouteStationName(context, dataset, recent[index].toId, recent[index].toName)}',
                       details: Wrap(
                         spacing: AppSpacing.sm,
                         children: [
@@ -423,9 +429,11 @@ class SavedItemsScreen extends ConsumerWidget {
     return AppListRow(
       key: ValueKey('route-${route.id}'),
       icon: Icons.bookmark_outline,
-      title: '${route.fromName} → ${route.toName}',
+      title:
+          '${_savedRouteStationName(context, dataset, route.fromId, route.fromName)} → '
+          '${_savedRouteStationName(context, dataset, route.toId, route.toName)}',
       subtitle:
-          '${route.trip.totalMinutes} ${l10n.minUnit} · '
+          '${l10n.durationShort(route.trip.totalMinutes)} · '
           '${formatClock(route.trip.departureMinuteOfDay)}',
       details: Wrap(
         spacing: AppSpacing.sm,
@@ -504,10 +512,14 @@ class SavedItemsScreen extends ConsumerWidget {
     final station = dataset?.station(id);
     return AppListRow(
       key: ValueKey('station-$id'),
-      icon: Icons.train_outlined,
+      mode: station?.types.firstOrNull?.transitMode ?? TransitMode.train,
       title: station == null
           ? context.l10n.savedItemUnavailable
-          : stationDisplayName(context, station.name(context.langCode)),
+          : stationDisplayName(
+              context,
+              station.nameAr,
+              fallbackName: station.nameEn,
+            ),
       details: station == null
           ? null
           : DataSourceBadge(source: station.source.json),
@@ -535,6 +547,23 @@ class SavedItemsScreen extends ConsumerWidget {
     String id,
     String language,
   ) => _favoriteLine(dataset, id)?.name(language) ?? id;
+}
+
+String _savedRouteStationName(
+  BuildContext context,
+  TransitDataset? dataset,
+  String id,
+  String fallbackName,
+) {
+  final station = dataset?.station(id);
+  if (station != null) {
+    return stationDisplayName(
+      context,
+      station.nameAr,
+      fallbackName: station.nameEn,
+    );
+  }
+  return stationDisplayName(context, fallbackName);
 }
 
 class _ImportSavedRouteDialog extends StatefulWidget {

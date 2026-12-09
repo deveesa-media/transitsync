@@ -38,7 +38,7 @@ public sealed class TripQueryService(
     IJourneySearchService journeySearchService) : ITripQueryService
 {
     private static readonly HashSet<string> AllowedModes =
-    ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "microbus", "ferry", "walk"];
+    ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "ferry", "walk"];
 
     public async Task<TripSearchOutcome> SearchAsync(
         TripSearchQuery query,

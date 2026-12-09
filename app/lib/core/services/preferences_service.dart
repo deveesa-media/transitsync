@@ -3,15 +3,19 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../localization/app_languages.dart';
 import '../models/preferred_place.dart';
 import '../models/trusted_contact.dart';
 
 class PreferencesService {
   PreferencesService(this._prefs);
 
-  static const _themeKey = 'settings.themeMode';
-  static const _localeKey = 'settings.locale_v2';
-  static const _previousLocaleKey = 'settings.locale';
+  static const _themeKey = 'app_theme';
+  static const _legacyThemeKey = 'settings.themeMode';
+  static const _localeKey = 'app_language';
+  static const _previousLocaleKey = 'settings.locale_v2';
+  static const _legacyLocaleKey = 'settings.locale';
+  static const _legacyAdminLocaleKey = 'admin.settings.locale';
   static const _legacyLargeTextKey = 'settings.largeText';
   static const _textScaleKey = 'settings.textScale';
   static const _walkingSpeedKey = 'settings.walkingSpeedKmh';
@@ -39,7 +43,7 @@ class PreferencesService {
 
   static Future<SharedPreferences> loadForStartup() async {
     final preferences = await SharedPreferences.getInstance();
-    if (preferences.getInt(_onboardingPromptRevisionKey) !=
+    if (_readInt(preferences, _onboardingPromptRevisionKey) !=
         onboardingPromptRevision) {
       if (!await preferences.setBool(_onboardingKey, false)) {
         throw StateError('Could not reset the onboarding completion flag.');
@@ -51,37 +55,65 @@ class PreferencesService {
         throw StateError('Could not save the onboarding prompt revision.');
       }
     }
+    await normalizeLanguagePreference(preferences);
     return preferences;
   }
 
-  ThemeMode get themeMode =>
-      ThemeMode.values.asNameMap()[_prefs.getString(_themeKey)] ??
-      ThemeMode.system;
+  static Future<void> normalizeLanguagePreference(
+    SharedPreferences preferences,
+  ) async {
+    final savedLanguage = _savedLanguage(preferences);
+    final language =
+        appSupportedLocales.any(
+          (locale) => locale.languageCode == savedLanguage,
+        )
+        ? savedLanguage!
+        : 'ar';
+    if (_readString(preferences, _localeKey) != language &&
+        !await preferences.setString(_localeKey, language)) {
+      throw StateError('Could not save the default app language.');
+    }
+  }
 
-  String? get localeCode => _prefs.getString(_localeKey);
+  ThemeMode get themeMode {
+    final savedTheme = _readString(_prefs, _themeKey);
+    if (savedTheme == ThemeMode.dark.name) return ThemeMode.dark;
+    if (savedTheme == ThemeMode.light.name) return ThemeMode.light;
+    final previous =
+        ThemeMode.values.asNameMap()[_readString(_prefs, _legacyThemeKey) ??
+            _readString(_prefs, 'admin.settings.themeMode')];
+    return previous == ThemeMode.light ? ThemeMode.light : ThemeMode.dark;
+  }
+
+  String get localeCode =>
+      appSupportedLocales.any(
+        (locale) => locale.languageCode == _savedLanguage(_prefs),
+      )
+      ? _savedLanguage(_prefs)!
+      : 'ar';
 
   double get textScale {
-    final saved = _prefs.getDouble(_textScaleKey);
+    final saved = _readDouble(_prefs, _textScaleKey);
     if (saved != null && allowedTextScales.contains(saved)) return saved;
-    return _prefs.getBool(_legacyLargeTextKey) == true ? 1.15 : 1;
+    return _readBool(_prefs, _legacyLargeTextKey) == true ? 1.15 : 1;
   }
 
   double get walkingSpeedKmh {
-    final saved = _prefs.getDouble(_walkingSpeedKey);
+    final saved = _readDouble(_prefs, _walkingSpeedKey);
     return allowedWalkingSpeeds.contains(saved) ? saved! : 5;
   }
 
   int get maxWalkingDistanceMeters {
-    final saved = _prefs.getInt(_maxWalkKey);
+    final saved = _readInt(_prefs, _maxWalkKey);
     return allowedWalkingDistances.contains(saved) ? saved! : 600;
   }
 
-  bool get onboardingDone => _prefs.getBool(_onboardingKey) ?? false;
+  bool get onboardingDone => _readBool(_prefs, _onboardingKey) ?? false;
   PreferredPlace? get homePlace => _readPlace(_homePlaceKey);
   PreferredPlace? get workPlace => _readPlace(_workPlaceKey);
-  String? get lastMapRegion => _prefs.getString(_lastMapRegionKey);
+  String? get lastMapRegion => _readString(_prefs, _lastMapRegionKey);
   int get fakeCallDelaySeconds {
-    final saved = _prefs.getInt(_fakeCallDelayKey);
+    final saved = _readInt(_prefs, _fakeCallDelayKey);
     return saved != null && saved >= 1 && saved <= 3600
         ? saved
         : defaultFakeCallDelaySeconds;
@@ -92,15 +124,15 @@ class PreferencesService {
   }
 
   String? get savedFakeCallName {
-    final saved = _prefs.getString(_fakeCallNameKey);
+    final saved = _readString(_prefs, _fakeCallNameKey);
     return saved == null || saved.trim().isEmpty ? null : saved;
   }
 
   bool get trustedContactsConsent =>
-      _prefs.getBool(_trustedContactsConsentKey) ?? false;
+      _readBool(_prefs, _trustedContactsConsentKey) ?? false;
 
   List<TrustedContact> get trustedContacts {
-    final raw = _prefs.getString(_trustedContactsKey);
+    final raw = _readString(_prefs, _trustedContactsKey);
     if (raw == null) return const [];
     final decoded = jsonDecode(raw);
     if (decoded is! List) {
@@ -114,12 +146,25 @@ class PreferencesService {
     }).toList();
   }
 
-  Future<void> setThemeMode(ThemeMode value) =>
-      _save(_prefs.setString(_themeKey, value.name), _themeKey);
+  Future<void> setThemeMode(ThemeMode value) {
+    if (value != ThemeMode.dark && value != ThemeMode.light) {
+      throw ArgumentError.value(value, 'value', 'Use dark or light theme.');
+    }
+    return _save(_prefs.setString(_themeKey, value.name), _themeKey);
+  }
 
-  Future<void> setLocale(Locale? value) => value == null
-      ? _save(_prefs.remove(_localeKey), _localeKey)
-      : _save(_prefs.setString(_localeKey, value.languageCode), _localeKey);
+  Future<void> setLocale(Locale? value) async {
+    final languageCode = value?.languageCode ?? 'ar';
+    if (!appSupportedLocales.any(
+      (locale) => locale.languageCode == languageCode,
+    )) {
+      throw ArgumentError.value(value, 'value', 'Unsupported app language.');
+    }
+    await _save(_prefs.setString(_localeKey, languageCode), _localeKey);
+    await _save(_prefs.remove(_previousLocaleKey), _previousLocaleKey);
+    await _save(_prefs.remove(_legacyLocaleKey), _legacyLocaleKey);
+    await _save(_prefs.remove(_legacyAdminLocaleKey), _legacyAdminLocaleKey);
+  }
 
   Future<void> setTextScale(double value) {
     if (!allowedTextScales.contains(value)) {
@@ -153,8 +198,10 @@ class PreferencesService {
     await _save(_prefs.remove(_onboardingKey), _onboardingKey);
     await _save(_prefs.remove(_legacyOnboardingKey), _legacyOnboardingKey);
     await _save(_prefs.remove(_previousOnboardingKey), _previousOnboardingKey);
-    await _save(_prefs.remove(_localeKey), _localeKey);
+    await _save(_prefs.setString(_localeKey, 'ar'), _localeKey);
     await _save(_prefs.remove(_previousLocaleKey), _previousLocaleKey);
+    await _save(_prefs.remove(_legacyLocaleKey), _legacyLocaleKey);
+    await _save(_prefs.remove(_legacyAdminLocaleKey), _legacyAdminLocaleKey);
   }
 
   Future<void> setHomePlace(PreferredPlace? value) =>
@@ -257,7 +304,7 @@ class PreferencesService {
   }
 
   Future<void> resetForSkip() async {
-    await setThemeMode(ThemeMode.system);
+    await setThemeMode(ThemeMode.dark);
     await setLocale(null);
     await setTextScale(1);
     await setWalkingSpeed(5);
@@ -267,13 +314,18 @@ class PreferencesService {
   }
 
   PreferredPlace? _readPlace(String key) {
-    final raw = _prefs.getString(key);
+    final raw = _readString(_prefs, key);
     if (raw == null) return null;
-    final value = jsonDecode(raw);
-    if (value is! Map<String, dynamic>) {
-      throw FormatException('$key must contain an object.');
+    try {
+      final value = jsonDecode(raw);
+      if (value is! Map<String, dynamic>) {
+        throw FormatException('$key must contain an object.');
+      }
+      return PreferredPlace.fromJson(value);
+    } on FormatException catch (error, stackTrace) {
+      debugPrint('Ignoring invalid saved preference $key: $error\n$stackTrace');
+      return null;
     }
-    return PreferredPlace.fromJson(value);
   }
 
   Future<void> _setPlace(String key, PreferredPlace? place) => place == null
@@ -283,4 +335,39 @@ class PreferencesService {
   Future<void> _save(Future<bool> result, String key) async {
     if (!await result) throw StateError('Could not save preference $key.');
   }
+}
+
+String? _savedLanguage(SharedPreferences preferences) =>
+    _readString(preferences, PreferencesService._localeKey) ??
+    _readString(preferences, PreferencesService._previousLocaleKey) ??
+    _readString(preferences, PreferencesService._legacyLocaleKey) ??
+    _readString(preferences, PreferencesService._legacyAdminLocaleKey);
+
+String? _readString(SharedPreferences preferences, String key) {
+  final value = preferences.get(key);
+  if (value == null || value is String) return value as String?;
+  debugPrint('Ignoring non-string saved preference $key.');
+  return null;
+}
+
+int? _readInt(SharedPreferences preferences, String key) {
+  final value = preferences.get(key);
+  if (value == null || value is int) return value as int?;
+  debugPrint('Ignoring non-integer saved preference $key.');
+  return null;
+}
+
+double? _readDouble(SharedPreferences preferences, String key) {
+  final value = preferences.get(key);
+  if (value == null) return null;
+  if (value is num) return value.toDouble();
+  debugPrint('Ignoring non-numeric saved preference $key.');
+  return null;
+}
+
+bool? _readBool(SharedPreferences preferences, String key) {
+  final value = preferences.get(key);
+  if (value == null || value is bool) return value as bool?;
+  debugPrint('Ignoring non-boolean saved preference $key.');
+  return null;
 }

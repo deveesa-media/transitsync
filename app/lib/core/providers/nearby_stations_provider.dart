@@ -7,9 +7,11 @@ import 'package:latlong2/latlong.dart';
 import '../config/app_config.dart';
 import '../models/enums.dart';
 import '../models/network.dart';
+import '../models/transit_data.dart';
 import '../services/location_service.dart';
 import '../services/nearest_station_service.dart';
 import 'settings_provider.dart';
+import 'transit_data_provider.dart';
 import 'transit_providers.dart';
 
 final locationServiceProvider = Provider<LocationService>(
@@ -191,49 +193,8 @@ final nearestStationsProvider = Provider<AsyncValue<List<NearestStation>>>((
   final stationList = ref.watch(localNearbyStationsProvider);
   final service = ref.watch(nearestStationServiceProvider);
   return stationList.whenData((stations) {
-    final uniqueStations = {for (final station in stations) station.id: station}
-        .values;
     final position = nearby.position;
-    if (position == null) {
-      const preferredGovernorate = 'minya';
-      final languageCode = settings.locale?.languageCode ?? 'en';
-      final fallbackStations =
-          uniqueStations
-              .where(
-                (station) =>
-                    nearby.modeFilter == null ||
-                    station.modes.contains(nearby.modeFilter),
-              )
-              .toList()
-            ..sort((first, second) {
-              final firstPreferred = first.governorateId == preferredGovernorate
-                  ? 0
-                  : 1;
-              final secondPreferred =
-                  second.governorateId == preferredGovernorate ? 0 : 1;
-              final preferredOrder = firstPreferred.compareTo(secondPreferred);
-              if (preferredOrder != 0) return preferredOrder;
-              final governorateOrder = first.governorateId.compareTo(
-                second.governorateId,
-              );
-              if (governorateOrder != 0) return governorateOrder;
-              return first.name
-                  .of(languageCode)
-                  .compareTo(second.name.of(languageCode));
-            });
-      return fallbackStations
-          .take(AppConfig.nearestStationLimit)
-          .map(
-            (station) => NearestStation(
-              station: station,
-              distanceMeters: 0,
-              walkingMinutes: 0,
-              exceedsWalkingLimit: false,
-              locationAvailable: false,
-            ),
-          )
-          .toList();
-    }
+    if (position == null) return const [];
     return service.findNearest(
       stations: stations,
       origin: position,
@@ -246,3 +207,44 @@ final nearestStationsProvider = Provider<AsyncValue<List<NearestStation>>>((
     );
   });
 });
+
+final homeNearestStationsProvider = FutureProvider<List<TransitStation>>((
+  ref,
+) async {
+  final position = ref.watch(
+    nearbyStationsProvider.select((state) => state.position),
+  );
+  if (position == null) return const [];
+
+  final dataset = await ref.watch(localTransitDatasetProvider.future);
+  final nearest = dataset.stations
+      .where(
+        (station) =>
+            station.hasCoordinates &&
+            station.lat.isFinite &&
+            station.lng.isFinite &&
+            station.lat >= -90 &&
+            station.lat <= 90 &&
+            station.lng >= -180 &&
+            station.lng <= 180,
+      )
+      .toList();
+  nearest.sort((first, second) {
+    final order =
+        NearestStationService.distanceMeters(
+          position.latitude,
+          position.longitude,
+          first.lat,
+          first.lng,
+        ).compareTo(
+          NearestStationService.distanceMeters(
+            position.latitude,
+            position.longitude,
+            second.lat,
+            second.lng,
+          ),
+        );
+    return order != 0 ? order : first.id.compareTo(second.id);
+  });
+  return List.unmodifiable(nearest);
+}, retry: (_, _) => null);

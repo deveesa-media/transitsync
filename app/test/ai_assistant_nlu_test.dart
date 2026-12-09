@@ -16,6 +16,71 @@ void main() {
       'المنيا',
       'مطاي',
     ));
+    expect(
+      TransitAssistantNlu.parseRoute('عايز اروح من المنيا لأسيوط بسرعة ورخيص'),
+      ('المنيا', 'أسيوط'),
+    );
+  });
+
+  test('parses offline speed and price preferences in Arabic and English', () {
+    expect(
+      TransitAssistantNlu.preferenceFor(
+        'عايز اروح من المنيا لأسيوط بسرعة ورخيص',
+      ),
+      TransitAssistantPreference.fastAndCheap,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('fastest from Minya to Assiut'),
+      TransitAssistantPreference.fastest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('cheapest trip to Cairo'),
+      TransitAssistantPreference.cheapest,
+    );
+    expect(TransitAssistantNlu.preferenceFor('من المنيا لأسيوط'), isNull);
+  });
+
+  test('parses French and German routes and preferences offline', () {
+    const french = 'Je veux aller de Minya à Assiout rapidement';
+    const german = 'Ich will von Minya nach Assiut schnell';
+
+    expect(TransitAssistantNlu.intentFor(french), TransitAssistantIntent.route);
+    expect(TransitAssistantNlu.parseRoute(french), ('المنيا', 'أسيوط'));
+    expect(
+      TransitAssistantNlu.preferenceFor(french),
+      TransitAssistantPreference.fastest,
+    );
+    expect(TransitAssistantNlu.intentFor(german), TransitAssistantIntent.route);
+    expect(TransitAssistantNlu.parseRoute(german), ('المنيا', 'أسيوط'));
+    expect(
+      TransitAssistantNlu.preferenceFor(german),
+      TransitAssistantPreference.fastest,
+    );
+
+    expect(
+      TransitAssistantNlu.preferenceFor('Je veux un trajet bon marché'),
+      TransitAssistantPreference.cheapest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('Ich will eine billig Route'),
+      TransitAssistantPreference.cheapest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('Route verte'),
+      TransitAssistantPreference.greenest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('Green route'),
+      TransitAssistantPreference.greenest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('grüne Route'),
+      TransitAssistantPreference.greenest,
+    );
+    expect(
+      TransitAssistantNlu.preferenceFor('rapide et bon marché'),
+      TransitAssistantPreference.fastAndCheap,
+    );
   });
 
   test('resolves Egyptian colloquial travel and service intents', () {

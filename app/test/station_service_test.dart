@@ -22,12 +22,15 @@ class _CountingTransitDataSource implements TransitDataSource {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('default station service loads the canonical 817-station asset', () async {
-    final dataset = await StationService().load();
+  test(
+    'default station service loads the canonical 991-station asset',
+    () async {
+      final dataset = await StationService().load();
 
-    expect(dataset.stations, hasLength(817));
-    expect(dataset.meta!.stationCount, 817);
-  });
+      expect(dataset.stations, hasLength(991));
+      expect(dataset.meta!.stationCount, 991);
+    },
+  );
 
   test('station service caches the shared canonical dataset', () async {
     final dataset = TransitDataset.fromJson(

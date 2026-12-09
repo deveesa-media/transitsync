@@ -9,7 +9,9 @@ import '../admin_data_error.dart';
 import '../admin_data_provider.dart';
 import '../admin_data_service.dart';
 import '../auth_provider.dart';
+import '../widgets/admin_data_table.dart';
 import '../widgets/admin_page.dart';
+import '../widgets/train_schedule_admin_section.dart';
 
 class SchedulesScreen extends ConsumerWidget {
   const SchedulesScreen({super.key});
@@ -21,6 +23,7 @@ class SchedulesScreen extends ConsumerWidget {
   ]) async {
     final values = await showDialog<_ScheduleFormValue>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) => _ScheduleEditorDialog(schedule: schedule),
     );
     if (values == null || !context.mounted) return;
@@ -54,6 +57,7 @@ class SchedulesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.adminDeleteSchedule),
         content: Text(l10n.adminDeleteScheduleConfirm),
@@ -87,8 +91,9 @@ class SchedulesScreen extends ConsumerWidget {
     final schedules = ref.watch(adminBackendSchedulesProvider);
     final l10n = context.l10n;
     return AdminPage(
-      title: l10n.adminSchedulesLabel,
+      title: '${l10n.adminNavTrips} · ${l10n.adminSchedulesLabel}',
       children: [
+        const TrainScheduleAdminSection(),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: FilledButton.icon(
@@ -104,74 +109,69 @@ class SchedulesScreen extends ConsumerWidget {
               : BorderedCard(
                   margin: EdgeInsets.zero,
                   padding: EdgeInsets.zero,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columns: [
-                        DataColumn(label: Text(l10n.adminTransportMode)),
-                        DataColumn(label: Text(l10n.adminLineLabel)),
-                        DataColumn(label: Text(l10n.adminFirstTrip)),
-                        DataColumn(label: Text(l10n.adminLastTrip)),
-                        DataColumn(label: Text(l10n.adminPeakFrequency)),
-                        DataColumn(label: Text(l10n.adminOffpeakFrequency)),
-                        DataColumn(label: Text(l10n.adminNotes)),
-                        DataColumn(label: Text(l10n.adminEditSchedule)),
-                        DataColumn(label: Text(l10n.adminDeleteSchedule)),
-                      ],
-                      rows: [
-                        for (final schedule in items)
-                          DataRow(
-                            key: ValueKey<String>(
-                              'admin_schedule_${schedule.id}',
-                            ),
-                            cells: [
-                              DataCell(Text(schedule.mode)),
-                              DataCell(Text(schedule.line)),
-                              DataCell(Text(schedule.firstTrip)),
-                              DataCell(Text(schedule.lastTrip)),
-                              DataCell(
-                                Text('${schedule.frequencyPeakMin}'),
-                              ),
-                              DataCell(
-                                Text('${schedule.frequencyOffpeakMin}'),
-                              ),
-                              DataCell(
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 240,
-                                  ),
-                                  child: Text(
-                                    schedule.notes,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ),
-                              DataCell(
-                                IconButton(
-                                  key: ValueKey<String>(
-                                    'admin_schedule_edit_${schedule.id}',
-                                  ),
-                                  tooltip: l10n.adminEditSchedule,
-                                  onPressed: () =>
-                                      _editSchedule(context, ref, schedule),
-                                  icon: const Icon(Icons.edit_outlined),
-                                ),
-                              ),
-                              DataCell(
-                                IconButton(
-                                  key: ValueKey<String>(
-                                    'admin_schedule_delete_${schedule.id}',
-                                  ),
-                                  tooltip: l10n.adminDeleteSchedule,
-                                  onPressed: () =>
-                                      _deleteSchedule(context, ref, schedule),
-                                  icon: const Icon(Icons.delete_outline),
-                                ),
-                              ),
-                            ],
+                  child: AdminDataTable(
+                    height: 520,
+                    minWidth: 1200,
+                    columns: [
+                      DataColumn(label: Text(l10n.adminTransportMode)),
+                      DataColumn(label: Text(l10n.adminLineLabel)),
+                      DataColumn(label: Text(l10n.adminFirstTrip)),
+                      DataColumn(label: Text(l10n.adminLastTrip)),
+                      DataColumn(label: Text(l10n.adminPeakFrequency)),
+                      DataColumn(label: Text(l10n.adminOffpeakFrequency)),
+                      DataColumn(label: Text(l10n.adminNotes)),
+                      DataColumn(label: Text(l10n.adminEditSchedule)),
+                      DataColumn(label: Text(l10n.adminDeleteSchedule)),
+                    ],
+                    rows: [
+                      for (final schedule in items)
+                        DataRow(
+                          key: ValueKey<String>(
+                            'admin_schedule_${schedule.id}',
                           ),
-                      ],
-                    ),
+                          cells: [
+                            DataCell(Text(schedule.mode)),
+                            DataCell(Text(schedule.line)),
+                            DataCell(Text(schedule.firstTrip)),
+                            DataCell(Text(schedule.lastTrip)),
+                            DataCell(Text('${schedule.frequencyPeakMin}')),
+                            DataCell(Text('${schedule.frequencyOffpeakMin}')),
+                            DataCell(
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 240,
+                                ),
+                                child: Text(
+                                  schedule.notes,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                            DataCell(
+                              IconButton(
+                                key: ValueKey<String>(
+                                  'admin_schedule_edit_${schedule.id}',
+                                ),
+                                tooltip: l10n.adminEditSchedule,
+                                onPressed: () =>
+                                    _editSchedule(context, ref, schedule),
+                                icon: const Icon(Icons.edit_outlined),
+                              ),
+                            ),
+                            DataCell(
+                              IconButton(
+                                key: ValueKey<String>(
+                                  'admin_schedule_delete_${schedule.id}',
+                                ),
+                                tooltip: l10n.adminDeleteSchedule,
+                                onPressed: () =>
+                                    _deleteSchedule(context, ref, schedule),
+                                icon: const Icon(Icons.delete_outline),
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
                   ),
                 ),
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -243,9 +243,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
     _firstTripController = TextEditingController(
       text: schedule?.firstTrip ?? '',
     );
-    _lastTripController = TextEditingController(
-      text: schedule?.lastTrip ?? '',
-    );
+    _lastTripController = TextEditingController(text: schedule?.lastTrip ?? '');
     _peakController = TextEditingController(
       text: schedule?.frequencyPeakMin.toString() ?? '',
     );
@@ -293,7 +291,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
             : l10n.adminEditSchedule,
       ),
       content: SizedBox(
-        width: 440,
+        width: MediaQuery.sizeOf(context).width < 700 ? null : 600,
         child: SingleChildScrollView(
           child: Form(
             key: _formKey,
@@ -312,9 +310,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
                 TextFormField(
                   key: const ValueKey<String>('admin_schedule_line'),
                   controller: _lineController,
-                  decoration: InputDecoration(
-                    labelText: l10n.adminLineLabel,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.adminLineLabel),
                   validator: _required,
                 ),
                 TextFormField(
@@ -382,8 +378,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
     );
   }
 
-  String? _required(String? value) =>
-      value == null || value.trim().isEmpty
+  String? _required(String? value) => value == null || value.trim().isEmpty
       ? context.l10n.adminRequiredField
       : null;
 
@@ -396,9 +391,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
 
   String? _positiveInteger(String? value) {
     final number = int.tryParse(value ?? '');
-    return number != null && number > 0
-        ? null
-        : context.l10n.adminFareInvalid;
+    return number != null && number > 0 ? null : context.l10n.adminFareInvalid;
   }
 }
 

@@ -19,6 +19,7 @@ void main() {
     await tester.pumpWidget(const _FeedbackHarness(trips: []));
     await tester.pumpAndSettle();
 
+    expect(find.text('Feedback is sent to admin.'), findsOneWidget);
     expect(find.text('There are no recent trips to rate.'), findsOneWidget);
     expect(find.byIcon(Icons.star_border), findsNWidgets(5));
     expect(find.byType(TextField), findsOneWidget);

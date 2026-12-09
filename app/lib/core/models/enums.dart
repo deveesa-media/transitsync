@@ -10,7 +10,6 @@ enum TransitMode {
   train,
   tram,
   bus,
-  microbus,
   ferry,
   walk,
 }

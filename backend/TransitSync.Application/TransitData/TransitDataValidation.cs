@@ -6,7 +6,7 @@ public static class TransitDataValidation
 {
     private static readonly HashSet<string> AllowedSources = ["official", "open_data", "osm"];
     private static readonly HashSet<string> AllowedTypes =
-    ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "microbus", "ferry"];
+    ["metro", "train", "monorail", "electric_train", "brt", "tram", "bus", "ferry"];
     private static readonly HashSet<string> AllowedDays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
     public static IReadOnlyList<string> Validate(TransitDataDocument document)

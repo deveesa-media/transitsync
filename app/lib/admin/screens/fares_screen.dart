@@ -21,6 +21,7 @@ class FaresScreen extends ConsumerWidget {
   ]) async {
     final values = await showDialog<_FareFormValue>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) => _FareEditorDialog(fare: fare),
     );
     if (values == null || !context.mounted) return;
@@ -54,6 +55,7 @@ class FaresScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.adminDeletePrice),
         content: Text(l10n.adminDeletePriceConfirm),

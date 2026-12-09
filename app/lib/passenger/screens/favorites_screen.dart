@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/enums.dart';
 import '../../core/providers/local_transit_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/transit_app_bar.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../widgets/backend_trip_card.dart';
 
 class FavoritesScreen extends ConsumerWidget {
@@ -46,9 +48,7 @@ class FavoritesScreen extends ConsumerWidget {
                         FilledButton.icon(
                           onPressed: () => context.push('/nearby'),
                           icon: const Icon(Icons.explore_outlined),
-                          label: Text(
-                            context.l10n.exploreStations,
-                          ),
+                          label: Text(context.l10n.exploreStations),
                         ),
                       ],
                     ),
@@ -59,7 +59,10 @@ class FavoritesScreen extends ConsumerWidget {
                   children: [
                     for (final id in favorites.stationIds)
                       ListTile(
-                        leading: const Icon(Icons.train_outlined),
+                        leading: const ModeIcon(
+                          mode: TransitMode.train,
+                          size: 32,
+                        ),
                         title: Text(id),
                         trailing: IconButton(
                           tooltip: l10n.deleteItem,
@@ -75,8 +78,9 @@ class FavoritesScreen extends ConsumerWidget {
                         title: Text(id),
                         trailing: IconButton(
                           tooltip: l10n.deleteItem,
-                          onPressed: () =>
-                              ref.read(favoritesProvider.notifier).toggleLine(id),
+                          onPressed: () => ref
+                              .read(favoritesProvider.notifier)
+                              .toggleLine(id),
                           icon: const Icon(Icons.star),
                         ),
                       ),

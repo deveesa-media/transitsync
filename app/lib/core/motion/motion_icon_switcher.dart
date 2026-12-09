@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'motion.dart';
-import 'motion_tokens.dart';
-
 class MotionIconSwitcher extends StatelessWidget {
   const MotionIconSwitcher({
     super.key,
@@ -18,12 +15,6 @@ class MotionIconSwitcher extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: motion(MotionTokens.fast),
-    switchInCurve: MotionTokens.standardCurve,
-    switchOutCurve: MotionTokens.standardCurve,
-    transitionBuilder: (child, animation) =>
-        ScaleTransition(scale: animation, child: child),
-    child: Icon(icon, key: ValueKey(state), size: size, color: color),
-  );
+  Widget build(BuildContext context) =>
+      Icon(icon, key: ValueKey(state), size: size, color: color);
 }

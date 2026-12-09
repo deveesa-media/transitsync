@@ -1,23 +1,30 @@
-import 'package:flutter/animation.dart';
+import 'package:flutter/material.dart';
 
 class MotionTokens {
   MotionTokens._();
 
-  static const fast = Duration(milliseconds: 180);
-  static const normal = Duration(milliseconds: 350);
-  static const slow = Duration(milliseconds: 500);
+  static const fast = Duration.zero;
+  static const normal = Duration.zero;
+  static const slow = Duration.zero;
 
-  static const onboardingPage = Duration(milliseconds: 220);
-  static const countUp = Duration(milliseconds: 1000);
-  static const comparisonBar = Duration(milliseconds: 900);
-  static const demandChart = Duration(milliseconds: 1300);
-  static const performanceCount = Duration(milliseconds: 1400);
-  static const staggerStep = Duration(milliseconds: 80);
+  static const onboardingPage = Duration.zero;
+  static const countUp = Duration.zero;
+  static const comparisonBar = Duration.zero;
+  static const demandChart = Duration.zero;
+  static const performanceCount = Duration.zero;
+  static const staggerStep = Duration.zero;
   static const staggerLimit = 8;
 
   static const Curve standardCurve = Curves.easeOutCubic;
   static const Curve emphasizedCurve = Curves.easeInOutCubic;
   static const Curve overshootCurve = Curves.easeOutBack;
+
+  static final noAnimationChipStyle = ChipAnimationStyle(
+    enableAnimation: AnimationStyle.noAnimation,
+    selectAnimation: AnimationStyle.noAnimation,
+    avatarDrawerAnimation: AnimationStyle.noAnimation,
+    deleteDrawerAnimation: AnimationStyle.noAnimation,
+  );
 
   static Duration staggerDelay(
     int index, {

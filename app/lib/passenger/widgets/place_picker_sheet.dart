@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../config.dart';
+import '../../core/data/egypt_governorates.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/governorate.dart';
 import '../../core/models/network.dart';
 import '../../core/models/preferred_place.dart';
+import '../../core/models/transit_data.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/data/plan_trip_regions.dart';
 import '../../core/utils/arabic_normalize.dart';
@@ -12,6 +15,7 @@ import '../../core/services/nearest_station_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/utils/governorate_display.dart';
 import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/app_field_shadow.dart';
@@ -33,6 +37,7 @@ class PlaceSelection {
 Future<PreferredPlace?> showPreferredPlacePicker(BuildContext context) async {
   final selection = await showModalBottomSheet<PlaceSelection>(
     context: context,
+    sheetAnimationStyle: AnimationStyle.noAnimation,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
@@ -51,11 +56,17 @@ class PlacePickerSheet extends ConsumerStatefulWidget {
     this.metroOnly = false,
     this.planTripRegionsOnly = false,
     this.selectedMode,
+    this.selectedModes,
+    this.allowedStationIds,
+    this.emptyStationMessage,
   });
 
   final bool metroOnly;
   final bool planTripRegionsOnly;
   final TransitMode? selectedMode;
+  final Set<TransitMode>? selectedModes;
+  final Set<String>? allowedStationIds;
+  final String? emptyStationMessage;
 
   @override
   ConsumerState<PlacePickerSheet> createState() => _PlacePickerSheetState();
@@ -65,37 +76,267 @@ class _PlacePickerSheetState extends ConsumerState<PlacePickerSheet> {
   Governorate? _governorate;
   String _query = '';
 
+  Widget _whiteTextTheme(Widget child) {
+    final theme = Theme.of(context);
+    if (theme.brightness != Brightness.dark) return child;
+    return Theme(
+      data: theme.copyWith(
+        brightness: Brightness.dark,
+        colorScheme: theme.colorScheme.copyWith(
+          brightness: Brightness.dark,
+          onSurface: Colors.white,
+          onSurfaceVariant: Colors.white70,
+          onPrimary: Colors.white,
+          onPrimaryContainer: Colors.white,
+        ),
+        textTheme: theme.textTheme.apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
+        iconTheme: theme.iconTheme.copyWith(color: Colors.white),
+        filledButtonTheme: const FilledButtonThemeData(
+          style: ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll(Colors.white),
+          ),
+        ),
+        textButtonTheme: const TextButtonThemeData(
+          style: ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll(Colors.white),
+          ),
+        ),
+        outlinedButtonTheme: const OutlinedButtonThemeData(
+          style: ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll(Colors.white),
+          ),
+        ),
+      ),
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height * 0.9;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final governorate = _governorate;
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: SizedBox(
-        height: height,
-        child: governorate == null
-            ? _GovernorateStep(
-                query: _query,
-                onQueryChanged: (value) => setState(() => _query = value),
-                onPicked: (value) => setState(() {
-                  _governorate = value;
-                  _query = '';
-                }),
-              )
-            : _StationStep(
-                governorate: governorate,
-                query: _query,
-                metroOnly: widget.metroOnly,
-                planTripRegionsOnly: widget.planTripRegionsOnly,
-                selectedMode: widget.selectedMode,
-                onQueryChanged: (value) => setState(() => _query = value),
-                onBack: () => setState(() {
-                  _governorate = null;
-                  _query = '';
-                }),
-              ),
+    return _whiteTextTheme(
+      Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SizedBox(
+          height: height,
+          child: widget.planTripRegionsOnly
+              ? _AllFinalStationsStep(
+                  query: _query,
+                  allowedStationIds: widget.allowedStationIds,
+                  emptyMessage: widget.emptyStationMessage,
+                  onQueryChanged: (value) => setState(() => _query = value),
+                  onPicked: (selection) => Navigator.of(context).pop(selection),
+                )
+              : governorate == null
+              ? _GovernorateStep(
+                  query: _query,
+                  onQueryChanged: (value) => setState(() => _query = value),
+                  onPicked: (value) => setState(() {
+                    _governorate = value;
+                    _query = '';
+                  }),
+                )
+              : _StationStep(
+                  governorate: governorate,
+                  query: _query,
+                  metroOnly: widget.metroOnly,
+                  planTripRegionsOnly: widget.planTripRegionsOnly,
+                  selectedModes:
+                      widget.selectedModes ??
+                      (widget.selectedMode == null
+                          ? null
+                          : {widget.selectedMode!}),
+                  onQueryChanged: (value) => setState(() => _query = value),
+                  onBack: () => setState(() {
+                    _governorate = null;
+                    _query = '';
+                  }),
+                ),
+        ),
       ),
+    );
+  }
+}
+
+class _AllFinalStationsStep extends ConsumerWidget {
+  const _AllFinalStationsStep({
+    required this.query,
+    required this.allowedStationIds,
+    required this.emptyMessage,
+    required this.onQueryChanged,
+    required this.onPicked,
+  });
+
+  final String query;
+  final Set<String>? allowedStationIds;
+  final String? emptyMessage;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<PlaceSelection> onPicked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final normalizedQuery = normalizeArabic(query);
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            AppSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.md,
+            children: [
+              Text(
+                l10n.stationCountryName,
+                style: context.text.headlineSmall?.copyWith(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppColors.textOnScaffoldDark
+                      : AppColors.textOnScaffoldLight,
+                ),
+              ),
+              AppFieldShadow(
+                child: TextField(
+                  style: appTextFieldStyle(context),
+                  onChanged: onQueryChanged,
+                  decoration:
+                      appInputDecoration(
+                        context,
+                        l10n.stationSearchHint,
+                      ).copyWith(
+                        prefixIcon: const Icon(Icons.search),
+                        labelStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        floatingLabelStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                        hintStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        prefixIconColor: Theme.of(context)
+                            .colorScheme
+                            .onSurfaceVariant,
+                      ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: AsyncView<List<Station>>(
+            value: ref.watch(planTripStationsProvider),
+            onRetry: () => ref.invalidate(planTripStationsProvider),
+            errorBuilder: (context, error, stackTrace) =>
+                _StationsConnectionError(
+                  url: getBaseUrl(),
+                  onRetry: () => ref.invalidate(planTripStationsProvider),
+                ),
+            builder: (allStations) {
+              final stations =
+                  allStations.where((station) {
+                    if (allowedStationIds != null &&
+                        !allowedStationIds!.contains(station.id)) {
+                      return false;
+                    }
+                    if (normalizedQuery.isEmpty) return true;
+                    final governorate = egyptGovernorates
+                        .where((item) => item.id == station.governorateId)
+                        .firstOrNull;
+                    return _matchesNormalizedQuery([
+                      ...station.name.values.values,
+                      station.name.of('ar'),
+                      station.name.of('en'),
+                      station.governorateId,
+                      if (governorate != null)
+                        ...governorate.name.values.values,
+                    ], normalizedQuery);
+                  }).toList()..sort(
+                    (first, second) =>
+                        normalizeArabic(first.name.of('ar'))
+                            .compareTo(normalizeArabic(second.name.of('ar'))),
+                  );
+
+              return Column(
+                children: [
+                  Expanded(
+                    child: stations.isEmpty
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.md),
+                              child: BorderedCard(
+                                child: Text(
+                                  allowedStationIds?.isEmpty == true
+                                      ? emptyMessage ?? l10n.mapNoStations
+                                      : l10n.mapNoStations,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
+                          )
+                        : ListView.separated(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: AppSpacing.xs,
+                            ),
+                            itemCount: stations.length,
+                            separatorBuilder: (context, index) =>
+                                const SizedBox(height: AppSpacing.sm),
+                            itemBuilder: (context, index) {
+                              final station = stations[index];
+                              final governorate = egyptGovernorates
+                                  .where(
+                                    (item) => item.id == station.governorateId,
+                                  )
+                                  .firstOrNull;
+                              if (governorate == null) {
+                                throw StateError(
+                                  'FINAL station ${station.id} has no governorate mapping.',
+                                );
+                              }
+                              return AppListRow(
+                                title: stationDisplayName(
+                                  context,
+                                  station.name.of(context.langCode),
+                                  fallbackName: station.name.of('en'),
+                                ),
+                                subtitle: governorateDisplayName(
+                                  context,
+                                  governorate,
+                                ),
+                                mode:
+                                    station.modes.firstOrNull ??
+                                    TransitMode.train,
+                                margin: EdgeInsets.zero,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.sm,
+                                  vertical: AppSpacing.xs,
+                                ),
+                                onTap: () => onPicked(
+                                  PlaceSelection(
+                                    governorate: governorate,
+                                    station: station,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -114,11 +355,13 @@ class _GovernorateStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final lang = context.langCode;
     final normalized = normalizeArabic(query);
+    void retryStations() => ref.invalidate(stationsProvider);
     return AsyncView<List<Governorate>>(
       value: ref.watch(governoratesProvider),
-      onRetry: () => ref.invalidate(governoratesProvider),
+      onRetry: retryStations,
+      errorBuilder: (context, error, stackTrace) =>
+          _StationsConnectionError(url: getBaseUrl(), onRetry: retryStations),
       builder: (availableGovernorates) {
         final governorateChoices = [
           ...availableGovernorates.where((item) => item.id == 'minya'),
@@ -128,9 +371,10 @@ class _GovernorateStep extends ConsumerWidget {
             .where(
               (region) =>
                   normalized.isEmpty ||
-                  region.name.values.values.any(
-                    (name) => normalizeArabic(name).contains(normalized),
-                  ),
+                  _matchesNormalizedQuery([
+                    ...region.name.values.values,
+                    region.id,
+                  ], normalized),
             )
             .toList(growable: false);
 
@@ -156,18 +400,32 @@ class _GovernorateStep extends ConsumerWidget {
                     child: TextField(
                       style: appTextFieldStyle(context),
                       onChanged: onQueryChanged,
-                      decoration: appInputDecoration(
-                        context,
-                        l10n.searchHint,
-                      ).copyWith(prefixIcon: const Icon(Icons.search)),
+                      decoration: appInputDecoration(context, l10n.searchHint)
+                          .copyWith(
+                            prefixIcon: const Icon(Icons.search),
+                            labelStyle: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                            floatingLabelStyle: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                            hintStyle: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                            prefixIconColor: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
+                          ),
                     ),
                   ),
                 ],
               ),
             ),
-            Expanded(
-              child: _buildGovernorates(context, matches, lang, onPicked),
-            ),
+            Expanded(child: _buildGovernorates(context, matches, onPicked)),
           ],
         );
       },
@@ -178,7 +436,6 @@ class _GovernorateStep extends ConsumerWidget {
 Widget _buildGovernorates(
   BuildContext context,
   List<Governorate> matches,
-  String languageCode,
   ValueChanged<Governorate> onPicked,
 ) {
   if (matches.isEmpty) {
@@ -201,10 +458,12 @@ Widget _buildGovernorates(
     itemBuilder: (context, index) {
       final item = matches[index];
       return AppListRow(
-        title: item.name.of(languageCode),
+        title: governorateDisplayName(context, item),
         icon: Icons.location_city_outlined,
         margin: const EdgeInsets.symmetric(vertical: 8),
         padding: const EdgeInsets.all(16),
+        textColor: context.colors.onSurface,
+        subtitleTextColor: context.colors.onSurfaceVariant,
         onTap: () => onPicked(item),
       );
     },
@@ -217,7 +476,7 @@ class _StationStep extends ConsumerWidget {
     required this.query,
     required this.metroOnly,
     required this.planTripRegionsOnly,
-    required this.selectedMode,
+    required this.selectedModes,
     required this.onQueryChanged,
     required this.onBack,
   });
@@ -226,7 +485,7 @@ class _StationStep extends ConsumerWidget {
   final String query;
   final bool metroOnly;
   final bool planTripRegionsOnly;
-  final TransitMode? selectedMode;
+  final Set<TransitMode>? selectedModes;
   final ValueChanged<String> onQueryChanged;
   final VoidCallback onBack;
 
@@ -234,22 +493,15 @@ class _StationStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final lang = context.langCode;
-    final normalized = query.trim().toLowerCase();
+    final normalized = normalizeArabic(query);
     final region = planTripRegionById(governorate.id);
     final stationProvider = metroOnly
         ? metroStationsProvider
         : planTripRegionsOnly
         ? planTripStationsProvider
         : stationsProvider;
-    void retryStations() {
-      if (planTripRegionsOnly) {
-        ref.invalidate(planTripStationsProvider);
-      } else if (metroOnly) {
-        ref.invalidate(metroStationsProvider);
-      } else {
-        ref.invalidate(stationsProvider);
-      }
-    }
+    final stationsValue = ref.watch(stationProvider);
+    void retryStations() => ref.invalidate(stationsProvider);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -272,7 +524,7 @@ class _StationStep extends ConsumerWidget {
               ),
               Expanded(
                 child: Text(
-                  l10n.placesIn(governorate.name.of(lang)),
+                  l10n.placesIn(governorateDisplayName(context, governorate)),
                   style: context.text.headlineSmall,
                 ),
               ),
@@ -290,50 +542,63 @@ class _StationStep extends ConsumerWidget {
             child: TextField(
               style: appTextFieldStyle(context),
               onChanged: onQueryChanged,
-              decoration: appInputDecoration(
-                context,
-                l10n.stationSearchHint,
-              ).copyWith(prefixIcon: const Icon(Icons.search)),
+              decoration: appInputDecoration(context, l10n.stationSearchHint)
+                  .copyWith(
+                    prefixIcon: const Icon(Icons.search),
+                    labelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                    hintStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    prefixIconColor: Theme.of(context)
+                        .colorScheme
+                        .onSurfaceVariant,
+                  ),
             ),
           ),
         ),
         Expanded(
           child: AsyncView<List<Station>>(
-            value: ref.watch(stationProvider),
-              onRetry: retryStations,
+            value: stationsValue,
+            onRetry: retryStations,
+            errorBuilder: (context, error, stackTrace) =>
+                _StationsConnectionError(
+                  url: getBaseUrl(),
+                  onRetry: retryStations,
+                ),
             builder: (all) {
               final showMetroNames =
-                  metroOnly || selectedMode == TransitMode.metro;
+                  metroOnly ||
+                  (selectedModes?.contains(TransitMode.metro) ?? false);
               final candidates = all.where((station) {
                 final inRegion = region == null
                     ? station.governorateId == governorate.id
                     : region.governorateIds.contains(station.governorateId);
                 final matchesMode = metroOnly
                     ? station.isMetro
-                    : selectedMode == null ||
-                          station.modes.contains(selectedMode);
-                final matchesQuery =
-                    normalized.isEmpty ||
-                    station.name.values.values.any(
-                      (name) =>
-                          name.toLowerCase().contains(normalized) ||
-                          (showMetroNames &&
-                              cleanMetroStationName(name)
-                                  .toLowerCase()
-                                  .contains(normalized)),
-                    );
+                    : selectedModes == null ||
+                          station.modes.any(selectedModes!.contains);
+                final names = <String>[
+                  ...station.name.values.values,
+                  station.name.of('ar'),
+                  station.name.of('en'),
+                  if (showMetroNames)
+                    for (final name in station.name.values.values)
+                      cleanMetroStationName(name),
+                ];
+                final matchesQuery = _matchesNormalizedQuery(names, normalized);
                 return inRegion && matchesMode && matchesQuery;
               }).toList();
               candidates.sort((a, b) {
                 final firstName = showMetroNames
-                    ? cleanMetroStationName(
-                        a.name.of(lang),
-                      )
+                    ? cleanMetroStationName(a.name.of(lang))
                     : a.name.of(lang);
                 final secondName = showMetroNames
-                    ? cleanMetroStationName(
-                        b.name.of(lang),
-                      )
+                    ? cleanMetroStationName(b.name.of(lang))
                     : b.name.of(lang);
                 return firstName.compareTo(secondName);
               });
@@ -346,9 +611,10 @@ class _StationStep extends ConsumerWidget {
                     onRetry: retryStations,
                   );
                 }
+
                 if (planTripRegionsOnly &&
                     region != null &&
-                    selectedMode != TransitMode.train) {
+                    !(selectedModes?.contains(TransitMode.train) ?? false)) {
                   return _NoRegionalStations(
                     region: region,
                     stations: all,
@@ -375,8 +641,15 @@ class _StationStep extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.xs,
+                        AppSpacing.md,
+                        90,
+                      ),
                       itemCount: stations.length,
-                      separatorBuilder: (context, index) => const Divider(),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppSpacing.sm),
                       itemBuilder: (context, index) {
                         final station = stations[index];
                         final onMetro = station.isMetro;
@@ -395,22 +668,33 @@ class _StationStep extends ConsumerWidget {
                               ? metroStationDisplayName(
                                   context,
                                   station.name.of(lang),
+                                  fallbackName: station.name.of('en'),
                                 )
                               : stationDisplayName(
                                   context,
                                   station.name.of(lang),
+                                  fallbackName: station.name.of('en'),
                                 ),
                           subtitle: subtitle == null || subtitle.isEmpty
                               ? null
                               : subtitle,
+                          textColor: context.colors.onSurface,
+                          subtitleTextColor: context.colors.onSurfaceVariant,
                           icon:
                               station.modes.firstOrNull?.icon ??
                               Icons.place_outlined,
-                          trailing: metroOnly
+                          trailing:
+                              metroOnly || station.source != DataSource.official
                               ? null
-                              : DataSourceBadge(source: station.source.json),
-                          margin: const EdgeInsets.symmetric(vertical: 8),
-                          padding: const EdgeInsets.all(16),
+                              : DataSourceBadge(
+                                  source: station.source.json,
+                                  textColor: context.colors.onSurface,
+                                ),
+                          margin: EdgeInsets.zero,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.sm,
+                            vertical: AppSpacing.xs,
+                          ),
                           onTap: () => Navigator.of(context).pop(
                             PlaceSelection(
                               governorate: governorate,
@@ -429,6 +713,40 @@ class _StationStep extends ConsumerWidget {
       ],
     );
   }
+}
+
+bool _matchesNormalizedQuery(Iterable<String> names, String query) =>
+    query.isEmpty || names.any((name) => normalizeArabic(name).contains(query));
+
+class _StationsConnectionError extends StatelessWidget {
+  const _StationsConnectionError({required this.url, required this.onRetry});
+
+  final String url;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.xl),
+    child: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.md,
+        children: [
+          Icon(Icons.wifi_off_rounded, size: 48, color: context.colors.error),
+          Text(
+            context.l10n.stationsConnectionFailed(url),
+            style: context.text.bodyLarge,
+            textAlign: TextAlign.center,
+          ),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(context.l10n.retryStations),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _NoStations extends StatelessWidget {
@@ -514,7 +832,7 @@ class _NoRegionalStations extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            context.l10n.comingSoon,
+            context.l10n.mapNoStations,
             style: AppTextStyles.cardTitle(color: context.colors.onSurface),
             textAlign: TextAlign.center,
           ),

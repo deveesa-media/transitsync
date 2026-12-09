@@ -57,7 +57,7 @@ dependencies:
   firebase_core: ^5.2.0
   cloud_firestore: ^7.2.0
   firebase_auth: ^7.1.0
-
+  data_table_2: 2.7.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,6 +71,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  fake_cloud_firestore: ^4.5.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -84,9 +85,11 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/logo.png
-    - assets/data/transit_data.json
-    - assets/data/stations.json
-    - assets/data/metro_gtfs_stations.json
+    - assets/data/egypt_transit_FINAL.json
+    - assets/data/alexandria_transit.json
+    - assets/data/missing_coords.csv
+    - assets/data/train_routes.json
+    - assets/data/urban_transit_networks.json
     - assets/data/ai_metrics.json
     - assets/data/model_comparison.csv
     - assets/data/peak_hours_by_route.csv

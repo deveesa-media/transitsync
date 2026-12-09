@@ -49,7 +49,12 @@ class _AppearBuilderState extends State<AppearBuilder>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started || !TickerMode.valuesOf(context).enabled) return;
+    if (_started ||
+        widget.duration == Duration.zero ||
+        !TickerMode.valuesOf(context).enabled ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return;
+    }
     _started = true;
     if (widget.delay == Duration.zero) {
       _controller.forward();
@@ -70,6 +75,10 @@ class _AppearBuilderState extends State<AppearBuilder>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (widget.duration == Duration.zero ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return widget.builder(context, 1);
+    }
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) =>
@@ -97,6 +106,7 @@ class Reveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     return AppearBuilder(
       delay: delay,
       keepAlive: keepAlive,

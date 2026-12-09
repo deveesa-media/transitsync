@@ -25,15 +25,13 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('seeds Home and Work and adds a custom place', () async {
+  test('starts empty and adds a custom place', () async {
     final prefs = await SharedPreferences.getInstance();
     final service = SavedPlacesService(preferences: prefs);
 
     final initial = await service.getAll();
-    expect(initial.map((place) => place.type), [
-      PlaceType.home,
-      PlaceType.work,
-    ]);
+    expect(initial, isEmpty);
+    expect(prefs.getString(SavedPlacesService.key), isNull);
 
     await service.add(customPlace());
     expect(await service.getCustom(), hasLength(1));

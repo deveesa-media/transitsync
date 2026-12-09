@@ -17,6 +17,7 @@ class CarbonImpactCard extends ConsumerWidget {
   Future<void> _record(BuildContext context, WidgetRef ref) async {
     final actual = await showDialog<_CompletedJourneyValues>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) => const _CompletedJourneyDialog(),
     );
     if (actual == null || !context.mounted) return;
@@ -154,11 +155,7 @@ class _RecordedImpact extends StatelessWidget {
             context.localizeDigits(entry.distanceKm.toStringAsFixed(1)),
           ),
         ),
-        Text(
-          l10n.carbonTripDuration(
-            context.localizeDigits(entry.durationMinutes.toString()),
-          ),
-        ),
+        Text(l10n.carbonTripDuration(entry.durationMinutes.toString())),
         Text(
           l10n.carbonTicketPaid(
             context.localizeDigits(entry.ticketFareEgp.toStringAsFixed(2)),
@@ -246,7 +243,7 @@ class _CompletedJourneyDialogState extends State<_CompletedJourneyDialog> {
           ? normalized.replaceAll('.', '').replaceFirst(',', '.')
           : normalized.replaceAll(',', '');
     } else if (comma >= 0) {
-      normalized = const {'de', 'es', 'fr', 'it'}.contains(context.langCode)
+      normalized = context.langCode == 'ar'
           ? normalized.replaceFirst(',', '.')
           : normalized.replaceAll(',', '');
     }

@@ -1,87 +1,70 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:app/core/data/feedback_repository.dart';
 import 'package:app/core/models/trip_feedback.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'keeps unsent feedback locally and removes it after API success',
+    'keeps unsent feedback locally and removes it after successful sync',
     () async {
       SharedPreferences.setMockInitialValues({});
       final preferences = await SharedPreferences.getInstance();
-      var online = false;
-      final client = MockClient((request) async {
-        expect(request.url.path, '/api/ratings');
-        final payload = jsonDecode(request.body) as Map<String, dynamic>;
-        expect(
-          payload.keys,
-          containsAll([
-            'tripId',
-            'tripName',
-            'rating',
-            'notes',
-            'stationId',
-            'issue',
-            'userId',
-            'createdAt',
-          ]),
-        );
-        expect(payload['stationId'], 'from');
-        expect(payload['issue'], 'crowded');
-        expect(payload['userId'], isNotEmpty);
-        if (!online) throw const SocketException('offline');
-        return http.Response(
-          jsonEncode({'status': 'stored', 'rating': payload}),
-          200,
-        );
-      });
-      addTearDown(client.close);
+      final remoteStore = _FakeFeedbackRemoteStore();
       final repository = LocalFeedbackRepository(
         preferences,
-        client: client,
-        baseUrl: 'https://api.example.test',
+        remoteStore: remoteStore,
       );
-      await repository.save(_feedback());
+      final feedback = _feedback();
+      await repository.save(feedback);
 
       await expectLater(
         repository.submitPending(),
         throwsA(isA<NotConnectedException>()),
       );
-      expect(await repository.loadAll(), hasLength(1));
+      expect((await repository.loadAll()).single.id, feedback.id);
 
-      online = true;
+      remoteStore.isOnline = true;
       await repository.submitPending();
       expect(await repository.loadAll(), isEmpty);
+      expect(remoteStore.submitted.single.id, feedback.id);
     },
   );
 
-  test('retains the queue after an API error', () async {
+  test('retains the local queue after a rejected Firestore write', () async {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    final client = MockClient(
-      (_) async => http.Response('backend unavailable', 503),
-    );
-    addTearDown(client.close);
+    final remoteStore = _FakeFeedbackRemoteStore()
+      ..error = const FeedbackSubmissionException('permission-denied');
     final repository = LocalFeedbackRepository(
       preferences,
-      client: client,
-      baseUrl: 'https://api.example.test',
+      remoteStore: remoteStore,
     );
-    await repository.save(_feedback());
+    final feedback = _feedback();
+    await repository.save(feedback);
 
     await expectLater(
       repository.submitPending(),
       throwsA(isA<FeedbackSubmissionException>()),
     );
-    expect(await repository.loadAll(), hasLength(1));
+    expect((await repository.loadAll()).single.id, feedback.id);
   });
+}
+
+class _FakeFeedbackRemoteStore implements FeedbackRemoteStore {
+  bool isOnline = false;
+  Object? error;
+  final List<TripFeedback> submitted = [];
+
+  @override
+  Future<void> submit(TripFeedback feedback) async {
+    if (error case final Object failure) throw failure;
+    if (!isOnline) {
+      throw const NotConnectedException('offline');
+    }
+    submitted.add(feedback);
+  }
 }
 
 TripFeedback _feedback() {

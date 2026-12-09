@@ -126,7 +126,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('saved profile action opens a populated saved screen', (
+  testWidgets('saved profile action opens empty saved sections without samples', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({'isOnboardingDone_v2': true});
@@ -171,9 +171,9 @@ void main() {
     final savedL10n = AppLocalizations.of(
       tester.element(find.byType(SavedScreen)),
     );
-    expect(find.text(savedL10n.savedExampleStationMaghagheh), findsWidgets);
-    expect(find.text(savedL10n.savedExampleLineOne), findsOneWidget);
-    expect(find.text(savedL10n.savedExampleLineRoute), findsOneWidget);
+    expect(find.text(savedL10n.emptySavedPlaces), findsOneWidget);
+    expect(find.text(savedL10n.emptyFavorites), findsOneWidget);
+    expect(find.text(savedL10n.emptySavedRoutes), findsOneWidget);
     expect(find.text(savedL10n.favoritesTitle), findsOneWidget);
     expect(find.textContaining('Page Not Found'), findsNothing);
     expect(tester.takeException(), isNull);

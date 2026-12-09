@@ -41,6 +41,9 @@ class AdminStrings {
   String get serverAdminTokenHelp => l10n.adminServerAdminTokenHelp;
   String get signIn => l10n.signIn;
   String get invalidCredentials => l10n.adminInvalidCredentials;
+  String get firebaseInitializing => l10n.adminFirebaseInitializing;
+  String get firebaseInitializationFailed =>
+      l10n.adminFirebaseInitializationFailed;
   String get adminServerUnavailable => l10n.adminServerUnavailable;
   String get liveEventsTitle => l10n.adminLiveEventsTitle;
   String get liveFeedUnavailable => l10n.adminLiveFeedUnavailable;
@@ -50,6 +53,7 @@ class AdminStrings {
   String get aiReportDelay => l10n.adminAiReportDelay;
   String get aiReportArrival => l10n.adminAiReportArrival;
   String get aiReportNoNote => l10n.adminAiReportNoNote;
+  String get trainRoutes => l10n.adminTrainRoutesTitle;
 
   String minutesLabel(int count) {
     if (count == 1) return l10n.adminMinuteSingular;
@@ -72,6 +76,90 @@ class AdminStrings {
   String stationCount(int count) => l10n.adminStationCount(count);
   String realStationCount(int count) => l10n.adminRealStationCount(count);
 
+  String cityName(String city) => switch (city) {
+    'Minya' => l10n.adminCityMinya,
+    'Cairo' => l10n.adminCityCairo,
+    'Giza' => l10n.adminCityGiza,
+    'Alexandria' => l10n.adminCityAlexandria,
+    'Assiut' => l10n.adminCityAssiut,
+    'Sohag' => l10n.adminCitySohag,
+    'Qena' => l10n.adminCityQena,
+    'Luxor' => l10n.adminCityLuxor,
+    'Aswan' => l10n.adminCityAswan,
+    'Beni Suef' => l10n.adminCityBeniSuef,
+    'Faiyum' => l10n.adminCityFaiyum,
+    'القاهرة' => l10n.governorateCairo,
+    'الجيزة' => l10n.governorateGiza,
+    'القليوبية' => l10n.governorateQalyubia,
+    'Alexandria' || 'الإسكندرية' => l10n.governorateAlexandria,
+    'البحيرة' => l10n.governorateBeheira,
+    'مطروح' => l10n.governorateMatrouh,
+    'الدقهلية' => l10n.governorateDakahlia,
+    'الشرقية' => l10n.governorateSharqia,
+    'الغربية' => l10n.governorateGharbia,
+    'المنوفية' => l10n.governorateMonufia,
+    'كفر الشيخ' => l10n.governorateKafrElSheikh,
+    'دمياط' => l10n.governorateDamietta,
+    'بورسعيد' => l10n.governoratePortSaid,
+    'الإسماعيلية' => l10n.governorateIsmailia,
+    'السويس' => l10n.governorateSuez,
+    'شمال سيناء' => l10n.governorateNorthSinai,
+    'جنوب سيناء' => l10n.governorateSouthSinai,
+    'البحر الأحمر' => l10n.governorateRedSea,
+    'الفيوم' => l10n.governorateFayoum,
+    'بني سويف' => l10n.governorateBeniSuef,
+    'المنيا' => l10n.governorateMinya,
+    'أسيوط' => l10n.governorateAssiut,
+    'سوهاج' => l10n.governorateSohag,
+    'قنا' => l10n.governorateQena,
+    'الأقصر' => l10n.governorateLuxor,
+    'أسوان' => l10n.governorateAswan,
+    'الوادي الجديد' => l10n.governorateNewValley,
+    _ => city,
+  };
+
+  String regionName(String region) => switch (region) {
+    'إقليم القاهرة الكبرى' => l10n.adminRegionGreaterCairo,
+    'إقليم الإسكندرية' => l10n.adminRegionAlexandria,
+    'إقليم الدلتا' => l10n.adminRegionDelta,
+    'إقليم القناة وسيناء' => l10n.adminRegionCanalSinai,
+    'إقليم شمال الصعيد' => l10n.adminRegionNorthUpperEgypt,
+    'إقليم جنوب الصعيد والبحر الأحمر' => l10n.adminRegionSouthUpperEgyptRedSea,
+    'إقليم مطروح' => l10n.adminRegionMatrouh,
+    _ => region,
+  };
+
+  String governorateName(String governorate) => switch (governorate) {
+    'القاهرة' => l10n.governorateCairo,
+    'الجيزة' => l10n.governorateGiza,
+    'القليوبية' => l10n.governorateQalyubia,
+    'الإسكندرية' => l10n.governorateAlexandria,
+    'البحيرة' => l10n.governorateBeheira,
+    'مطروح' => l10n.governorateMatrouh,
+    'الدقهلية' => l10n.governorateDakahlia,
+    'الشرقية' => l10n.governorateSharqia,
+    'الغربية' => l10n.governorateGharbia,
+    'المنوفية' => l10n.governorateMonufia,
+    'كفر الشيخ' => l10n.governorateKafrElSheikh,
+    'دمياط' => l10n.governorateDamietta,
+    'بورسعيد' => l10n.governoratePortSaid,
+    'الإسماعيلية' => l10n.governorateIsmailia,
+    'السويس' => l10n.governorateSuez,
+    'شمال سيناء' => l10n.governorateNorthSinai,
+    'جنوب سيناء' => l10n.governorateSouthSinai,
+    'البحر الأحمر' => l10n.governorateRedSea,
+    'الفيوم' => l10n.governorateFayoum,
+    'بني سويف' => l10n.governorateBeniSuef,
+    'المنيا' => l10n.governorateMinya,
+    'أسيوط' => l10n.governorateAssiut,
+    'سوهاج' => l10n.governorateSohag,
+    'قنا' => l10n.governorateQena,
+    'الأقصر' => l10n.governorateLuxor,
+    'أسوان' => l10n.governorateAswan,
+    'الوادي الجديد' => l10n.governorateNewValley,
+    _ => governorate,
+  };
+
   String lineName(String lineId) => switch (lineId) {
     'm1' => l10n.adminLineOne,
     'm2' => l10n.adminLineTwo,
@@ -79,9 +167,8 @@ class AdminStrings {
     _ => lineId,
   };
 
-  String stationName(RealMetroStation station) => isArabic
-      ? arabicStationNames[station.name] ?? station.name
-      : station.name;
+  String stationName(RealMetroStation station) =>
+      arabicStationNames[station.name] ?? station.name;
 }
 
 const arabicStationNames = <String, String>{

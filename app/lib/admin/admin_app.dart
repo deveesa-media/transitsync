@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/app/transit_material_app.dart';
 import 'admin_settings_provider.dart';
+import 'admin_theme_provider.dart';
 import 'router.dart';
 
 class AdminApp extends ConsumerWidget {
@@ -11,11 +12,15 @@ class AdminApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(adminSettingsProvider);
-    return TransitMaterialApp(
-      router: ref.watch(adminRouterProvider),
-      settingsOverride: TransitAppSettingsOverride(
-        locale: settings.locale,
-        themeMode: settings.themeMode,
+    final themeProvider = ref.watch(adminThemeProvider);
+    return ListenableBuilder(
+      listenable: themeProvider,
+      builder: (context, _) => TransitMaterialApp(
+        router: ref.watch(adminRouterProvider),
+        settingsOverride: TransitAppSettingsOverride(
+          locale: settings.locale,
+          themeMode: themeProvider.themeMode,
+        ),
       ),
     );
   }

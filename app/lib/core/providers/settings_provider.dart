@@ -18,8 +18,8 @@ final preferencesServiceProvider = Provider<PreferencesService>(
 @immutable
 class AppSettings {
   const AppSettings({
-    this.themeMode = ThemeMode.system,
-    this.locale,
+    this.themeMode = ThemeMode.dark,
+    this.locale = const Locale('ar'),
     this.textScale = 1,
     this.walkingSpeedKmh = 5,
     this.maxWalkingDistanceMeters = 600,
@@ -30,8 +30,7 @@ class AppSettings {
 
   final ThemeMode themeMode;
 
-  /// `null` means "follow the phone's language".
-  final Locale? locale;
+  final Locale locale;
   final double textScale;
   final double walkingSpeedKmh;
   final int maxWalkingDistanceMeters;
@@ -42,7 +41,6 @@ class AppSettings {
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? locale,
-    bool clearLocale = false,
     double? textScale,
     double? walkingSpeedKmh,
     int? maxWalkingDistanceMeters,
@@ -54,7 +52,7 @@ class AppSettings {
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
-      locale: clearLocale ? null : (locale ?? this.locale),
+      locale: locale ?? this.locale,
       textScale: textScale ?? this.textScale,
       walkingSpeedKmh: walkingSpeedKmh ?? this.walkingSpeedKmh,
       maxWalkingDistanceMeters:
@@ -73,7 +71,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   AppSettings build() {
     return AppSettings(
       themeMode: _service.themeMode,
-      locale: _service.localeCode == null ? null : Locale(_service.localeCode!),
+      locale: Locale(_service.localeCode),
       textScale: _service.textScale,
       walkingSpeedKmh: _service.walkingSpeedKmh,
       maxWalkingDistanceMeters: _service.maxWalkingDistanceMeters,
@@ -89,8 +87,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
   }
 
   Future<void> setLocale(Locale? locale) async {
-    state = state.copyWith(locale: locale, clearLocale: locale == null);
-    await _service.setLocale(locale);
+    final selectedLocale = locale ?? const Locale('ar');
+    await _service.setLocale(selectedLocale);
+    state = state.copyWith(locale: selectedLocale);
   }
 
   Future<void> setTextScale(double value) async {
@@ -137,7 +136,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   }
 
   Future<void> resetOnboardingForDebug() async {
-    state = state.copyWith(onboardingDone: false, clearLocale: true);
+    state = state.copyWith(onboardingDone: false, locale: const Locale('ar'));
     await _service.resetOnboardingForDebug();
   }
 }

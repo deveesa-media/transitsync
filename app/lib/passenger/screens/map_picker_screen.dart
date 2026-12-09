@@ -1,10 +1,6 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../../core/providers/transit_providers.dart';
@@ -29,7 +25,6 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
   final _searchController = TextEditingController();
   LatLng _center = const LatLng(28.65, 30.84);
   String _address = '';
-  bool _reverseLoading = false;
 
   @override
   void initState() {
@@ -54,7 +49,8 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
 
     try {
       final stations = await ref.read(localNearbyStationsProvider.future);
-      final matches = stations
+      if (!mounted) return;
+      final station = stations
           .where(
             (station) =>
                 station.hasCoordinates &&
@@ -67,42 +63,8 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
                     ) ||
                     station.governorateId.toLowerCase().contains(query)),
           )
-          .toList(growable: false);
-      if (matches.isNotEmpty) {
-        final station = matches.first;
-        final point = LatLng(station.latitude, station.longitude);
-        setState(() {
-          _center = point;
-          _address = station.name.of(context.langCode);
-        });
-        await AppMapControllerStore.instance.moveTo(
-          latitude: point.latitude,
-          longitude: point.longitude,
-          zoom: 15,
-        );
-        return;
-      }
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Searching bundled map stations failed: $error\n$stackTrace');
-    }
-
-    final uri = Uri.https('nominatim.openstreetmap.org', '/search', {
-      'format': 'json',
-      'limit': '1',
-      'accept-language': 'ar',
-      'countrycodes': 'eg',
-      'q': _searchController.text.trim(),
-    });
-    try {
-      final response = await http.get(
-        uri,
-        headers: const {'User-Agent': 'TransitSync/1.0'},
-      );
-      if (response.statusCode != 200) {
-        throw HttpException('Map search returned HTTP ${response.statusCode}.');
-      }
-      final items = jsonDecode(response.body) as List<dynamic>;
-      if (items.isEmpty) {
+          .firstOrNull;
+      if (station == null) {
         if (mounted) {
           ScaffoldMessenger.of(
             context,
@@ -110,16 +72,10 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
         }
         return;
       }
-      final item = items.first as Map<String, dynamic>;
-      final latitude = double.tryParse(item['lat'] as String? ?? '');
-      final longitude = double.tryParse(item['lon'] as String? ?? '');
-      if (latitude == null || longitude == null) {
-        throw const FormatException('Map search returned invalid coordinates.');
-      }
-      final point = LatLng(latitude, longitude);
+      final point = LatLng(station.latitude, station.longitude);
       setState(() {
         _center = point;
-        _address = item['display_name'] as String? ?? '';
+        _address = station.name.of(context.langCode);
       });
       await AppMapControllerStore.instance.moveTo(
         latitude: point.latitude,
@@ -127,44 +83,12 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
         zoom: 15,
       );
     } on Exception catch (error, stackTrace) {
-      debugPrint('Searching map addresses failed: $error\n$stackTrace');
+      debugPrint('Searching FINAL stations failed: $error\n$stackTrace');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.mapPickerSearchFailure)),
         );
       }
-    }
-  }
-
-  Future<void> _reverseGeocode(LatLng point) async {
-    setState(() {
-      _center = point;
-      _reverseLoading = true;
-    });
-    try {
-      final uri = Uri.https('nominatim.openstreetmap.org', '/reverse', {
-        'format': 'json',
-        'accept-language': 'ar',
-        'lat': '${point.latitude}',
-        'lon': '${point.longitude}',
-      });
-      final response = await http.get(
-        uri,
-        headers: const {'User-Agent': 'TransitSync/1.0'},
-      );
-      if (response.statusCode != 200) {
-        throw HttpException(
-          'Reverse geocoding returned HTTP ${response.statusCode}.',
-        );
-      }
-      final item = jsonDecode(response.body) as Map<String, dynamic>;
-      final display = item['display_name'] as String?;
-      _address = display ?? '';
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Reverse geocoding map point failed: $error\n$stackTrace');
-      _address = '';
-    } finally {
-      if (mounted) setState(() => _reverseLoading = false);
     }
   }
 
@@ -191,9 +115,10 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
     );
   }
 
-  void _onMapTap(double latitude, double longitude) {
-    _reverseGeocode(LatLng(latitude, longitude));
-  }
+  void _onMapTap(double latitude, double longitude) => setState(() {
+    _center = LatLng(latitude, longitude);
+    _address = '';
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -277,9 +202,7 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        _reverseLoading
-                            ? l10n.mapPickerResolvingAddress
-                            : _address.isEmpty
+                        _address.isEmpty
                             ? l10n.meetingPointLocationNotSet
                             : _address,
                         maxLines: 2,

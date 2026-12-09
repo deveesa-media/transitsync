@@ -34,6 +34,16 @@
         "type": "google_maps",
         "retrieved_at": "2026-11-30",
         "notes": "Names and coordinates were verified against public station listings in Menoufia, Dakahlia, Sharqia, Kafr El Sheikh, and Damietta. Place identifiers are retained in each station source_ref; no OSM data was used."
+      },
+      {
+        "id": "google_maps_user_provided",
+        "name": "User-provided Google Maps station coordinates",
+        "publisher": "Google Maps",
+        "url": "https://maps.google.com/?q=27.9339,30.8415",
+        "license": "Google Maps",
+        "type": "google_maps",
+        "retrieved_at": "2026-11-30",
+        "notes": "Coordinates supplied for Minya and Abu Qorgas stations; Abu Qorgas Plus Code WRJC+2P."
       }
     ],
     "counts": {
@@ -1362,29 +1372,29 @@
       "name_en": "Minya",
       "city": "Minya",
       "country": "EG",
-      "lat": 28.096,
-      "lng": 30.753,
+      "lat": 28.109,
+      "lng": 30.75,
       "types": [
         "train"
       ],
-      "source": "official",
-      "source_ref": "enr_cairo_aswan_alex:022",
+      "source": "google_maps",
+      "source_ref": "google_maps_user_provided:28.109,30.750",
       "governorate": "المنيا",
       "last_updated": "2026-11-30"
     },
     {
       "id": "enr-cairo-aswan-023",
       "name_ar": "أبو قرقاص",
-      "name_en": "Abu Qurqas",
-      "city": "Minya",
+      "name_en": "Abu Qorgas",
+      "city": "Abu Qirqas",
       "country": "EG",
-      "lat": 27.93,
-      "lng": 30.84,
+      "lat": 27.9339,
+      "lng": 30.8415,
       "types": [
         "train"
       ],
-      "source": "official",
-      "source_ref": "enr_cairo_aswan_alex:023",
+      "source": "google_maps",
+      "source_ref": "google_maps_user_provided:WRJC+2P",
       "governorate": "المنيا",
       "last_updated": "2026-11-30"
     },

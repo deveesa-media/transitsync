@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/local_transit_services.dart';
 import '../../core/services/notification_service.dart';
@@ -62,7 +63,9 @@ class _NotificationSettingsScreenState
               _preferences.getBool(NotificationService.enabledKey) ?? false;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.notificationSettingsUpdateFailed)),
+          SnackBar(
+            content: Text(context.l10n.notificationSettingsUpdateFailed),
+          ),
         );
       }
     } finally {
@@ -124,6 +127,7 @@ class _NotificationSettingsScreenState
               children: [
                 for (final minutes in const [5, 10, 30])
                   ChoiceChip(
+                    chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                     label: Text(l10n.notificationReminderMinutes(minutes)),
                     selected: _reminderMinutes == minutes,
                     onSelected: !_enabled || _saving
@@ -136,9 +140,7 @@ class _NotificationSettingsScreenState
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(
-                  l10n.notificationScheduleDisclaimer,
-                ),
+                child: Text(l10n.notificationScheduleDisclaimer),
               ),
             ),
             if (_saving)

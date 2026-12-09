@@ -26,7 +26,9 @@ void main() {
     expect(AppColors.subtitleOnCard, const Color(0xFF475569));
     expect(AppColors.cardDark, const Color(0xFF1A2A44));
     expect(AppColors.listRowDark, const Color(0xFF1A2A44));
+    expect(AppColors.bottomSheetDark, const Color(0xFF22354F));
     expect(AppColors.mutedOnCardDark, const Color(0xFFCBD5E1));
+    expect(AppColors.primary, const Color(0xFFFFB300));
     expect(AppColors.accentLight, const Color(0xFFFFB300));
     expect(AppColors.accentDark, const Color(0xFFFFB300));
     expect(AppColors.teal, AppColors.tealColor);
@@ -121,7 +123,7 @@ void main() {
                 : ThemeMode.light,
             home: Scaffold(
               body: OptionTile(
-                label: 'Français',
+                label: 'English',
                 selected: selected,
                 onTap: () {},
               ),
@@ -130,7 +132,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final label = tester.widget<Text>(find.text('Français'));
+        final label = tester.widget<Text>(find.text('English'));
         final unselectedForeground = theme.brightness == Brightness.dark
             ? AppColors.textOnScaffoldDark
             : AppColors.textOnCard;
@@ -203,7 +205,7 @@ void main() {
 
       expect(
         theme.bottomNavigationBarTheme.selectedItemColor,
-        const Color(0xFFFFB300),
+        AppColors.primaryAction,
       );
       expect(theme.bottomNavigationBarTheme.backgroundColor, theme.cardColor);
       expect(theme.chipTheme.backgroundColor, theme.cardColor);
@@ -238,7 +240,7 @@ void main() {
         theme.navigationBarTheme.iconTheme!.resolve(const <WidgetState>{
           WidgetState.selected,
         })!.color,
-        const Color(0xFFFFB300),
+        AppColors.primaryAction,
       );
       expect(
         theme.navigationBarTheme.iconTheme!
@@ -250,7 +252,7 @@ void main() {
         theme.navigationBarTheme.labelTextStyle!.resolve(const <WidgetState>{
           WidgetState.selected,
         })!.color,
-        const Color(0xFFFFB300),
+        AppColors.primaryAction,
       );
       expect(
         theme.navigationBarTheme.labelTextStyle!

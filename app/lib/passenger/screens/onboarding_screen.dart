@@ -82,11 +82,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           for (final language in appLanguages)
             OptionTile(
               label: language.name,
-              selected:
-                  settings.locale?.languageCode == language.code ||
-                  (settings.locale == null &&
-                      Localizations.localeOf(context).languageCode ==
-                          language.code),
+              selected: settings.locale.languageCode == language.code,
               onTap: () => ref
                   .read(settingsProvider.notifier)
                   .setLocale(Locale(language.code)),
@@ -124,7 +120,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         title: l10n.onboardingThemeTitle,
         description: l10n.themePreviewHint,
         children: [
-          for (final theme in ThemeMode.values)
+          for (final theme in [ThemeMode.dark, ThemeMode.light])
             OptionTile(
               label: _themeLabel(l10n, theme),
               icon: _themeIcon(theme),
@@ -139,7 +135,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: Row(
                 spacing: AppSpacing.md,
                 children: [
-                  Icon(Icons.train, color: context.colors.primary),
+                  Icon(Icons.subway, color: context.colors.primary),
                   Expanded(
                     child: Text(
                       l10n.appName,

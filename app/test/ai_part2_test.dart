@@ -232,7 +232,7 @@ void main() {
       final result = calculateSavings(
         km: 10,
         carFactor: EmissionFactors2024.car,
-        modeFactor: EmissionFactors2024.microbus,
+        modeFactor: null,
       );
       expect(result.sourceStatus, SavingsSourceStatus.unavailable);
       expect(result.savedCo2Kg, isNull);

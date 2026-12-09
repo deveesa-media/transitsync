@@ -19,7 +19,7 @@ DEFAULT_BACKUP = APP_ROOT / "tools" / "backup" / "transit_data.original.json"
 DEFAULT_SOURCE_CONFIG = APP_ROOT / "assets" / "data" / "source_config.json"
 SOURCE_CONFIG_BACKUP = APP_ROOT / "tools" / "backup" / "source_config.original.json"
 SOURCE_PRIORITY = {"official": 0, "open_data": 1, "osm": 2}
-TYPE_ORDER = ("metro", "train", "tram", "bus", "microbus", "ferry")
+TYPE_ORDER = ("metro", "train", "tram", "bus", "ferry")
 EARTH_RADIUS_METERS = 6_371_000
 DUPLICATE_DISTANCE_METERS = 50
 

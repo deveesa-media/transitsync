@@ -81,7 +81,7 @@ class SchedulePayload(StrictModel):
     to_code: Annotated[str, Field(min_length=1, max_length=120)]
     departure_at: AwareDatetime
     arrival_at: AwareDatetime
-    transport_type: Literal["train", "metro", "brt", "bus", "microbus"] | None = None
+    transport_type: Literal["train", "metro", "brt", "bus"] | None = None
     line: Annotated[str, Field(min_length=1, max_length=120)] | None = None
     service_days: list[
         Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
@@ -105,7 +105,7 @@ class FarePayload(StrictModel):
     to_code: Annotated[str, Field(min_length=1, max_length=120)]
     amount: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     currency: Annotated[str, Field(min_length=3, max_length=3)]
-    transport_type: Literal["train", "metro", "brt", "bus", "microbus"] | None = None
+    transport_type: Literal["train", "metro", "brt", "bus"] | None = None
     verified: bool = False
     source_url: Annotated[str, Field(min_length=1, max_length=2048)] | None = None
 
@@ -1815,7 +1815,7 @@ def compare_verified_trip_options(
             }
         )
     modes = []
-    for mode in ("train", "microbus", "bus"):
+    for mode in ("train", "bus"):
         matching_schedule = next(
             (schedule for schedule in schedules if schedule.get("transport_type") == mode),
             None,

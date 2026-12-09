@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "764114882833",
+    "project_id": "transitsync-bd4f3",
+    "storage_bucket": "transitsync-bd4f3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:764114882833:android:9d4a809cae2e83d6207cb0",
+        "android_client_info": {
+          "package_name": "com.transitsync.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzt8bPRmjLuXqQPwJlfFOcXVRii5xrifM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

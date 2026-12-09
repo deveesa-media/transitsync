@@ -8,9 +8,7 @@ import 'package:intl/intl.dart' as intl;
 import 'app_localizations_ar.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
-import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
-import 'app_localizations_it.dart';
 
 // ignore_for_file: type=lint
 
@@ -101,9 +99,7 @@ abstract class AppLocalizations {
     Locale('ar'),
     Locale('de'),
     Locale('en'),
-    Locale('es'),
     Locale('fr'),
-    Locale('it'),
   ];
 
   /// No description provided for @mapStationPromptTitle.
@@ -171,12 +167,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Train'**
   String get transportTrain;
-
-  /// No description provided for @transportMicrobus.
-  ///
-  /// In en, this message translates to:
-  /// **'Microbus'**
-  String get transportMicrobus;
 
   /// No description provided for @transportBus.
   ///
@@ -268,65 +258,17 @@ abstract class AppLocalizations {
   /// **'Nearest station'**
   String get homeNearestTitle;
 
-  /// No description provided for @homeLineSharaElKheimaToElAteeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Shara El Kheima - El Ateeb'**
-  String get homeLineSharaElKheimaToElAteeb;
-
-  /// No description provided for @homeLineDahlauToNewMarket.
-  ///
-  /// In en, this message translates to:
-  /// **'Dahlau - New Market'**
-  String get homeLineDahlauToNewMarket;
-
   /// No description provided for @homeLineStationCount.
   ///
   /// In en, this message translates to:
   /// **'stations {count}'**
   String homeLineStationCount(String count);
 
-  /// No description provided for @homeStationMaghagheh.
-  ///
-  /// In en, this message translates to:
-  /// **'Maghagheh'**
-  String get homeStationMaghagheh;
-
-  /// No description provided for @homeStationIshninHalt.
-  ///
-  /// In en, this message translates to:
-  /// **'Ishnin Halt'**
-  String get homeStationIshninHalt;
-
-  /// No description provided for @homeStationAbaAlWaqf.
-  ///
-  /// In en, this message translates to:
-  /// **'Aba al Waqf'**
-  String get homeStationAbaAlWaqf;
-
-  /// No description provided for @homeStationAlFant.
-  ///
-  /// In en, this message translates to:
-  /// **'Al Fant'**
-  String get homeStationAlFant;
-
-  /// No description provided for @homeStationBeniMazar.
-  ///
-  /// In en, this message translates to:
-  /// **'Beni Mazar'**
-  String get homeStationBeniMazar;
-
   /// No description provided for @meetingPointPrompt.
   ///
   /// In en, this message translates to:
   /// **'Choose a meeting point'**
   String get meetingPointPrompt;
-
-  /// No description provided for @homeStationMinya.
-  ///
-  /// In en, this message translates to:
-  /// **'Minya'**
-  String get homeStationMinya;
 
   /// No description provided for @homeOperationalPressureTitle.
   ///
@@ -442,16 +384,10 @@ abstract class AppLocalizations {
   /// **'Greater Cairo'**
   String get greaterCairo;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
-
   /// No description provided for @mapPartialStationsNotice.
   ///
   /// In en, this message translates to:
-  /// **'{count} stations available — more stations coming soon.'**
+  /// **'Stations currently listed: {count}.'**
   String mapPartialStationsNotice(int count);
 
   /// No description provided for @mapFilterTram.
@@ -537,6 +473,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
+
+  /// No description provided for @retryStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retryStations;
+
+  /// No description provided for @stationsConnectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server at {url}. Make sure your computer and phone are on the same Wi-Fi and the backend is running.'**
+  String stationsConnectionFailed(String url);
+
+  /// No description provided for @stationsLoadedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stations loaded'**
+  String stationsLoadedCount(int count);
 
   /// No description provided for @homeGreeting.
   ///
@@ -724,6 +678,24 @@ abstract class AppLocalizations {
   /// **'Choose a place'**
   String get chooseStation;
 
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get clearSelection;
+
+  /// No description provided for @searchNoTripsFromStation.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips are available from this station.'**
+  String get searchNoTripsFromStation;
+
+  /// No description provided for @searchNoOriginsToStation.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips are available to this station.'**
+  String get searchNoOriginsToStation;
+
   /// No description provided for @chooseBothPlaces.
   ///
   /// In en, this message translates to:
@@ -754,11 +726,125 @@ abstract class AppLocalizations {
   /// **'Fastest'**
   String get fastestTag;
 
+  /// No description provided for @paretoCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get paretoCheapest;
+
+  /// No description provided for @paretoGreenest.
+  ///
+  /// In en, this message translates to:
+  /// **'Greenest'**
+  String get paretoGreenest;
+
+  /// No description provided for @paretoFewestTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewest transfers'**
+  String get paretoFewestTransfers;
+
+  /// No description provided for @paretoBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get paretoBalanced;
+
   /// No description provided for @noTrips.
   ///
   /// In en, this message translates to:
   /// **'No trips found. Try another time.'**
   String get noTrips;
+
+  /// No description provided for @journeyNoRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'No route is available for this trip.'**
+  String get journeyNoRoute;
+
+  /// No description provided for @journeyTotalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total price: EGP {price}'**
+  String journeyTotalPrice(String price);
+
+  /// No description provided for @journeyOfflinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline FINAL price'**
+  String get journeyOfflinePrice;
+
+  /// No description provided for @journeyTotalDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time: {duration}'**
+  String journeyTotalDuration(String duration);
+
+  /// No description provided for @journeyCarbonEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated CO2 saved vs. car (straight-line): {amount} kg'**
+  String journeyCarbonEstimate(String amount);
+
+  /// No description provided for @journeyTotalCarbonEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total CO2 saved vs. car (straight-line): {amount} kg'**
+  String journeyTotalCarbonEstimate(String amount);
+
+  /// No description provided for @journeyCarbonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'CO2 estimate unavailable for this route.'**
+  String get journeyCarbonUnavailable;
+
+  /// No description provided for @journeyFareGuidanceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare guidance only; schedules and journey durations are not verified.'**
+  String get journeyFareGuidanceOnly;
+
+  /// No description provided for @journeyFareCheckBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the ENR booking site'**
+  String get journeyFareCheckBooking;
+
+  /// No description provided for @journeyFareFirstClass.
+  ///
+  /// In en, this message translates to:
+  /// **'First class: {price}'**
+  String journeyFareFirstClass(String price);
+
+  /// No description provided for @journeyFareSecondClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Second class: {price}'**
+  String journeyFareSecondClass(String price);
+
+  /// No description provided for @journeyFareFirstTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'First-class total: EGP {price}'**
+  String journeyFareFirstTotal(String price);
+
+  /// No description provided for @journeyFareSecondTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Second-class total: EGP {price}'**
+  String journeyFareSecondTotal(String price);
+
+  /// No description provided for @journeyFareFirstTotalUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'First-class total unavailable; check ENR booking site.'**
+  String get journeyFareFirstTotalUnknown;
+
+  /// No description provided for @journeyFareSecondTotalUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Second-class total unavailable; check ENR booking site.'**
+  String get journeyFareSecondTotalUnknown;
 
   /// No description provided for @minUnit.
   ///
@@ -838,6 +924,30 @@ abstract class AppLocalizations {
   /// **'Very crowded'**
   String get crowdHigh;
 
+  /// No description provided for @expectedCrowdingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected crowding (time-based)'**
+  String get expectedCrowdingLabel;
+
+  /// No description provided for @expectedCrowdingLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get expectedCrowdingLight;
+
+  /// No description provided for @expectedCrowdingModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get expectedCrowdingModerate;
+
+  /// No description provided for @expectedCrowdingBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get expectedCrowdingBusy;
+
   /// No description provided for @tripTitle.
   ///
   /// In en, this message translates to:
@@ -861,12 +971,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bus'**
   String get modeBus;
-
-  /// No description provided for @modeMicrobus.
-  ///
-  /// In en, this message translates to:
-  /// **'Microbus'**
-  String get modeMicrobus;
 
   /// No description provided for @modeWalk.
   ///
@@ -918,13 +1022,13 @@ abstract class AppLocalizations {
   /// No description provided for @themeLight.
   ///
   /// In en, this message translates to:
-  /// **'Day'**
+  /// **'Day mode'**
   String get themeLight;
 
   /// No description provided for @themeDark.
   ///
   /// In en, this message translates to:
-  /// **'Night'**
+  /// **'Night mode'**
   String get themeDark;
 
   /// No description provided for @language.
@@ -957,6 +1061,180 @@ abstract class AppLocalizations {
   /// **'TransitSync Admin'**
   String get adminTitle;
 
+  /// No description provided for @adminNavTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get adminNavTrips;
+
+  /// No description provided for @adminNavReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get adminNavReports;
+
+  /// No description provided for @adminSidebarMissingCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing Coordinates'**
+  String get adminSidebarMissingCoordinates;
+
+  /// No description provided for @adminSidebarTrains.
+  ///
+  /// In en, this message translates to:
+  /// **'Trains'**
+  String get adminSidebarTrains;
+
+  /// No description provided for @adminTrainRoutesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trains - schedules and fares'**
+  String get adminTrainRoutesTitle;
+
+  /// No description provided for @adminExpandSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get adminExpandSidebar;
+
+  /// No description provided for @adminCollapseSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get adminCollapseSidebar;
+
+  /// No description provided for @adminWorkspaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'WORKSPACE'**
+  String get adminWorkspaceLabel;
+
+  /// No description provided for @adminDashboardSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the dashboard...'**
+  String get adminDashboardSearchHint;
+
+  /// No description provided for @adminLastTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest trips'**
+  String get adminLastTrips;
+
+  /// No description provided for @adminLastSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips in the last 7 days'**
+  String get adminLastSevenDays;
+
+  /// No description provided for @adminNoTripActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips were recorded in the last 7 days.'**
+  String get adminNoTripActivity;
+
+  /// No description provided for @adminDashboardTrendUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get adminDashboardTrendUnavailable;
+
+  /// No description provided for @adminDashboardFirestoreTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total from Firestore'**
+  String get adminDashboardFirestoreTotal;
+
+  /// No description provided for @adminDashboardTripCountSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Total documents in trips'**
+  String get adminDashboardTripCountSource;
+
+  /// No description provided for @adminDashboardReportCountSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Report records returned by API'**
+  String get adminDashboardReportCountSource;
+
+  /// No description provided for @adminDashboardUserCountUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'User count source is not connected'**
+  String get adminDashboardUserCountUnavailable;
+
+  /// No description provided for @adminViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get adminViewAll;
+
+  /// No description provided for @adminRecordId.
+  ///
+  /// In en, this message translates to:
+  /// **'Record ID'**
+  String get adminRecordId;
+
+  /// No description provided for @adminStationCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get adminStationCoordinates;
+
+  /// No description provided for @adminStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get adminStatus;
+
+  /// No description provided for @adminActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get adminActions;
+
+  /// No description provided for @adminStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminStatusActive;
+
+  /// No description provided for @adminStatusInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminStatusInactive;
+
+  /// No description provided for @adminAllOption.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminAllOption;
+
+  /// No description provided for @adminStationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search station name'**
+  String get adminStationSearchHint;
+
+  /// No description provided for @adminPageOfPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String adminPageOfPages(Object page, Object pages);
+
+  /// No description provided for @adminPreviousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get adminPreviousPage;
+
+  /// No description provided for @adminNextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get adminNextPage;
+
   /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
@@ -986,12 +1264,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This field is required'**
   String get fieldRequired;
-
-  /// No description provided for @demoLoginNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Administrator sign-in is unavailable because authentication is not connected.'**
-  String get demoLoginNote;
 
   /// No description provided for @navOverview.
   ///
@@ -1227,6 +1499,18 @@ abstract class AppLocalizations {
   /// **'Transit map'**
   String get mapTitle;
 
+  /// No description provided for @priceNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not available'**
+  String get priceNotAvailable;
+
+  /// No description provided for @trainNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Train {number}'**
+  String trainNumberLabel(String number);
+
   /// No description provided for @mapRegion.
   ///
   /// In en, this message translates to:
@@ -1329,6 +1613,24 @@ abstract class AppLocalizations {
   /// **'{distance} m'**
   String mapDistanceMeters(int distance);
 
+  /// No description provided for @mapCompareDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance: {distance}'**
+  String mapCompareDistance(String distance);
+
+  /// No description provided for @mapCompareWalkingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated walking time: {minutes} min'**
+  String mapCompareWalkingTime(int minutes);
+
+  /// No description provided for @mapComparePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {price}'**
+  String mapComparePrice(String price);
+
   /// No description provided for @mapStartTrip.
   ///
   /// In en, this message translates to:
@@ -1338,7 +1640,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapMeetingPointButton.
   ///
   /// In en, this message translates to:
-  /// **'Meet at a station'**
+  /// **'Compare two points'**
   String get mapMeetingPointButton;
 
   /// No description provided for @mapOfflineNotice.
@@ -1370,6 +1672,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The map could not load. Check your connection and retry.'**
   String get mapLoadFailure;
+
+  /// No description provided for @mapCancelLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel loading'**
+  String get mapCancelLoading;
+
+  /// No description provided for @mapLoadCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Map loading was cancelled.'**
+  String get mapLoadCancelled;
 
   /// No description provided for @mapPickerSearchHint.
   ///
@@ -1512,7 +1826,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapOsmAttribution.
   ///
   /// In en, this message translates to:
-  /// **'Community-contributed OpenStreetMap data · © OpenStreetMap contributors; not official'**
+  /// **'© OpenStreetMap contributors'**
   String get mapOsmAttribution;
 
   /// No description provided for @mapSourceOfficial.
@@ -1760,6 +2074,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text size'**
   String get settingsFontSize;
+
+  /// No description provided for @adminTextScaleSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get adminTextScaleSmall;
+
+  /// No description provided for @adminTextScaleNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get adminTextScaleNormal;
+
+  /// No description provided for @adminTextScaleLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get adminTextScaleLarge;
+
+  /// No description provided for @adminTextScaleExtraLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get adminTextScaleExtraLarge;
 
   /// No description provided for @settingsWalking.
   ///
@@ -2042,6 +2380,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask briefly, for example: “Maghagha to Matay” or “nearest station to me”.'**
   String get aiChatWelcome;
+
+  /// No description provided for @aiChatQuickNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest station to me'**
+  String get aiChatQuickNearest;
+
+  /// No description provided for @startJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Start journey'**
+  String get startJourney;
+
+  /// No description provided for @aiChatQuickCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest trip'**
+  String get aiChatQuickCheapest;
+
+  /// No description provided for @aiChatQuickFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest trip'**
+  String get aiChatQuickFastest;
+
+  /// No description provided for @aiChatStationSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t find “{query}”. Did you mean: {stations}?'**
+  String aiChatStationSuggestions(String query, String stations);
+
+  /// No description provided for @aiChatNoFinalRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified trip between these stations was found in the trip data.'**
+  String get aiChatNoFinalRoute;
+
+  /// No description provided for @carbonImpactEmptyExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Record journeys to see your trip count, distance, money saved and CO₂ impact.'**
+  String get carbonImpactEmptyExplainer;
 
   /// No description provided for @aiChatNeedRoute.
   ///
@@ -2787,11 +3167,11 @@ abstract class AppLocalizations {
   /// **'City-wide green impact'**
   String get cityCarbonTitle;
 
-  /// No description provided for @backendPendingNotice.
+  /// No description provided for @feedbackStationsUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'This feature has not been implemented on the backend yet; the backend team is expected to add it soon.'**
-  String get backendPendingNotice;
+  /// **'Station details for this trip are unavailable. Feedback cannot be submitted.'**
+  String get feedbackStationsUnavailable;
 
   /// No description provided for @nearestStationOutOfRange.
   ///
@@ -3306,7 +3686,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackIntro.
   ///
   /// In en, this message translates to:
-  /// **'Feedback is saved on this device first and is not currently sent to a server.'**
+  /// **'Feedback is sent to admin.'**
   String get feedbackIntro;
 
   /// No description provided for @feedbackChooseTrip.
@@ -3453,6 +3833,12 @@ abstract class AppLocalizations {
   /// **'Feedback could not be saved on this device.'**
   String get feedbackSaveFailure;
 
+  /// No description provided for @feedbackSubmitFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback is saved on this device, but could not be sent to admin.'**
+  String get feedbackSubmitFailure;
+
   /// No description provided for @feedbackSubmitted.
   ///
   /// In en, this message translates to:
@@ -3470,6 +3856,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No trip ratings have been submitted yet.'**
   String get adminRatingsEmpty;
+
+  /// No description provided for @adminRatingTripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get adminRatingTripLabel;
+
+  /// No description provided for @adminRatingDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get adminRatingDateLabel;
+
+  /// No description provided for @adminRatingUserLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get adminRatingUserLabel;
 
   /// No description provided for @feedbackUserLabel.
   ///
@@ -3885,11 +4289,2211 @@ abstract class AppLocalizations {
   /// **'Invalid admin credentials'**
   String get adminInvalidCredentials;
 
+  /// No description provided for @adminFirebaseInitializing.
+  ///
+  /// In en, this message translates to:
+  /// **'Initializing Firebase...'**
+  String get adminFirebaseInitializing;
+
+  /// No description provided for @adminFirebaseInitializationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase could not initialize. Check the Web Firebase settings and reload the page.'**
+  String get adminFirebaseInitializationFailed;
+
   /// No description provided for @adminServerUnavailable.
   ///
   /// In en, this message translates to:
   /// **'Could not reach the admin server. Check your connection and try again.'**
   String get adminServerUnavailable;
+
+  /// No description provided for @homeUrbanTransitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro and electric transit lines'**
+  String get homeUrbanTransitButton;
+
+  /// No description provided for @stationDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Station details'**
+  String get stationDetailsTitle;
+
+  /// No description provided for @stationNoConfirmedDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No confirmed details are available for this station.'**
+  String get stationNoConfirmedDetails;
+
+  /// No description provided for @stationCoordinatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinate under review'**
+  String get stationCoordinatePending;
+
+  /// No description provided for @stationOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on map'**
+  String get stationOpenMap;
+
+  /// No description provided for @stationOfficialSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed schedules from the official timetable'**
+  String get stationOfficialSchedules;
+
+  /// No description provided for @stationUnverifiedSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule not verified by an official source'**
+  String get stationUnverifiedSchedule;
+
+  /// No description provided for @stationDetailsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load station data right now.'**
+  String get stationDetailsLoadError;
+
+  /// No description provided for @stationAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get stationAddress;
+
+  /// No description provided for @stationAreaCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Area / city'**
+  String get stationAreaCity;
+
+  /// No description provided for @stationNearbyLandmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby landmark'**
+  String get stationNearbyLandmark;
+
+  /// No description provided for @stationUnavailableData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in the current data'**
+  String get stationUnavailableData;
+
+  /// No description provided for @stationCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get stationCoordinates;
+
+  /// No description provided for @stationSchedulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train schedules'**
+  String get stationSchedulesTitle;
+
+  /// No description provided for @stationTrainNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Train {number}'**
+  String stationTrainNumber(String number);
+
+  /// No description provided for @stationNoSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified schedules are currently available for this station.'**
+  String get stationNoSchedules;
+
+  /// No description provided for @stationSchedulesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Train schedules could not be loaded.'**
+  String get stationSchedulesLoadError;
+
+  /// No description provided for @stationCountryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Egypt'**
+  String get stationCountryName;
+
+  /// No description provided for @currencyEgpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currencyEgpShort;
+
+  /// No description provided for @weekdaySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get weekdaySunday;
+
+  /// No description provided for @weekdayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get weekdayMonday;
+
+  /// No description provided for @weekdayTuesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get weekdayTuesday;
+
+  /// No description provided for @weekdayWednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get weekdayWednesday;
+
+  /// No description provided for @weekdayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get weekdayThursday;
+
+  /// No description provided for @weekdayFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get weekdayFriday;
+
+  /// No description provided for @weekdaySaturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get weekdaySaturday;
+
+  /// No description provided for @listSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get listSeparator;
+
+  /// No description provided for @urbanTransitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro and electric transit'**
+  String get urbanTransitTitle;
+
+  /// No description provided for @urbanTransitLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load line data.'**
+  String get urbanTransitLoadError;
+
+  /// No description provided for @urbanTransitLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get urbanTransitLine;
+
+  /// No description provided for @fromStation.
+  ///
+  /// In en, this message translates to:
+  /// **'From station'**
+  String get fromStation;
+
+  /// No description provided for @toStation.
+  ///
+  /// In en, this message translates to:
+  /// **'To station'**
+  String get toStation;
+
+  /// No description provided for @nearbyStationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Station details'**
+  String get nearbyStationDetails;
+
+  /// No description provided for @stationPickerFoundCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} stations'**
+  String stationPickerFoundCount(String count);
+
+  /// No description provided for @navigationBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get navigationBack;
+
+  /// No description provided for @urbanTransitChooseRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a mode, line, and two stations'**
+  String get urbanTransitChooseRoute;
+
+  /// No description provided for @urbanTransitNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'No lines are available'**
+  String get urbanTransitNoLines;
+
+  /// No description provided for @urbanTransitStationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Station count'**
+  String get urbanTransitStationCount;
+
+  /// No description provided for @urbanTransitNoVerifiedData.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified data is available for this mode.'**
+  String get urbanTransitNoVerifiedData;
+
+  /// No description provided for @urbanTransitChooseDifferentStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different stations'**
+  String get urbanTransitChooseDifferentStations;
+
+  /// No description provided for @urbanTransitCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get urbanTransitCoordinates;
+
+  /// No description provided for @urbanTransitFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare'**
+  String get urbanTransitFare;
+
+  /// No description provided for @urbanTransitPounds.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get urbanTransitPounds;
+
+  /// No description provided for @urbanTransitFirstTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'First trip'**
+  String get urbanTransitFirstTrip;
+
+  /// No description provided for @urbanTransitLastTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Last trip'**
+  String get urbanTransitLastTrip;
+
+  /// No description provided for @urbanTransitPeakFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak frequency'**
+  String get urbanTransitPeakFrequency;
+
+  /// No description provided for @urbanTransitOffPeakFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-peak frequency'**
+  String get urbanTransitOffPeakFrequency;
+
+  /// No description provided for @urbanTransitEveryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} minutes'**
+  String urbanTransitEveryMinutes(String count);
+
+  /// No description provided for @urbanTransitStationCountValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stations'**
+  String urbanTransitStationCountValue(String count);
+
+  /// No description provided for @adminOverviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading dashboard data...'**
+  String get adminOverviewLoading;
+
+  /// No description provided for @adminStationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was saved successfully'**
+  String adminStationSaved(String name);
+
+  /// No description provided for @adminStationSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the station.'**
+  String get adminStationSaveError;
+
+  /// No description provided for @adminAddStationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add station'**
+  String get adminAddStationTitle;
+
+  /// No description provided for @adminLatitudeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude (optional)'**
+  String get adminLatitudeOptional;
+
+  /// No description provided for @adminLongitudeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude (optional)'**
+  String get adminLongitudeOptional;
+
+  /// No description provided for @adminSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get adminSaving;
+
+  /// No description provided for @adminFareSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare saved successfully'**
+  String get adminFareSaved;
+
+  /// No description provided for @adminFareSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the fare.'**
+  String get adminFareSaveError;
+
+  /// No description provided for @adminAddTrainFareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add train fare'**
+  String get adminAddTrainFareTitle;
+
+  /// No description provided for @adminLoadingStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stations...'**
+  String get adminLoadingStations;
+
+  /// No description provided for @adminFarePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in EGP'**
+  String get adminFarePriceLabel;
+
+  /// No description provided for @adminFareDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get adminFareDateLabel;
+
+  /// No description provided for @adminDateFormatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get adminDateFormatHint;
+
+  /// No description provided for @adminSaveFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save fare'**
+  String get adminSaveFare;
+
+  /// No description provided for @adminMissingCoordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing coordinates'**
+  String get adminMissingCoordsTitle;
+
+  /// No description provided for @adminMissingCoordsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} / {total} completed'**
+  String adminMissingCoordsProgress(String completed, String total);
+
+  /// No description provided for @adminMissingCoordsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No more stations are missing coordinates.'**
+  String get adminMissingCoordsEmpty;
+
+  /// No description provided for @adminAddCoordinate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add coordinate'**
+  String get adminAddCoordinate;
+
+  /// No description provided for @adminStationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Station name is required'**
+  String get adminStationNameRequired;
+
+  /// No description provided for @adminTransportModeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid transport mode'**
+  String get adminTransportModeInvalid;
+
+  /// No description provided for @adminCityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid city'**
+  String get adminCityInvalid;
+
+  /// No description provided for @adminSourceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid source'**
+  String get adminSourceInvalid;
+
+  /// No description provided for @adminLatitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude must be within Egypt (22–32)'**
+  String get adminLatitudeInvalid;
+
+  /// No description provided for @adminLongitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude must be within Egypt (24–36)'**
+  String get adminLongitudeInvalid;
+
+  /// No description provided for @adminCoordinatesBothRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both latitude and longitude'**
+  String get adminCoordinatesBothRequired;
+
+  /// No description provided for @adminFareSelectStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Select both departure and arrival stations'**
+  String get adminFareSelectStations;
+
+  /// No description provided for @adminFareDifferentStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure and arrival stations must be different'**
+  String get adminFareDifferentStations;
+
+  /// No description provided for @adminFarePriceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Price must be greater than 0 and no more than 1000'**
+  String get adminFarePriceRange;
+
+  /// No description provided for @adminFareDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid date format (YYYY-MM-DD)'**
+  String get adminFareDateInvalid;
+
+  /// No description provided for @adminCityMinya.
+  ///
+  /// In en, this message translates to:
+  /// **'Minya'**
+  String get adminCityMinya;
+
+  /// No description provided for @adminCityCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo'**
+  String get adminCityCairo;
+
+  /// No description provided for @adminCityGiza.
+  ///
+  /// In en, this message translates to:
+  /// **'Giza'**
+  String get adminCityGiza;
+
+  /// No description provided for @adminCityAlexandria.
+  ///
+  /// In en, this message translates to:
+  /// **'Alexandria'**
+  String get adminCityAlexandria;
+
+  /// No description provided for @adminCityAssiut.
+  ///
+  /// In en, this message translates to:
+  /// **'Assiut'**
+  String get adminCityAssiut;
+
+  /// No description provided for @adminCitySohag.
+  ///
+  /// In en, this message translates to:
+  /// **'Sohag'**
+  String get adminCitySohag;
+
+  /// No description provided for @adminCityQena.
+  ///
+  /// In en, this message translates to:
+  /// **'Qena'**
+  String get adminCityQena;
+
+  /// No description provided for @adminCityLuxor.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxor'**
+  String get adminCityLuxor;
+
+  /// No description provided for @adminCityAswan.
+  ///
+  /// In en, this message translates to:
+  /// **'Aswan'**
+  String get adminCityAswan;
+
+  /// No description provided for @adminCityBeniSuef.
+  ///
+  /// In en, this message translates to:
+  /// **'Beni Suef'**
+  String get adminCityBeniSuef;
+
+  /// No description provided for @adminCityFaiyum.
+  ///
+  /// In en, this message translates to:
+  /// **'Faiyum'**
+  String get adminCityFaiyum;
+
+  /// No description provided for @adminRegionGreaterCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Greater Cairo region'**
+  String get adminRegionGreaterCairo;
+
+  /// No description provided for @adminRegionAlexandria.
+  ///
+  /// In en, this message translates to:
+  /// **'Alexandria region'**
+  String get adminRegionAlexandria;
+
+  /// No description provided for @adminRegionDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delta region'**
+  String get adminRegionDelta;
+
+  /// No description provided for @adminRegionCanalSinai.
+  ///
+  /// In en, this message translates to:
+  /// **'Canal and Sinai region'**
+  String get adminRegionCanalSinai;
+
+  /// No description provided for @adminRegionNorthUpperEgypt.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Upper Egypt region'**
+  String get adminRegionNorthUpperEgypt;
+
+  /// No description provided for @adminRegionSouthUpperEgyptRedSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Upper Egypt and Red Sea region'**
+  String get adminRegionSouthUpperEgyptRedSea;
+
+  /// No description provided for @adminRegionMatrouh.
+  ///
+  /// In en, this message translates to:
+  /// **'Matrouh region'**
+  String get adminRegionMatrouh;
+
+  /// No description provided for @governorateCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo'**
+  String get governorateCairo;
+
+  /// No description provided for @governorateGiza.
+  ///
+  /// In en, this message translates to:
+  /// **'Giza'**
+  String get governorateGiza;
+
+  /// No description provided for @governorateQalyubia.
+  ///
+  /// In en, this message translates to:
+  /// **'Qalyubia'**
+  String get governorateQalyubia;
+
+  /// No description provided for @governorateAlexandria.
+  ///
+  /// In en, this message translates to:
+  /// **'Alexandria'**
+  String get governorateAlexandria;
+
+  /// No description provided for @governorateAlexandriaDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Alexandria (Demo - Estimated data)'**
+  String get governorateAlexandriaDemo;
+
+  /// No description provided for @governorateBeheira.
+  ///
+  /// In en, this message translates to:
+  /// **'Beheira'**
+  String get governorateBeheira;
+
+  /// No description provided for @governorateMatrouh.
+  ///
+  /// In en, this message translates to:
+  /// **'Matrouh'**
+  String get governorateMatrouh;
+
+  /// No description provided for @governorateDakahlia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dakahlia'**
+  String get governorateDakahlia;
+
+  /// No description provided for @governorateSharqia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharqia'**
+  String get governorateSharqia;
+
+  /// No description provided for @governorateGharbia.
+  ///
+  /// In en, this message translates to:
+  /// **'Gharbia'**
+  String get governorateGharbia;
+
+  /// No description provided for @governorateMonufia.
+  ///
+  /// In en, this message translates to:
+  /// **'Monufia'**
+  String get governorateMonufia;
+
+  /// No description provided for @governorateKafrElSheikh.
+  ///
+  /// In en, this message translates to:
+  /// **'Kafr El-Sheikh'**
+  String get governorateKafrElSheikh;
+
+  /// No description provided for @governorateDamietta.
+  ///
+  /// In en, this message translates to:
+  /// **'Damietta'**
+  String get governorateDamietta;
+
+  /// No description provided for @governoratePortSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Port Said'**
+  String get governoratePortSaid;
+
+  /// No description provided for @governorateIsmailia.
+  ///
+  /// In en, this message translates to:
+  /// **'Ismailia'**
+  String get governorateIsmailia;
+
+  /// No description provided for @governorateSuez.
+  ///
+  /// In en, this message translates to:
+  /// **'Suez'**
+  String get governorateSuez;
+
+  /// No description provided for @governorateNorthSinai.
+  ///
+  /// In en, this message translates to:
+  /// **'North Sinai'**
+  String get governorateNorthSinai;
+
+  /// No description provided for @governorateSouthSinai.
+  ///
+  /// In en, this message translates to:
+  /// **'South Sinai'**
+  String get governorateSouthSinai;
+
+  /// No description provided for @governorateRedSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Sea'**
+  String get governorateRedSea;
+
+  /// No description provided for @governorateFayoum.
+  ///
+  /// In en, this message translates to:
+  /// **'Faiyum'**
+  String get governorateFayoum;
+
+  /// No description provided for @governorateBeniSuef.
+  ///
+  /// In en, this message translates to:
+  /// **'Beni Suef'**
+  String get governorateBeniSuef;
+
+  /// No description provided for @governorateMinya.
+  ///
+  /// In en, this message translates to:
+  /// **'Minya'**
+  String get governorateMinya;
+
+  /// No description provided for @governorateAssiut.
+  ///
+  /// In en, this message translates to:
+  /// **'Assiut'**
+  String get governorateAssiut;
+
+  /// No description provided for @governorateSohag.
+  ///
+  /// In en, this message translates to:
+  /// **'Sohag'**
+  String get governorateSohag;
+
+  /// No description provided for @governorateQena.
+  ///
+  /// In en, this message translates to:
+  /// **'Qena'**
+  String get governorateQena;
+
+  /// No description provided for @governorateLuxor.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxor'**
+  String get governorateLuxor;
+
+  /// No description provided for @governorateAswan.
+  ///
+  /// In en, this message translates to:
+  /// **'Aswan'**
+  String get governorateAswan;
+
+  /// No description provided for @governorateNewValley.
+  ///
+  /// In en, this message translates to:
+  /// **'New Valley'**
+  String get governorateNewValley;
+
+  /// No description provided for @adminLinesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add line'**
+  String get adminLinesAdd;
+
+  /// No description provided for @adminLinesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit line'**
+  String get adminLinesEdit;
+
+  /// No description provided for @adminLinesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete line'**
+  String get adminLinesDelete;
+
+  /// No description provided for @adminLinesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No lines'**
+  String get adminLinesEmpty;
+
+  /// No description provided for @adminLineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Line name'**
+  String get adminLineName;
+
+  /// No description provided for @adminLineColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get adminLineColor;
+
+  /// No description provided for @adminLineActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminLineActive;
+
+  /// No description provided for @adminOperationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation could not be completed. Check your connection and try again.'**
+  String get adminOperationFailed;
+
+  /// No description provided for @adminRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get adminRegion;
+
+  /// No description provided for @adminGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get adminGovernorate;
+
+  /// No description provided for @adminLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get adminLatitude;
+
+  /// No description provided for @adminLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get adminLongitude;
+
+  /// No description provided for @adminOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get adminOrder;
+
+  /// No description provided for @adminCoordinatesUnverifiedEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified — estimated'**
+  String get adminCoordinatesUnverifiedEstimate;
+
+  /// No description provided for @adminNoMatchingStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching stations'**
+  String get adminNoMatchingStations;
+
+  /// No description provided for @adminOpenDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate stations'**
+  String get adminOpenDuplicates;
+
+  /// No description provided for @adminExactCoordinatesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the station\'s precise coordinates'**
+  String get adminExactCoordinatesRequired;
+
+  /// No description provided for @adminTrainDeleteRouteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete train route'**
+  String get adminTrainDeleteRouteTitle;
+
+  /// No description provided for @adminTrainDeleteRouteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete train number {number}?'**
+  String adminTrainDeleteRouteConfirm(String number);
+
+  /// No description provided for @adminTrainAddRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Add route'**
+  String get adminTrainAddRoute;
+
+  /// No description provided for @adminTrainSearchNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by train number'**
+  String get adminTrainSearchNumber;
+
+  /// No description provided for @adminTrainNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No routes match the current filters.'**
+  String get adminTrainNoMatches;
+
+  /// No description provided for @adminTrainRouteColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'From → to'**
+  String get adminTrainRouteColumn;
+
+  /// No description provided for @adminTrainNumberColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Train number'**
+  String get adminTrainNumberColumn;
+
+  /// No description provided for @adminTrainTypeColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get adminTrainTypeColumn;
+
+  /// No description provided for @adminTrainClassColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get adminTrainClassColumn;
+
+  /// No description provided for @adminTrainDepartureColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get adminTrainDepartureColumn;
+
+  /// No description provided for @adminTrainArrivalColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival'**
+  String get adminTrainArrivalColumn;
+
+  /// No description provided for @adminTrainDurationColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get adminTrainDurationColumn;
+
+  /// No description provided for @adminTrainFareColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare'**
+  String get adminTrainFareColumn;
+
+  /// No description provided for @adminTrainStopsColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops'**
+  String get adminTrainStopsColumn;
+
+  /// No description provided for @adminTrainAcColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Air-conditioned'**
+  String get adminTrainAcColumn;
+
+  /// No description provided for @adminTrainStatusColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get adminTrainStatusColumn;
+
+  /// No description provided for @adminTrainActionsColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get adminTrainActionsColumn;
+
+  /// No description provided for @adminTrainDataLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load train data.'**
+  String get adminTrainDataLoadError;
+
+  /// No description provided for @adminTrainFirebaseUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured; no operation was performed.'**
+  String get adminTrainFirebaseUnavailable;
+
+  /// No description provided for @adminTrainSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the route. Check your connection.'**
+  String get adminTrainSaveError;
+
+  /// No description provided for @adminTrainDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the route. Check your connection.'**
+  String get adminTrainDeleteError;
+
+  /// No description provided for @adminTrainSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Train route saved.'**
+  String get adminTrainSaved;
+
+  /// No description provided for @adminTrainEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get adminTrainEstimated;
+
+  /// No description provided for @adminTrainVerifiedViaEnr.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified via ENR'**
+  String get adminTrainVerifiedViaEnr;
+
+  /// No description provided for @adminTrainActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminTrainActive;
+
+  /// No description provided for @adminTrainInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get adminTrainInactive;
+
+  /// No description provided for @adminTrainEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get adminTrainEdit;
+
+  /// No description provided for @adminTrainDraftHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft - hidden'**
+  String get adminTrainDraftHidden;
+
+  /// No description provided for @adminTrainAcYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get adminTrainAcYes;
+
+  /// No description provided for @adminTrainAcNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get adminTrainAcNo;
+
+  /// No description provided for @adminTrainFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add train route'**
+  String get adminTrainFormAddTitle;
+
+  /// No description provided for @adminTrainFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit train route'**
+  String get adminTrainFormEditTitle;
+
+  /// No description provided for @adminTrainFromStationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure station ID'**
+  String get adminTrainFromStationId;
+
+  /// No description provided for @adminTrainToStationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival station ID'**
+  String get adminTrainToStationId;
+
+  /// No description provided for @adminTrainTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Train type'**
+  String get adminTrainTypeLabel;
+
+  /// No description provided for @adminTrainClassLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get adminTrainClassLabel;
+
+  /// No description provided for @adminTrainPriceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in EGP - optional until verified'**
+  String get adminTrainPriceOptional;
+
+  /// No description provided for @adminTrainFirstClassPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'First-class fare'**
+  String get adminTrainFirstClassPrice;
+
+  /// No description provided for @adminTrainSecondClassPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Second-class fare'**
+  String get adminTrainSecondClassPrice;
+
+  /// No description provided for @adminTrainDepartureTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure time (24-hour)'**
+  String get adminTrainDepartureTime;
+
+  /// No description provided for @adminTrainArrivalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival time (24-hour)'**
+  String get adminTrainArrivalTime;
+
+  /// No description provided for @adminTrainDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (example: 2h 30m)'**
+  String get adminTrainDurationLabel;
+
+  /// No description provided for @adminTrainSourceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Official source URL (HTTPS)'**
+  String get adminTrainSourceUrl;
+
+  /// No description provided for @adminTrainVerifiedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data verified from source'**
+  String get adminTrainVerifiedTitle;
+
+  /// No description provided for @adminTrainVerifiedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The route stays a hidden draft until all data is verified from an official source.'**
+  String get adminTrainVerifiedHelp;
+
+  /// No description provided for @adminTrainStopsOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops in order'**
+  String get adminTrainStopsOrder;
+
+  /// No description provided for @adminTrainAddStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stop'**
+  String get adminTrainAddStop;
+
+  /// No description provided for @adminTrainDeleteStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete stop'**
+  String get adminTrainDeleteStop;
+
+  /// No description provided for @adminTrainStopField.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {number}'**
+  String adminTrainStopField(String number);
+
+  /// No description provided for @adminTrainStopsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop verification status'**
+  String get adminTrainStopsStatus;
+
+  /// No description provided for @adminTrainStopsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Officially verified'**
+  String get adminTrainStopsVerified;
+
+  /// No description provided for @adminTrainStopsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting verification'**
+  String get adminTrainStopsPending;
+
+  /// No description provided for @adminTrainServiceStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Service status'**
+  String get adminTrainServiceStatus;
+
+  /// No description provided for @adminTrainInvalidRouteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Train route data is invalid.'**
+  String get adminTrainInvalidRouteData;
+
+  /// No description provided for @adminTrainLengthLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {count} characters'**
+  String adminTrainLengthLimit(String count);
+
+  /// No description provided for @adminTrainNumberValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a train number or leave it as a draft'**
+  String get adminTrainNumberValidation;
+
+  /// No description provided for @adminTrainTimeValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter time in 24-hour HH:MM format'**
+  String get adminTrainTimeValidation;
+
+  /// No description provided for @adminTrainPriceValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid fare'**
+  String get adminTrainPriceValidation;
+
+  /// No description provided for @adminTrainDurationValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter duration like 2h 30m'**
+  String get adminTrainDurationValidation;
+
+  /// No description provided for @adminTrainSourceValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an official HTTPS URL from enr.gov.eg'**
+  String get adminTrainSourceValidation;
+
+  /// No description provided for @adminScheduleSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed train schedules'**
+  String get adminScheduleSectionTitle;
+
+  /// No description provided for @adminScheduleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add train schedule'**
+  String get adminScheduleAdd;
+
+  /// No description provided for @adminScheduleVerificationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Only schedules verified with an official railway authority source are described as fixed official schedules.'**
+  String get adminScheduleVerificationNotice;
+
+  /// No description provided for @adminScheduleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified train schedules are currently available.'**
+  String get adminScheduleEmpty;
+
+  /// No description provided for @adminScheduleDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating days'**
+  String get adminScheduleDays;
+
+  /// No description provided for @adminScheduleNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get adminScheduleNotVerified;
+
+  /// No description provided for @adminScheduleDayRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one operating day.'**
+  String get adminScheduleDayRequired;
+
+  /// No description provided for @adminScheduleWaitForStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for stations to load before editing schedules.'**
+  String get adminScheduleWaitForStations;
+
+  /// No description provided for @adminScheduleSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the schedule.'**
+  String get adminScheduleSaveError;
+
+  /// No description provided for @adminScheduleDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the schedule.'**
+  String get adminScheduleDeleteError;
+
+  /// No description provided for @adminScheduleLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load train schedules.'**
+  String get adminScheduleLoadError;
+
+  /// No description provided for @adminPendingCoordinatesInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full Google Maps link for each station\'s precise location.'**
+  String get adminPendingCoordinatesInstructions;
+
+  /// No description provided for @adminPendingCoordinatesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stations are marked as missing coordinates.'**
+  String get adminPendingCoordinatesEmpty;
+
+  /// No description provided for @adminPendingCoordinatesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations: {count}'**
+  String adminPendingCoordinatesCount(String count);
+
+  /// No description provided for @adminGoogleMapsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps link'**
+  String get adminGoogleMapsLink;
+
+  /// No description provided for @adminSaveCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Save coordinates'**
+  String get adminSaveCoordinates;
+
+  /// No description provided for @adminCoordinatesUrlError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not extract coordinates. Enter a full Google Maps link.'**
+  String get adminCoordinatesUrlError;
+
+  /// No description provided for @adminCoordinatesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates saved for {name}'**
+  String adminCoordinatesSaved(String name);
+
+  /// No description provided for @adminCoordinatesSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save coordinates.'**
+  String get adminCoordinatesSaveError;
+
+  /// No description provided for @adminScheduleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit train schedule'**
+  String get adminScheduleEdit;
+
+  /// No description provided for @adminSchedulePriceValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a fare from 0 to 10,000 EGP'**
+  String get adminSchedulePriceValidation;
+
+  /// No description provided for @adminUrbanNetworksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro and modern transit lines'**
+  String get adminUrbanNetworksTitle;
+
+  /// No description provided for @adminUrbanNetworksLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load network data.'**
+  String get adminUrbanNetworksLoadError;
+
+  /// No description provided for @adminUrbanNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no lines for this mode.'**
+  String get adminUrbanNoLines;
+
+  /// No description provided for @adminUrbanDraftHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft - hidden'**
+  String get adminUrbanDraftHidden;
+
+  /// No description provided for @adminUrbanModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport mode'**
+  String get adminUrbanModeLabel;
+
+  /// No description provided for @adminUrbanSchedulesAndFares.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules and fares'**
+  String get adminUrbanSchedulesAndFares;
+
+  /// No description provided for @adminUrbanMetroPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro preview'**
+  String get adminUrbanMetroPreview;
+
+  /// No description provided for @adminUrbanStationAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This station is already on this line.'**
+  String get adminUrbanStationAlreadyExists;
+
+  /// No description provided for @adminUrbanStationsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations saved.'**
+  String get adminUrbanStationsSaved;
+
+  /// No description provided for @adminUrbanStationsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save stations to Firestore.'**
+  String get adminUrbanStationsSaveError;
+
+  /// No description provided for @adminUrbanServiceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules and fares saved.'**
+  String get adminUrbanServiceSaved;
+
+  /// No description provided for @adminUrbanServiceSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save schedules and fares to Firestore.'**
+  String get adminUrbanServiceSaveError;
+
+  /// No description provided for @adminUrbanMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get adminUrbanMoveUp;
+
+  /// No description provided for @adminUrbanMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get adminUrbanMoveDown;
+
+  /// No description provided for @adminUrbanMapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to choose the station location and fill in its coordinates.'**
+  String get adminUrbanMapHelp;
+
+  /// No description provided for @adminUrbanStationNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum length is 120 characters'**
+  String get adminUrbanStationNameTooLong;
+
+  /// No description provided for @adminUrbanFirstTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'First trip'**
+  String get adminUrbanFirstTrip;
+
+  /// No description provided for @adminUrbanLastTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Last trip'**
+  String get adminUrbanLastTrip;
+
+  /// No description provided for @adminUrbanPeakFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak frequency in minutes'**
+  String get adminUrbanPeakFrequency;
+
+  /// No description provided for @adminUrbanOffPeakFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-peak frequency in minutes'**
+  String get adminUrbanOffPeakFrequency;
+
+  /// No description provided for @adminUrbanFrequencyValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to 180'**
+  String get adminUrbanFrequencyValidation;
+
+  /// No description provided for @adminUrbanStationBandOneOrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} or more stations'**
+  String adminUrbanStationBandOneOrMore(Object count);
+
+  /// No description provided for @adminUrbanStationBandRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}-{max} stations'**
+  String adminUrbanStationBandRange(Object max, Object min);
+
+  /// No description provided for @adminUrbanDeleteStationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" from this line?'**
+  String adminUrbanDeleteStationConfirm(Object name);
+
+  /// No description provided for @adminUrbanLatitudeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude (optional)'**
+  String get adminUrbanLatitudeOptional;
+
+  /// No description provided for @adminUrbanLongitudeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude (optional)'**
+  String get adminUrbanLongitudeOptional;
+
+  /// No description provided for @adminUrbanTimeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'HH:MM'**
+  String get adminUrbanTimeFormat;
+
+  /// No description provided for @adminMetroPreviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the unified source data.'**
+  String get adminMetroPreviewLoadError;
+
+  /// No description provided for @adminMetroPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro data preview'**
+  String get adminMetroPreviewTitle;
+
+  /// No description provided for @adminPreviewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only'**
+  String get adminPreviewOnly;
+
+  /// No description provided for @adminMetroPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Metro data is for administrative preview only. Stations are unverified and are not shown to passengers. Times and fares are estimates, not live operating data.'**
+  String get adminMetroPreviewNotice;
+
+  /// No description provided for @adminMetroPositionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total station positions: {count}'**
+  String adminMetroPositionCount(Object count);
+
+  /// No description provided for @adminMetroUniqueStationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique stations after counting transfers once: {count}'**
+  String adminMetroUniqueStationCount(Object count);
+
+  /// No description provided for @adminMetroLineStationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}: {count} stations'**
+  String adminMetroLineStationCount(Object count, Object line);
+
+  /// No description provided for @adminMetroPlannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the shortest route'**
+  String get adminMetroPlannerTitle;
+
+  /// No description provided for @adminMetroFromStation.
+  ///
+  /// In en, this message translates to:
+  /// **'From station'**
+  String get adminMetroFromStation;
+
+  /// No description provided for @adminMetroToStation.
+  ///
+  /// In en, this message translates to:
+  /// **'To station'**
+  String get adminMetroToStation;
+
+  /// No description provided for @adminMetroFareCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket category'**
+  String get adminMetroFareCategory;
+
+  /// No description provided for @adminMetroFareStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get adminMetroFareStandard;
+
+  /// No description provided for @adminMetroFareSeniorMilitaryPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniors 60+ / military / police'**
+  String get adminMetroFareSeniorMilitaryPolice;
+
+  /// No description provided for @adminMetroFareAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get adminMetroFareAccessibility;
+
+  /// No description provided for @adminMetroTransferAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer at {station}'**
+  String adminMetroTransferAt(Object station);
+
+  /// No description provided for @adminMetroExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation examples'**
+  String get adminMetroExamples;
+
+  /// No description provided for @adminMetroOperatingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated operating times'**
+  String get adminMetroOperatingHours;
+
+  /// No description provided for @adminMetroFirstTripEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated first trip: 05:15 AM'**
+  String get adminMetroFirstTripEstimate;
+
+  /// No description provided for @adminMetroLastTripEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated last trip: 12:30 AM'**
+  String get adminMetroLastTripEstimate;
+
+  /// No description provided for @adminMetroPeakFrequencyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated peak frequency: 4-6 minutes'**
+  String get adminMetroPeakFrequencyEstimate;
+
+  /// No description provided for @adminMetroNightFrequencyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated nighttime frequency: 8-10 minutes'**
+  String get adminMetroNightFrequencyEstimate;
+
+  /// No description provided for @adminMetroJourneyDurationEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated full journey on line {line}: about {minutes} minutes'**
+  String adminMetroJourneyDurationEstimate(Object line, Object minutes);
+
+  /// No description provided for @adminMetroEstimatedFares.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated fares for preview'**
+  String get adminMetroEstimatedFares;
+
+  /// No description provided for @adminMetroFareBandEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}-{max} stations: {standard} EGP, discounted {discounted} EGP (estimated)'**
+  String adminMetroFareBandEstimate(
+    Object discounted,
+    Object max,
+    Object min,
+    Object standard,
+  );
+
+  /// No description provided for @adminMetroAccessibilityFareEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility fare: 5 EGP for any number of stations (estimated)'**
+  String get adminMetroAccessibilityFareEstimate;
+
+  /// No description provided for @adminMetroMonthlyPassEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly pass - 60 trips (estimated)'**
+  String get adminMetroMonthlyPassEstimate;
+
+  /// No description provided for @adminMetroFareEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} EGP (estimated)'**
+  String adminMetroFareEstimate(Object price);
+
+  /// No description provided for @adminMetroStationGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate: {name}'**
+  String adminMetroStationGovernorate(Object name);
+
+  /// No description provided for @adminMetroStationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {type}'**
+  String adminMetroStationType(Object type);
+
+  /// No description provided for @adminMetroStationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line: {line}'**
+  String adminMetroStationLine(Object line);
+
+  /// No description provided for @adminMetroStationTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer: {transfer}'**
+  String adminMetroStationTransfer(Object transfer);
+
+  /// No description provided for @adminMetroStationVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminMetroStationVerified;
+
+  /// No description provided for @adminMetroStationUnverifiedEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified - estimated'**
+  String get adminMetroStationUnverifiedEstimate;
+
+  /// No description provided for @adminMetroLineOneRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Line 1 - حلوان - المرج الجديدة'**
+  String get adminMetroLineOneRoute;
+
+  /// No description provided for @adminMetroLineTwoRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Line 2 - شبرا الخيمة - المنيب'**
+  String get adminMetroLineTwoRoute;
+
+  /// No description provided for @adminMetroLineThreeRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Line 3 - عدلي منصور - جامعة القاهرة / الكيت كات'**
+  String get adminMetroLineThreeRoute;
+
+  /// No description provided for @adminMetroLineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{route} ({count} stations)'**
+  String adminMetroLineTitle(Object count, Object route);
+
+  /// No description provided for @adminMetroLineThreeBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Rod El-Farag branch: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nCairo University branch: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.'**
+  String get adminMetroLineThreeBranches;
+
+  /// No description provided for @adminMetroJourneySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to} = {count} stations = {fare}'**
+  String adminMetroJourneySummary(
+    Object count,
+    Object fare,
+    Object from,
+    Object to,
+  );
+
+  /// No description provided for @adminMetroEstimatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get adminMetroEstimatedLabel;
+
+  /// No description provided for @adminMetroFareBandFare.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} EGP'**
+  String adminMetroFareBandFare(Object price);
+
+  /// No description provided for @adminMetroYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get adminMetroYes;
+
+  /// No description provided for @adminMetroNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get adminMetroNo;
+
+  /// No description provided for @adminDuplicateReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate station report'**
+  String get adminDuplicateReportTitle;
+
+  /// No description provided for @adminDuplicateReportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic merging is limited to unified-source stations with exactly matching names less than 100 metres apart. Only the alias record is hidden; no record is deleted. All other cases remain for manual review.'**
+  String get adminDuplicateReportDescription;
+
+  /// No description provided for @adminDuplicateSeedLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the unified station list.'**
+  String get adminDuplicateSeedLoadError;
+
+  /// No description provided for @adminDuplicateCloudLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Firestore stations.'**
+  String get adminDuplicateCloudLoadError;
+
+  /// No description provided for @adminDuplicateAllRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'All station records'**
+  String get adminDuplicateAllRecords;
+
+  /// No description provided for @adminDuplicateAutoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidates for automatic merge'**
+  String get adminDuplicateAutoCandidates;
+
+  /// No description provided for @adminDuplicateManualPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs for manual review'**
+  String get adminDuplicateManualPairs;
+
+  /// No description provided for @adminDuplicateBackToStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to stations'**
+  String get adminDuplicateBackToStations;
+
+  /// No description provided for @adminDuplicateMergeInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging safely...'**
+  String get adminDuplicateMergeInProgress;
+
+  /// No description provided for @adminDuplicateMergeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Run safe bulk merge'**
+  String get adminDuplicateMergeAll;
+
+  /// No description provided for @adminDuplicateSuggestedMerges.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested automatic merges'**
+  String get adminDuplicateSuggestedMerges;
+
+  /// No description provided for @adminDuplicateCanonicalExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The canonical station is selected by declared coordinate precision when available, then source priority, then OSM node type. A stable ID breaks ties to keep the result deterministic.'**
+  String get adminDuplicateCanonicalExplanation;
+
+  /// No description provided for @adminDuplicateNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs manual review'**
+  String get adminDuplicateNeedsReview;
+
+  /// No description provided for @adminDuplicateNoReviewPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no pairs needing manual review.'**
+  String get adminDuplicateNoReviewPairs;
+
+  /// No description provided for @adminDuplicateDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} m'**
+  String adminDuplicateDistance(Object distance);
+
+  /// No description provided for @adminDuplicateCanonicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Canonical: {id}'**
+  String adminDuplicateCanonicalId(Object id);
+
+  /// No description provided for @adminDuplicateAliasId.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be hidden as an alias: {id}'**
+  String adminDuplicateAliasId(Object id);
+
+  /// No description provided for @adminDuplicateCanonicalCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Canonical coordinates: {lat}, {lng}'**
+  String adminDuplicateCanonicalCoordinates(Object lat, Object lng);
+
+  /// No description provided for @adminDuplicateNameUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Name unavailable'**
+  String get adminDuplicateNameUnavailable;
+
+  /// No description provided for @adminDuplicateGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate: {name}'**
+  String adminDuplicateGovernorate(Object name);
+
+  /// No description provided for @adminDuplicateGovernorateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get adminDuplicateGovernorateUnknown;
+
+  /// No description provided for @adminDuplicateCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates: {lat}, {lng}'**
+  String adminDuplicateCoordinates(Object lat, Object lng);
+
+  /// No description provided for @adminDuplicateId.
+  ///
+  /// In en, this message translates to:
+  /// **'ID: {id}'**
+  String adminDuplicateId(Object id);
+
+  /// No description provided for @adminDuplicateFromSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From unified source'**
+  String get adminDuplicateFromSource;
+
+  /// No description provided for @adminDuplicateOtherRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Other record'**
+  String get adminDuplicateOtherRecord;
+
+  /// No description provided for @adminDuplicateOutsideSource.
+  ///
+  /// In en, this message translates to:
+  /// **'A record is outside the unified source'**
+  String get adminDuplicateOutsideSource;
+
+  /// No description provided for @adminDuplicateDistanceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance is from 100 to under 500 metres'**
+  String get adminDuplicateDistanceReview;
+
+  /// No description provided for @adminDuplicateNamesDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Names do not match exactly'**
+  String get adminDuplicateNamesDiffer;
+
+  /// No description provided for @adminDuplicateSpatialOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Spatial overlap prevents automatic group merging'**
+  String get adminDuplicateSpatialOverlap;
+
+  /// No description provided for @adminDuplicateLastMergeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Last bulk merge result'**
+  String get adminDuplicateLastMergeResult;
+
+  /// No description provided for @adminDuplicateMergedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs merged and aliases hidden: {count}'**
+  String adminDuplicateMergedCount(Object count);
+
+  /// No description provided for @adminDuplicateRemainingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs remaining for manual review: {count}'**
+  String adminDuplicateRemainingCount(Object count);
+
+  /// No description provided for @adminDuplicateFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations not completed: {count}'**
+  String adminDuplicateFailedCount(Object count);
+
+  /// No description provided for @adminDuplicateConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm safe bulk merge'**
+  String get adminDuplicateConfirmTitle;
+
+  /// No description provided for @adminDuplicateConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {mergeCount} alias records will be hidden, with their links to canonical stations saved in the review log. No documents will be deleted. {reviewCount} pairs will remain for manual review.'**
+  String adminDuplicateConfirmMessage(Object mergeCount, Object reviewCount);
+
+  /// No description provided for @adminDuplicateGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get adminDuplicateGoBack;
+
+  /// No description provided for @adminDuplicateExecute.
+  ///
+  /// In en, this message translates to:
+  /// **'Run merge'**
+  String get adminDuplicateExecute;
+
+  /// No description provided for @adminDuplicateAdminRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as an admin to run the merge.'**
+  String get adminDuplicateAdminRequired;
+
+  /// No description provided for @adminDuplicateMergeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden {count} aliases without deleting records.'**
+  String adminDuplicateMergeSuccess(Object count);
+
+  /// No description provided for @adminDuplicateMergePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden {count} aliases; {failedCount} operations failed. See the report for details.'**
+  String adminDuplicateMergePartial(Object count, Object failedCount);
+
+  /// No description provided for @adminDuplicateMergeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge failed.'**
+  String get adminDuplicateMergeError;
+
+  /// No description provided for @adminReportedDelayRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported delay: {from} → {to}'**
+  String adminReportedDelayRoute(Object from, Object to);
+
+  /// No description provided for @mapApproximateLocationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate location - verification pending'**
+  String get mapApproximateLocationPending;
+
+  /// No description provided for @notificationsChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip alerts'**
+  String get notificationsChannelName;
+
+  /// No description provided for @notificationsChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule reminders and local alerts for favorite trips'**
+  String get notificationsChannelDescription;
+
+  /// No description provided for @notificationsFavoriteTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder for your favorite trip'**
+  String get notificationsFavoriteTripTitle;
+
+  /// No description provided for @notificationsFavoriteTripBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip to {destination} is scheduled for {time}. Today\'s schedule may differ.'**
+  String notificationsFavoriteTripBody(Object destination, Object time);
+
+  /// No description provided for @notificationsCrowdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowding reports on a favorite line'**
+  String get notificationsCrowdTitle;
+
+  /// No description provided for @notificationsCrowdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} local crowding reports were received for {line}.'**
+  String notificationsCrowdBody(Object count, Object line);
+
+  /// No description provided for @adminTrainEstimatedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated data'**
+  String get adminTrainEstimatedData;
+
+  /// No description provided for @adminTrainExtraStops.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count} stops'**
+  String adminTrainExtraStops(String count);
+
+  /// No description provided for @adminTrainFirstClassFare.
+  ///
+  /// In en, this message translates to:
+  /// **'First class'**
+  String get adminTrainFirstClassFare;
+
+  /// No description provided for @adminTrainSecondClassFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Second class'**
+  String get adminTrainSecondClassFare;
+
+  /// No description provided for @adminTrainCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get adminTrainCurrency;
+
+  /// No description provided for @adminOverviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load dashboard data.'**
+  String get adminOverviewLoadError;
+
+  /// No description provided for @adminOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Egypt Transit Dashboard'**
+  String get adminOverviewTitle;
+
+  /// No description provided for @adminOverviewStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Total stations'**
+  String get adminOverviewStations;
+
+  /// No description provided for @adminOverviewTrainPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Train pairs'**
+  String get adminOverviewTrainPairs;
+
+  /// No description provided for @adminOverviewVerifiedFares.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified fares'**
+  String get adminOverviewVerifiedFares;
+
+  /// No description provided for @adminOverviewVerifiedCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified coordinates'**
+  String get adminOverviewVerifiedCoordinates;
+
+  /// No description provided for @adminOverviewManualReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining for manual review'**
+  String get adminOverviewManualReview;
+
+  /// No description provided for @adminOverviewTransportModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported transport modes'**
+  String get adminOverviewTransportModes;
+
+  /// No description provided for @adminOverviewModeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} modes'**
+  String adminOverviewModeCount(String count);
+
+  /// No description provided for @adminOverviewAddStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add station'**
+  String get adminOverviewAddStation;
+
+  /// No description provided for @adminOverviewAddFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Add fare'**
+  String get adminOverviewAddFare;
+
+  /// No description provided for @adminOverviewTotalTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Total trips'**
+  String get adminOverviewTotalTrips;
+
+  /// No description provided for @adminOverviewLoadingTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading trip total...'**
+  String get adminOverviewLoadingTrips;
+
+  /// No description provided for @adminOverviewTripsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the trip total.'**
+  String get adminOverviewTripsLoadError;
+
+  /// No description provided for @adminOverviewLoadingReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading reports...'**
+  String get adminOverviewLoadingReports;
+
+  /// No description provided for @adminOverviewLoadingRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ratings...'**
+  String get adminOverviewLoadingRatings;
 
   /// No description provided for @adminLiveEventsTitle.
   ///
@@ -3902,6 +6506,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Live updates are unavailable. Check the server token and connection.'**
   String get adminLiveFeedUnavailable;
+
+  /// No description provided for @adminLiveUpdatesDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Live updates are currently disabled.'**
+  String get adminLiveUpdatesDisabled;
 
   /// No description provided for @adminLiveFeedEmpty.
   ///
@@ -4320,7 +6930,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchSharedTransportChooseTwo.
   ///
   /// In en, this message translates to:
-  /// **'Choose two stations for shared transport.'**
+  /// **'There is no direct service between these stations. Try choosing two stations on the same mode.'**
   String get searchSharedTransportChooseTwo;
 
   /// No description provided for @searchMetroStationCodesFailure.
@@ -4413,6 +7023,12 @@ abstract class AppLocalizations {
   /// **'Approximate trip with one transfer'**
   String get approximateOneTransferTrainRoute;
 
+  /// No description provided for @noDirectTrainRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'No direct route is available.'**
+  String get noDirectTrainRoute;
+
   /// No description provided for @approximateFromStation.
   ///
   /// In en, this message translates to:
@@ -4454,42 +7070,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leg {index}: {from} to {to}'**
   String approximateLegLabel(int index, String from, String to);
-
-  /// No description provided for @savedExampleStationMaghagheh.
-  ///
-  /// In en, this message translates to:
-  /// **'Maghagheh Station'**
-  String get savedExampleStationMaghagheh;
-
-  /// No description provided for @savedExampleStationIshnin.
-  ///
-  /// In en, this message translates to:
-  /// **'Ishnin Halt'**
-  String get savedExampleStationIshnin;
-
-  /// No description provided for @savedExampleLineOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Line 1'**
-  String get savedExampleLineOne;
-
-  /// No description provided for @savedExampleLineRoute.
-  ///
-  /// In en, this message translates to:
-  /// **'Dahlaou - New Market'**
-  String get savedExampleLineRoute;
-
-  /// No description provided for @savedExampleSavedRoute.
-  ///
-  /// In en, this message translates to:
-  /// **'Maghagheh Station → Ishnin Halt'**
-  String get savedExampleSavedRoute;
-
-  /// No description provided for @savedExampleSavedRouteSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved route'**
-  String get savedExampleSavedRouteSubtitle;
 
   /// No description provided for @homeOperationalPressureUnavailable.
   ///
@@ -4574,6 +7154,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ticket prices'**
   String get adminPricesTitle;
+
+  /// No description provided for @adminTransportSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update prices and schedules'**
+  String get adminTransportSettingsTitle;
+
+  /// No description provided for @adminTransportSettingsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Each mode\'s settings are saved and propagated to its stations.'**
+  String get adminTransportSettingsDescription;
+
+  /// No description provided for @adminTransportSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings updated for {count} stations'**
+  String adminTransportSettingsSaved(String count);
+
+  /// No description provided for @transportLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {date}'**
+  String transportLastUpdated(String date);
+
+  /// No description provided for @transportPricesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices updated on {date}'**
+  String transportPricesUpdated(String date);
+
+  /// No description provided for @transportModePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode}: EGP {price}'**
+  String transportModePriceLabel(String mode, String price);
+
+  /// No description provided for @transportPricesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Current prices could not be loaded.'**
+  String get transportPricesUnavailable;
 
   /// No description provided for @adminAddPrice.
   ///
@@ -4670,12 +7292,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'City'**
   String get adminCity;
-
-  /// No description provided for @adminGovernorate.
-  ///
-  /// In en, this message translates to:
-  /// **'Governorate'**
-  String get adminGovernorate;
 
   /// No description provided for @adminSelectGovernorate.
   ///
@@ -4880,14 +7496,8 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) => <String>[
-    'ar',
-    'de',
-    'en',
-    'es',
-    'fr',
-    'it',
-  ].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'de', 'en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -4902,12 +7512,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
-    case 'it':
-      return AppLocalizationsIt();
   }
 
   throw FlutterError(

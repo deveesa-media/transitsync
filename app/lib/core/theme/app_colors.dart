@@ -24,7 +24,6 @@ abstract final class AppColors {
   static const successLight = Color(0xFF00B386);
   static const transparent = Color(0x00000000);
 
-  static const appOrange = primary;
   static const tealColor = darkBackground;
   static const cardLight = surface;
   static const card = cardLight;
@@ -48,8 +47,8 @@ abstract final class AppColors {
   static const primaryButtonBorder = primary;
   static const fieldBorder = outlineLight;
   static const buttonShadow = Color(0x00000000);
-  static const accentLight = appOrange;
-  static const accentDark = appOrange;
+  static const accentLight = primary;
+  static const accentDark = primary;
   static const teal = tealColor;
   static const border = outlineLight;
   static const borderDark = outline;
@@ -153,7 +152,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
     required this.metro,
     required this.train,
     required this.bus,
-    required this.microbus,
     required this.walk,
     required this.outline,
     required this.hardShadow,
@@ -165,7 +163,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
   final Color metro;
   final Color train;
   final Color bus;
-  final Color microbus;
   final Color walk;
   final Color outline;
   final Color hardShadow;
@@ -177,7 +174,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
     metro: AppColors.primary,
     train: AppColors.primary,
     bus: AppColors.primary,
-    microbus: AppColors.primary,
     walk: AppColors.mutedOnCard,
     outline: AppColors.border,
     hardShadow: AppColors.border,
@@ -190,7 +186,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
     metro: AppColors.primary,
     train: AppColors.primary,
     bus: AppColors.primary,
-    microbus: AppColors.primary,
     walk: AppColors.mutedOnCardDark,
     outline: AppColors.borderDark,
     hardShadow: AppColors.borderDark,
@@ -204,7 +199,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
     Color? metro,
     Color? train,
     Color? bus,
-    Color? microbus,
     Color? walk,
     Color? outline,
     Color? hardShadow,
@@ -216,7 +210,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
       metro: metro ?? this.metro,
       train: train ?? this.train,
       bus: bus ?? this.bus,
-      microbus: microbus ?? this.microbus,
       walk: walk ?? this.walk,
       outline: outline ?? this.outline,
       hardShadow: hardShadow ?? this.hardShadow,
@@ -233,7 +226,6 @@ class TransitColors extends ThemeExtension<TransitColors> {
       metro: Color.lerp(metro, other.metro, t)!,
       train: Color.lerp(train, other.train, t)!,
       bus: Color.lerp(bus, other.bus, t)!,
-      microbus: Color.lerp(microbus, other.microbus, t)!,
       walk: Color.lerp(walk, other.walk, t)!,
       outline: Color.lerp(outline, other.outline, t)!,
       hardShadow: Color.lerp(hardShadow, other.hardShadow, t)!,

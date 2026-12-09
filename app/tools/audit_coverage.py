@@ -9,7 +9,7 @@ from pathlib import Path
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = APP_ROOT / "assets" / "data" / "transit_data.json"
-TRANSPORT_TYPES = ("metro", "train", "tram", "bus", "microbus", "ferry")
+TRANSPORT_TYPES = ("metro", "train", "tram", "bus", "ferry")
 
 
 def city_key(value):

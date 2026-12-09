@@ -67,9 +67,6 @@ class _TransitSyncAppState extends State<TransitSyncApp> {
           supportedLocales: const [
             Locale('ar'),
             Locale('en'),
-            Locale('fr'),
-            Locale('de'),
-            Locale('it'),
           ],
           home: _PreferencesError(
             error: snapshot.error!,

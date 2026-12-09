@@ -1,47 +1,117 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'dart:math' as math;
+
+import '../../core/motion/motion_tokens.dart';
 import '../../core/models/map_journey.dart';
+import '../../core/models/transit_data.dart';
+import '../../core/models/trip.dart';
+import '../../core/providers/journey_planner_provider.dart';
+import '../../core/providers/nearby_stations_provider.dart';
+import '../../core/services/journey_planner.dart';
+import '../../core/services/carbon_service.dart';
+import '../../core/utils/arabic_normalize.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../theme/app_theme.dart';
 import '../../services/ai_service.dart';
+import '../../services/transit_assistant_nlu.dart';
+
+const _assistantStopWords = <String>{
+  'from',
+  'the',
+  'to',
+  'with',
+  'trip',
+  'route',
+  'cheapest',
+  'cheap',
+  'affordable',
+  'budget',
+  'fastest',
+  'fast',
+  'quick',
+  'quickly',
+  'quickest',
+  'journey',
+  'station',
+  'nearest',
+  'closest',
+  'my',
+  'me',
+  'vers',
+  'nach',
+  'von',
+  'proche',
+  'trajet',
+  'fahrt',
+  'günstig',
+  'schnell',
+  'de',
+  'depuis',
+  'je',
+  'veux',
+  'aller',
+  'ich',
+  'will',
+  'la',
+  'plus',
+  'rapide',
+  'rapidement',
+  'moins',
+  'cher',
+  'bon',
+  'marche',
+  'billig',
+  'gunstig',
+  'green',
+  'vert',
+  'grun',
+  'من',
+  'الى',
+  'الي',
+  'لمحطه',
+  'لمحطة',
+  'محطه',
+  'محطة',
+  'رحله',
+  'رحلة',
+  'ارخص',
+  'أرخص',
+  'اسرع',
+  'أسرع',
+  'رخيص',
+  'رخيصة',
+  'بسرعة',
+  'بسرعه',
+  'سريع',
+  'سريعة',
+  'اقتصادي',
+};
 
 CustomTransitionPage<void> aiChatPage({required GoRouterState state}) =>
     CustomTransitionPage<void>(
       key: state.pageKey,
       child: const AiChatScreen(),
-      transitionDuration: const Duration(milliseconds: 300),
-      reverseTransitionDuration: const Duration(milliseconds: 300),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final transition = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutCubic,
-          reverseCurve: Curves.easeOutCubic,
-        );
-        return FadeTransition(
-          opacity: transition,
-          child: SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 0.02),
-              end: Offset.zero,
-            ).animate(transition),
-            child: child,
-          ),
-        );
-      },
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+          child,
     );
 
-class AiChatScreen extends StatefulWidget {
+class AiChatScreen extends ConsumerStatefulWidget {
   const AiChatScreen({super.key, this.aiService});
 
   final AiService? aiService;
 
   @override
-  State<AiChatScreen> createState() => _AiChatScreenState();
+  ConsumerState<AiChatScreen> createState() => _AiChatScreenState();
 }
 
-class _AiChatScreenState extends State<AiChatScreen> {
+class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   late final AiService _aiService;
   final _controller = TextEditingController();
   final _fromController = TextEditingController();
@@ -51,6 +121,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
   final Set<String> _reportedArrivalScheduleIds = {};
   final Set<String> _reportedDelayScheduleIds = {};
   final Set<String> _reportingScheduleIds = {};
+  ({String fromId, String toId})? _lastRoute;
   bool _sending = false;
 
   @override
@@ -118,6 +189,13 @@ class _AiChatScreenState extends State<AiChatScreen> {
     _scrollToEnd();
 
     try {
+      final localAnswer = await _answerLocalTripQuestion(question);
+      if (localAnswer != null) {
+        if (!mounted) return;
+        setState(() => _messages.add(localAnswer));
+        _scrollToEnd();
+        return;
+      }
       final response = await _aiService.askRoute(
         question,
         conversationContext: conversationContext,
@@ -141,9 +219,349 @@ class _AiChatScreenState extends State<AiChatScreen> {
         ),
       );
       _scrollToEnd();
+    } on Exception catch (error) {
+      if (!mounted) return;
+      setState(() => _messages.add(_ChatMessage(text: error.toString())));
+      _scrollToEnd();
     } finally {
       if (mounted) setState(() => _sending = false);
     }
+  }
+
+  Future<_ChatMessage?> _answerLocalTripQuestion(String question) async {
+    final normalizedQuestion = normalizeArabic(question);
+    final isReverse = RegExp(
+      r'\b(reverse|return|back|vice versa|zuruck|zurück|retour)\b|العكس|الرجوع|ارجع',
+    ).hasMatch(normalizedQuestion);
+    final isNearest = RegExp(
+      r'\b(nearest|closest|near me)\b|اقرب|الأقرب|proche|nahe',
+    ).hasMatch(normalizedQuestion);
+    final isRouteQuestion =
+        isReverse ||
+        isNearest ||
+        TransitAssistantNlu.intentFor(question) ==
+            TransitAssistantIntent.route ||
+        RegExp(
+          r'\b(trip|route|from|to|cheap|cheapest|affordable|budget|fast|fastest|quick|quickly|journey|de|depuis)\b|رحله|رحلة|من |الى |إلى |ارخص|أرخص|اسرع|أسرع|رخيص|بسرعه|بسرعة|سريع|اقتصادي|trajet|fahrt|itineraire|itinéraire|plus rapide|moins cher',
+        ).hasMatch(normalizedQuestion);
+    if (!isRouteQuestion) return null;
+
+    final planner = await ref.read(journeyPlannerProvider.future);
+    if (!mounted) return null;
+    final l10n = context.l10n;
+    final previousRoute = _lastRoute;
+    if (isReverse && previousRoute != null) {
+      final plan = planner.findRoute(
+        TripQuery(fromId: previousRoute.toId, toId: previousRoute.fromId),
+      );
+      if (plan == null || plan.legs.isEmpty) {
+        return _ChatMessage(text: l10n.aiChatNoFinalRoute);
+      }
+      _lastRoute = (fromId: previousRoute.toId, toId: previousRoute.fromId);
+      return _localJourneyMessage(
+        planner,
+        plan,
+        previousRoute.toId,
+        previousRoute.fromId,
+      );
+    }
+
+    if (isNearest) {
+      var position = ref.read(nearbyStationsProvider).position;
+      if (position == null) {
+        await ref.read(nearbyStationsProvider.notifier).locate();
+        if (!mounted) return null;
+        position = ref.read(nearbyStationsProvider).position;
+      }
+      if (position == null) {
+        return _ChatMessage(text: l10n.aiChatNearestUnavailable);
+      }
+      final currentPosition = position;
+      final candidates =
+          planner.dataset.stations
+              .where((station) => station.hasCoordinates)
+              .toList()
+            ..sort((first, second) {
+              final firstDistance = _distanceMeters(
+                currentPosition.latitude,
+                currentPosition.longitude,
+                first.lat,
+                first.lng,
+              );
+              final secondDistance = _distanceMeters(
+                currentPosition.latitude,
+                currentPosition.longitude,
+                second.lat,
+                second.lng,
+              );
+              return firstDistance.compareTo(secondDistance);
+            });
+      if (candidates.isEmpty) {
+        return _ChatMessage(text: l10n.aiChatNearestUnavailable);
+      }
+      final station = candidates.first;
+      final distance = _distanceMeters(
+        currentPosition.latitude,
+        currentPosition.longitude,
+        station.lat,
+        station.lng,
+      ).round();
+      return _ChatMessage(
+        text: l10n.aiChatNearestStation(
+          stationDisplayName(
+            context,
+            station.nameAr,
+            fallbackName: station.nameEn,
+          ),
+          context.localizeDigits(distance.toString()),
+        ),
+      );
+    }
+
+    final mentions = _findStationMentions(question, planner.dataset.stations);
+    if (mentions.length < 2) {
+      final hasEndpointCue = RegExp(
+        r'\b(from|to|vers|nach|von|à|a|de|depuis)\b|من|الى|إلى|لمحطه|لمحطة',
+      ).hasMatch(normalizedQuestion);
+      if (mentions.isEmpty && !hasEndpointCue) {
+        return _ChatMessage(text: l10n.aiChatNeedRoute);
+      }
+      final suggestions = _closestStations(question, planner.dataset.stations)
+          .take(3)
+          .map((station) {
+            return stationDisplayName(
+              context,
+              station.nameAr,
+              fallbackName: station.nameEn,
+            );
+          })
+          .join(', ');
+      if (suggestions.isEmpty) {
+        return _ChatMessage(text: l10n.aiChatNeedRoute);
+      }
+      return _ChatMessage(
+        text: l10n.aiChatStationSuggestions(question, suggestions),
+      );
+    }
+
+    final from = mentions.first;
+    final to = mentions.last;
+    final query = TripQuery(fromId: from.id, toId: to.id);
+    final preference = TransitAssistantNlu.preferenceFor(question);
+    final preferredCategory = switch (preference) {
+      TransitAssistantPreference.fastest => JourneyParetoCategory.fastest,
+      TransitAssistantPreference.cheapest => JourneyParetoCategory.cheapest,
+      TransitAssistantPreference.fastAndCheap => JourneyParetoCategory.balanced,
+      TransitAssistantPreference.greenest => null,
+      null => null,
+    };
+    final preferredPlan = preference == TransitAssistantPreference.greenest
+        ? _greenestPlan(planner.findParetoRoutes(query))
+        : preferredCategory == null
+        ? null
+        : planner
+              .findParetoRoutes(query)
+              .where((option) => option.category == preferredCategory)
+              .firstOrNull
+              ?.plan;
+    final plan = preferredPlan ?? planner.findRoute(query);
+    if (plan == null || plan.legs.isEmpty) {
+      return _ChatMessage(text: l10n.aiChatNoFinalRoute);
+    }
+    _lastRoute = (fromId: from.id, toId: to.id);
+    final message = _localJourneyMessage(planner, plan, from.id, to.id);
+    if (preference == null) return message;
+    return _ChatMessage(
+      text: '${message.text}\n${_assistantPreferenceText(preference)}',
+      journeyPlan: message.journeyPlan,
+      fromId: message.fromId,
+      toId: message.toId,
+    );
+  }
+
+  JourneyPlan? _greenestPlan(List<JourneyParetoOption> options) {
+    const carbonService = CarbonService();
+    JourneyParetoOption? bestOption;
+    double? bestSavings;
+    for (final option in options) {
+      final savings = carbonService.estimatedJourneyCo2SavingsKg(option.plan);
+      if (savings == null || !savings.isFinite) continue;
+      if (bestSavings == null || savings > bestSavings) {
+        bestOption = option;
+        bestSavings = savings;
+      }
+    }
+    return bestOption?.plan;
+  }
+
+  String _assistantPreferenceText(TransitAssistantPreference preference) {
+    final language = context.langCode;
+    return switch ((language, preference)) {
+      ('ar', TransitAssistantPreference.fastest) => 'التفضيل: الأسرع',
+      ('ar', TransitAssistantPreference.cheapest) => 'التفضيل: الأرخص',
+      ('ar', TransitAssistantPreference.fastAndCheap) => 'التفضيل: سريع ورخيص',
+      ('ar', TransitAssistantPreference.greenest) => 'التفضيل: الأقل انبعاثًا',
+      ('fr', TransitAssistantPreference.fastest) =>
+        'Préférence : le plus rapide',
+      ('fr', TransitAssistantPreference.cheapest) =>
+        'Préférence : le moins cher',
+      ('fr', TransitAssistantPreference.fastAndCheap) =>
+        'Préférence : rapide et économique',
+      ('fr', TransitAssistantPreference.greenest) =>
+        'Préférence : le plus écologique',
+      ('de', TransitAssistantPreference.fastest) =>
+        'Präferenz: schnellste Route',
+      ('de', TransitAssistantPreference.cheapest) =>
+        'Präferenz: günstigste Route',
+      ('de', TransitAssistantPreference.fastAndCheap) =>
+        'Präferenz: schnell und günstig',
+      ('de', TransitAssistantPreference.greenest) =>
+        'Präferenz: umweltfreundlichste Route',
+      (_, TransitAssistantPreference.fastest) => 'Preference: fastest',
+      (_, TransitAssistantPreference.cheapest) => 'Preference: cheapest',
+      (_, TransitAssistantPreference.fastAndCheap) =>
+        'Preference: fast + cheap',
+      (_, TransitAssistantPreference.greenest) => 'Preference: greenest',
+    };
+  }
+
+  _ChatMessage _localJourneyMessage(
+    JourneyPlanner planner,
+    JourneyPlan plan,
+    String fromId,
+    String toId,
+  ) {
+    final from = planner.station(fromId)!;
+    final to = planner.station(toId)!;
+    return _ChatMessage(
+      text: context.l10n.aiChatRouteEndpoints(
+        stationDisplayName(context, from.nameAr, fallbackName: from.nameEn),
+        stationDisplayName(context, to.nameAr, fallbackName: to.nameEn),
+      ),
+      journeyPlan: plan,
+      fromId: fromId,
+      toId: toId,
+    );
+  }
+
+  List<TransitStation> _findStationMentions(
+    String question,
+    List<TransitStation> stations,
+  ) {
+    final normalized = normalizeArabic(question);
+    final exact = <({TransitStation station, int start, int end})>[];
+    for (final place in TransitAssistantNlu.findPlaces(question)) {
+      final canonicalName = normalizeArabic(place.name);
+      for (final station in stations) {
+        if (normalizeArabic(station.nameAr) == canonicalName ||
+            normalizeArabic(station.nameEn) == canonicalName) {
+          exact.add((station: station, start: place.start, end: place.end));
+          break;
+        }
+      }
+    }
+    for (final station in stations) {
+      for (final alias in [station.nameAr, station.nameEn]) {
+        final candidate = normalizeArabic(alias);
+        if (candidate.isEmpty) continue;
+        final start = normalized.indexOf(candidate);
+        if (start >= 0) {
+          exact.add((
+            station: station,
+            start: start,
+            end: start + candidate.length,
+          ));
+        }
+      }
+    }
+    exact.sort((a, b) {
+      final byStart = a.start.compareTo(b.start);
+      return byStart != 0 ? byStart : b.end.compareTo(a.end);
+    });
+    final matches = <TransitStation>[];
+    final matchedStarts = <String, int>{};
+    var end = -1;
+    for (final match in exact) {
+      if (match.start < end ||
+          matches.any((station) => station.id == match.station.id)) {
+        continue;
+      }
+      matches.add(match.station);
+      matchedStarts[match.station.id] = match.start;
+      end = match.end;
+    }
+    if (matches.length >= 2) return matches;
+
+    final words = normalized
+        .split(' ')
+        .where((word) => word.length > 2 && !_assistantStopWords.contains(word))
+        .toList();
+    final fuzzy = <({TransitStation station, int score, int start})>[];
+    for (final station in stations) {
+      if (matches.any((match) => match.id == station.id)) continue;
+      var best = 99;
+      var bestStart = normalized.length;
+      for (final alias in [station.nameAr, station.nameEn]) {
+        for (final aliasWord in normalizeArabic(alias).split(' ')) {
+          if (aliasWord.length < 3) continue;
+          for (final word in words) {
+            final distance = _levenshtein(aliasWord, word);
+            final start = normalized.indexOf(word);
+            if (distance < best || (distance == best && start < bestStart)) {
+              best = distance;
+              bestStart = start;
+            }
+          }
+        }
+      }
+      if (best <= 2) {
+        fuzzy.add((station: station, score: best, start: bestStart));
+      }
+    }
+    fuzzy.sort((a, b) {
+      final byScore = a.score.compareTo(b.score);
+      return byScore != 0 ? byScore : a.start.compareTo(b.start);
+    });
+    if (matches.isNotEmpty && fuzzy.isNotEmpty) {
+      final fuzzyMatch = fuzzy.first;
+      final exactStart = matchedStarts[matches.first.id] ?? normalized.length;
+      if (fuzzyMatch.start < exactStart) {
+        matches.insert(0, fuzzyMatch.station);
+      } else {
+        matches.add(fuzzyMatch.station);
+      }
+    } else if (fuzzy.length >= 2) {
+      final firstTwo = fuzzy.take(2).toList()
+        ..sort((a, b) => a.start.compareTo(b.start));
+      matches.addAll(firstTwo.map((match) => match.station));
+    }
+    return matches;
+  }
+
+  List<TransitStation> _closestStations(
+    String question,
+    List<TransitStation> stations,
+  ) {
+    final words = normalizeArabic(question)
+        .split(' ')
+        .where(
+          (word) => word.length > 2 && !_assistantStopWords.contains(word),
+        );
+    final ranked = <({TransitStation station, int score})>[];
+    for (final station in stations) {
+      var best = 99;
+      for (final alias in [station.nameAr, station.nameEn]) {
+        for (final aliasWord in normalizeArabic(alias).split(' ')) {
+          for (final word in words) {
+            final score = _levenshtein(aliasWord, word);
+            if (score < best) best = score;
+          }
+        }
+      }
+      ranked.add((station: station, score: best));
+    }
+    ranked.sort((a, b) => a.score.compareTo(b.score));
+    return ranked.map((item) => item.station).toList(growable: false);
   }
 
   String _assistantText(RouteChatResponse response) {
@@ -207,6 +625,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   Future<int?> _askDelayMinutes() => showDialog<int>(
     context: context,
+    animationStyle: AnimationStyle.noAnimation,
     builder: (_) => const _DelayMinutesDialog(),
   );
 
@@ -273,11 +692,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
   void _scrollToEnd() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scrollController.hasClients) return;
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOutCubic,
-      );
+      _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
     });
   }
 
@@ -288,6 +703,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.aiChatTitle),
+        leading: IconButton(
+          tooltip: context.l10n.navigationBack,
+          onPressed: () => context.pop(),
+          icon: const Icon(Icons.arrow_back),
+        ),
         toolbarHeight: kToolbarHeight,
         foregroundColor: appBarForeground,
         backgroundColor: appBarColor,
@@ -303,9 +723,6 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 controller: _scrollController,
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _MessageBubble(
-                    message: _ChatMessage(text: context.l10n.aiChatWelcome),
-                  ),
                   for (final message in _messages) _buildMessageBubble(message),
                 ],
               ),
@@ -362,30 +779,69 @@ class _AiChatScreenState extends State<AiChatScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: TextField(
-                      key: const ValueKey('ai-chat-input'),
-                      controller: _controller,
-                      textDirection: Directionality.of(context),
-                      minLines: 1,
-                      maxLines: 4,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: InputDecoration(
-                        hintText: context.l10n.aiChatQuestionHint,
-                        border: const OutlineInputBorder(),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      ActionChip(
+                        chipAnimationStyle: MotionTokens.noAnimationChipStyle,
+                        label: Text(context.l10n.aiChatQuickNearest),
+                        onPressed: _sending
+                            ? null
+                            : () => _submitQuestion(
+                                context.l10n.aiChatQuickNearest,
+                              ),
                       ),
-                    ),
+                      ActionChip(
+                        chipAnimationStyle: MotionTokens.noAnimationChipStyle,
+                        label: Text(context.l10n.aiChatQuickCheapest),
+                        onPressed: _sending
+                            ? null
+                            : () => _submitQuestion(
+                                context.l10n.aiChatQuickCheapest,
+                              ),
+                      ),
+                      ActionChip(
+                        chipAnimationStyle: MotionTokens.noAnimationChipStyle,
+                        label: Text(context.l10n.aiChatQuickFastest),
+                        onPressed: _sending
+                            ? null
+                            : () => _submitQuestion(
+                                context.l10n.aiChatQuickFastest,
+                              ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    key: const ValueKey('ai-chat-send'),
-                    tooltip: context.l10n.aiChatSendQuestion,
-                    onPressed: _sending ? null : _send,
-                    icon: const Icon(Icons.send),
+                  const SizedBox(height: 8),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          key: const ValueKey('ai-chat-input'),
+                          controller: _controller,
+                          textDirection: Directionality.of(context),
+                          minLines: 1,
+                          maxLines: 4,
+                          textInputAction: TextInputAction.send,
+                          onSubmitted: (_) => _send(),
+                          decoration: InputDecoration(
+                            hintText: context.l10n.aiChatQuestionHint,
+                            border: const OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton.filled(
+                        key: const ValueKey('ai-chat-send'),
+                        tooltip: context.l10n.aiChatSendQuestion,
+                        onPressed: _sending ? null : _send,
+                        icon: const Icon(Icons.send),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -398,12 +854,65 @@ class _AiChatScreenState extends State<AiChatScreen> {
 }
 
 class _ChatMessage {
-  const _ChatMessage({required this.text, this.isUser = false, this.route});
+  const _ChatMessage({
+    required this.text,
+    this.isUser = false,
+    this.route,
+    this.journeyPlan,
+    this.fromId,
+    this.toId,
+  });
 
   final String text;
   final bool isUser;
   final RouteChatResponse? route;
+  final JourneyPlan? journeyPlan;
+  final String? fromId;
+  final String? toId;
 }
+
+int _levenshtein(String first, String second) {
+  final firstRunes = first.runes.toList(growable: false);
+  final secondRunes = second.runes.toList(growable: false);
+  var previous = List<int>.generate(secondRunes.length + 1, (index) => index);
+  for (var i = 0; i < firstRunes.length; i++) {
+    final current = List<int>.filled(secondRunes.length + 1, 0);
+    current[0] = i + 1;
+    for (var j = 0; j < secondRunes.length; j++) {
+      final cost = firstRunes[i] == secondRunes[j] ? 0 : 1;
+      current[j + 1] = math
+          .min(
+            math.min(current[j] + 1, previous[j + 1] + 1),
+            previous[j] + cost,
+          )
+          .toInt();
+    }
+    previous = current;
+  }
+  return previous.last;
+}
+
+double _distanceMeters(
+  double firstLatitude,
+  double firstLongitude,
+  double secondLatitude,
+  double secondLongitude,
+) {
+  const earthRadiusMeters = 6371000.0;
+  final latitudeDelta = _radians(secondLatitude - firstLatitude);
+  final longitudeDelta = _radians(secondLongitude - firstLongitude);
+  final haversine =
+      math.pow(math.sin(latitudeDelta / 2), 2) +
+      math.cos(_radians(firstLatitude)) *
+          math.cos(_radians(secondLatitude)) *
+          math.pow(math.sin(longitudeDelta / 2), 2);
+  return (earthRadiusMeters *
+          2 *
+          math.atan2(math.sqrt(haversine), math.sqrt(1 - haversine)))
+      .toDouble();
+}
+
+double _radians(double degrees) => degrees * math.pi / 180;
 
 class _DelayMinutesDialog extends StatefulWidget {
   const _DelayMinutesDialog();
@@ -516,10 +1025,60 @@ class _MessageBubble extends StatelessWidget {
                     onReportArrival: onReportArrival,
                     onReportDelay: onReportDelay,
                   ),
+                if (message.journeyPlan != null &&
+                    message.fromId != null &&
+                    message.toId != null)
+                  _LocalJourneySummary(
+                    plan: message.journeyPlan!,
+                    fromId: message.fromId!,
+                    toId: message.toId!,
+                  ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LocalJourneySummary extends StatelessWidget {
+  const _LocalJourneySummary({
+    required this.plan,
+    required this.fromId,
+    required this.toId,
+  });
+
+  final JourneyPlan plan;
+  final String fromId;
+  final String toId;
+
+  @override
+  Widget build(BuildContext context) {
+    final formatter = NumberFormat.decimalPattern(context.langCode);
+    final fare = plan.totalPriceEgp == null
+        ? context.l10n.priceNotAvailable
+        : formatter.format(plan.totalPriceEgp);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(context.l10n.journeyTotalPrice(fare)),
+          Text(context.l10n.aiChatDurationLabel(plan.totalMinutes)),
+          Text(context.l10n.aiChatTransfersLabel(plan.legs.length - 1)),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.push(
+              Uri(
+                path: '/search/results',
+                queryParameters: {'from': fromId, 'to': toId},
+              ).toString(),
+            ),
+            icon: const Icon(Icons.route_outlined),
+            label: Text(context.l10n.aiChatRouteButton),
+          ),
+        ],
       ),
     );
   }
@@ -587,18 +1146,21 @@ class _RouteSummary extends StatelessWidget {
             children: [
               if (route.stationsCount != null)
                 Chip(
+                  chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                   label: Text(
                     context.l10n.aiChatStationsCount(route.stationsCount!),
                   ),
                 ),
               if (route.durationMin != null)
                 Chip(
+                  chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                   label: Text(
                     context.l10n.aiChatDurationLabel(route.durationMin!),
                   ),
                 ),
               if (route.transfers != null)
                 Chip(
+                  chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                   label: Text(
                     context.l10n.aiChatTransfersLabel(route.transfers!),
                   ),
@@ -748,7 +1310,6 @@ class _TransportCompareCard extends StatelessWidget {
 
 String _transportModeName(BuildContext context, String mode) => switch (mode) {
   'train' => context.l10n.transportTrain,
-  'microbus' => context.l10n.transportMicrobus,
   'bus' => context.l10n.transportBus,
   _ => mode,
 };

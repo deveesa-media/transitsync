@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/enums.dart';
+import '../models/transit_data.dart';
 import '../theme/app_colors.dart';
 import '../utils/context_extensions.dart';
 
@@ -10,10 +11,9 @@ extension TransitModeUi on TransitMode {
     TransitMode.monorail => Icons.tram,
     TransitMode.electricTrain => Icons.train,
     TransitMode.brt => Icons.directions_bus,
-    TransitMode.train => Icons.train,
+    TransitMode.train => Icons.subway,
     TransitMode.tram => Icons.tram,
     TransitMode.bus => Icons.directions_bus,
-    TransitMode.microbus => Icons.airport_shuttle,
     TransitMode.ferry => Icons.directions_boat,
     TransitMode.walk => Icons.directions_walk,
   };
@@ -26,7 +26,6 @@ extension TransitModeUi on TransitMode {
     TransitMode.train => t.train,
     TransitMode.tram => t.metro,
     TransitMode.bus => t.bus,
-    TransitMode.microbus => t.microbus,
     TransitMode.ferry => t.bus,
     TransitMode.walk => t.walk,
   };
@@ -39,9 +38,22 @@ extension TransitModeUi on TransitMode {
     TransitMode.train => l10n.modeTrain,
     TransitMode.tram => l10n.modeTram,
     TransitMode.bus => l10n.modeBus,
-    TransitMode.microbus => l10n.modeMicrobus,
     TransitMode.ferry => l10n.modeFerry,
     TransitMode.walk => l10n.modeWalk,
+  };
+}
+
+extension TransportTypeModeUi on TransportType {
+  TransitMode get transitMode => switch (this) {
+    TransportType.metro => TransitMode.metro,
+    TransportType.train => TransitMode.train,
+    TransportType.monorail => TransitMode.monorail,
+    TransportType.electricTrain || TransportType.lrt =>
+      TransitMode.electricTrain,
+    TransportType.brt => TransitMode.brt,
+    TransportType.cta || TransportType.tram => TransitMode.tram,
+    TransportType.bus => TransitMode.bus,
+    TransportType.ferry => TransitMode.ferry,
   };
 }
 
@@ -54,8 +66,11 @@ class ModeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = mode.color(context.transit);
-    final onBackground = context.colors.onPrimary;
+    final isTrain = mode == TransitMode.train;
+    final background = isTrain
+        ? AppColors.darkBackground
+        : mode.color(context.transit);
+    final onBackground = isTrain ? AppColors.primary : context.colors.onPrimary;
     return Container(
       width: size,
       height: size,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/core/services/api_service.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/services/trips_api_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,101 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('loads and parses stations from the backend endpoint', () async {
+    late Uri requestUri;
+    final client = MockClient((request) async {
+      requestUri = request.url;
+      return http.Response(
+        jsonEncode([
+          {
+            'id': 'eg-metro-abbassia',
+            'name': 'العباسية',
+            'name_ar': 'العباسية',
+            'name_en': 'Abbassia',
+            'city': 'Cairo',
+            'governorate': 'القاهرة',
+            'last_updated': '2026-11-23',
+            'country': 'EG',
+            'lat': 30.0697625,
+            'lng': 31.2807798,
+            'types': ['metro'],
+            'source': 'open_data',
+          },
+          {
+            'id': 'eg-metro-abbassia',
+            'name': 'نسخة مكررة',
+            'name_ar': 'نسخة مكررة',
+            'name_en': 'Duplicate',
+            'city': 'Cairo',
+            'governorate': 'القاهرة',
+            'last_updated': '2026-11-23',
+            'country': 'EG',
+            'lat': null,
+            'lng': null,
+            'types': ['metro'],
+            'source': 'open_data',
+          },
+          {
+            'id': 'station-without-coordinates',
+            'name': '25 يناير',
+            'name_ar': '25 يناير',
+            'name_en': 'January 25',
+            'city': '',
+            'governorate': '',
+            'last_updated': '',
+            'country': 'EG',
+            'lat': null,
+            'lng': null,
+            'types': [],
+            'source': 'unknown',
+          },
+        ]),
+        200,
+        headers: const {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+    final service = TripsApiService(
+      client: client,
+      baseUrl: 'http://192.168.1.8:8000',
+    );
+
+    final stations = await service.getStations();
+    client.close();
+
+    expect(requestUri.path, '/stations');
+    expect(stations, hasLength(2));
+    expect(stations.first.id, 'eg-metro-abbassia');
+    expect(stations.first.nameAr, 'العباسية');
+    expect(stations.first.lat, 30.0697625);
+    expect(stations.first.lng, 31.2807798);
+    expect(stations.last.id, 'station-without-coordinates');
+    expect(stations.last.hasCoordinates, isFalse);
+  });
+
+  test('stations request times out with a clear API error', () async {
+    final client = MockClient((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      return http.Response('[]', 200);
+    });
+    final service = TripsApiService(
+      client: client,
+      baseUrl: 'http://192.168.1.8:8000',
+      stationsTimeout: const Duration(milliseconds: 1),
+    );
+
+    await expectLater(
+      service.getStations(),
+      throwsA(
+        isA<ApiException>().having(
+          (ApiException error) => error.message,
+          'message',
+          contains('http://192.168.1.8:8000/stations'),
+        ),
+      ),
+    );
+    client.close();
+  });
 
   test(
     'requests trips with backend station codes and parses the response',

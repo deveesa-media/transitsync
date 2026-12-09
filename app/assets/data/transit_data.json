@@ -34,10 +34,20 @@
         "type": "open_data",
         "retrieved_at": "2026-11-23",
         "notes": "Station names and coordinates (stops.txt, 61 stations). The source says all schedules and dates are estimations, so no timetable (routes) is included. Arabic names were added by the TransitSync team. Attribution required; non-commercial use only."
+      },
+      {
+        "id": "google_maps_user_provided",
+        "name": "User-provided Google Maps station coordinates",
+        "publisher": "Google Maps",
+        "url": "https://maps.google.com/?q=27.9339,30.8415",
+        "license": "Google Maps",
+        "type": "google_maps",
+        "retrieved_at": "2026-11-30",
+        "notes": "Single-station coordinates supplied by the user; Abu Qorgas Plus Code WRJC+2P."
       }
     ],
     "counts": {
-      "stations": 817,
+      "stations": 816,
       "lines": 8,
       "routes": 0
     }
@@ -1037,20 +1047,36 @@
       "last_updated": "2026-11-24"
     },
     {
-      "id": "osm-n1022358058",
+      "id": "enr-cairo-aswan-022",
       "name_ar": "المنيا",
-      "name_en": "Al-Minya",
+      "name_en": "Minya",
       "city": "Minya",
       "country": "EG",
-      "lat": 28.0967978,
-      "lng": 30.7534861,
+      "lat": 28.109,
+      "lng": 30.75,
       "types": [
         "train"
       ],
-      "source": "osm",
-      "source_ref": "osm_eg-cairo:n1022358058",
+      "source": "google_maps",
+      "source_ref": "google_maps_user_provided:28.109,30.750",
       "governorate": "المنيا",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-30"
+    },
+    {
+      "id": "enr-cairo-aswan-023",
+      "name_ar": "أبو قرقاص",
+      "name_en": "Abu Qorgas",
+      "city": "Abu Qirqas",
+      "country": "EG",
+      "lat": 27.9339,
+      "lng": 30.8415,
+      "types": [
+        "train"
+      ],
+      "source": "google_maps",
+      "source_ref": "google_maps_user_provided:WRJC+2P",
+      "governorate": "المنيا",
+      "last_updated": "2026-11-30"
     },
     {
       "id": "osm-n1125997846",
@@ -11509,22 +11535,6 @@
       "last_updated": "2026-11-24"
     },
     {
-      "id": "osm-way-1414257449",
-      "name_ar": "موقف ميكروباص هايبر - الشيخ زايد",
-      "name_en": "Hypter One Microbus Station",
-      "city": "Giza",
-      "country": "EG",
-      "lat": 30.029069,
-      "lng": 31.021905,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1414257449",
-      "governorate": "الجيزة",
-      "last_updated": "2026-11-24"
-    },
-    {
       "id": "osm-way-1434034112",
       "name_ar": "الموقف الإقليمي الجديد",
       "name_en": "الموقف الإقليمي الجديد",
@@ -12914,22 +12924,6 @@
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-228959912",
       "governorate": "كفر الشيخ",
-      "last_updated": "2026-11-24"
-    },
-    {
-      "id": "osm-way-248165305",
-      "name_ar": "موقف الميكروباص الجديد",
-      "name_en": "New microbus station",
-      "city": "Giza",
-      "country": "EG",
-      "lat": 29.968477,
-      "lng": 30.937759,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-way-248165305",
-      "governorate": "الجيزة",
       "last_updated": "2026-11-24"
     },
     {
@@ -15817,7 +15811,8 @@
         "osm-n520513717",
         "osm-n1018818485",
         "osm-n321239620",
-        "osm-n1022358058"
+        "enr-cairo-aswan-022",
+        "enr-cairo-aswan-023"
       ],
       "source": "osm",
       "source_ref": "osm_eg-cairo:r280689"

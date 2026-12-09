@@ -47,9 +47,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get transportTrain => 'قطار';
 
   @override
-  String get transportMicrobus => 'ميكروباص';
-
-  @override
   String get transportBus => 'أتوبيس';
 
   @override
@@ -58,7 +55,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get transportCompareNoFare => 'السعر غير متاح';
+  String get transportCompareNoFare => 'لا توجد قيمة سعر موثقة لهذا المسار';
 
   @override
   String transportCompareDeparture(String time) {
@@ -66,7 +63,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get transportCompareNoSchedule => 'مواعيد موثقة غير متاحة حالياً';
+  String get transportCompareNoSchedule => 'لا توجد مواعيد موثقة لهذا الخط';
 
   @override
   String transportCompareRecommendation(String mode, String reason) {
@@ -101,36 +98,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNearestTitle => 'أقرب محطة ليك';
 
   @override
-  String get homeLineSharaElKheimaToElAteeb => 'شرا الخيمة - العطيب';
-
-  @override
-  String get homeLineDahlauToNewMarket => 'دحلاو - السوق الجديد';
-
-  @override
   String homeLineStationCount(String count) {
     return '$count محطة';
   }
 
   @override
-  String get homeStationMaghagheh => 'مغاغة';
-
-  @override
-  String get homeStationIshninHalt => 'محطة إشنين';
-
-  @override
-  String get homeStationAbaAlWaqf => 'محطة أبا الوقف';
-
-  @override
-  String get homeStationAlFant => 'الفنت';
-
-  @override
-  String get homeStationBeniMazar => 'بني مزار';
-
-  @override
   String get meetingPointPrompt => 'اختر نقطة التقابل';
-
-  @override
-  String get homeStationMinya => 'المنيا';
 
   @override
   String get homeOperationalPressureTitle => 'مؤشر الضغط التشغيلي';
@@ -196,11 +169,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get greaterCairo => 'القاهرة الكبرى';
 
   @override
-  String get comingSoon => 'قريبًا';
-
-  @override
   String mapPartialStationsNotice(int count) {
-    return '$count محطات متاحة - باقي المحطات قريبًا.';
+    return 'المحطات المدرجة حاليًا: $count.';
   }
 
   @override
@@ -249,6 +219,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'حاول مرة أخرى';
 
   @override
+  String get retryStations => 'حاول تاني';
+
+  @override
+  String stationsConnectionFailed(String url) {
+    return 'مش قادر أوصل للسيرفر على $url - اتأكد إن الكمبيوتر والتليفون على نفس الواي فاي وإن الـ Backend شغال';
+  }
+
+  @override
+  String stationsLoadedCount(int count) {
+    return 'وصلت $count محطة';
+  }
+
+  @override
   String get homeGreeting => 'إلى أين تريد الذهاب اليوم؟';
 
   @override
@@ -279,7 +262,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapAutoCacheUnavailable =>
-      'الحفظ التلقائي للخريطة غير متاح على هذا النظام.';
+      'ميزة الحفظ التلقائي للخريطة لا تعمل على هذا النظام.';
 
   @override
   String get mapClearSaved => 'مسح الخريطة المحفوظة';
@@ -319,7 +302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapDownloadProviderUnavailable =>
-      'التنزيل غير متاح. اضبط مزود مربعات خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات OSM العامة بالجملة.';
+      'اختر مزود مربعات خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات OSM العامة بالجملة.';
 
   @override
   String get mapDownloadFailed =>
@@ -354,6 +337,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseStation => 'اختر مكانًا';
 
   @override
+  String get clearSelection => 'مسح الاختيار';
+
+  @override
+  String get searchNoTripsFromStation => 'لا توجد رحلات متاحة من هذه المحطة';
+
+  @override
+  String get searchNoOriginsToStation => 'لا توجد رحلات متاحة إلى هذه المحطة';
+
+  @override
   String get chooseBothPlaces => 'من فضلك اختر نقطة البداية ووجهتك.';
 
   @override
@@ -369,7 +361,84 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fastestTag => 'الأسرع';
 
   @override
+  String get paretoCheapest => 'الأرخص';
+
+  @override
+  String get paretoGreenest => 'الأقل انبعاثًا';
+
+  @override
+  String get paretoFewestTransfers => 'أقل تبديلات';
+
+  @override
+  String get paretoBalanced => 'متوازن';
+
+  @override
   String get noTrips => 'لم نجد رحلات. جرّب وقتًا آخر.';
+
+  @override
+  String get journeyNoRoute => 'لا توجد رحلة لهذا المسار.';
+
+  @override
+  String journeyTotalPrice(String price) {
+    return 'إجمالي السعر: $price جنيه';
+  }
+
+  @override
+  String get journeyOfflinePrice => 'سعر FINAL دون اتصال';
+
+  @override
+  String journeyTotalDuration(String duration) {
+    return 'إجمالي الوقت: $duration';
+  }
+
+  @override
+  String journeyCarbonEstimate(String amount) {
+    return 'توفير CO2 تقديري مقارنة بالسيارة (خط مستقيم): $amount كجم';
+  }
+
+  @override
+  String journeyTotalCarbonEstimate(String amount) {
+    return 'إجمالي توفير CO2 التقديري مقارنة بالسيارة (خط مستقيم): $amount كجم';
+  }
+
+  @override
+  String get journeyCarbonUnavailable => 'تقدير CO2 غير متاح لهذا المسار.';
+
+  @override
+  String get journeyFareGuidanceOnly =>
+      'إرشاد سعري فقط؛ الجداول ومدد الرحلات غير موثقة.';
+
+  @override
+  String get journeyFareCheckBooking =>
+      'تحقق من موقع حجز السكك الحديدية المصرية (ENR)';
+
+  @override
+  String journeyFareFirstClass(String price) {
+    return 'الدرجة الأولى: $price';
+  }
+
+  @override
+  String journeyFareSecondClass(String price) {
+    return 'الدرجة الثانية: $price';
+  }
+
+  @override
+  String journeyFareFirstTotal(String price) {
+    return 'إجمالي الدرجة الأولى: $price جنيه';
+  }
+
+  @override
+  String journeyFareSecondTotal(String price) {
+    return 'إجمالي الدرجة الثانية: $price جنيه';
+  }
+
+  @override
+  String get journeyFareFirstTotalUnknown =>
+      'إجمالي الدرجة الأولى غير متاح؛ تحقق من موقع ENR.';
+
+  @override
+  String get journeyFareSecondTotalUnknown =>
+      'إجمالي الدرجة الثانية غير متاح؛ تحقق من موقع ENR.';
 
   @override
   String get minUnit => 'دقيقة';
@@ -438,6 +507,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get crowdHigh => 'مزدحم جدًا';
 
   @override
+  String get expectedCrowdingLabel => 'الازدحام المتوقع (حسب الوقت)';
+
+  @override
+  String get expectedCrowdingLight => 'خفيف';
+
+  @override
+  String get expectedCrowdingModerate => 'متوسط';
+
+  @override
+  String get expectedCrowdingBusy => 'مزدحم';
+
+  @override
   String get tripTitle => 'رحلتك';
 
   @override
@@ -450,9 +531,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modeBus => 'الأتوبيس';
-
-  @override
-  String get modeMicrobus => 'الميكروباص';
 
   @override
   String get modeWalk => 'المشي';
@@ -485,10 +563,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeSystem => 'تلقائي';
 
   @override
-  String get themeLight => 'نهاري';
+  String get themeLight => 'وضع نهاري';
 
   @override
-  String get themeDark => 'ليلي';
+  String get themeDark => 'وضع ليلي';
 
   @override
   String get language => 'اللغة';
@@ -506,6 +584,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminTitle => 'لوحة تحكم TransitSync';
 
   @override
+  String get adminNavTrips => 'الرحلات';
+
+  @override
+  String get adminNavReports => 'البلاغات';
+
+  @override
+  String get adminSidebarMissingCoordinates => 'الإحداثيات الناقصة';
+
+  @override
+  String get adminSidebarTrains => 'القطارات';
+
+  @override
+  String get adminTrainRoutesTitle => 'قطارات - مواعيد وأسعار';
+
+  @override
+  String get adminExpandSidebar => 'توسيع الشريط الجانبي';
+
+  @override
+  String get adminCollapseSidebar => 'طي الشريط الجانبي';
+
+  @override
+  String get adminWorkspaceLabel => 'مساحة العمل';
+
+  @override
+  String get adminDashboardSearchHint => 'ابحث في لوحة التحكم...';
+
+  @override
+  String get adminLastTrips => 'آخر الرحلات';
+
+  @override
+  String get adminLastSevenDays => 'الرحلات خلال آخر ٧ أيام';
+
+  @override
+  String get adminNoTripActivity => 'لا توجد رحلات مسجلة خلال آخر ٧ أيام.';
+
+  @override
+  String get adminDashboardTrendUnavailable => 'غير متاح';
+
+  @override
+  String get adminDashboardFirestoreTotal => 'الإجمالي من Firestore';
+
+  @override
+  String get adminDashboardTripCountSource => 'إجمالي مجموعة trips';
+
+  @override
+  String get adminDashboardReportCountSource => 'عدد سجلات البلاغات من API';
+
+  @override
+  String get adminDashboardUserCountUnavailable =>
+      'مصدر عدد المستخدمين غير متصل';
+
+  @override
+  String get adminViewAll => 'عرض الكل';
+
+  @override
+  String get adminRecordId => 'رقم السجل';
+
+  @override
+  String get adminStationCoordinates => 'الإحداثيات';
+
+  @override
+  String get adminStatus => 'الحالة';
+
+  @override
+  String get adminActions => 'الإجراءات';
+
+  @override
+  String get adminStatusActive => 'نشطة';
+
+  @override
+  String get adminStatusInactive => 'غير نشطة';
+
+  @override
+  String get adminAllOption => 'الكل';
+
+  @override
+  String get adminStationSearchHint => 'ابحث باسم المحطة';
+
+  @override
+  String adminPageOfPages(Object page, Object pages) {
+    return 'صفحة $page من $pages';
+  }
+
+  @override
+  String get adminPreviousPage => 'الصفحة السابقة';
+
+  @override
+  String get adminNextPage => 'الصفحة التالية';
+
+  @override
   String get signIn => 'تسجيل الدخول';
 
   @override
@@ -519,10 +687,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldRequired => 'هذا الحقل مطلوب';
-
-  @override
-  String get demoLoginNote =>
-      'تسجيل دخول المسؤول غير متاح حاليًا لعدم اتصال خدمة المصادقة.';
 
   @override
   String get navOverview => 'نظرة عامة';
@@ -671,6 +835,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapTitle => 'خريطة المواصلات';
 
   @override
+  String get priceNotAvailable => 'السعر غير متوفر';
+
+  @override
+  String trainNumberLabel(String number) {
+    return 'قطار $number';
+  }
+
+  @override
   String get mapRegion => 'المدينة';
 
   @override
@@ -735,10 +907,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String mapCompareDistance(String distance) {
+    return 'المسافة: $distance';
+  }
+
+  @override
+  String mapCompareWalkingTime(int minutes) {
+    return 'زمن المشي المتوقع: $minutes دقيقة';
+  }
+
+  @override
+  String mapComparePrice(String price) {
+    return 'السعر: $price';
+  }
+
+  @override
   String get mapStartTrip => 'ابدأ الرحلة';
 
   @override
-  String get mapMeetingPointButton => 'تقابل نقطتين';
+  String get mapMeetingPointButton => 'قارن بين نقطتين';
 
   @override
   String get mapOfflineNotice => 'وضع بدون إنترنت - المحطات متاحة.';
@@ -751,11 +938,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapReload => 'إعادة تحميل الخريطة';
 
   @override
-  String get mapUnavailable => 'الخريطة غير متاحة على هذا الجهاز.';
+  String get mapUnavailable => 'تعذّر تشغيل الخريطة على هذا الجهاز.';
 
   @override
-  String get mapLoadFailure =>
-      'تعذّر تحميل الخريطة. تحقق من الاتصال ثم أعد المحاولة.';
+  String get mapLoadFailure => 'تعذر تحميل الخريطة، تأكد من اتصالك وحاول تاني.';
+
+  @override
+  String get mapCancelLoading => 'إلغاء التحميل';
+
+  @override
+  String get mapLoadCancelled => 'تم إلغاء تحميل الخريطة.';
 
   @override
   String get mapPickerSearchHint => 'ابحث عن مكان أو محطة...';
@@ -829,8 +1021,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nearbyLocationRequired => 'فعّل الموقع عشان نجيب أقرب محطة ليك.';
 
   @override
-  String get nearbyDistanceUnavailable =>
-      'المسافة غير متاحة حتى يتم تفعيل الموقع.';
+  String get nearbyDistanceUnavailable => 'فعّل الموقع لعرض المسافة.';
 
   @override
   String preferencesLoadError(String error) {
@@ -838,8 +1029,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mapOsmAttribution =>
-      'خرائط مجتمعية من OpenStreetMap · © مساهمو OpenStreetMap وليست رسمية';
+  String get mapOsmAttribution => '© مساهمو OpenStreetMap';
 
   @override
   String get mapSourceOfficial => 'مصدر رسمي';
@@ -960,7 +1150,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationDenied =>
-      'الموقع غير متاح أو تم رفض الإذن. يمكنك اختيار محطة يدويًا.';
+      'تعذّر تحديد الموقع أو رُفض الإذن. يمكنك اختيار محطة يدويًا.';
 
   @override
   String get chooseManually => 'سأختار يدويًا';
@@ -976,6 +1166,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsFontSize => 'حجم النص';
+
+  @override
+  String get adminTextScaleSmall => 'صغير';
+
+  @override
+  String get adminTextScaleNormal => 'عادي (افتراضي)';
+
+  @override
+  String get adminTextScaleLarge => 'كبير';
+
+  @override
+  String get adminTextScaleExtraLarge => 'كبير جدا';
 
   @override
   String get settingsWalking => 'تفضيلات المشي';
@@ -1005,7 +1207,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savedItemsTitle => 'المحفوظات';
 
   @override
-  String get savedItemUnavailable => 'غير متاح في بياناتنا الحالية';
+  String get savedItemUnavailable => 'لا توجد تفاصيل محفوظة لهذا العنصر';
 
   @override
   String get cancel => 'إلغاء';
@@ -1113,11 +1315,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stationRegionUnavailable =>
-      'بيانات منطقة المحطة غير متاحة؛ اختر محطة البداية يدويًا.';
+      'اختر محطة البداية يدويًا لتحديد منطقة المحطة.';
 
   @override
   String get mapTilesUnavailable =>
-      'الخريطة غير متاحة دون اتصال، لكن المحطات والخطوط ما زالت ظاهرة.';
+      'الخريطة غير متصلة، لكن المحطات والخطوط ما زالت ظاهرة.';
 
   @override
   String get aiModelComparisonTitle => 'مقارنة WAPE بين النماذج';
@@ -1131,6 +1333,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get aiChatWelcome =>
       'اكتب سؤالك باختصار، مثل: «من مغاغة لمطاي» أو «أقرب محطة ليا».';
+
+  @override
+  String get aiChatQuickNearest => 'أقرب محطة ليا';
+
+  @override
+  String get startJourney => 'ابدأ الرحلة';
+
+  @override
+  String get aiChatQuickCheapest => 'أرخص رحلة';
+
+  @override
+  String get aiChatQuickFastest => 'أسرع رحلة';
+
+  @override
+  String aiChatStationSuggestions(String query, String stations) {
+    return 'لم أجد محطة «$query». هل تقصد: $stations؟';
+  }
+
+  @override
+  String get aiChatNoFinalRoute =>
+      'لم أجد رحلة موثقة بين هاتين المحطتين في بيانات الرحلات.';
+
+  @override
+  String get carbonImpactEmptyExplainer =>
+      'سجّل رحلاتك لعرض عدد الرحلات والمسافة والمال الموفر وتأثيرك على انبعاثات ثاني أكسيد الكربون.';
 
   @override
   String get aiChatNeedRoute =>
@@ -1158,7 +1385,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiChatRouteDetailsUnavailable =>
-      'تفاصيل الخط والتبديل غير متاحة ببيانات موثقة لهذا المسار.';
+      'لا أملك تفاصيل موثقة للخط والتبديل في هذا المسار.';
 
   @override
   String get aiChatClarifyFareOrTime => 'تقصد الأجرة ولا وقت الوصول؟';
@@ -1174,7 +1401,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiChatNearestUnavailable =>
-      'بيانات المحطات الكافية لتحديد أقرب محطة غير متاحة حاليًا.';
+      'لا أملك بيانات محطات موثقة كافية لتحديد أقرب محطة الآن.';
 
   @override
   String get aiChatLineStatusUnavailable =>
@@ -1430,7 +1657,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navPitch => 'العرض التقديمي';
 
   @override
-  String get sourceUnknown => 'المصدر غير متاح';
+  String get sourceUnknown => 'لم يُذكر المصدر';
 
   @override
   String get navMore => 'المزيد';
@@ -1612,8 +1839,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityCarbonTitle => 'الأثر الأخضر للمدينة';
 
   @override
-  String get backendPendingNotice =>
-      'الميزة دي لسه متعملتش من ناحية الخادم، وفريق الباك إند هيعملها قريباً.';
+  String get feedbackStationsUnavailable =>
+      'بيانات محطات الرحلة دي غير متاحة، لذلك لا يمكن إرسال التقييم.';
 
   @override
   String nearestStationOutOfRange(String distance) {
@@ -1771,8 +1998,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get meetingPointApproximate => 'تقدير تقريبي للمشي بخط مستقيم';
 
   @override
-  String get meetingPointWalkOnly =>
-      'أزمنة النقل غير متاحة من بيانات الرحلات؛ المعروض وقت مشي تقريبي فقط.';
+  String get meetingPointWalkOnly => 'يُعرض وقت المشي فقط.';
 
   @override
   String get meetingPointMapFirst => 'الموقع الأول';
@@ -1851,7 +2077,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safetyUnavailableDetails =>
-      'تقييم السائق والإضاءة الحية غير متاحين دون بيانات موثوقة من الخادم.';
+      'يتعذر تحميل تقييم السائق والإضاءة الحية دون بيانات موثوقة من الخادم.';
 
   @override
   String get safetyFactorWalking => 'المشي إلى أقرب محطة';
@@ -1904,8 +2130,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackAdminTitle => 'ملاحظات الركاب';
 
   @override
-  String get feedbackIntro =>
-      'تُحفظ الملاحظة على هذا الجهاز أولًا، ولا تُرسل إلى الخادم حاليًا.';
+  String get feedbackIntro => 'يتم إرسال التقييم إلى الإدارة.';
 
   @override
   String get feedbackChooseTrip => 'اختيار رحلة من السجل';
@@ -1914,7 +2139,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackNoRecentTrips => 'لا توجد رحلات حديثة لتقييمها.';
 
   @override
-  String get feedbackTripUnavailable => 'بيانات المحطة لهذه الرحلة غير متاحة.';
+  String get feedbackTripUnavailable =>
+      'لا توجد تفاصيل محطة موثقة لهذه الرحلة.';
 
   @override
   String get feedbackRating => 'تقييم الرحلة من نجمة إلى خمس نجوم';
@@ -1961,7 +2187,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackLineOptional => 'الخط (اختياري)';
 
   @override
-  String get feedbackLineUnknown => 'غير محدد';
+  String get feedbackLineUnknown => '—';
 
   @override
   String get feedbackNote => 'ملاحظة قصيرة (اختياري)';
@@ -1983,6 +2209,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackSaveFailure => 'تعذّر حفظ الملاحظة على هذا الجهاز.';
 
   @override
+  String get feedbackSubmitFailure =>
+      'تم حفظ التقييم على هذا الجهاز، لكن تعذّر إرساله إلى الإدارة.';
+
+  @override
   String get feedbackSubmitted => 'تم إرسال التقييم بنجاح.';
 
   @override
@@ -1990,6 +2220,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminRatingsEmpty => 'لا توجد تقييمات مرسلة بعد.';
+
+  @override
+  String get adminRatingTripLabel => 'الرحلة';
+
+  @override
+  String get adminRatingDateLabel => 'تاريخ الإرسال';
+
+  @override
+  String get adminRatingUserLabel => 'الراكب';
 
   @override
   String get feedbackUserLabel => 'معرّف المستخدم';
@@ -2162,7 +2401,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safeTripLocationUnavailable =>
-      'الموقع غير متاح. يلزم إذن الموقع وتفعيل الخدمة قبل إعادة المحاولة.';
+      'تعذّر تحديد الموقع. يلزم إذن الموقع وتفعيل الخدمة قبل إعادة المحاولة.';
 
   @override
   String get safeTripArrivalMessage => 'وصلت بالسلامة ✅';
@@ -2223,15 +2462,1247 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminInvalidCredentials => 'بيانات دخول الإدارة غير صحيحة';
 
   @override
+  String get adminFirebaseInitializing => 'جارٍ تهيئة Firebase...';
+
+  @override
+  String get adminFirebaseInitializationFailed =>
+      'تعذرت تهيئة Firebase. راجع إعدادات Firebase للويب ثم أعد تحميل الصفحة.';
+
+  @override
   String get adminServerUnavailable =>
       'تعذر الاتصال بخادم الإدارة. تحقق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get homeUrbanTransitButton => 'خطوط المترو ووسائل النقل الكهربائي';
+
+  @override
+  String get stationDetailsTitle => 'تفاصيل المحطة';
+
+  @override
+  String get stationNoConfirmedDetails => 'لا توجد تفاصيل مؤكدة لهذه المحطة.';
+
+  @override
+  String get stationCoordinatePending => 'إحداثي قيد المراجعة';
+
+  @override
+  String get stationOpenMap => 'افتح على الخريطة';
+
+  @override
+  String get stationOfficialSchedules => 'مواعيد ثابتة من جدول الهيئة';
+
+  @override
+  String get stationUnverifiedSchedule => 'موعد غير موثق من مصدر رسمي';
+
+  @override
+  String get stationDetailsLoadError => 'تعذر تحميل بيانات المحطة حالياً.';
+
+  @override
+  String get stationAddress => 'العنوان';
+
+  @override
+  String get stationAreaCity => 'المنطقة / المدينة';
+
+  @override
+  String get stationNearbyLandmark => 'أقرب معلم';
+
+  @override
+  String get stationUnavailableData => 'غير متوفر في البيانات الحالية';
+
+  @override
+  String get stationCoordinates => 'الإحداثيات';
+
+  @override
+  String get stationSchedulesTitle => 'مواعيد القطارات';
+
+  @override
+  String stationTrainNumber(String number) {
+    return 'قطار $number';
+  }
+
+  @override
+  String get stationNoSchedules => 'لا توجد مواعيد موثقة لهذه المحطة حالياً.';
+
+  @override
+  String get stationSchedulesLoadError => 'تعذر تحميل مواعيد القطارات حالياً.';
+
+  @override
+  String get stationCountryName => 'مصر';
+
+  @override
+  String get currencyEgpShort => 'ج.م';
+
+  @override
+  String get weekdaySunday => 'الأحد';
+
+  @override
+  String get weekdayMonday => 'الاثنين';
+
+  @override
+  String get weekdayTuesday => 'الثلاثاء';
+
+  @override
+  String get weekdayWednesday => 'الأربعاء';
+
+  @override
+  String get weekdayThursday => 'الخميس';
+
+  @override
+  String get weekdayFriday => 'الجمعة';
+
+  @override
+  String get weekdaySaturday => 'السبت';
+
+  @override
+  String get listSeparator => '، ';
+
+  @override
+  String get urbanTransitTitle => 'المترو والنقل الكهربائي';
+
+  @override
+  String get urbanTransitLoadError => 'تعذر تحميل بيانات الخطوط.';
+
+  @override
+  String get urbanTransitLine => 'الخط';
+
+  @override
+  String get fromStation => 'من محطة';
+
+  @override
+  String get toStation => 'إلى محطة';
+
+  @override
+  String get nearbyStationDetails => 'تفاصيل المحطة';
+
+  @override
+  String stationPickerFoundCount(String count) {
+    return 'تم العثور على $count محطة';
+  }
+
+  @override
+  String get navigationBack => 'رجوع';
+
+  @override
+  String get urbanTransitChooseRoute => 'اختر وسيلة النقل والخط ومحطتي الرحلة';
+
+  @override
+  String get urbanTransitNoLines => 'لا توجد خطوط متاحة';
+
+  @override
+  String get urbanTransitStationCount => 'عدد المحطات';
+
+  @override
+  String get urbanTransitNoVerifiedData => 'لا توجد بيانات موثقة لهذه الوسيلة.';
+
+  @override
+  String get urbanTransitChooseDifferentStations => 'اختر محطتين مختلفتين';
+
+  @override
+  String get urbanTransitCoordinates => 'الإحداثيات';
+
+  @override
+  String get urbanTransitFare => 'السعر';
+
+  @override
+  String get urbanTransitPounds => 'جنيه';
+
+  @override
+  String get urbanTransitFirstTrip => 'أول رحلة';
+
+  @override
+  String get urbanTransitLastTrip => 'آخر رحلة';
+
+  @override
+  String get urbanTransitPeakFrequency => 'التكرار وقت الذروة';
+
+  @override
+  String get urbanTransitOffPeakFrequency => 'التكرار خارج الذروة';
+
+  @override
+  String urbanTransitEveryMinutes(String count) {
+    return 'كل $count دقيقة';
+  }
+
+  @override
+  String urbanTransitStationCountValue(String count) {
+    return '$count محطة';
+  }
+
+  @override
+  String get adminOverviewLoading => 'جارٍ تحميل بيانات لوحة التحكم...';
+
+  @override
+  String adminStationSaved(String name) {
+    return 'تم حفظ $name بنجاح';
+  }
+
+  @override
+  String get adminStationSaveError => 'تعذر حفظ المحطة.';
+
+  @override
+  String get adminAddStationTitle => 'إضافة محطة';
+
+  @override
+  String get adminLatitudeOptional => 'خط العرض (اختياري)';
+
+  @override
+  String get adminLongitudeOptional => 'خط الطول (اختياري)';
+
+  @override
+  String get adminSaving => 'جارٍ الحفظ...';
+
+  @override
+  String get adminFareSaved => 'تم حفظ السعر بنجاح';
+
+  @override
+  String get adminFareSaveError => 'تعذر حفظ السعر.';
+
+  @override
+  String get adminAddTrainFareTitle => 'إضافة سعر قطار';
+
+  @override
+  String get adminLoadingStations => 'جارٍ تحميل المحطات...';
+
+  @override
+  String get adminFarePriceLabel => 'السعر بالجنيه';
+
+  @override
+  String get adminFareDateLabel => 'التاريخ';
+
+  @override
+  String get adminDateFormatHint => 'YYYY-MM-DD';
+
+  @override
+  String get adminSaveFare => 'حفظ السعر';
+
+  @override
+  String get adminMissingCoordsTitle => 'الإحداثيات الناقصة';
+
+  @override
+  String adminMissingCoordsProgress(String completed, String total) {
+    return '$completed / $total مكتمل';
+  }
+
+  @override
+  String get adminMissingCoordsEmpty => 'لا توجد محطات أخرى بإحداثيات ناقصة.';
+
+  @override
+  String get adminAddCoordinate => 'أضف إحداثي';
+
+  @override
+  String get adminStationNameRequired => 'اسم المحطة مطلوب';
+
+  @override
+  String get adminTransportModeInvalid => 'وسيلة النقل غير صحيحة';
+
+  @override
+  String get adminCityInvalid => 'المدينة غير صحيحة';
+
+  @override
+  String get adminSourceInvalid => 'المصدر غير صحيح';
+
+  @override
+  String get adminLatitudeInvalid => 'يجب أن يكون خط العرض داخل مصر (22–32)';
+
+  @override
+  String get adminLongitudeInvalid => 'يجب أن يكون خط الطول داخل مصر (24–36)';
+
+  @override
+  String get adminCoordinatesBothRequired => 'أدخل خط العرض والطول معًا';
+
+  @override
+  String get adminFareSelectStations => 'اختر محطتي البداية والنهاية';
+
+  @override
+  String get adminFareDifferentStations => 'يجب أن تختلف محطتا القيام والوصول';
+
+  @override
+  String get adminFarePriceRange => 'السعر يجب أن يكون أكبر من 0 وحتى 1000';
+
+  @override
+  String get adminFareDateInvalid => 'صيغة التاريخ غير صحيحة (YYYY-MM-DD)';
+
+  @override
+  String get adminCityMinya => 'المنيا';
+
+  @override
+  String get adminCityCairo => 'القاهرة';
+
+  @override
+  String get adminCityGiza => 'الجيزة';
+
+  @override
+  String get adminCityAlexandria => 'الإسكندرية';
+
+  @override
+  String get adminCityAssiut => 'أسيوط';
+
+  @override
+  String get adminCitySohag => 'سوهاج';
+
+  @override
+  String get adminCityQena => 'قنا';
+
+  @override
+  String get adminCityLuxor => 'الأقصر';
+
+  @override
+  String get adminCityAswan => 'أسوان';
+
+  @override
+  String get adminCityBeniSuef => 'بني سويف';
+
+  @override
+  String get adminCityFaiyum => 'الفيوم';
+
+  @override
+  String get adminRegionGreaterCairo => 'إقليم القاهرة الكبرى';
+
+  @override
+  String get adminRegionAlexandria => 'إقليم الإسكندرية';
+
+  @override
+  String get adminRegionDelta => 'إقليم الدلتا';
+
+  @override
+  String get adminRegionCanalSinai => 'إقليم القناة وسيناء';
+
+  @override
+  String get adminRegionNorthUpperEgypt => 'إقليم شمال الصعيد';
+
+  @override
+  String get adminRegionSouthUpperEgyptRedSea =>
+      'إقليم جنوب الصعيد والبحر الأحمر';
+
+  @override
+  String get adminRegionMatrouh => 'إقليم مطروح';
+
+  @override
+  String get governorateCairo => 'القاهرة';
+
+  @override
+  String get governorateGiza => 'الجيزة';
+
+  @override
+  String get governorateQalyubia => 'القليوبية';
+
+  @override
+  String get governorateAlexandria => 'الإسكندرية';
+
+  @override
+  String get governorateAlexandriaDemo =>
+      'الإسكندرية (تجريبي - بيانات تقديرية)';
+
+  @override
+  String get governorateBeheira => 'البحيرة';
+
+  @override
+  String get governorateMatrouh => 'مطروح';
+
+  @override
+  String get governorateDakahlia => 'الدقهلية';
+
+  @override
+  String get governorateSharqia => 'الشرقية';
+
+  @override
+  String get governorateGharbia => 'الغربية';
+
+  @override
+  String get governorateMonufia => 'المنوفية';
+
+  @override
+  String get governorateKafrElSheikh => 'كفر الشيخ';
+
+  @override
+  String get governorateDamietta => 'دمياط';
+
+  @override
+  String get governoratePortSaid => 'بورسعيد';
+
+  @override
+  String get governorateIsmailia => 'الإسماعيلية';
+
+  @override
+  String get governorateSuez => 'السويس';
+
+  @override
+  String get governorateNorthSinai => 'شمال سيناء';
+
+  @override
+  String get governorateSouthSinai => 'جنوب سيناء';
+
+  @override
+  String get governorateRedSea => 'البحر الأحمر';
+
+  @override
+  String get governorateFayoum => 'الفيوم';
+
+  @override
+  String get governorateBeniSuef => 'بني سويف';
+
+  @override
+  String get governorateMinya => 'المنيا';
+
+  @override
+  String get governorateAssiut => 'أسيوط';
+
+  @override
+  String get governorateSohag => 'سوهاج';
+
+  @override
+  String get governorateQena => 'قنا';
+
+  @override
+  String get governorateLuxor => 'الأقصر';
+
+  @override
+  String get governorateAswan => 'أسوان';
+
+  @override
+  String get governorateNewValley => 'الوادي الجديد';
+
+  @override
+  String get adminLinesAdd => 'إضافة خط';
+
+  @override
+  String get adminLinesEdit => 'تعديل الخط';
+
+  @override
+  String get adminLinesDelete => 'حذف الخط';
+
+  @override
+  String get adminLinesEmpty => 'لا توجد خطوط';
+
+  @override
+  String get adminLineName => 'اسم الخط';
+
+  @override
+  String get adminLineColor => 'اللون';
+
+  @override
+  String get adminLineActive => 'نشط';
+
+  @override
+  String get adminOperationFailed =>
+      'تعذر إكمال العملية. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get adminRegion => 'الإقليم';
+
+  @override
+  String get adminGovernorate => 'المحافظة';
+
+  @override
+  String get adminLatitude => 'خط العرض';
+
+  @override
+  String get adminLongitude => 'خط الطول';
+
+  @override
+  String get adminOrder => 'الترتيب';
+
+  @override
+  String get adminCoordinatesUnverifiedEstimate => 'غير موثق - تقديري';
+
+  @override
+  String get adminNoMatchingStations => 'لا توجد محطات مطابقة';
+
+  @override
+  String get adminOpenDuplicates => 'المحطات المكررة';
+
+  @override
+  String get adminExactCoordinatesRequired => 'أدخل إحداثيات المحطة الدقيقة';
+
+  @override
+  String get adminTrainDeleteRouteTitle => 'حذف رحلة القطار';
+
+  @override
+  String adminTrainDeleteRouteConfirm(String number) {
+    return 'هل تريد حذف القطار رقم $number؟';
+  }
+
+  @override
+  String get adminTrainAddRoute => 'إضافة رحلة';
+
+  @override
+  String get adminTrainSearchNumber => 'بحث برقم القطار';
+
+  @override
+  String get adminTrainNoMatches => 'لا توجد رحلات مطابقة للفلاتر.';
+
+  @override
+  String get adminTrainRouteColumn => 'من ← إلى';
+
+  @override
+  String get adminTrainNumberColumn => 'رقم القطار';
+
+  @override
+  String get adminTrainTypeColumn => 'النوع';
+
+  @override
+  String get adminTrainClassColumn => 'الدرجة';
+
+  @override
+  String get adminTrainDepartureColumn => 'القيام';
+
+  @override
+  String get adminTrainArrivalColumn => 'الوصول';
+
+  @override
+  String get adminTrainDurationColumn => 'المدة';
+
+  @override
+  String get adminTrainFareColumn => 'السعر';
+
+  @override
+  String get adminTrainStopsColumn => 'التوقفات';
+
+  @override
+  String get adminTrainAcColumn => 'مكيف';
+
+  @override
+  String get adminTrainStatusColumn => 'الحالة';
+
+  @override
+  String get adminTrainActionsColumn => 'إجراءات';
+
+  @override
+  String get adminTrainDataLoadError => 'تعذر تحميل بيانات القطارات.';
+
+  @override
+  String get adminTrainFirebaseUnavailable =>
+      'Firebase غير مهيأ؛ لم يتم تنفيذ العملية.';
+
+  @override
+  String get adminTrainSaveError => 'تعذر حفظ الرحلة. تحقق من الاتصال.';
+
+  @override
+  String get adminTrainDeleteError => 'تعذر حذف الرحلة. تحقق من الاتصال.';
+
+  @override
+  String get adminTrainSaved => 'تم حفظ رحلة القطار.';
+
+  @override
+  String get adminTrainEstimated => 'تقديري';
+
+  @override
+  String get adminTrainVerifiedViaEnr => 'موثق عبر ENR';
+
+  @override
+  String get adminTrainActive => 'نشط';
+
+  @override
+  String get adminTrainInactive => 'متوقف';
+
+  @override
+  String get adminTrainEdit => 'تعديل';
+
+  @override
+  String get adminTrainDraftHidden => 'مسودة - مخفية';
+
+  @override
+  String get adminTrainAcYes => 'نعم';
+
+  @override
+  String get adminTrainAcNo => 'لا';
+
+  @override
+  String get adminTrainFormAddTitle => 'إضافة رحلة قطار';
+
+  @override
+  String get adminTrainFormEditTitle => 'تعديل رحلة قطار';
+
+  @override
+  String get adminTrainFromStationId => 'معرّف محطة القيام';
+
+  @override
+  String get adminTrainToStationId => 'معرّف محطة الوصول';
+
+  @override
+  String get adminTrainTypeLabel => 'نوع القطار';
+
+  @override
+  String get adminTrainClassLabel => 'الدرجة';
+
+  @override
+  String get adminTrainPriceOptional =>
+      'السعر بالجنيه المصري - اختياري حتى التأكيد';
+
+  @override
+  String get adminTrainFirstClassPrice => 'سعر الدرجة الأولى';
+
+  @override
+  String get adminTrainSecondClassPrice => 'سعر الدرجة الثانية';
+
+  @override
+  String get adminTrainDepartureTime => 'ميعاد القيام (24 ساعة)';
+
+  @override
+  String get adminTrainArrivalTime => 'ميعاد الوصول (24 ساعة)';
+
+  @override
+  String get adminTrainDurationLabel => 'المدة (مثال: 2h 30m)';
+
+  @override
+  String get adminTrainSourceUrl => 'رابط المصدر الرسمي (HTTPS)';
+
+  @override
+  String get adminTrainVerifiedTitle => 'تم التحقق من البيانات من المصدر';
+
+  @override
+  String get adminTrainVerifiedHelp =>
+      'تظل الرحلة مسودة ومخفية للمستخدمين حتى توثيق جميع البيانات من رابط رسمي.';
+
+  @override
+  String get adminTrainStopsOrder => 'محطات التوقف بالترتيب';
+
+  @override
+  String get adminTrainAddStop => 'إضافة محطة توقف';
+
+  @override
+  String get adminTrainDeleteStop => 'حذف محطة التوقف';
+
+  @override
+  String adminTrainStopField(String number) {
+    return 'محطة $number';
+  }
+
+  @override
+  String get adminTrainStopsStatus => 'حالة توثيق التوقفات';
+
+  @override
+  String get adminTrainStopsVerified => 'موثقة رسمياً';
+
+  @override
+  String get adminTrainStopsPending => 'بانتظار التوثيق';
+
+  @override
+  String get adminTrainServiceStatus => 'حالة التشغيل';
+
+  @override
+  String get adminTrainInvalidRouteData => 'بيانات الرحلة غير صحيحة.';
+
+  @override
+  String adminTrainLengthLimit(String count) {
+    return 'الحد الأقصى $count حرف';
+  }
+
+  @override
+  String get adminTrainNumberValidation => 'اكتب رقم القطار أو اتركه كمسودة';
+
+  @override
+  String get adminTrainTimeValidation => 'اكتب الوقت بصيغة 24 ساعة HH:MM';
+
+  @override
+  String get adminTrainPriceValidation => 'أدخل سعراً صحيحاً بالجنيه';
+
+  @override
+  String get adminTrainDurationValidation => 'اكتب المدة مثل 2h 30m';
+
+  @override
+  String get adminTrainSourceValidation =>
+      'أدخل رابطاً رسمياً من enr.gov.eg بصيغة HTTPS';
+
+  @override
+  String get adminScheduleSectionTitle => 'مواعيد القطارات الثابتة';
+
+  @override
+  String get adminScheduleAdd => 'إضافة موعد قطار';
+
+  @override
+  String get adminScheduleVerificationNotice =>
+      'لا تظهر عبارة «مواعيد ثابتة من جدول الهيئة» إلا للمواعيد الموثقة برابط رسمي من هيئة السكك الحديدية.';
+
+  @override
+  String get adminScheduleEmpty => 'لا توجد مواعيد قطارات موثقة حالياً.';
+
+  @override
+  String get adminScheduleDays => 'أيام التشغيل';
+
+  @override
+  String get adminScheduleNotVerified => 'غير موثق';
+
+  @override
+  String get adminScheduleDayRequired => 'اختر يوم تشغيل واحداً على الأقل.';
+
+  @override
+  String get adminScheduleWaitForStations =>
+      'انتظر تحميل المحطات قبل تعديل المواعيد.';
+
+  @override
+  String get adminScheduleSaveError => 'تعذر حفظ الموعد.';
+
+  @override
+  String get adminScheduleDeleteError => 'تعذر حذف الموعد.';
+
+  @override
+  String get adminScheduleLoadError => 'تعذر تحميل مواعيد القطارات.';
+
+  @override
+  String get adminPendingCoordinatesInstructions =>
+      'أدخل رابط Google Maps كاملًا للموقع الدقيق لكل محطة.';
+
+  @override
+  String get adminPendingCoordinatesEmpty =>
+      'لا توجد محطات معلّمة بإحداثيات ناقصة.';
+
+  @override
+  String adminPendingCoordinatesCount(String count) {
+    return 'عدد المحطات: $count';
+  }
+
+  @override
+  String get adminGoogleMapsLink => 'رابط Google Maps';
+
+  @override
+  String get adminSaveCoordinates => 'حفظ الإحداثيات';
+
+  @override
+  String get adminCoordinatesUrlError =>
+      'تعذر استخراج الإحداثيات من الرابط. استخدم رابط Google Maps كاملًا.';
+
+  @override
+  String adminCoordinatesSaved(String name) {
+    return 'تم حفظ إحداثيات $name';
+  }
+
+  @override
+  String get adminCoordinatesSaveError => 'فشل حفظ الإحداثيات.';
+
+  @override
+  String get adminScheduleEdit => 'تعديل موعد قطار';
+
+  @override
+  String get adminSchedulePriceValidation => 'أدخل سعراً من 0 إلى 10000 ج.م';
+
+  @override
+  String get adminUrbanNetworksTitle => 'خطوط المترو ووسائل النقل الحديثة';
+
+  @override
+  String get adminUrbanNetworksLoadError => 'تعذر تحميل بيانات الشبكات.';
+
+  @override
+  String get adminUrbanNoLines => 'لا توجد خطوط لهذه الوسيلة.';
+
+  @override
+  String get adminUrbanDraftHidden => 'مسودة - مخفية';
+
+  @override
+  String get adminUrbanModeLabel => 'وسيلة النقل';
+
+  @override
+  String get adminUrbanSchedulesAndFares => 'المواعيد والأسعار';
+
+  @override
+  String get adminUrbanMetroPreview => 'معاينة المترو';
+
+  @override
+  String get adminUrbanStationAlreadyExists =>
+      'المحطة موجودة بالفعل في هذا الخط.';
+
+  @override
+  String get adminUrbanStationsSaved => 'تم حفظ المحطات.';
+
+  @override
+  String get adminUrbanStationsSaveError => 'تعذر حفظ المحطات في Firestore.';
+
+  @override
+  String get adminUrbanServiceSaved => 'تم حفظ المواعيد والأسعار.';
+
+  @override
+  String get adminUrbanServiceSaveError =>
+      'تعذر حفظ المواعيد والأسعار في Firestore.';
+
+  @override
+  String get adminUrbanMoveUp => 'تحريك لأعلى';
+
+  @override
+  String get adminUrbanMoveDown => 'تحريك لأسفل';
+
+  @override
+  String get adminUrbanMapHelp =>
+      'اضغط على الخريطة لاختيار موقع المحطة وملء الإحداثيات.';
+
+  @override
+  String get adminUrbanStationNameTooLong => 'الحد الأقصى 120 حرفاً';
+
+  @override
+  String get adminUrbanFirstTrip => 'أول رحلة';
+
+  @override
+  String get adminUrbanLastTrip => 'آخر رحلة';
+
+  @override
+  String get adminUrbanPeakFrequency => 'التكرار وقت الذروة بالدقائق';
+
+  @override
+  String get adminUrbanOffPeakFrequency => 'التكرار خارج الذروة بالدقائق';
+
+  @override
+  String get adminUrbanFrequencyValidation => 'أدخل رقماً من 1 إلى 180';
+
+  @override
+  String adminUrbanStationBandOneOrMore(Object count) {
+    return '$count محطة أو أكثر';
+  }
+
+  @override
+  String adminUrbanStationBandRange(Object max, Object min) {
+    return '$min-$max محطة';
+  }
+
+  @override
+  String adminUrbanDeleteStationConfirm(Object name) {
+    return 'هل تريد حذف \"$name\" من هذا الخط؟';
+  }
+
+  @override
+  String get adminUrbanLatitudeOptional => 'خط العرض (اختياري)';
+
+  @override
+  String get adminUrbanLongitudeOptional => 'خط الطول (اختياري)';
+
+  @override
+  String get adminUrbanTimeFormat => 'HH:MM';
+
+  @override
+  String get adminMetroPreviewLoadError => 'تعذر تحميل بيانات المصدر الموحد.';
+
+  @override
+  String get adminMetroPreviewTitle => 'معاينة بيانات المترو';
+
+  @override
+  String get adminPreviewOnly => 'معاينة فقط';
+
+  @override
+  String get adminMetroPreviewNotice =>
+      'بيانات المترو هنا للمعاينة الإدارية فقط. المحطات غير موثقة ولا تُعرض للركاب. المواعيد والأسعار تقديرية وليست بيانات تشغيل مباشرة.';
+
+  @override
+  String adminMetroPositionCount(Object count) {
+    return 'إجمالي مواضع المحطات: $count';
+  }
+
+  @override
+  String adminMetroUniqueStationCount(Object count) {
+    return 'المحطات الفعلية بعد احتساب التبادل مرة واحدة: $count';
+  }
+
+  @override
+  String adminMetroLineStationCount(Object count, Object line) {
+    return 'الخط $line: $count محطة';
+  }
+
+  @override
+  String get adminMetroPlannerTitle => 'حساب أقصر مسار';
+
+  @override
+  String get adminMetroFromStation => 'من محطة';
+
+  @override
+  String get adminMetroToStation => 'إلى محطة';
+
+  @override
+  String get adminMetroFareCategory => 'فئة التذكرة';
+
+  @override
+  String get adminMetroFareStandard => 'عادية';
+
+  @override
+  String get adminMetroFareSeniorMilitaryPolice =>
+      'كبار السن 60+ / الجيش / الشرطة';
+
+  @override
+  String get adminMetroFareAccessibility => 'ذوو الهمم';
+
+  @override
+  String adminMetroTransferAt(Object station) {
+    return 'هتبدل في محطة $station';
+  }
+
+  @override
+  String get adminMetroExamples => 'أمثلة التحقق';
+
+  @override
+  String get adminMetroOperatingHours => 'المواعيد المتوقعة';
+
+  @override
+  String get adminMetroFirstTripEstimate =>
+      'موعد أول رحلة (تقديري): 05:15 صباحًا';
+
+  @override
+  String get adminMetroLastTripEstimate =>
+      'موعد آخر رحلة (تقديري): 00:30 بعد منتصف الليل';
+
+  @override
+  String get adminMetroPeakFrequencyEstimate =>
+      'التقاطر وقت الذروة (تقديري): 4-6 دقائق';
+
+  @override
+  String get adminMetroNightFrequencyEstimate =>
+      'التقاطر بالليل (تقديري): 8-10 دقائق';
+
+  @override
+  String adminMetroJourneyDurationEstimate(Object line, Object minutes) {
+    return 'مدة الرحلة الكاملة المتوقعة للخط $line: حوالي $minutes دقيقة (تقديري)';
+  }
+
+  @override
+  String get adminMetroEstimatedFares => 'أسعار تقديرية للمعاينة';
+
+  @override
+  String adminMetroFareBandEstimate(
+    Object discounted,
+    Object max,
+    Object min,
+    Object standard,
+  ) {
+    return '$min-$max محطة: $standard جنيه، والمخفض $discounted جنيه (تقديري)';
+  }
+
+  @override
+  String get adminMetroAccessibilityFareEstimate =>
+      'ذوو الهمم: 5 جنيهات لأي عدد محطات (تقديري)';
+
+  @override
+  String get adminMetroMonthlyPassEstimate =>
+      'الاشتراك الشهري - 60 رحلة (تقديري)';
+
+  @override
+  String adminMetroFareEstimate(Object price) {
+    return '$price جنيه (تقديري)';
+  }
+
+  @override
+  String adminMetroStationGovernorate(Object name) {
+    return 'المحافظة: $name';
+  }
+
+  @override
+  String adminMetroStationType(Object type) {
+    return 'النوع: $type';
+  }
+
+  @override
+  String adminMetroStationLine(Object line) {
+    return 'الخط: $line';
+  }
+
+  @override
+  String adminMetroStationTransfer(Object transfer) {
+    return 'تبادل: $transfer';
+  }
+
+  @override
+  String get adminMetroStationVerified => 'موثقة';
+
+  @override
+  String get adminMetroStationUnverifiedEstimate => 'غير موثقة - تقديري';
+
+  @override
+  String get adminMetroLineOneRoute => 'الخط الأول - حلوان - المرج الجديدة';
+
+  @override
+  String get adminMetroLineTwoRoute => 'الخط الثاني - شبرا الخيمة - المنيب';
+
+  @override
+  String get adminMetroLineThreeRoute =>
+      'الخط الثالث - عدلي منصور - جامعة القاهرة / الكيت كات';
+
+  @override
+  String adminMetroLineTitle(Object count, Object route) {
+    return '$route ($count محطة)';
+  }
+
+  @override
+  String get adminMetroLineThreeBranches =>
+      'فرع روض الفرج: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nفرع جامعة القاهرة: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.';
+
+  @override
+  String adminMetroJourneySummary(
+    Object count,
+    Object fare,
+    Object from,
+    Object to,
+  ) {
+    return 'من $from إلى $to = $count محطة = $fare';
+  }
+
+  @override
+  String get adminMetroEstimatedLabel => 'تقديري';
+
+  @override
+  String adminMetroFareBandFare(Object price) {
+    return '$price جنيه';
+  }
+
+  @override
+  String get adminMetroYes => 'نعم';
+
+  @override
+  String get adminMetroNo => 'لا';
+
+  @override
+  String get adminDuplicateReportTitle => 'تقرير المحطات المكررة';
+
+  @override
+  String get adminDuplicateReportDescription =>
+      'يقتصر الدمج التلقائي على محطات المصدر الموحد ذات الاسم المتطابق حرفياً والمسافة الأقل من 100 متر. يُخفى سجل الاسم البديل فقط ولا يُحذف أي سجل. وتبقى الحالات الأخرى للمراجعة اليدوية.';
+
+  @override
+  String get adminDuplicateSeedLoadError => 'تعذر تحميل قائمة المحطات الموحدة.';
+
+  @override
+  String get adminDuplicateCloudLoadError => 'تعذر تحميل محطات Firestore.';
+
+  @override
+  String get adminDuplicateAllRecords => 'كل سجلات المحطات';
+
+  @override
+  String get adminDuplicateAutoCandidates => 'مرشحة للدمج التلقائي';
+
+  @override
+  String get adminDuplicateManualPairs => 'أزواج للمراجعة اليدوية';
+
+  @override
+  String get adminDuplicateBackToStations => 'العودة للمحطات';
+
+  @override
+  String get adminDuplicateMergeInProgress => 'جارٍ الدمج الآمن...';
+
+  @override
+  String get adminDuplicateMergeAll => 'تنفيذ الدمج الآمن جماعياً';
+
+  @override
+  String get adminDuplicateSuggestedMerges => 'الدمج التلقائي المقترح';
+
+  @override
+  String get adminDuplicateCanonicalExplanation =>
+      'اختيار المحطة الأساسية يعتمد على دقة الإحداثيات المعلنة إن وُجدت، ثم أولوية المصدر، ثم نقطة OSM من نوع node؛ وعند التعادل يُستخدم معرّف ثابت لضمان نتيجة قابلة للتكرار.';
+
+  @override
+  String get adminDuplicateNeedsReview => 'تحتاج مراجعة يدوية';
+
+  @override
+  String get adminDuplicateNoReviewPairs => 'لا توجد أزواج تحتاج مراجعة يدوية.';
+
+  @override
+  String adminDuplicateDistance(Object distance) {
+    return '$distance م';
+  }
+
+  @override
+  String adminDuplicateCanonicalId(Object id) {
+    return 'الأساسية: $id';
+  }
+
+  @override
+  String adminDuplicateAliasId(Object id) {
+    return 'ستُخفى كاسم بديل: $id';
+  }
+
+  @override
+  String adminDuplicateCanonicalCoordinates(Object lat, Object lng) {
+    return 'الإحداثيات الأساسية: $lat, $lng';
+  }
+
+  @override
+  String get adminDuplicateNameUnavailable => 'اسم غير متاح';
+
+  @override
+  String adminDuplicateGovernorate(Object name) {
+    return 'المحافظة: $name';
+  }
+
+  @override
+  String get adminDuplicateGovernorateUnknown => 'غير محددة';
+
+  @override
+  String adminDuplicateCoordinates(Object lat, Object lng) {
+    return 'الإحداثيات: $lat, $lng';
+  }
+
+  @override
+  String adminDuplicateId(Object id) {
+    return 'المعرّف: $id';
+  }
+
+  @override
+  String get adminDuplicateFromSource => 'من المصدر الموحد';
+
+  @override
+  String get adminDuplicateOtherRecord => 'سجل آخر';
+
+  @override
+  String get adminDuplicateOutsideSource => 'يوجد سجل خارج المصدر الموحد';
+
+  @override
+  String get adminDuplicateDistanceReview =>
+      'المسافة من 100 إلى أقل من 500 متر';
+
+  @override
+  String get adminDuplicateNamesDiffer => 'الاسمان غير متطابقين حرفياً';
+
+  @override
+  String get adminDuplicateSpatialOverlap =>
+      'تداخل مكاني لا يسمح بدمج المجموعة تلقائياً';
+
+  @override
+  String get adminDuplicateLastMergeResult => 'نتيجة آخر دمج جماعي';
+
+  @override
+  String adminDuplicateMergedCount(Object count) {
+    return 'أزواج دُمجت وأُخفي اسمها البديل: $count';
+  }
+
+  @override
+  String adminDuplicateRemainingCount(Object count) {
+    return 'أزواج باقية للمراجعة اليدوية: $count';
+  }
+
+  @override
+  String adminDuplicateFailedCount(Object count) {
+    return 'عمليات لم تكتمل: $count';
+  }
+
+  @override
+  String get adminDuplicateConfirmTitle => 'تأكيد الدمج الجماعي الآمن';
+
+  @override
+  String adminDuplicateConfirmMessage(Object mergeCount, Object reviewCount) {
+    return 'سيتم إخفاء $mergeCount سجل اسم بديل فقط، مع حفظ رابطه بالمحطة الأساسية في سجل المراجعة. لن يُحذف أي مستند. وستبقى $reviewCount أزواج للمراجعة اليدوية.';
+  }
+
+  @override
+  String get adminDuplicateGoBack => 'رجوع';
+
+  @override
+  String get adminDuplicateExecute => 'نفّذ الدمج';
+
+  @override
+  String get adminDuplicateAdminRequired =>
+      'يلزم تسجيل الدخول كأدمن لتنفيذ الدمج.';
+
+  @override
+  String adminDuplicateMergeSuccess(Object count) {
+    return 'تم إخفاء $count اسم بديل دون حذف أي سجل.';
+  }
+
+  @override
+  String adminDuplicateMergePartial(Object count, Object failedCount) {
+    return 'تم إخفاء $count اسم بديل؛ تعذرت $failedCount عملية، والتفاصيل في التقرير.';
+  }
+
+  @override
+  String get adminDuplicateMergeError => 'فشل الدمج.';
+
+  @override
+  String adminReportedDelayRoute(Object from, Object to) {
+    return 'تأخير مُبلغ عنه: $from → $to';
+  }
+
+  @override
+  String get mapApproximateLocationPending => 'موقع تقريبي - جاري التأكد';
+
+  @override
+  String get notificationsChannelName => 'تنبيهات الرحلات';
+
+  @override
+  String get notificationsChannelDescription =>
+      'تذكيرات المواعيد والتنبيهات المحلية للرحلات المفضلة';
+
+  @override
+  String get notificationsFavoriteTripTitle => 'تذكير برحلتك المفضلة';
+
+  @override
+  String notificationsFavoriteTripBody(Object destination, Object time) {
+    return 'موعد مسجل إلى $destination الساعة $time. قد يختلف عن جدول اليوم.';
+  }
+
+  @override
+  String get notificationsCrowdTitle => 'بلاغات ازدحام على خط مفضل';
+
+  @override
+  String notificationsCrowdBody(Object count, Object line) {
+    return 'وردت $count بلاغات محلية عن ازدحام في $line.';
+  }
+
+  @override
+  String get adminTrainEstimatedData => 'بيانات تقديرية';
+
+  @override
+  String adminTrainExtraStops(String count) {
+    return '+ $count محطات';
+  }
+
+  @override
+  String get adminTrainFirstClassFare => 'أولى';
+
+  @override
+  String get adminTrainSecondClassFare => 'ثانية';
+
+  @override
+  String get adminTrainCurrency => 'جنيه';
+
+  @override
+  String get adminOverviewLoadError => 'تعذر تحميل بيانات لوحة التحكم.';
+
+  @override
+  String get adminOverviewTitle => 'لوحة تحكم النقل في مصر';
+
+  @override
+  String get adminOverviewStations => 'إجمالي المحطات';
+
+  @override
+  String get adminOverviewTrainPairs => 'أزواج القطارات';
+
+  @override
+  String get adminOverviewVerifiedFares => 'الأسعار الموثقة';
+
+  @override
+  String get adminOverviewVerifiedCoordinates => 'الإحداثيات الموثقة';
+
+  @override
+  String get adminOverviewManualReview => 'المتبقي للمراجعة اليدوية';
+
+  @override
+  String get adminOverviewTransportModes => 'وسائل النقل المعتمدة';
+
+  @override
+  String adminOverviewModeCount(String count) {
+    return '$count وسائل';
+  }
+
+  @override
+  String get adminOverviewAddStation => 'إضافة محطة';
+
+  @override
+  String get adminOverviewAddFare => 'إضافة سعر';
+
+  @override
+  String get adminOverviewTotalTrips => 'إجمالي الرحلات';
+
+  @override
+  String get adminOverviewLoadingTrips => 'جارٍ تحميل إجمالي الرحلات...';
+
+  @override
+  String get adminOverviewTripsLoadError => 'تعذر تحميل إجمالي الرحلات.';
+
+  @override
+  String get adminOverviewLoadingReports => 'جارٍ تحميل البلاغات...';
+
+  @override
+  String get adminOverviewLoadingRatings => 'جارٍ تحميل التقييمات...';
 
   @override
   String get adminLiveEventsTitle => 'التحديثات المباشرة';
 
   @override
   String get adminLiveFeedUnavailable =>
-      'التحديثات المباشرة غير متاحة. تحقق من رمز الخادم والاتصال.';
+      'تعذّر تحميل التحديثات المباشرة. تحقق من رمز الخادم والاتصال.';
+
+  @override
+  String get adminLiveUpdatesDisabled => 'التحديثات الحية غير مفعّلة حاليا.';
 
   @override
   String get adminLiveFeedEmpty => 'لا توجد تحديثات جديدة.';
@@ -2349,7 +3820,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapNearestTripSearching => 'جارٍ البحث عن أقرب رحلة مسجلة...';
 
   @override
-  String get mapScheduleUnavailable => 'مواعيد الرحلات غير متاحة حاليًا.';
+  String get mapScheduleUnavailable => 'لا توجد مواعيد موثقة لعرضها الآن.';
 
   @override
   String get mapNoNearbyTrip => 'لا توجد رحلة مسجلة قريبة حاليًا.';
@@ -2376,7 +3847,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mapTimeUnspecified => 'الوقت غير محدد';
+  String get mapTimeUnspecified => '—';
 
   @override
   String get historicalScheduleNotice =>
@@ -2472,7 +3943,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchNearestMetroFailure => 'تعذر تحميل أقرب محطة مترو حاليًا.';
 
   @override
-  String get searchSharedTransportChooseTwo => 'اختر محطتين لوسيلة نقل مشتركة.';
+  String get searchSharedTransportChooseTwo =>
+      'مفيش وسيلة مباشرة بين المحطتين دول، جرب محطتين من نفس الوسيلة.';
 
   @override
   String get searchMetroStationCodesFailure =>
@@ -2523,6 +3995,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get approximateOneTransferTrainRoute => 'رحلة بتحويلة واحدة تقريبية';
 
   @override
+  String get noDirectTrainRoute => 'لا توجد رحلة مباشرة';
+
+  @override
   String approximateFromStation(String station) {
     return 'من: $station';
   }
@@ -2537,7 +4012,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get approximateDurationUnavailable =>
-      'المدة التقديرية غير متاحة لغياب إحداثيات المحطات.';
+      'أضف إحداثيات المحطات لحساب المدة.';
 
   @override
   String approximateDurationLabel(String duration) {
@@ -2553,24 +4028,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String approximateLegLabel(int index, String from, String to) {
     return 'الجزء $index: $from إلى $to';
   }
-
-  @override
-  String get savedExampleStationMaghagheh => 'محطة مغاغة';
-
-  @override
-  String get savedExampleStationIshnin => 'محطة إشنين';
-
-  @override
-  String get savedExampleLineOne => 'الخط الأول';
-
-  @override
-  String get savedExampleLineRoute => 'دلهو - السوق الجديد';
-
-  @override
-  String get savedExampleSavedRoute => 'محطة مغاغة → محطة إشنين';
-
-  @override
-  String get savedExampleSavedRouteSubtitle => 'مسار محفوظ';
 
   @override
   String get homeOperationalPressureUnavailable =>
@@ -2623,6 +4080,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminPricesTitle => 'أسعار التذاكر';
 
   @override
+  String get adminTransportSettingsTitle => 'تحديث الأسعار والمواعيد';
+
+  @override
+  String get adminTransportSettingsDescription =>
+      'تُحفظ إعدادات كل وسيلة وتُحدّث محطاتها المرتبطة.';
+
+  @override
+  String adminTransportSettingsSaved(String count) {
+    return 'تم تحديث الإعدادات لـ $count محطة';
+  }
+
+  @override
+  String transportLastUpdated(String date) {
+    return 'آخر تحديث: $date';
+  }
+
+  @override
+  String transportPricesUpdated(String date) {
+    return 'الأسعار محدثة بتاريخ $date';
+  }
+
+  @override
+  String transportModePriceLabel(String mode, String price) {
+    return '$mode: $price جنيه';
+  }
+
+  @override
+  String get transportPricesUnavailable => 'تعذر تحميل الأسعار الحالية.';
+
+  @override
   String get adminAddPrice => 'إضافة سعر جديد';
 
   @override
@@ -2670,9 +4157,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminCity => 'المدينة';
-
-  @override
-  String get adminGovernorate => 'المحافظة';
 
   @override
   String get adminSelectGovernorate => 'اختر المحافظة';

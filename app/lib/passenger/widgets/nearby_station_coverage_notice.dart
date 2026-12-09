@@ -12,12 +12,10 @@ class NearbyStationCoverageNotice extends StatelessWidget {
     super.key,
     required this.distanceMeters,
     required this.onChooseManually,
-    required this.onHelpAddStation,
   });
 
   final double distanceMeters;
   final VoidCallback onChooseManually;
-  final VoidCallback onHelpAddStation;
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +59,6 @@ class NearbyStationCoverageNotice extends StatelessWidget {
                       onPressed: onChooseManually,
                       icon: Icons.search,
                       child: Text(l10n.chooseStationManually),
-                    ),
-                    const SizedBox(height: 12),
-                    AppButton.primary(
-                      onPressed: onHelpAddStation,
-                      icon: Icons.add_location_alt_outlined,
-                      child: Text(l10n.helpAddYourStation),
                     ),
                   ],
                 ),

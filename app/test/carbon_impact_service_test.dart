@@ -71,7 +71,7 @@ void main() {
       durationMinutes: 18,
       ticketFareEgp: 7,
       alternativeFareEgp: 25,
-      mode: 'microbus',
+      mode: 'unknown',
       co2SavedKg: null,
     );
 

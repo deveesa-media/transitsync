@@ -94,25 +94,15 @@ class _PreferencesLoading extends StatelessWidget {
   const _PreferencesLoading();
 
   @override
-  Widget build(BuildContext context) => Directionality(
+  Widget build(BuildContext context) => const Directionality(
     textDirection: TextDirection.ltr,
     child: ColoredBox(
       color: AppColors.tealColor,
       child: Center(
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0.97, end: 1),
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOutCubic,
-          builder: (context, scale, child) => Opacity(
-            opacity: ((scale - 0.97) / 0.03).clamp(0.0, 1.0).toDouble(),
-            child: Transform.scale(scale: scale, child: child),
-          ),
-          child: const Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.alt_route, size: 64, color: Color(0xFFFFFFFF)),
-            ],
-          ),
+        child: Icon(
+          Icons.alt_route,
+          size: 64,
+          color: Color(0xFFFFFFFF),
         ),
       ),
     ),

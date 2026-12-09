@@ -34,7 +34,6 @@ void main() {
                 },
                 'fare': {'amount': 10, 'currency': 'EGP', 'verified': true},
               },
-              {'transport_type': 'microbus', 'schedule': null, 'fare': null},
               {'transport_type': 'bus', 'schedule': null, 'fare': null},
             ],
             'recommendation': {
@@ -132,11 +131,11 @@ void main() {
     expect(result.routeFound, isFalse);
     expect(result.steps, isEmpty);
     expect(result.durationMin, isNull);
-    expect(result.reply, contains('مواعيد موثقة غير متاحة'));
+    expect(result.reply, contains('لا أملك مواعيد موثقة لهذا المسار.'));
     client.close();
   });
 
-  test('compares train, microbus, and bus for an arrow-form route', () async {
+  test('compares train and bus for an arrow-form route', () async {
     final requests = <Uri>[];
     final client = MockClient((request) async {
       requests.add(request.url);
@@ -145,7 +144,6 @@ void main() {
           'status': 'unavailable',
           'modes': [
             {'transport_type': 'train', 'schedule': null, 'fare': null},
-            {'transport_type': 'microbus', 'schedule': null, 'fare': null},
             {'transport_type': 'bus', 'schedule': null, 'fare': null},
           ],
           'recommendation': null,
@@ -162,7 +160,6 @@ void main() {
     expect(result.routeFound, isFalse);
     expect(result.comparisonOptions.map((option) => option.mode), [
       'train',
-      'microbus',
       'bus',
     ]);
     expect(result.recommendedMode, isNull);
@@ -182,7 +179,10 @@ void main() {
       expect(result.source, 'unavailable');
       expect(result.steps, isEmpty);
       expect(result.durationMin, isNull);
-      expect(result.reply, contains('غير متاحة'));
+      expect(
+        result.reply,
+        contains('تعذر تحميل بيانات الرحلات دون اتصال بالإنترنت.'),
+      );
       client.close();
     },
   );

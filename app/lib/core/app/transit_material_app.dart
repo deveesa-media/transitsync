@@ -13,6 +13,39 @@ import '../widgets/offline_banner.dart';
 double transitTextScaleFactor(double systemScale, double preferenceScale) =>
     (systemScale * preferenceScale).clamp(0.8, 1.3).toDouble();
 
+class _InstantScrollBehavior extends MaterialScrollBehavior {
+  const _InstantScrollBehavior();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) =>
+      const ClampingScrollPhysics();
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) => child;
+}
+
+class _InstantScaffoldMessenger extends ScaffoldMessenger {
+  const _InstantScaffoldMessenger({required super.child});
+
+  @override
+  ScaffoldMessengerState createState() => _InstantScaffoldMessengerState();
+}
+
+class _InstantScaffoldMessengerState extends ScaffoldMessengerState {
+  @override
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnackBar(
+    SnackBar snackBar, {
+    AnimationStyle? snackBarAnimationStyle,
+  }) => super.showSnackBar(
+    snackBar,
+    snackBarAnimationStyle: AnimationStyle.noAnimation,
+  );
+}
+
 /// MaterialApp shared by both apps: theme, language, RTL/LTR, text scale,
 /// motion setting and the opening animation.
 @immutable
@@ -45,66 +78,63 @@ class TransitMaterialApp extends ConsumerWidget {
     final darkTheme = AppTheme.darkTheme.copyWith(
       scaffoldBackgroundColor: AppColors.scaffoldDark,
     );
-    final themeMode = settingsOverride?.themeMode ?? settings.themeMode;
-    final selectedTheme = switch (themeMode) {
-      ThemeMode.light => lightTheme,
-      ThemeMode.dark => darkTheme,
-      ThemeMode.system =>
-        MediaQuery.platformBrightnessOf(context) == Brightness.dark
-            ? darkTheme
-            : lightTheme,
-    };
-    return AnimatedTheme(
-      data: selectedTheme,
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.easeInOutCubic,
-      child: MaterialApp.router(
-        title: 'TransitSync',
-        debugShowCheckedModeBanner: false,
-        routerConfig: router,
-        theme: lightTheme,
-        darkTheme: darkTheme,
-        themeMode: settingsOverride?.themeMode ?? settings.themeMode,
-        locale: settingsOverride == null
-            ? settings.locale
-            : settingsOverride!.locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: appSupportedLocales,
-        builder: (context, child) {
-          final media = MediaQuery.of(context);
+    return MaterialApp.router(
+      title: 'TransitSync',
+      debugShowCheckedModeBanner: false,
+      routerConfig: router,
+      theme: lightTheme,
+      darkTheme: darkTheme,
+      themeAnimationDuration: Duration.zero,
+      themeMode: settingsOverride?.themeMode ?? settings.themeMode,
+      locale: settingsOverride == null
+          ? settings.locale
+          : settingsOverride!.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: appSupportedLocales,
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
 
-          // The chosen scale is applied on top of the phone's text scale.
-          final system = media.textScaler.scale(1.0);
-          final factor = transitTextScaleFactor(system, settings.textScale);
-          final iconButtonStyle = Theme.of(context).iconButtonTheme.style
-              ?.copyWith(iconSize: WidgetStatePropertyAll(24 * factor));
-          const overlayStyle = SystemUiOverlayStyle(
-            statusBarColor: AppColors.tealColor,
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: AppColors.tealColor,
-            systemNavigationBarDividerColor: Colors.transparent,
-            systemNavigationBarIconBrightness: Brightness.light,
-            systemNavigationBarContrastEnforced: false,
-          );
+        final system = media.textScaler.scale(1.0);
+        final factor = transitTextScaleFactor(system, settings.textScale);
+        final iconButtonStyle = Theme.of(context).iconButtonTheme.style
+            ?.copyWith(iconSize: WidgetStatePropertyAll(24 * factor));
+        const overlayStyle = SystemUiOverlayStyle(
+          statusBarColor: AppColors.tealColor,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: AppColors.tealColor,
+          systemNavigationBarDividerColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.light,
+          systemNavigationBarContrastEnforced: false,
+        );
 
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: overlayStyle,
-            child: MediaQuery(
-              data: media.copyWith(textScaler: TextScaler.linear(factor)),
-              child: IconButtonTheme(
-                data: IconButtonThemeData(style: iconButtonStyle),
-                child: IconTheme(
-                  data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
-                  child: showSplashOverlay
-                      ? SplashOverlay(child: _appContent(child))
-                      : _appContent(child),
+        final content = MediaQuery(
+          data: media.copyWith(
+            textScaler: TextScaler.linear(factor),
+            disableAnimations: true,
+          ),
+          child: IconButtonTheme(
+            data: IconButtonThemeData(style: iconButtonStyle),
+            child: IconTheme(
+              data: Theme.of(context).iconTheme.copyWith(size: 24 * factor),
+              child: ScrollConfiguration(
+                behavior: const _InstantScrollBehavior(),
+                child: HeroMode(
+                  enabled: false,
+                  child: _InstantScaffoldMessenger(child: _appContent(child)),
                 ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyle,
+          child: showSplashOverlay
+              ? SplashOverlay(child: content)
+              : content,
+        );
+      },
     );
   }
 
@@ -112,7 +142,7 @@ class TransitMaterialApp extends ConsumerWidget {
     valueListenable: router.routeInformationProvider,
     builder: (context, routeInformation, _) {
       final path = routeInformation.uri.path;
-      final showOfflineBanner = path != '/map' && path != '/search';
+      final showOfflineBanner = path != '/map';
       return Stack(
         fit: StackFit.expand,
         children: [

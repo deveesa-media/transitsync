@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/core/models/governorate.dart';
@@ -8,6 +7,7 @@ import 'package:app/core/providers/connectivity_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/providers/transit_data_provider.dart';
 import 'package:app/core/providers/transit_providers.dart';
+import 'package:app/core/services/api_service.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/core/widgets/option_tile.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -30,10 +30,9 @@ void main() {
   late TransitDataset dataset;
 
   setUpAll(() {
-    final json = jsonDecode(
-      File('assets/data/transit_data.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    dataset = TransitDataset.fromJson(json);
+    dataset = parseTransitDataset(
+      File('assets/data/egypt_transit_FINAL.json').readAsStringSync(),
+    );
   });
 
   // Updated: old expectation violated WCAG AA / dark palette
@@ -197,6 +196,9 @@ void main() {
           final l10n = AppLocalizations.of(
             tester.element(find.byType(SettingsScreen)),
           );
+          final semantics = tester.ensureSemantics();
+          expect(find.bySemanticsLabel(l10n.settings), findsWidgets);
+          semantics.dispose();
           final inheritedHeader = DefaultTextStyle.of(
             tester.element(find.text('${l10n.appName} · ${l10n.settings}')),
           );
@@ -353,15 +355,20 @@ void main() {
       find.byKey(const ValueKey('passenger-navigation-bar')),
     );
     expect(bar.height, 72);
-    final navigationBackground = tester.widget<ColoredBox>(
+    final navigationBackground = tester.widget<Material>(
       find
           .ancestor(
             of: find.byKey(const ValueKey('passenger-navigation-bar')),
-            matching: find.byType(ColoredBox),
+            matching: find.byType(Material),
           )
           .first,
     );
-    expect(navigationBackground.color, AppColors.navBar);
+    expect(
+      navigationBackground.color,
+      Theme.of(
+        tester.element(find.byKey(const ValueKey('passenger-navigation-bar'))),
+      ).colorScheme.surface,
+    );
     final safeArea = tester.widget<SafeArea>(
       find.ancestor(
         of: find.byKey(const ValueKey('passenger-navigation-bar')),
@@ -436,8 +443,11 @@ Future<void> _pumpScreen(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
+        stationDatasetProvider.overrideWith((ref) async => dataset),
         transitDatasetProvider.overrideWith((ref) async => dataset),
         localTransitDatasetProvider.overrideWith((ref) async => dataset),
+        mapTransitDatasetProvider.overrideWith((ref) async => dataset),
+        mapReferenceDatasetProvider.overrideWith((ref) async => dataset),
         connectivityProvider.overrideWith((ref) => Stream.value(true)),
         stationsProvider.overrideWith((ref) async => <Station>[]),
         governoratesProvider.overrideWith((ref) async => <Governorate>[]),

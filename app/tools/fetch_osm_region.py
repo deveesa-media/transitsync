@@ -30,7 +30,7 @@ USER_AGENT = (
 )
 QUERY_TIMEOUT_SECONDS = 60
 BBOX = "27.6,30.4,28.7,31.4"
-ROUTE_MODES = {"train": "train", "bus": "bus", "minibus": "microbus"}
+ROUTE_MODES = {"train": "train", "bus": "bus"}
 RAILWAY_MODES = {"station": "train", "halt": "train", "tram_stop": "tram"}
 STATION_TAG_FILTERS = (
     '["railway"~"^(station|halt|tram_stop)$"]',

@@ -8,7 +8,7 @@ SRC = sys.argv[2] if len(sys.argv) > 2 else "assets/data/transit_data_egypt_osm.
 SOURCE_ID = "osm_egypt_geofabrik_20261123"
 
 TYPE_MAP = {"metro": "metro", "subway": "metro", "train": "train", "rail": "train",
-            "tram": "tram", "bus": "bus", "microbus": "microbus", "minibus": "microbus",
+            "tram": "tram", "bus": "bus",
             "ferry": "ferry"}
 SRC_MAP = {"official": "official", "open_data": "open_data", "osm": "osm", "openstreetmap": "osm"}
 HEBREW = re.compile(r"[\u0590-\u05FF]")

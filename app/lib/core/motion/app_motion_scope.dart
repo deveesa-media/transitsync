@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 
 import 'appear_builder.dart';
@@ -34,7 +32,7 @@ class AppMotionScope extends StatefulWidget {
 }
 
 class _AppMotionScopeState extends State<AppMotionScope> {
-  final HashMap<Object, int> _indices = HashMap<Object, int>.identity();
+  final Map<Object, int> _indices = Map<Object, int>.identity();
 
   int indexFor(Object identity) =>
       _indices.putIfAbsent(identity, () => _indices.length);
@@ -43,51 +41,16 @@ class _AppMotionScopeState extends State<AppMotionScope> {
   Widget build(BuildContext context) => widget.child;
 }
 
-class TapScale extends StatefulWidget {
+class TapScale extends StatelessWidget {
   const TapScale({
     super.key,
     required this.child,
-    this.enabled = true,
-    this.scale = 0.97,
   });
 
   final Widget child;
-  final bool enabled;
-  final double scale;
 
   @override
-  State<TapScale> createState() => _TapScaleState();
-}
-
-class _TapScaleState extends State<TapScale> {
-  final Set<int> _activePointers = <int>{};
-
-  void _updatePointer(int pointer, bool isDown) {
-    if (!widget.enabled) return;
-    setState(() {
-      if (isDown) {
-        _activePointers.add(pointer);
-      } else {
-        _activePointers.remove(pointer);
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!widget.enabled) return widget.child;
-    return Listener(
-      onPointerDown: (event) => _updatePointer(event.pointer, true),
-      onPointerUp: (event) => _updatePointer(event.pointer, false),
-      onPointerCancel: (event) => _updatePointer(event.pointer, false),
-      child: AnimatedScale(
-        scale: _activePointers.isNotEmpty ? 0.96 : 1,
-        duration: const Duration(milliseconds: 150),
-        curve: Curves.easeOutCubic,
-        child: widget.child,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => child;
 }
 
 class StaggeredCard extends StatelessWidget {

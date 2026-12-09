@@ -47,9 +47,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportTrain => 'Train';
 
   @override
-  String get transportMicrobus => 'Microbus';
-
-  @override
   String get transportBus => 'Bus';
 
   @override
@@ -102,36 +99,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNearestTitle => 'Nearest station';
 
   @override
-  String get homeLineSharaElKheimaToElAteeb => 'Shara El Kheima - El Ateeb';
-
-  @override
-  String get homeLineDahlauToNewMarket => 'Dahlau - New Market';
-
-  @override
   String homeLineStationCount(String count) {
     return 'stations $count';
   }
 
   @override
-  String get homeStationMaghagheh => 'Maghagheh';
-
-  @override
-  String get homeStationIshninHalt => 'Ishnin Halt';
-
-  @override
-  String get homeStationAbaAlWaqf => 'Aba al Waqf';
-
-  @override
-  String get homeStationAlFant => 'Al Fant';
-
-  @override
-  String get homeStationBeniMazar => 'Beni Mazar';
-
-  @override
   String get meetingPointPrompt => 'Choose a meeting point';
-
-  @override
-  String get homeStationMinya => 'Minya';
 
   @override
   String get homeOperationalPressureTitle => 'Operational pressure';
@@ -197,11 +170,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greaterCairo => 'Greater Cairo';
 
   @override
-  String get comingSoon => 'Coming soon';
-
-  @override
   String mapPartialStationsNotice(int count) {
-    return '$count stations available — more stations coming soon.';
+    return 'Stations currently listed: $count.';
   }
 
   @override
@@ -250,6 +220,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get retryStations => 'Try again';
+
+  @override
+  String stationsConnectionFailed(String url) {
+    return 'Can\'t reach the server at $url. Make sure your computer and phone are on the same Wi-Fi and the backend is running.';
+  }
+
+  @override
+  String stationsLoadedCount(int count) {
+    return '$count stations loaded';
+  }
 
   @override
   String get homeGreeting => 'Where are you going today?';
@@ -356,6 +339,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseStation => 'Choose a place';
 
   @override
+  String get clearSelection => 'Clear selection';
+
+  @override
+  String get searchNoTripsFromStation =>
+      'No trips are available from this station.';
+
+  @override
+  String get searchNoOriginsToStation =>
+      'No trips are available to this station.';
+
+  @override
   String get chooseBothPlaces =>
       'Please choose where you start and where you are going.';
 
@@ -372,7 +366,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fastestTag => 'Fastest';
 
   @override
+  String get paretoCheapest => 'Cheapest';
+
+  @override
+  String get paretoGreenest => 'Greenest';
+
+  @override
+  String get paretoFewestTransfers => 'Fewest transfers';
+
+  @override
+  String get paretoBalanced => 'Balanced';
+
+  @override
   String get noTrips => 'No trips found. Try another time.';
+
+  @override
+  String get journeyNoRoute => 'No route is available for this trip.';
+
+  @override
+  String journeyTotalPrice(String price) {
+    return 'Total price: EGP $price';
+  }
+
+  @override
+  String get journeyOfflinePrice => 'Offline FINAL price';
+
+  @override
+  String journeyTotalDuration(String duration) {
+    return 'Total time: $duration';
+  }
+
+  @override
+  String journeyCarbonEstimate(String amount) {
+    return 'Estimated CO2 saved vs. car (straight-line): $amount kg';
+  }
+
+  @override
+  String journeyTotalCarbonEstimate(String amount) {
+    return 'Estimated total CO2 saved vs. car (straight-line): $amount kg';
+  }
+
+  @override
+  String get journeyCarbonUnavailable =>
+      'CO2 estimate unavailable for this route.';
+
+  @override
+  String get journeyFareGuidanceOnly =>
+      'Fare guidance only; schedules and journey durations are not verified.';
+
+  @override
+  String get journeyFareCheckBooking => 'Check the ENR booking site';
+
+  @override
+  String journeyFareFirstClass(String price) {
+    return 'First class: $price';
+  }
+
+  @override
+  String journeyFareSecondClass(String price) {
+    return 'Second class: $price';
+  }
+
+  @override
+  String journeyFareFirstTotal(String price) {
+    return 'First-class total: EGP $price';
+  }
+
+  @override
+  String journeyFareSecondTotal(String price) {
+    return 'Second-class total: EGP $price';
+  }
+
+  @override
+  String get journeyFareFirstTotalUnknown =>
+      'First-class total unavailable; check ENR booking site.';
+
+  @override
+  String get journeyFareSecondTotalUnknown =>
+      'Second-class total unavailable; check ENR booking site.';
 
   @override
   String get minUnit => 'min';
@@ -437,6 +508,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crowdHigh => 'Very crowded';
 
   @override
+  String get expectedCrowdingLabel => 'Expected crowding (time-based)';
+
+  @override
+  String get expectedCrowdingLight => 'Light';
+
+  @override
+  String get expectedCrowdingModerate => 'Moderate';
+
+  @override
+  String get expectedCrowdingBusy => 'Busy';
+
+  @override
   String get tripTitle => 'Your trip';
 
   @override
@@ -449,9 +532,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeBus => 'Bus';
-
-  @override
-  String get modeMicrobus => 'Microbus';
 
   @override
   String get modeWalk => 'Walk';
@@ -484,10 +564,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeSystem => 'Automatic';
 
   @override
-  String get themeLight => 'Day';
+  String get themeLight => 'Day mode';
 
   @override
-  String get themeDark => 'Night';
+  String get themeDark => 'Night mode';
 
   @override
   String get language => 'Language';
@@ -505,6 +585,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminTitle => 'TransitSync Admin';
 
   @override
+  String get adminNavTrips => 'Trips';
+
+  @override
+  String get adminNavReports => 'Reports';
+
+  @override
+  String get adminSidebarMissingCoordinates => 'Missing Coordinates';
+
+  @override
+  String get adminSidebarTrains => 'Trains';
+
+  @override
+  String get adminTrainRoutesTitle => 'Trains - schedules and fares';
+
+  @override
+  String get adminExpandSidebar => 'Expand sidebar';
+
+  @override
+  String get adminCollapseSidebar => 'Collapse sidebar';
+
+  @override
+  String get adminWorkspaceLabel => 'WORKSPACE';
+
+  @override
+  String get adminDashboardSearchHint => 'Search the dashboard...';
+
+  @override
+  String get adminLastTrips => 'Latest trips';
+
+  @override
+  String get adminLastSevenDays => 'Trips in the last 7 days';
+
+  @override
+  String get adminNoTripActivity =>
+      'No trips were recorded in the last 7 days.';
+
+  @override
+  String get adminDashboardTrendUnavailable => 'Unavailable';
+
+  @override
+  String get adminDashboardFirestoreTotal => 'Total from Firestore';
+
+  @override
+  String get adminDashboardTripCountSource => 'Total documents in trips';
+
+  @override
+  String get adminDashboardReportCountSource =>
+      'Report records returned by API';
+
+  @override
+  String get adminDashboardUserCountUnavailable =>
+      'User count source is not connected';
+
+  @override
+  String get adminViewAll => 'View all';
+
+  @override
+  String get adminRecordId => 'Record ID';
+
+  @override
+  String get adminStationCoordinates => 'Coordinates';
+
+  @override
+  String get adminStatus => 'Status';
+
+  @override
+  String get adminActions => 'Actions';
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusInactive => 'Inactive';
+
+  @override
+  String get adminAllOption => 'All';
+
+  @override
+  String get adminStationSearchHint => 'Search station name';
+
+  @override
+  String adminPageOfPages(Object page, Object pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String get adminPreviousPage => 'Previous page';
+
+  @override
+  String get adminNextPage => 'Next page';
+
+  @override
   String get signIn => 'Sign in';
 
   @override
@@ -518,10 +690,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldRequired => 'This field is required';
-
-  @override
-  String get demoLoginNote =>
-      'Administrator sign-in is unavailable because authentication is not connected.';
 
   @override
   String get navOverview => 'Overview';
@@ -666,6 +834,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapTitle => 'Transit map';
 
   @override
+  String get priceNotAvailable => 'Price not available';
+
+  @override
+  String trainNumberLabel(String number) {
+    return 'Train $number';
+  }
+
+  @override
   String get mapRegion => 'City';
 
   @override
@@ -732,10 +908,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String mapCompareDistance(String distance) {
+    return 'Distance: $distance';
+  }
+
+  @override
+  String mapCompareWalkingTime(int minutes) {
+    return 'Estimated walking time: $minutes min';
+  }
+
+  @override
+  String mapComparePrice(String price) {
+    return 'Price: $price';
+  }
+
+  @override
   String get mapStartTrip => 'Start trip';
 
   @override
-  String get mapMeetingPointButton => 'Meet at a station';
+  String get mapMeetingPointButton => 'Compare two points';
 
   @override
   String get mapOfflineNotice => 'Offline mode - stations are available.';
@@ -753,6 +944,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapLoadFailure =>
       'The map could not load. Check your connection and retry.';
+
+  @override
+  String get mapCancelLoading => 'Cancel loading';
+
+  @override
+  String get mapLoadCancelled => 'Map loading was cancelled.';
 
   @override
   String get mapPickerSearchHint => 'Search for a place or station...';
@@ -836,8 +1033,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mapOsmAttribution =>
-      'Community-contributed OpenStreetMap data · © OpenStreetMap contributors; not official';
+  String get mapOsmAttribution => '© OpenStreetMap contributors';
 
   @override
   String get mapSourceOfficial => 'Official source';
@@ -975,6 +1171,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsFontSize => 'Text size';
+
+  @override
+  String get adminTextScaleSmall => 'Small';
+
+  @override
+  String get adminTextScaleNormal => 'Normal';
+
+  @override
+  String get adminTextScaleLarge => 'Large';
+
+  @override
+  String get adminTextScaleExtraLarge => 'Extra large';
 
   @override
   String get settingsWalking => 'Walking preferences';
@@ -1130,6 +1338,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiChatWelcome =>
       'Ask briefly, for example: “Maghagha to Matay” or “nearest station to me”.';
+
+  @override
+  String get aiChatQuickNearest => 'Nearest station to me';
+
+  @override
+  String get startJourney => 'Start journey';
+
+  @override
+  String get aiChatQuickCheapest => 'Cheapest trip';
+
+  @override
+  String get aiChatQuickFastest => 'Fastest trip';
+
+  @override
+  String aiChatStationSuggestions(String query, String stations) {
+    return 'I couldn\'t find “$query”. Did you mean: $stations?';
+  }
+
+  @override
+  String get aiChatNoFinalRoute =>
+      'No verified trip between these stations was found in the trip data.';
+
+  @override
+  String get carbonImpactEmptyExplainer =>
+      'Record journeys to see your trip count, distance, money saved and CO₂ impact.';
 
   @override
   String get aiChatNeedRoute =>
@@ -1617,8 +1850,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cityCarbonTitle => 'City-wide green impact';
 
   @override
-  String get backendPendingNotice =>
-      'This feature has not been implemented on the backend yet; the backend team is expected to add it soon.';
+  String get feedbackStationsUnavailable =>
+      'Station details for this trip are unavailable. Feedback cannot be submitted.';
 
   @override
   String nearestStationOutOfRange(String distance) {
@@ -1919,8 +2152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackAdminTitle => 'Passenger feedback';
 
   @override
-  String get feedbackIntro =>
-      'Feedback is saved on this device first and is not currently sent to a server.';
+  String get feedbackIntro => 'Feedback is sent to admin.';
 
   @override
   String get feedbackChooseTrip => 'Choose a trip from your history';
@@ -2002,6 +2234,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Feedback could not be saved on this device.';
 
   @override
+  String get feedbackSubmitFailure =>
+      'Feedback is saved on this device, but could not be sent to admin.';
+
+  @override
   String get feedbackSubmitted => 'Your feedback was submitted successfully.';
 
   @override
@@ -2009,6 +2245,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminRatingsEmpty => 'No trip ratings have been submitted yet.';
+
+  @override
+  String get adminRatingTripLabel => 'Trip';
+
+  @override
+  String get adminRatingDateLabel => 'Submitted';
+
+  @override
+  String get adminRatingUserLabel => 'Passenger';
 
   @override
   String get feedbackUserLabel => 'User ID';
@@ -2243,8 +2488,1262 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminInvalidCredentials => 'Invalid admin credentials';
 
   @override
+  String get adminFirebaseInitializing => 'Initializing Firebase...';
+
+  @override
+  String get adminFirebaseInitializationFailed =>
+      'Firebase could not initialize. Check the Web Firebase settings and reload the page.';
+
+  @override
   String get adminServerUnavailable =>
       'Could not reach the admin server. Check your connection and try again.';
+
+  @override
+  String get homeUrbanTransitButton => 'Metro and electric transit lines';
+
+  @override
+  String get stationDetailsTitle => 'Station details';
+
+  @override
+  String get stationNoConfirmedDetails =>
+      'No confirmed details are available for this station.';
+
+  @override
+  String get stationCoordinatePending => 'Coordinate under review';
+
+  @override
+  String get stationOpenMap => 'Open on map';
+
+  @override
+  String get stationOfficialSchedules =>
+      'Fixed schedules from the official timetable';
+
+  @override
+  String get stationUnverifiedSchedule =>
+      'Schedule not verified by an official source';
+
+  @override
+  String get stationDetailsLoadError =>
+      'Could not load station data right now.';
+
+  @override
+  String get stationAddress => 'Address';
+
+  @override
+  String get stationAreaCity => 'Area / city';
+
+  @override
+  String get stationNearbyLandmark => 'Nearby landmark';
+
+  @override
+  String get stationUnavailableData => 'Not available in the current data';
+
+  @override
+  String get stationCoordinates => 'Coordinates';
+
+  @override
+  String get stationSchedulesTitle => 'Train schedules';
+
+  @override
+  String stationTrainNumber(String number) {
+    return 'Train $number';
+  }
+
+  @override
+  String get stationNoSchedules =>
+      'No verified schedules are currently available for this station.';
+
+  @override
+  String get stationSchedulesLoadError =>
+      'Train schedules could not be loaded.';
+
+  @override
+  String get stationCountryName => 'Egypt';
+
+  @override
+  String get currencyEgpShort => 'EGP';
+
+  @override
+  String get weekdaySunday => 'Sunday';
+
+  @override
+  String get weekdayMonday => 'Monday';
+
+  @override
+  String get weekdayTuesday => 'Tuesday';
+
+  @override
+  String get weekdayWednesday => 'Wednesday';
+
+  @override
+  String get weekdayThursday => 'Thursday';
+
+  @override
+  String get weekdayFriday => 'Friday';
+
+  @override
+  String get weekdaySaturday => 'Saturday';
+
+  @override
+  String get listSeparator => ', ';
+
+  @override
+  String get urbanTransitTitle => 'Metro and electric transit';
+
+  @override
+  String get urbanTransitLoadError => 'Could not load line data.';
+
+  @override
+  String get urbanTransitLine => 'Line';
+
+  @override
+  String get fromStation => 'From station';
+
+  @override
+  String get toStation => 'To station';
+
+  @override
+  String get nearbyStationDetails => 'Station details';
+
+  @override
+  String stationPickerFoundCount(String count) {
+    return 'Found $count stations';
+  }
+
+  @override
+  String get navigationBack => 'Back';
+
+  @override
+  String get urbanTransitChooseRoute => 'Choose a mode, line, and two stations';
+
+  @override
+  String get urbanTransitNoLines => 'No lines are available';
+
+  @override
+  String get urbanTransitStationCount => 'Station count';
+
+  @override
+  String get urbanTransitNoVerifiedData =>
+      'No verified data is available for this mode.';
+
+  @override
+  String get urbanTransitChooseDifferentStations =>
+      'Choose two different stations';
+
+  @override
+  String get urbanTransitCoordinates => 'Coordinates';
+
+  @override
+  String get urbanTransitFare => 'Fare';
+
+  @override
+  String get urbanTransitPounds => 'EGP';
+
+  @override
+  String get urbanTransitFirstTrip => 'First trip';
+
+  @override
+  String get urbanTransitLastTrip => 'Last trip';
+
+  @override
+  String get urbanTransitPeakFrequency => 'Peak frequency';
+
+  @override
+  String get urbanTransitOffPeakFrequency => 'Off-peak frequency';
+
+  @override
+  String urbanTransitEveryMinutes(String count) {
+    return 'Every $count minutes';
+  }
+
+  @override
+  String urbanTransitStationCountValue(String count) {
+    return '$count stations';
+  }
+
+  @override
+  String get adminOverviewLoading => 'Loading dashboard data...';
+
+  @override
+  String adminStationSaved(String name) {
+    return '$name was saved successfully';
+  }
+
+  @override
+  String get adminStationSaveError => 'Could not save the station.';
+
+  @override
+  String get adminAddStationTitle => 'Add station';
+
+  @override
+  String get adminLatitudeOptional => 'Latitude (optional)';
+
+  @override
+  String get adminLongitudeOptional => 'Longitude (optional)';
+
+  @override
+  String get adminSaving => 'Saving...';
+
+  @override
+  String get adminFareSaved => 'Fare saved successfully';
+
+  @override
+  String get adminFareSaveError => 'Could not save the fare.';
+
+  @override
+  String get adminAddTrainFareTitle => 'Add train fare';
+
+  @override
+  String get adminLoadingStations => 'Loading stations...';
+
+  @override
+  String get adminFarePriceLabel => 'Price in EGP';
+
+  @override
+  String get adminFareDateLabel => 'Date';
+
+  @override
+  String get adminDateFormatHint => 'YYYY-MM-DD';
+
+  @override
+  String get adminSaveFare => 'Save fare';
+
+  @override
+  String get adminMissingCoordsTitle => 'Missing coordinates';
+
+  @override
+  String adminMissingCoordsProgress(String completed, String total) {
+    return '$completed / $total completed';
+  }
+
+  @override
+  String get adminMissingCoordsEmpty =>
+      'No more stations are missing coordinates.';
+
+  @override
+  String get adminAddCoordinate => 'Add coordinate';
+
+  @override
+  String get adminStationNameRequired => 'Station name is required';
+
+  @override
+  String get adminTransportModeInvalid => 'Invalid transport mode';
+
+  @override
+  String get adminCityInvalid => 'Invalid city';
+
+  @override
+  String get adminSourceInvalid => 'Invalid source';
+
+  @override
+  String get adminLatitudeInvalid => 'Latitude must be within Egypt (22–32)';
+
+  @override
+  String get adminLongitudeInvalid => 'Longitude must be within Egypt (24–36)';
+
+  @override
+  String get adminCoordinatesBothRequired =>
+      'Enter both latitude and longitude';
+
+  @override
+  String get adminFareSelectStations =>
+      'Select both departure and arrival stations';
+
+  @override
+  String get adminFareDifferentStations =>
+      'Departure and arrival stations must be different';
+
+  @override
+  String get adminFarePriceRange =>
+      'Price must be greater than 0 and no more than 1000';
+
+  @override
+  String get adminFareDateInvalid => 'Invalid date format (YYYY-MM-DD)';
+
+  @override
+  String get adminCityMinya => 'Minya';
+
+  @override
+  String get adminCityCairo => 'Cairo';
+
+  @override
+  String get adminCityGiza => 'Giza';
+
+  @override
+  String get adminCityAlexandria => 'Alexandria';
+
+  @override
+  String get adminCityAssiut => 'Assiut';
+
+  @override
+  String get adminCitySohag => 'Sohag';
+
+  @override
+  String get adminCityQena => 'Qena';
+
+  @override
+  String get adminCityLuxor => 'Luxor';
+
+  @override
+  String get adminCityAswan => 'Aswan';
+
+  @override
+  String get adminCityBeniSuef => 'Beni Suef';
+
+  @override
+  String get adminCityFaiyum => 'Faiyum';
+
+  @override
+  String get adminRegionGreaterCairo => 'Greater Cairo region';
+
+  @override
+  String get adminRegionAlexandria => 'Alexandria region';
+
+  @override
+  String get adminRegionDelta => 'Delta region';
+
+  @override
+  String get adminRegionCanalSinai => 'Canal and Sinai region';
+
+  @override
+  String get adminRegionNorthUpperEgypt => 'Northern Upper Egypt region';
+
+  @override
+  String get adminRegionSouthUpperEgyptRedSea =>
+      'Southern Upper Egypt and Red Sea region';
+
+  @override
+  String get adminRegionMatrouh => 'Matrouh region';
+
+  @override
+  String get governorateCairo => 'Cairo';
+
+  @override
+  String get governorateGiza => 'Giza';
+
+  @override
+  String get governorateQalyubia => 'Qalyubia';
+
+  @override
+  String get governorateAlexandria => 'Alexandria';
+
+  @override
+  String get governorateAlexandriaDemo => 'Alexandria (Demo - Estimated data)';
+
+  @override
+  String get governorateBeheira => 'Beheira';
+
+  @override
+  String get governorateMatrouh => 'Matrouh';
+
+  @override
+  String get governorateDakahlia => 'Dakahlia';
+
+  @override
+  String get governorateSharqia => 'Sharqia';
+
+  @override
+  String get governorateGharbia => 'Gharbia';
+
+  @override
+  String get governorateMonufia => 'Monufia';
+
+  @override
+  String get governorateKafrElSheikh => 'Kafr El-Sheikh';
+
+  @override
+  String get governorateDamietta => 'Damietta';
+
+  @override
+  String get governoratePortSaid => 'Port Said';
+
+  @override
+  String get governorateIsmailia => 'Ismailia';
+
+  @override
+  String get governorateSuez => 'Suez';
+
+  @override
+  String get governorateNorthSinai => 'North Sinai';
+
+  @override
+  String get governorateSouthSinai => 'South Sinai';
+
+  @override
+  String get governorateRedSea => 'Red Sea';
+
+  @override
+  String get governorateFayoum => 'Faiyum';
+
+  @override
+  String get governorateBeniSuef => 'Beni Suef';
+
+  @override
+  String get governorateMinya => 'Minya';
+
+  @override
+  String get governorateAssiut => 'Assiut';
+
+  @override
+  String get governorateSohag => 'Sohag';
+
+  @override
+  String get governorateQena => 'Qena';
+
+  @override
+  String get governorateLuxor => 'Luxor';
+
+  @override
+  String get governorateAswan => 'Aswan';
+
+  @override
+  String get governorateNewValley => 'New Valley';
+
+  @override
+  String get adminLinesAdd => 'Add line';
+
+  @override
+  String get adminLinesEdit => 'Edit line';
+
+  @override
+  String get adminLinesDelete => 'Delete line';
+
+  @override
+  String get adminLinesEmpty => 'No lines';
+
+  @override
+  String get adminLineName => 'Line name';
+
+  @override
+  String get adminLineColor => 'Color';
+
+  @override
+  String get adminLineActive => 'Active';
+
+  @override
+  String get adminOperationFailed =>
+      'The operation could not be completed. Check your connection and try again.';
+
+  @override
+  String get adminRegion => 'Region';
+
+  @override
+  String get adminGovernorate => 'Governorate';
+
+  @override
+  String get adminLatitude => 'Latitude';
+
+  @override
+  String get adminLongitude => 'Longitude';
+
+  @override
+  String get adminOrder => 'Order';
+
+  @override
+  String get adminCoordinatesUnverifiedEstimate => 'Unverified — estimated';
+
+  @override
+  String get adminNoMatchingStations => 'No matching stations';
+
+  @override
+  String get adminOpenDuplicates => 'Duplicate stations';
+
+  @override
+  String get adminExactCoordinatesRequired =>
+      'Enter the station\'s precise coordinates';
+
+  @override
+  String get adminTrainDeleteRouteTitle => 'Delete train route';
+
+  @override
+  String adminTrainDeleteRouteConfirm(String number) {
+    return 'Delete train number $number?';
+  }
+
+  @override
+  String get adminTrainAddRoute => 'Add route';
+
+  @override
+  String get adminTrainSearchNumber => 'Search by train number';
+
+  @override
+  String get adminTrainNoMatches => 'No routes match the current filters.';
+
+  @override
+  String get adminTrainRouteColumn => 'From → to';
+
+  @override
+  String get adminTrainNumberColumn => 'Train number';
+
+  @override
+  String get adminTrainTypeColumn => 'Type';
+
+  @override
+  String get adminTrainClassColumn => 'Class';
+
+  @override
+  String get adminTrainDepartureColumn => 'Departure';
+
+  @override
+  String get adminTrainArrivalColumn => 'Arrival';
+
+  @override
+  String get adminTrainDurationColumn => 'Duration';
+
+  @override
+  String get adminTrainFareColumn => 'Fare';
+
+  @override
+  String get adminTrainStopsColumn => 'Stops';
+
+  @override
+  String get adminTrainAcColumn => 'Air-conditioned';
+
+  @override
+  String get adminTrainStatusColumn => 'Status';
+
+  @override
+  String get adminTrainActionsColumn => 'Actions';
+
+  @override
+  String get adminTrainDataLoadError => 'Could not load train data.';
+
+  @override
+  String get adminTrainFirebaseUnavailable =>
+      'Firebase is not configured; no operation was performed.';
+
+  @override
+  String get adminTrainSaveError =>
+      'Could not save the route. Check your connection.';
+
+  @override
+  String get adminTrainDeleteError =>
+      'Could not delete the route. Check your connection.';
+
+  @override
+  String get adminTrainSaved => 'Train route saved.';
+
+  @override
+  String get adminTrainEstimated => 'Estimated';
+
+  @override
+  String get adminTrainVerifiedViaEnr => 'Verified via ENR';
+
+  @override
+  String get adminTrainActive => 'Active';
+
+  @override
+  String get adminTrainInactive => 'Stopped';
+
+  @override
+  String get adminTrainEdit => 'Edit';
+
+  @override
+  String get adminTrainDraftHidden => 'Draft - hidden';
+
+  @override
+  String get adminTrainAcYes => 'Yes';
+
+  @override
+  String get adminTrainAcNo => 'No';
+
+  @override
+  String get adminTrainFormAddTitle => 'Add train route';
+
+  @override
+  String get adminTrainFormEditTitle => 'Edit train route';
+
+  @override
+  String get adminTrainFromStationId => 'Departure station ID';
+
+  @override
+  String get adminTrainToStationId => 'Arrival station ID';
+
+  @override
+  String get adminTrainTypeLabel => 'Train type';
+
+  @override
+  String get adminTrainClassLabel => 'Class';
+
+  @override
+  String get adminTrainPriceOptional =>
+      'Price in EGP - optional until verified';
+
+  @override
+  String get adminTrainFirstClassPrice => 'First-class fare';
+
+  @override
+  String get adminTrainSecondClassPrice => 'Second-class fare';
+
+  @override
+  String get adminTrainDepartureTime => 'Departure time (24-hour)';
+
+  @override
+  String get adminTrainArrivalTime => 'Arrival time (24-hour)';
+
+  @override
+  String get adminTrainDurationLabel => 'Duration (example: 2h 30m)';
+
+  @override
+  String get adminTrainSourceUrl => 'Official source URL (HTTPS)';
+
+  @override
+  String get adminTrainVerifiedTitle => 'Data verified from source';
+
+  @override
+  String get adminTrainVerifiedHelp =>
+      'The route stays a hidden draft until all data is verified from an official source.';
+
+  @override
+  String get adminTrainStopsOrder => 'Stops in order';
+
+  @override
+  String get adminTrainAddStop => 'Add stop';
+
+  @override
+  String get adminTrainDeleteStop => 'Delete stop';
+
+  @override
+  String adminTrainStopField(String number) {
+    return 'Stop $number';
+  }
+
+  @override
+  String get adminTrainStopsStatus => 'Stop verification status';
+
+  @override
+  String get adminTrainStopsVerified => 'Officially verified';
+
+  @override
+  String get adminTrainStopsPending => 'Awaiting verification';
+
+  @override
+  String get adminTrainServiceStatus => 'Service status';
+
+  @override
+  String get adminTrainInvalidRouteData => 'Train route data is invalid.';
+
+  @override
+  String adminTrainLengthLimit(String count) {
+    return 'Maximum $count characters';
+  }
+
+  @override
+  String get adminTrainNumberValidation =>
+      'Enter a train number or leave it as a draft';
+
+  @override
+  String get adminTrainTimeValidation => 'Enter time in 24-hour HH:MM format';
+
+  @override
+  String get adminTrainPriceValidation => 'Enter a valid fare';
+
+  @override
+  String get adminTrainDurationValidation => 'Enter duration like 2h 30m';
+
+  @override
+  String get adminTrainSourceValidation =>
+      'Enter an official HTTPS URL from enr.gov.eg';
+
+  @override
+  String get adminScheduleSectionTitle => 'Fixed train schedules';
+
+  @override
+  String get adminScheduleAdd => 'Add train schedule';
+
+  @override
+  String get adminScheduleVerificationNotice =>
+      'Only schedules verified with an official railway authority source are described as fixed official schedules.';
+
+  @override
+  String get adminScheduleEmpty =>
+      'No verified train schedules are currently available.';
+
+  @override
+  String get adminScheduleDays => 'Operating days';
+
+  @override
+  String get adminScheduleNotVerified => 'Unverified';
+
+  @override
+  String get adminScheduleDayRequired => 'Select at least one operating day.';
+
+  @override
+  String get adminScheduleWaitForStations =>
+      'Wait for stations to load before editing schedules.';
+
+  @override
+  String get adminScheduleSaveError => 'Could not save the schedule.';
+
+  @override
+  String get adminScheduleDeleteError => 'Could not delete the schedule.';
+
+  @override
+  String get adminScheduleLoadError => 'Could not load train schedules.';
+
+  @override
+  String get adminPendingCoordinatesInstructions =>
+      'Enter a full Google Maps link for each station\'s precise location.';
+
+  @override
+  String get adminPendingCoordinatesEmpty =>
+      'No stations are marked as missing coordinates.';
+
+  @override
+  String adminPendingCoordinatesCount(String count) {
+    return 'Stations: $count';
+  }
+
+  @override
+  String get adminGoogleMapsLink => 'Google Maps link';
+
+  @override
+  String get adminSaveCoordinates => 'Save coordinates';
+
+  @override
+  String get adminCoordinatesUrlError =>
+      'Could not extract coordinates. Enter a full Google Maps link.';
+
+  @override
+  String adminCoordinatesSaved(String name) {
+    return 'Coordinates saved for $name';
+  }
+
+  @override
+  String get adminCoordinatesSaveError => 'Could not save coordinates.';
+
+  @override
+  String get adminScheduleEdit => 'Edit train schedule';
+
+  @override
+  String get adminSchedulePriceValidation =>
+      'Enter a fare from 0 to 10,000 EGP';
+
+  @override
+  String get adminUrbanNetworksTitle => 'Metro and modern transit lines';
+
+  @override
+  String get adminUrbanNetworksLoadError => 'Could not load network data.';
+
+  @override
+  String get adminUrbanNoLines => 'There are no lines for this mode.';
+
+  @override
+  String get adminUrbanDraftHidden => 'Draft - hidden';
+
+  @override
+  String get adminUrbanModeLabel => 'Transport mode';
+
+  @override
+  String get adminUrbanSchedulesAndFares => 'Schedules and fares';
+
+  @override
+  String get adminUrbanMetroPreview => 'Metro preview';
+
+  @override
+  String get adminUrbanStationAlreadyExists =>
+      'This station is already on this line.';
+
+  @override
+  String get adminUrbanStationsSaved => 'Stations saved.';
+
+  @override
+  String get adminUrbanStationsSaveError =>
+      'Could not save stations to Firestore.';
+
+  @override
+  String get adminUrbanServiceSaved => 'Schedules and fares saved.';
+
+  @override
+  String get adminUrbanServiceSaveError =>
+      'Could not save schedules and fares to Firestore.';
+
+  @override
+  String get adminUrbanMoveUp => 'Move up';
+
+  @override
+  String get adminUrbanMoveDown => 'Move down';
+
+  @override
+  String get adminUrbanMapHelp =>
+      'Tap the map to choose the station location and fill in its coordinates.';
+
+  @override
+  String get adminUrbanStationNameTooLong =>
+      'The maximum length is 120 characters';
+
+  @override
+  String get adminUrbanFirstTrip => 'First trip';
+
+  @override
+  String get adminUrbanLastTrip => 'Last trip';
+
+  @override
+  String get adminUrbanPeakFrequency => 'Peak frequency in minutes';
+
+  @override
+  String get adminUrbanOffPeakFrequency => 'Off-peak frequency in minutes';
+
+  @override
+  String get adminUrbanFrequencyValidation => 'Enter a number from 1 to 180';
+
+  @override
+  String adminUrbanStationBandOneOrMore(Object count) {
+    return '$count or more stations';
+  }
+
+  @override
+  String adminUrbanStationBandRange(Object max, Object min) {
+    return '$min-$max stations';
+  }
+
+  @override
+  String adminUrbanDeleteStationConfirm(Object name) {
+    return 'Remove \"$name\" from this line?';
+  }
+
+  @override
+  String get adminUrbanLatitudeOptional => 'Latitude (optional)';
+
+  @override
+  String get adminUrbanLongitudeOptional => 'Longitude (optional)';
+
+  @override
+  String get adminUrbanTimeFormat => 'HH:MM';
+
+  @override
+  String get adminMetroPreviewLoadError =>
+      'Could not load the unified source data.';
+
+  @override
+  String get adminMetroPreviewTitle => 'Metro data preview';
+
+  @override
+  String get adminPreviewOnly => 'Preview only';
+
+  @override
+  String get adminMetroPreviewNotice =>
+      'Metro data is for administrative preview only. Stations are unverified and are not shown to passengers. Times and fares are estimates, not live operating data.';
+
+  @override
+  String adminMetroPositionCount(Object count) {
+    return 'Total station positions: $count';
+  }
+
+  @override
+  String adminMetroUniqueStationCount(Object count) {
+    return 'Unique stations after counting transfers once: $count';
+  }
+
+  @override
+  String adminMetroLineStationCount(Object count, Object line) {
+    return 'Line $line: $count stations';
+  }
+
+  @override
+  String get adminMetroPlannerTitle => 'Plan the shortest route';
+
+  @override
+  String get adminMetroFromStation => 'From station';
+
+  @override
+  String get adminMetroToStation => 'To station';
+
+  @override
+  String get adminMetroFareCategory => 'Ticket category';
+
+  @override
+  String get adminMetroFareStandard => 'Standard';
+
+  @override
+  String get adminMetroFareSeniorMilitaryPolice =>
+      'Seniors 60+ / military / police';
+
+  @override
+  String get adminMetroFareAccessibility => 'Accessibility';
+
+  @override
+  String adminMetroTransferAt(Object station) {
+    return 'Transfer at $station';
+  }
+
+  @override
+  String get adminMetroExamples => 'Validation examples';
+
+  @override
+  String get adminMetroOperatingHours => 'Estimated operating times';
+
+  @override
+  String get adminMetroFirstTripEstimate => 'Estimated first trip: 05:15 AM';
+
+  @override
+  String get adminMetroLastTripEstimate => 'Estimated last trip: 12:30 AM';
+
+  @override
+  String get adminMetroPeakFrequencyEstimate =>
+      'Estimated peak frequency: 4-6 minutes';
+
+  @override
+  String get adminMetroNightFrequencyEstimate =>
+      'Estimated nighttime frequency: 8-10 minutes';
+
+  @override
+  String adminMetroJourneyDurationEstimate(Object line, Object minutes) {
+    return 'Estimated full journey on line $line: about $minutes minutes';
+  }
+
+  @override
+  String get adminMetroEstimatedFares => 'Estimated fares for preview';
+
+  @override
+  String adminMetroFareBandEstimate(
+    Object discounted,
+    Object max,
+    Object min,
+    Object standard,
+  ) {
+    return '$min-$max stations: $standard EGP, discounted $discounted EGP (estimated)';
+  }
+
+  @override
+  String get adminMetroAccessibilityFareEstimate =>
+      'Accessibility fare: 5 EGP for any number of stations (estimated)';
+
+  @override
+  String get adminMetroMonthlyPassEstimate =>
+      'Monthly pass - 60 trips (estimated)';
+
+  @override
+  String adminMetroFareEstimate(Object price) {
+    return '$price EGP (estimated)';
+  }
+
+  @override
+  String adminMetroStationGovernorate(Object name) {
+    return 'Governorate: $name';
+  }
+
+  @override
+  String adminMetroStationType(Object type) {
+    return 'Type: $type';
+  }
+
+  @override
+  String adminMetroStationLine(Object line) {
+    return 'Line: $line';
+  }
+
+  @override
+  String adminMetroStationTransfer(Object transfer) {
+    return 'Transfer: $transfer';
+  }
+
+  @override
+  String get adminMetroStationVerified => 'Verified';
+
+  @override
+  String get adminMetroStationUnverifiedEstimate => 'Unverified - estimated';
+
+  @override
+  String get adminMetroLineOneRoute => 'Line 1 - حلوان - المرج الجديدة';
+
+  @override
+  String get adminMetroLineTwoRoute => 'Line 2 - شبرا الخيمة - المنيب';
+
+  @override
+  String get adminMetroLineThreeRoute =>
+      'Line 3 - عدلي منصور - جامعة القاهرة / الكيت كات';
+
+  @override
+  String adminMetroLineTitle(Object count, Object route) {
+    return '$route ($count stations)';
+  }
+
+  @override
+  String get adminMetroLineThreeBranches =>
+      'Rod El-Farag branch: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nCairo University branch: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.';
+
+  @override
+  String adminMetroJourneySummary(
+    Object count,
+    Object fare,
+    Object from,
+    Object to,
+  ) {
+    return 'From $from to $to = $count stations = $fare';
+  }
+
+  @override
+  String get adminMetroEstimatedLabel => 'Estimated';
+
+  @override
+  String adminMetroFareBandFare(Object price) {
+    return '$price EGP';
+  }
+
+  @override
+  String get adminMetroYes => 'Yes';
+
+  @override
+  String get adminMetroNo => 'No';
+
+  @override
+  String get adminDuplicateReportTitle => 'Duplicate station report';
+
+  @override
+  String get adminDuplicateReportDescription =>
+      'Automatic merging is limited to unified-source stations with exactly matching names less than 100 metres apart. Only the alias record is hidden; no record is deleted. All other cases remain for manual review.';
+
+  @override
+  String get adminDuplicateSeedLoadError =>
+      'Could not load the unified station list.';
+
+  @override
+  String get adminDuplicateCloudLoadError =>
+      'Could not load Firestore stations.';
+
+  @override
+  String get adminDuplicateAllRecords => 'All station records';
+
+  @override
+  String get adminDuplicateAutoCandidates => 'Candidates for automatic merge';
+
+  @override
+  String get adminDuplicateManualPairs => 'Pairs for manual review';
+
+  @override
+  String get adminDuplicateBackToStations => 'Back to stations';
+
+  @override
+  String get adminDuplicateMergeInProgress => 'Merging safely...';
+
+  @override
+  String get adminDuplicateMergeAll => 'Run safe bulk merge';
+
+  @override
+  String get adminDuplicateSuggestedMerges => 'Suggested automatic merges';
+
+  @override
+  String get adminDuplicateCanonicalExplanation =>
+      'The canonical station is selected by declared coordinate precision when available, then source priority, then OSM node type. A stable ID breaks ties to keep the result deterministic.';
+
+  @override
+  String get adminDuplicateNeedsReview => 'Needs manual review';
+
+  @override
+  String get adminDuplicateNoReviewPairs =>
+      'There are no pairs needing manual review.';
+
+  @override
+  String adminDuplicateDistance(Object distance) {
+    return '$distance m';
+  }
+
+  @override
+  String adminDuplicateCanonicalId(Object id) {
+    return 'Canonical: $id';
+  }
+
+  @override
+  String adminDuplicateAliasId(Object id) {
+    return 'Will be hidden as an alias: $id';
+  }
+
+  @override
+  String adminDuplicateCanonicalCoordinates(Object lat, Object lng) {
+    return 'Canonical coordinates: $lat, $lng';
+  }
+
+  @override
+  String get adminDuplicateNameUnavailable => 'Name unavailable';
+
+  @override
+  String adminDuplicateGovernorate(Object name) {
+    return 'Governorate: $name';
+  }
+
+  @override
+  String get adminDuplicateGovernorateUnknown => 'Not specified';
+
+  @override
+  String adminDuplicateCoordinates(Object lat, Object lng) {
+    return 'Coordinates: $lat, $lng';
+  }
+
+  @override
+  String adminDuplicateId(Object id) {
+    return 'ID: $id';
+  }
+
+  @override
+  String get adminDuplicateFromSource => 'From unified source';
+
+  @override
+  String get adminDuplicateOtherRecord => 'Other record';
+
+  @override
+  String get adminDuplicateOutsideSource =>
+      'A record is outside the unified source';
+
+  @override
+  String get adminDuplicateDistanceReview =>
+      'Distance is from 100 to under 500 metres';
+
+  @override
+  String get adminDuplicateNamesDiffer => 'Names do not match exactly';
+
+  @override
+  String get adminDuplicateSpatialOverlap =>
+      'Spatial overlap prevents automatic group merging';
+
+  @override
+  String get adminDuplicateLastMergeResult => 'Last bulk merge result';
+
+  @override
+  String adminDuplicateMergedCount(Object count) {
+    return 'Pairs merged and aliases hidden: $count';
+  }
+
+  @override
+  String adminDuplicateRemainingCount(Object count) {
+    return 'Pairs remaining for manual review: $count';
+  }
+
+  @override
+  String adminDuplicateFailedCount(Object count) {
+    return 'Operations not completed: $count';
+  }
+
+  @override
+  String get adminDuplicateConfirmTitle => 'Confirm safe bulk merge';
+
+  @override
+  String adminDuplicateConfirmMessage(Object mergeCount, Object reviewCount) {
+    return 'Only $mergeCount alias records will be hidden, with their links to canonical stations saved in the review log. No documents will be deleted. $reviewCount pairs will remain for manual review.';
+  }
+
+  @override
+  String get adminDuplicateGoBack => 'Back';
+
+  @override
+  String get adminDuplicateExecute => 'Run merge';
+
+  @override
+  String get adminDuplicateAdminRequired =>
+      'Sign in as an admin to run the merge.';
+
+  @override
+  String adminDuplicateMergeSuccess(Object count) {
+    return 'Hidden $count aliases without deleting records.';
+  }
+
+  @override
+  String adminDuplicateMergePartial(Object count, Object failedCount) {
+    return 'Hidden $count aliases; $failedCount operations failed. See the report for details.';
+  }
+
+  @override
+  String get adminDuplicateMergeError => 'Merge failed.';
+
+  @override
+  String adminReportedDelayRoute(Object from, Object to) {
+    return 'Reported delay: $from → $to';
+  }
+
+  @override
+  String get mapApproximateLocationPending =>
+      'Approximate location - verification pending';
+
+  @override
+  String get notificationsChannelName => 'Trip alerts';
+
+  @override
+  String get notificationsChannelDescription =>
+      'Schedule reminders and local alerts for favorite trips';
+
+  @override
+  String get notificationsFavoriteTripTitle =>
+      'Reminder for your favorite trip';
+
+  @override
+  String notificationsFavoriteTripBody(Object destination, Object time) {
+    return 'A trip to $destination is scheduled for $time. Today\'s schedule may differ.';
+  }
+
+  @override
+  String get notificationsCrowdTitle => 'Crowding reports on a favorite line';
+
+  @override
+  String notificationsCrowdBody(Object count, Object line) {
+    return '$count local crowding reports were received for $line.';
+  }
+
+  @override
+  String get adminTrainEstimatedData => 'Estimated data';
+
+  @override
+  String adminTrainExtraStops(String count) {
+    return '+ $count stops';
+  }
+
+  @override
+  String get adminTrainFirstClassFare => 'First class';
+
+  @override
+  String get adminTrainSecondClassFare => 'Second class';
+
+  @override
+  String get adminTrainCurrency => 'EGP';
+
+  @override
+  String get adminOverviewLoadError => 'Could not load dashboard data.';
+
+  @override
+  String get adminOverviewTitle => 'Egypt Transit Dashboard';
+
+  @override
+  String get adminOverviewStations => 'Total stations';
+
+  @override
+  String get adminOverviewTrainPairs => 'Train pairs';
+
+  @override
+  String get adminOverviewVerifiedFares => 'Verified fares';
+
+  @override
+  String get adminOverviewVerifiedCoordinates => 'Verified coordinates';
+
+  @override
+  String get adminOverviewManualReview => 'Remaining for manual review';
+
+  @override
+  String get adminOverviewTransportModes => 'Supported transport modes';
+
+  @override
+  String adminOverviewModeCount(String count) {
+    return '$count modes';
+  }
+
+  @override
+  String get adminOverviewAddStation => 'Add station';
+
+  @override
+  String get adminOverviewAddFare => 'Add fare';
+
+  @override
+  String get adminOverviewTotalTrips => 'Total trips';
+
+  @override
+  String get adminOverviewLoadingTrips => 'Loading trip total...';
+
+  @override
+  String get adminOverviewTripsLoadError => 'Could not load the trip total.';
+
+  @override
+  String get adminOverviewLoadingReports => 'Loading reports...';
+
+  @override
+  String get adminOverviewLoadingRatings => 'Loading ratings...';
 
   @override
   String get adminLiveEventsTitle => 'Live updates';
@@ -2252,6 +3751,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminLiveFeedUnavailable =>
       'Live updates are unavailable. Check the server token and connection.';
+
+  @override
+  String get adminLiveUpdatesDisabled => 'Live updates are currently disabled.';
 
   @override
   String get adminLiveFeedEmpty => 'No recent updates.';
@@ -2500,7 +4002,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchSharedTransportChooseTwo =>
-      'Choose two stations for shared transport.';
+      'There is no direct service between these stations. Try choosing two stations on the same mode.';
 
   @override
   String get searchMetroStationCodesFailure =>
@@ -2554,6 +4056,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Approximate trip with one transfer';
 
   @override
+  String get noDirectTrainRoute => 'No direct route is available.';
+
+  @override
   String approximateFromStation(String station) {
     return 'From: $station';
   }
@@ -2585,24 +4090,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String approximateLegLabel(int index, String from, String to) {
     return 'Leg $index: $from to $to';
   }
-
-  @override
-  String get savedExampleStationMaghagheh => 'Maghagheh Station';
-
-  @override
-  String get savedExampleStationIshnin => 'Ishnin Halt';
-
-  @override
-  String get savedExampleLineOne => 'Line 1';
-
-  @override
-  String get savedExampleLineRoute => 'Dahlaou - New Market';
-
-  @override
-  String get savedExampleSavedRoute => 'Maghagheh Station → Ishnin Halt';
-
-  @override
-  String get savedExampleSavedRouteSubtitle => 'Saved route';
 
   @override
   String get homeOperationalPressureUnavailable =>
@@ -2655,6 +4142,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminPricesTitle => 'Ticket prices';
 
   @override
+  String get adminTransportSettingsTitle => 'Update prices and schedules';
+
+  @override
+  String get adminTransportSettingsDescription =>
+      'Each mode\'s settings are saved and propagated to its stations.';
+
+  @override
+  String adminTransportSettingsSaved(String count) {
+    return 'Settings updated for $count stations';
+  }
+
+  @override
+  String transportLastUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String transportPricesUpdated(String date) {
+    return 'Prices updated on $date';
+  }
+
+  @override
+  String transportModePriceLabel(String mode, String price) {
+    return '$mode: EGP $price';
+  }
+
+  @override
+  String get transportPricesUnavailable =>
+      'Current prices could not be loaded.';
+
+  @override
   String get adminAddPrice => 'Add price';
 
   @override
@@ -2702,9 +4220,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminCity => 'City';
-
-  @override
-  String get adminGovernorate => 'Governorate';
 
   @override
   String get adminSelectGovernorate => 'Select a governorate';

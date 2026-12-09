@@ -15,7 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('trip form fits a six-inch width and keeps all actions visible', (
+  testWidgets('trip form fits a six-inch width without a top banner', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 800);
@@ -46,13 +46,31 @@ void main() {
 
     final l10n = AppLocalizations.of(tester.element(find.byType(SearchScreen)));
     expect(find.text(l10n.leaveAt), findsOneWidget);
-    expect(find.text('مترو'), findsOneWidget);
-    expect(find.text('مونوريل'), findsOneWidget);
-    expect(find.text(l10n.mapFilterElectricTrain), findsOneWidget);
-    expect(find.text('BRT الترددي'), findsOneWidget);
+    for (final group in [
+      'all',
+      'train',
+      'metro',
+      'monorail',
+      'electricTrain',
+      'brt',
+      'bus',
+      'tram',
+      'ferry',
+    ]) {
+      expect(find.byKey(ValueKey('search-mode-$group')), findsOneWidget);
+    }
     expect(find.text(l10n.searchTrips), findsOneWidget);
     expect(find.text(l10n.safeTripMode), findsOneWidget);
     expect(find.text(l10n.fakeCallEmergencyButton), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
+    expect(
+      find.ancestor(of: find.byType(Scaffold), matching: find.byType(SafeArea)),
+      findsOneWidget,
+    );
+    final timeIcon = tester.getRect(find.byIcon(Icons.schedule));
+    final chooseTime = tester.getRect(find.text(l10n.chooseTime));
+    expect(timeIcon.center.dx, greaterThan(chooseTime.center.dx));
+    expect(timeIcon.left - chooseTime.right, closeTo(8, 1));
     expect(tester.takeException(), isNull);
   });
 
@@ -84,6 +102,9 @@ void main() {
           planTripStationsProvider.overrideWith(
             (ref) async => [nearestStation],
           ),
+          passengerFinalStationsProvider.overrideWith(
+            (ref) => Stream.value([nearestStation]),
+          ),
           governoratesProvider.overrideWith(
             (ref) async => const [
               Governorate(
@@ -107,13 +128,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('اختر مكانًا').first);
+    final stationField = find.text('اختر مكانًا').first;
+    await tester.ensureVisible(stationField);
+    await tester.tap(stationField);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('المنيا'));
+    await tester.tap(find.text('محطة المنيا').last);
     await tester.pumpAndSettle();
 
     final l10n = AppLocalizations.of(tester.element(find.byType(SearchScreen)));
-    expect(find.text(l10n.comingSoon), findsNothing);
+    expect(find.text(l10n.mapNoStations), findsNothing);
     expect(find.textContaining('محطة المنيا'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

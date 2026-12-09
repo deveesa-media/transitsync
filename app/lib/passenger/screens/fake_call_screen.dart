@@ -439,7 +439,10 @@ class _FakeCallScreenState extends ConsumerState<FakeCallScreen>
               child: AppButton.dark(
                 onPressed: _closeCall,
                 icon: Icons.call_end,
-                child: Text(l10n.fakeCallDecline),
+                child: Text(
+                  l10n.fakeCallDecline,
+                  style: const TextStyle(color: Colors.white),
+                ),
               ),
             ),
           ],

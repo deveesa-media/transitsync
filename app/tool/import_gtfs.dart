@@ -195,10 +195,7 @@ Future<void> main(List<String> args) async {
 
   for (final routeId in routes.keys) {
     final route = routes[routeId]!;
-    final type = _transportType(
-      int.tryParse(route['route_type'] ?? '') ?? 3,
-      '${route['route_long_name'] ?? ''} ${route['route_short_name'] ?? ''}',
-    );
+    final type = _transportType(int.tryParse(route['route_type'] ?? '') ?? 3);
     final tripsOfRoute = <String>[];
     for (final direction in ['0', '1']) {
       final trip = chosen['$routeId|$direction'];
@@ -365,13 +362,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln('Written: $outPath');
 }
 
-String _transportType(int routeType, String names) {
-  final text = names.toLowerCase();
-  if (text.contains('microbus') ||
-      text.contains('minibus') ||
-      text.contains('ميكروباص')) {
-    return 'microbus';
-  }
+String _transportType(int routeType) {
   if (routeType == 0 || (routeType >= 900 && routeType <= 906)) return 'tram';
   if (routeType == 1 || (routeType >= 400 && routeType <= 405)) return 'metro';
   if (routeType == 2 || (routeType >= 100 && routeType <= 117)) return 'train';

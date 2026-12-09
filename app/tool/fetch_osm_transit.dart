@@ -346,9 +346,6 @@ String? _transportType(String route) {
     case 'bus':
     case 'trolleybus':
       return 'bus';
-    case 'minibus':
-    case 'share_taxi':
-      return 'microbus';
     case 'ferry':
       return 'ferry';
   }

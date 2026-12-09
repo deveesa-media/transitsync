@@ -7,6 +7,15 @@ Two apps in one Flutter project, sharing theme, languages, models and data layer
 | Passenger | `lib/main_passenger.dart` | Android + web |
 | Admin dashboard | `lib/main_admin.dart` | web |
 
+## Admin dashboard
+
+The web dashboard provides Overview, Stations, Fares, Missing Coordinates,
+Train Schedules & Prices, and Bulk Import. Transit station and trip data come
+from the canonical `assets/data/egypt_transit_FINAL.json` dataset. Station forms
+validate names and Egypt coordinate bounds before saving. Excel imports accept
+`.xlsx` files with `name_ar`, `name_en`, `mode`, `city`, `lat`, `lng`, and
+`source` columns; invalid rows are reported without stopping valid rows.
+
 ## First-time setup
 
 ```bash
@@ -36,11 +45,67 @@ flutter test
 ## Run
 
 ```bash
+# Physical Android phone on the same Wi-Fi as the backend computer:
+flutter run --dart-define=BACKEND_LAN_HOST=192.168.1.8
+
+# Android emulator:
+flutter run -t lib/main_passenger.dart --dart-define=BACKEND_LAN_HOST=10.0.2.2
+
+# Web:
 flutter run -t lib/main_passenger.dart -d chrome
 flutter run -t lib/main_admin.dart -d chrome
 ```
 
 In VS Code use the ready-made launch configurations (Run and Debug panel).
+
+## Passenger planning, routing, and price sync
+
+Passenger screens read data through Riverpod providers in `lib/core/providers/`.
+Journey results are computed by `JourneyPlanner`; the bundled
+`assets/data/egypt_transit_FINAL.json` remains the offline source of station,
+route, and fare data.
+
+The Plan Trip index contains Greater Cairo as a combined region and six named
+governorate options: Alexandria, Minya, Assiut, Port Said, Ismailia, and Suez.
+The Alexandria demo asset is loaded only after Alexandria is selected; it is not
+loaded at passenger-app startup. Other areas continue to use the FINAL dataset.
+Alexandria currently contains estimated tram and microbus examples only. It is
+not official transit data, has no reused train records, and every result is
+marked estimated.
+
+`JourneyPlanner` keeps Dijkstra as a comparison search and provides A* for
+route search. Pareto filtering removes dominated choices and presents up to
+five non-dominated alternatives; datasets with fewer alternatives are not
+filled with invented routes.
+
+Admin fare edits are written by `FirestoreTransitService` to Firestore's
+`prices` collection. The passenger uses a matching Firestore override when
+available and otherwise keeps the FINAL fare. Offline or failed lookups use the
+FINAL fare and display an offline-price badge. The automated mock-backed
+10 EGP → 12 EGP online/offline test passes; a manual live admin/passenger UI
+verification is still pending.
+
+## Verify and build
+
+Run these commands from `app/`:
+
+```bash
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter test test/hybrid_sync_e2e_test.dart
+flutter test test/graceful_fallbacks_test.dart
+```
+
+Build the passenger Android release APK with:
+
+```bash
+flutter build apk --release --target lib/main_passenger.dart
+```
+
+Flutter writes the APK to
+`build/app/outputs/flutter-apk/app-release.apk`. This is a build instruction;
+no APK is produced as part of the automated Hybrid Sync test.
 
 ## iOS Simulator
 
@@ -57,13 +122,12 @@ flutter devices
 flutter run -t lib/main_passenger.dart -d <simulator-id>
 ```
 
-The local API URL is selected by platform: Android Emulator uses
-`http://10.0.2.2:8000`, iOS Simulator uses `http://localhost:8000`, and a
-physical iPhone uses `BACKEND_LAN_HOST`. Set that define to the computer's LAN
-IP (for example `--dart-define=BACKEND_LAN_HOST=192.168.1.50`) and keep the
-iPhone and computer on the same network. For a physical Android device, use
-`--dart-define=ANDROID_EMULATOR=false` or set `API_BASE_URL` to the computer's
-LAN address. `API_BASE_URL` and `TRIPS_API_BASE_URL` override platform defaults.
+The backend host comes from `BACKEND_LAN_HOST` and defaults to
+`192.168.1.8`; the app does not fall back to localhost. Keep a physical phone
+and the backend computer on the same Wi-Fi. For other networks, pass the
+computer's LAN IP with `--dart-define=BACKEND_LAN_HOST=<ip>`. The Android
+emulator configuration uses `10.0.2.2` explicitly. `API_BASE_URL` and
+`TRIPS_API_BASE_URL` remain available as explicit URL overrides.
 
 Debug iOS builds permit local HTTP for development; release builds do not enable
 arbitrary HTTP. The app uses the same Flutter splash animation on iOS, preceded
@@ -92,7 +156,7 @@ lib/
 
 - **Screens never talk to the network or parse JSON.** They read providers, which use
   `TransitRepository`; the JSON repository loads the shared typed dataset through `ApiService`.
-  The service reads the bundled asset by default and switches to the backend with `API_BASE_URL`.
+  The service reads `all_transit_data.dart` locally and uses the backend with `API_BASE_URL`.
 - **No text inside widgets.** Every visible string is in the `.arb` files.
 - **Crowd level is never color alone**: color + icon shape + words (+ "live" / "estimated").
 - **Big touch targets** (56 to 64dp), real text scaling (phone setting + "Large text").
@@ -123,6 +187,26 @@ flutter:
 Then `flutter pub get` and `flutter test` (the contract test must be green before the file goes anywhere).
 
 Switch to the backend with no code change: `flutter run --dart-define=API_BASE_URL=https://your-backend.example.com`.
+
+## Unified bundled transit data
+
+`lib/data/all_transit_data.dart` contains the bundled station and line snapshot,
+the six supported transport-mode catalogs, and the schemas for prices and train
+schedules. Passenger data reads use it as the offline fallback. After a
+verified admin session starts, Firestore is seeded only when the known transit
+collections are empty; existing records are never overwritten, and interrupted
+seeds resume by creating only missing documents.
+
+The current source dataset has 818 stations and 8 lines, but no verified fare
+records or train timetables. Those lists intentionally remain empty rather than
+inventing prices or departure times. The `address_ar` value is an administrative
+station/governorate label, not a street address; `landmark` remains unavailable
+until a reliable source is added. Only schedules with a verified ENR source URL
+are labeled in the app as fixed official timetables.
+
+`firestore.rules` restricts the seed marker to admins and requires admin access
+to edit train schedules. Deploy the reviewed rules to the intended Firebase
+project before using the new seed and train-schedule editor.
 
 Extend the file (needs internet, run from `app/`):
 

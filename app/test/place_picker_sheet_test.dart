@@ -1,13 +1,14 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/core/data/egypt_governorates.dart';
 import 'package:app/core/data/json_transit_repository.dart';
+import 'package:app/core/config/app_config.dart';
 import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/transit_providers.dart';
+import 'package:app/core/services/api_service.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/core/widgets/app_list_row.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -17,6 +18,72 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('retrying station load starts a fresh backend request', (
+    tester,
+  ) async {
+    var requests = 0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          planTripStationsProvider.overrideWith((ref) async {
+            requests++;
+            if (requests == 1) throw const FormatException('offline');
+            return <Station>[];
+          }),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: PlacePickerSheet(planTripRegionsOnly: true),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(requests, 1);
+
+    await tester.tap(find.text('حاول تاني'));
+    await tester.pumpAndSettle();
+
+    expect(requests, 2);
+  });
+
+  testWidgets('station load failure shows the backend URL and retry action', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          planTripStationsProvider.overrideWith(
+            (ref) async => throw const FormatException('offline'),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: PlacePickerSheet(planTripRegionsOnly: true),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(PlacePickerSheet)),
+    );
+    expect(
+      find.text(l10n.stationsConnectionFailed(AppConfig.tripsApiBaseUrl)),
+      findsOneWidget,
+    );
+    expect(find.text(l10n.retryStations), findsOneWidget);
+  });
+
   testWidgets('empty station results show a retry action', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -49,37 +116,76 @@ void main() {
     expect(find.byType(ListView), findsNothing);
   });
 
-  testWidgets('train filter shows real Minya and Beni Suef stations', (
+  testWidgets('Minya places use white text without an OSM marker', (
     tester,
   ) async {
-    final dataset = TransitDataset.fromJson(
-      jsonDecode(File('assets/data/transit_data.json').readAsStringSync())
-          as Map<String, dynamic>,
+    final minya = egyptGovernorates.singleWhere(
+      (governorate) => governorate.id == 'minya',
     );
-    final repository = JsonTransitRepository(dataset: dataset);
-    final loadedStations = await repository.getStations();
-    expect(
-      loadedStations.where((station) => station.governorateId == 'minya'),
-      isNotEmpty,
+    const station = Station(
+      id: 'minya-final',
+      name: LocalizedText({'ar': 'مغاغة', 'en': 'Maghagha'}),
+      governorateId: 'minya',
+      modes: [TransitMode.train],
+      source: DataSource.official,
     );
-    expect(
-      loadedStations
-          .where((station) => station.name.values['ar'] == 'مغاغة')
-          .single
-          .modes,
-      contains(TransitMode.train),
-    );
-
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          governoratesProvider.overrideWith(
-            (ref) => repository.getGovernorates(),
-          ),
-          stationsProvider.overrideWith((ref) => repository.getStations()),
-          planTripStationsProvider.overrideWith(
-            (ref) => repository.getStations(),
-          ),
+          governoratesProvider.overrideWith((ref) async => [minya]),
+          stationsProvider.overrideWith((ref) async => [station]),
+          planTripStationsProvider.overrideWith((ref) async => [station]),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: PlacePickerSheet()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المنيا'));
+    await tester.pumpAndSettle();
+
+    final stationName = tester.widget<Text>(
+      find.descendant(
+        of: find.byType(AppListRow),
+        matching: find.text('مغاغة'),
+      ),
+    );
+    final search = tester.widget<TextField>(find.byType(TextField));
+    final list = tester.widget<ListView>(find.byType(ListView));
+    expect(stationName.style?.color, Colors.white);
+    expect(search.style?.color, Colors.white);
+    expect(search.decoration?.hintStyle?.color, Colors.white70);
+    expect(list.padding, const EdgeInsets.only(bottom: 90));
+    expect(find.byIcon(Icons.map_outlined), findsNothing);
+    expect(find.textContaining('OpenStreet'), findsNothing);
+  });
+
+  testWidgets('trip picker displays FINAL stations directly', (tester) async {
+    final dataset = parseTransitDataset(
+      File('assets/data/egypt_transit_FINAL.json').readAsStringSync(),
+    );
+    final repository = JsonTransitRepository(dataset: dataset);
+    final loadedStations = await repository.getStations();
+    expect(loadedStations, hasLength(415));
+    final finalStation = loadedStations.first;
+    final station = Station(
+      id: finalStation.id,
+      name: finalStation.name,
+      governorateId: 'minya',
+      modes: finalStation.modes,
+      source: DataSource.official,
+    );
+    final stationName = station.name.values['ar']!;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          stationsProvider.overrideWith((ref) async => [station]),
+          planTripStationsProvider.overrideWith((ref) async => [station]),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -97,38 +203,66 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('المنيا').first);
-    await tester.pumpAndSettle();
-    final stationSearch = find.byType(TextField).last;
-    for (final name in ['مغاغة', 'بنى مزار', 'محطة أبا الوقف', 'محطة إشنين']) {
-      await tester.enterText(stationSearch, name);
-      await tester.pumpAndSettle();
-      expect(
-        find.descendant(of: find.byType(AppListRow), matching: find.text(name)),
-        findsOneWidget,
-      );
-      await tester.enterText(stationSearch, '');
-      await tester.pumpAndSettle();
-    }
-    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.arrow_back));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'بني سويف');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('بني سويف').last);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'الفنت');
-    await tester.pumpAndSettle();
     expect(
       find.descendant(
         of: find.byType(AppListRow),
-        matching: find.text('الفنت'),
+        matching: find.text(stationName),
       ),
       findsOneWidget,
     );
     expect(find.text('قريباً'), findsNothing);
   });
+
+  testWidgets(
+    'station search matches Arabic and English names in either UI language',
+    (tester) async {
+      const station = Station(
+        id: 'cairo-central',
+        name: LocalizedText({'ar': 'محطة القاهرة', 'en': 'Cairo Central'}),
+        governorateId: 'cairo',
+        modes: [TransitMode.train],
+        source: DataSource.official,
+      );
+
+      for (final locale in [const Locale('en'), const Locale('ar')]) {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              planTripStationsProvider.overrideWith((ref) async => [station]),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.darkTheme,
+              locale: locale,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(
+                body: PlacePickerSheet(planTripRegionsOnly: true),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final countryLabel = find.text(
+          locale.languageCode == 'en' ? 'Egypt' : 'مصر',
+        );
+        expect(countryLabel, findsOneWidget);
+        final countryText = tester.widget<Text>(countryLabel);
+        expect(countryText.style?.color, AppColors.textOnScaffoldDark);
+
+        final searchField = find.byType(TextField);
+        final expectedStationName = locale.languageCode == 'en'
+            ? 'Cairo Central'
+            : 'محطة القاهرة';
+        for (final query in ['cairo', 'القاهره']) {
+          await tester.enterText(searchField, query);
+          await tester.pumpAndSettle();
+          expect(find.text(expectedStationName), findsOneWidget);
+        }
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('governorate list keeps a station without GPS', (tester) async {
     const station = Station(

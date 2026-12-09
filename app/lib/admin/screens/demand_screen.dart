@@ -49,6 +49,7 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                   children: [
                     for (final line in lines)
                       ChoiceChip(
+                        chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                         label: Text(line.code),
                         selected: line.code == selected.code,
                         showCheckmark: true,

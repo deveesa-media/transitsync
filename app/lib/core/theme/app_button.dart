@@ -11,6 +11,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.icon,
+    this.iconSize,
     this.height = 52,
     this.width,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -22,6 +23,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.icon,
+    this.iconSize,
     this.height = 52,
     this.width,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -33,6 +35,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.icon,
+    this.iconSize,
     this.height = 52,
     this.width,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
@@ -45,6 +48,7 @@ class AppButton extends StatelessWidget {
     required this.child,
     required this.selected,
     this.icon,
+    this.iconSize,
     this.height = 40,
     this.width,
     this.borderRadius = const BorderRadius.all(Radius.circular(20)),
@@ -53,6 +57,7 @@ class AppButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
   final IconData? icon;
+  final double? iconSize;
   final double height;
   final double? width;
   final BorderRadius borderRadius;
@@ -115,7 +120,11 @@ class AppButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: isChip ? 16 : 20, color: foreground),
+              Icon(
+                icon,
+                size: iconSize ?? (isChip ? 16 : 20),
+                color: foreground,
+              ),
               const SizedBox(width: 12),
               label,
             ],
@@ -125,7 +134,6 @@ class AppButton extends StatelessWidget {
       button: true,
       enabled: onPressed != null,
       child: TapScale(
-        enabled: onPressed != null,
         child: Material(
           color: background,
           elevation: isPrimary ? 2 : 0,

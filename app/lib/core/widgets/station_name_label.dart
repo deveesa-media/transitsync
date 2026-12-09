@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/localized_text.dart';
 import '../utils/context_extensions.dart';
 import '../utils/metro_station_utils.dart';
 
@@ -21,17 +22,56 @@ bool isUsableStationName(String name) {
       !hasControlCharacter;
 }
 
-String stationDisplayName(BuildContext context, String name) {
+String stationDisplayName(
+  BuildContext context,
+  String name, {
+  String? fallbackName,
+}) {
   final stationTypeName = _knownStationTypeName(context, name);
   if (stationTypeName != null) return stationTypeName;
-  return isUsableStationName(name)
-      ? name.trim()
-      : context.l10n.stationWithoutName;
+  if (isUsableStationName(name)) {
+    final trimmed = name.trim();
+    if (context.langCode == 'ar') return trimmed;
+    final fallback = fallbackName?.trim() ?? '';
+    final englishFallback =
+        _stationLetters.hasMatch(fallback) &&
+            !_stationArabicLetters.hasMatch(fallback)
+        ? fallback
+        : '';
+    return LocalizedText({
+      'ar': trimmed,
+      if (englishFallback.isNotEmpty) 'en': englishFallback,
+    }).of(context.langCode);
+  }
+  final fallback = fallbackName?.trim() ?? '';
+  final fallbackTypeName = _knownStationTypeName(context, fallback);
+  if (fallbackTypeName != null) return fallbackTypeName;
+  if (!isUsableStationName(fallback)) return '';
+  if (context.langCode == 'ar') return fallback;
+  final englishFallback =
+      _stationLetters.hasMatch(fallback) &&
+          !_stationArabicLetters.hasMatch(fallback)
+      ? fallback
+      : '';
+  return LocalizedText({
+    'ar': fallback,
+    if (englishFallback.isNotEmpty) 'en': englishFallback,
+  }).of(context.langCode);
 }
 
-String metroStationDisplayName(BuildContext context, String name) {
+final _stationArabicLetters = RegExp(r'[\u0600-\u06ff]');
+
+String metroStationDisplayName(
+  BuildContext context,
+  String name, {
+  String? fallbackName,
+}) {
   final cleanedName = cleanMetroStationName(name);
-  return cleanedName.isEmpty ? context.l10n.stationWithoutName : cleanedName;
+  if (cleanedName.isNotEmpty) {
+    return stationDisplayName(context, cleanedName, fallbackName: fallbackName);
+  }
+  final fallback = cleanMetroStationName(fallbackName ?? '');
+  return fallback.isNotEmpty ? stationDisplayName(context, fallback) : '';
 }
 
 String? _knownStationTypeName(BuildContext context, String name) {
@@ -57,18 +97,20 @@ class StationNameLabel extends StatelessWidget {
   const StationNameLabel({
     super.key,
     required this.name,
+    this.fallbackName,
     this.style,
     this.maxLines,
   });
 
   final String name;
+  final String? fallbackName;
   final TextStyle? style;
   final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      stationDisplayName(context, name),
+      stationDisplayName(context, name, fallbackName: fallbackName),
       style: style,
       maxLines: maxLines,
       overflow: TextOverflow.ellipsis,

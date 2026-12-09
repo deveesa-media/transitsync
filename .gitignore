@@ -141,9 +141,11 @@ ai/models/*.pkl
 *.sqlite3
 **/firebase_options.dart
 service-account.json
+!/app/lib/core/config/firebase_options.dart
 
 *.csv
 stations.json
+!/stations.json
 backend/package-lock.json
 import_*.py
 cleanup_*.py

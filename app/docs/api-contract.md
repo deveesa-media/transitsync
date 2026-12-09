@@ -45,7 +45,7 @@ Conventions
 }
 ```
 Enums
-- `mode`: `metro | bus | microbus | walk`
+- `mode`: `metro | bus | walk`
 - `crowdLevel`: `low | medium | high`
 - `crowdSource`: `live | predicted`
 - `isLive`: `true` = departure time comes from vehicle tracking, `false` = timetable.

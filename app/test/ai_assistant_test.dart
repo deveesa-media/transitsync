@@ -113,7 +113,7 @@ void main() {
     expect(requests, hasLength(4));
     expect(requests[2].queryParameters['from'], 'مغاغة');
     expect(requests[2].queryParameters['to'], 'مطاي');
-    expect(followUp.reply, contains('مواعيد موثقة غير متاحة'));
+    expect(followUp.reply, contains('لا أملك مواعيد موثقة لهذا المسار.'));
 
     final ambiguous = await service.askRoute(
       'كام',

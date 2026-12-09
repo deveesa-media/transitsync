@@ -110,7 +110,7 @@ void main() {
       ProviderScope(
         overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
         child: MaterialApp(
-          theme: AppTheme.lightTheme,
+          theme: AppTheme.darkTheme,
           locale: const Locale('ar'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -124,6 +124,25 @@ void main() {
       tester.element(find.byType(MyImpactScreen)),
     );
     expect(find.text(l10n.carbonImpactEmpty), findsOneWidget);
+    final readableColors = {
+      AppColors.textOnCardDark,
+      AppColors.mutedOnCardDark,
+    };
+    for (final text in [
+      l10n.carbonImpactEmpty,
+      l10n.carbonImpactEmptyExplainer,
+      l10n.carbonJourneyCount('0'),
+      l10n.carbonDistanceTotal('0'),
+      l10n.carbonMoneySaved('0'),
+    ]) {
+      final finder = find.text(text);
+      expect(finder, findsOneWidget);
+      final element = tester.element(finder);
+      final widget = tester.widget<Text>(finder);
+      final color =
+          widget.style?.color ?? DefaultTextStyle.of(element).style.color;
+      expect(readableColors, contains(color));
+    }
     expect(find.textContaining('0.0'), findsNothing);
     expect(find.textContaining('0.12'), findsNothing);
   });

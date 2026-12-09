@@ -29,6 +29,16 @@
       "type": "open_data",
       "retrieved_at": "2026-11-23",
       "notes": "Station names and coordinates (stops.txt, 61 stations). The source says all schedules and dates are estimations, so no timetable (routes) is included. Arabic names were added by the TransitSync team. Attribution required; non-commercial use only."
+    },
+    {
+      "id": "google_maps_user_provided",
+      "name": "User-provided Google Maps station coordinates",
+      "publisher": "Google Maps",
+      "url": "https://maps.google.com/?q=27.9339,30.8415",
+      "license": "Google Maps",
+      "type": "google_maps",
+      "retrieved_at": "2026-11-30",
+      "notes": "Coordinates supplied for Minya and Abu Qorgas stations; Abu Qorgas Plus Code WRJC+2P."
     }
   ],
   "ai_data_source": "synthetic"

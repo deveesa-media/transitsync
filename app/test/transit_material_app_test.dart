@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('hides the offline banner only on map and plan-trip screens', (
+  testWidgets('shows the offline banner on plan-trip but not map screens', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -48,7 +48,7 @@ void main() {
 
     router.go('/search');
     await tester.pumpAndSettle();
-    expect(find.byType(OfflineBanner), findsNothing);
+    expect(find.byType(OfflineBanner), findsOneWidget);
 
     router.go('/other');
     await tester.pumpAndSettle();

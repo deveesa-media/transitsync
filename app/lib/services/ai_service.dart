@@ -76,7 +76,7 @@ class TransportCompareOption {
     final mode = json['transport_type'];
     final fare = json['fare'];
     final schedule = json['schedule'];
-    if (!{'train', 'microbus', 'bus'}.contains(mode) ||
+    if (!{'train', 'bus'}.contains(mode) ||
         (fare != null && fare is! Map<String, dynamic>) ||
         (schedule != null && schedule is! Map<String, dynamic>)) {
       throw const FormatException('Invalid transport comparison option');
@@ -508,7 +508,6 @@ class AiService {
         if (recommendation is! Map<String, dynamic> ||
             !{
               'train',
-              'microbus',
               'bus',
             }.contains(recommendation['transport_type']) ||
             recommendation['reason'] is! String) {
@@ -537,7 +536,7 @@ class AiService {
           destinationStation,
           isEnglish
               ? 'No verified schedule is available for this route yet.'
-              : 'مواعيد موثقة غير متاحة لهذا المسار حتى الآن.',
+              : 'لا أملك مواعيد موثقة لهذا المسار.',
           comparisonOptions: comparisonOptions,
           recommendedMode: recommendedMode,
           recommendationReason: recommendationReason,
@@ -647,14 +646,14 @@ class AiService {
                     '$aiReportCount delayed trips.'
               : ' [AI] متوقع المغادرة $departureTime؛ '
                     'تأخير متوقع $minutes دقيقة؛ الزحام '
-                    '${crowdLabel ?? 'غير متاح'}؛ بناءً على '
+                    '${crowdLabel ?? 'لا توجد بيانات موثقة'}؛ بناءً على '
                     '$aiReportCount رحلات متأخرة.',
         );
       } else {
         reply.write(
           isEnglish
               ? ' [AI] Expected delay is unavailable until recent reports are available.'
-              : ' [AI] التوقيت المتوقع غير متاح حتى تتوفر بلاغات فعلية حديثة.',
+              : ' [AI] لا توجد بلاغات فعلية حديثة يمكن الاعتماد عليها للتوقيت.',
         );
       }
       return RouteChatResponse(
@@ -694,7 +693,7 @@ class AiService {
         destinationStation,
         isEnglish
             ? 'Transit data is unavailable because the server did not respond.'
-            : 'بيانات الرحلات غير متاحة لأن الخادم لم يستجب.',
+            : 'تعذر الحصول على بيانات الرحلات من الخادم.',
       );
     } on http.ClientException {
       return _unavailableRoute(
@@ -702,7 +701,7 @@ class AiService {
         destinationStation,
         isEnglish
             ? 'Transit data is unavailable while offline.'
-            : 'بيانات الرحلات غير متاحة دون اتصال بالإنترنت.',
+            : 'تعذر تحميل بيانات الرحلات دون اتصال بالإنترنت.',
       );
     }
   }

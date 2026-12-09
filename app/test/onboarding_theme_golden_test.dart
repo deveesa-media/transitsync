@@ -31,7 +31,7 @@ void main() {
         child: Consumer(
           builder: (context, ref, _) => MaterialApp(
             theme: AppTheme.lightTheme,
-            locale: ref.watch(settingsProvider).locale ?? const Locale('en'),
+            locale: ref.watch(settingsProvider).locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const OnboardingScreen(),

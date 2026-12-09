@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/motion/motion_tokens.dart';
 import '../../core/data/feedback_repository.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/network.dart';
@@ -12,7 +13,7 @@ import '../../core/providers/transit_data_provider.dart';
 import '../../core/providers/transit_providers.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
-import '../../core/widgets/backend_pending_notice.dart';
+import '../../core/widgets/feedback_stations_unavailable_notice.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/app_field_shadow.dart';
 import '../../core/widgets/station_name_label.dart';
@@ -121,14 +122,15 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
     } on FeedbackSubmissionException catch (error, stackTrace) {
       debugPrint('Submitting trip feedback failed: $error\n$stackTrace');
-      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+      if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
     } on FormatException catch (error, stackTrace) {
       debugPrint('Reading trip feedback response failed: $error\n$stackTrace');
-      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+      if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
     } on StateError catch (error, stackTrace) {
       debugPrint('Updating the feedback queue failed: $error\n$stackTrace');
-      if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
+      if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
     }
+    ref.invalidate(feedbackRecordsProvider);
     if (!mounted) return;
     setState(() {
       _rating = null;
@@ -206,21 +208,32 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
               style: _onSurfaceTextStyle(context, context.text.bodyMedium),
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.feedbackChooseTrip,
-              style: _onSurfaceTextStyle(context, context.text.titleLarge),
+            BorderedCard(
+              margin: EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Text(
+                    l10n.feedbackChooseTrip,
+                    style: _onSurfaceTextStyle(
+                      context,
+                      context.text.titleLarge,
+                    ),
+                  ),
+                  if (recentTrips.isEmpty)
+                    _buildNoTripRating(l10n)
+                  else
+                    _buildTripSelector(recentTrips),
+                ],
+              ),
             ),
-            if (recentTrips.isEmpty)
-              _buildNoTripRating(l10n)
-            else
-              _buildTripSelector(recentTrips),
             if (selectedTrip != null) ...[
               const SizedBox(height: AppSpacing.md),
               if (fromStation == null || toStation == null)
-                const BackendPendingNotice()
+                const FeedbackStationsUnavailableNotice()
               else
                 _buildForm(
-                  recentTrips: recentTrips,
                   stationChoices: stationChoices,
                   lines: lines,
                   onSave: () => _saveFeedback(
@@ -249,7 +262,8 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             DropdownMenuItem(
               value: index,
               child: Text(
-                '${recentTrips[index].fromName} → ${recentTrips[index].toName}',
+                '${stationDisplayName(context, recentTrips[index].fromName)} → '
+                '${stationDisplayName(context, recentTrips[index].toName)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: _onSurfaceTextStyle(context),
@@ -335,7 +349,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   Widget _buildForm({
-    required List<RecentTrip> recentTrips,
     required List<Station> stationChoices,
     required List<TransitLine> lines,
     required VoidCallback onSave,
@@ -354,128 +367,181 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        _buildTripSelector(recentTrips),
-        Text(
-          l10n.feedbackRating,
-          style: _onSurfaceTextStyle(context, context.text.titleLarge),
-        ),
-        _buildRatingStars(l10n),
-        Text(
-          l10n.feedbackDriverQuestion,
-          style: _onSurfaceTextStyle(context, context.text.titleMedium),
-        ),
-        Wrap(
-          spacing: AppSpacing.sm,
-          children: [
-            for (final value in DriverFeedback.values)
-              ChoiceChip(
-                label: Text(
-                  _driverLabel(l10n, value),
-                  style: _onSurfaceTextStyle(context),
-                ),
-                selected: _driverFeedback == value,
-                onSelected: (_) => setState(() => _driverFeedback = value),
+        BorderedCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.sm,
+            children: [
+              Text(
+                l10n.feedbackRating,
+                style: _onSurfaceTextStyle(context, context.text.titleLarge),
               ),
-          ],
+              _buildRatingStars(l10n),
+            ],
+          ),
         ),
-        Text(
-          l10n.feedbackIssueQuestion,
-          style: _onSurfaceTextStyle(context, context.text.titleMedium),
-        ),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
-          children: [
-            for (final value in FeedbackIssue.values)
-              ChoiceChip(
-                label: Text(
-                  _issueLabel(l10n, value),
-                  style: _onSurfaceTextStyle(context),
-                ),
-                selected: _issue == value,
-                onSelected: (_) => setState(() => _issue = value),
+        BorderedCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.sm,
+            children: [
+              Text(
+                l10n.feedbackDriverQuestion,
+                style: _onSurfaceTextStyle(context, context.text.titleMedium),
               ),
-          ],
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  for (final value in DriverFeedback.values)
+                    ChoiceChip(
+                      chipAnimationStyle: MotionTokens.noAnimationChipStyle,
+                      label: Text(
+                        _driverLabel(l10n, value),
+                        style: _onSurfaceTextStyle(context),
+                      ),
+                      selected: _driverFeedback == value,
+                      onSelected: (_) =>
+                          setState(() => _driverFeedback = value),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
-        AppFieldShadow(
-          borderRadius: BorderRadius.circular(12),
-          child: DropdownButtonFormField<String>(
-            initialValue: _selectedStationId,
-            decoration: _feedbackFieldDecoration(l10n.feedbackAffectedStation),
-            items: [
-              for (final station in stationChoices)
-                DropdownMenuItem(
-                  value: station.id,
-                  child: StationNameLabel(
-                    name: station.name.of(context.langCode),
-                    style: _onSurfaceTextStyle(context),
+        BorderedCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.sm,
+            children: [
+              Text(
+                l10n.feedbackIssueQuestion,
+                style: _onSurfaceTextStyle(context, context.text.titleMedium),
+              ),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  for (final value in FeedbackIssue.values)
+                    ChoiceChip(
+                      chipAnimationStyle: MotionTokens.noAnimationChipStyle,
+                      label: Text(
+                        _issueLabel(l10n, value),
+                        style: _onSurfaceTextStyle(context),
+                      ),
+                      selected: _issue == value,
+                      onSelected: (_) => setState(() => _issue = value),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        BorderedCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.md,
+            children: [
+              AppFieldShadow(
+                borderRadius: BorderRadius.circular(12),
+                child: DropdownButtonFormField<String>(
+                  initialValue: _selectedStationId,
+                  decoration: _feedbackFieldDecoration(
+                    l10n.feedbackAffectedStation,
+                  ),
+                  items: [
+                    for (final station in stationChoices)
+                      DropdownMenuItem(
+                        value: station.id,
+                        child: StationNameLabel(
+                          name: station.name.of(context.langCode),
+                          fallbackName: station.name.of('en'),
+                          style: _onSurfaceTextStyle(context),
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) => setState(() {
+                    _selectedStationId = value;
+                    _selectedLineId = null;
+                  }),
+                ),
+              ),
+              AppFieldShadow(
+                borderRadius: BorderRadius.circular(12),
+                child: DropdownButtonFormField<String?>(
+                  initialValue: _selectedLineId,
+                  decoration: _feedbackFieldDecoration(
+                    l10n.feedbackLineOptional,
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      value: null,
+                      child: Text(
+                        l10n.feedbackLineUnknown,
+                        style: _onSurfaceTextStyle(context),
+                      ),
+                    ),
+                    for (final line in lines)
+                      DropdownMenuItem(
+                        value: line.id,
+                        child: Text(
+                          line.name(context.langCode),
+                          style: _onSurfaceTextStyle(context),
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) => setState(() => _selectedLineId = value),
+                ),
+              ),
+            ],
+          ),
+        ),
+        BorderedCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.md,
+            children: [
+              AppFieldShadow(
+                child: TextField(
+                  controller: _noteController,
+                  style: appTextFieldStyle(context)
+                      .copyWith(color: context.colors.onSurface),
+                  maxLength: 280,
+                  maxLines: 3,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: _feedbackFieldDecoration(
+                    l10n.feedbackNote,
+                    hintText: l10n.feedbackNoteHint,
                   ),
                 ),
-            ],
-            onChanged: (value) => setState(() {
-              _selectedStationId = value;
-              _selectedLineId = null;
-            }),
-          ),
-        ),
-        AppFieldShadow(
-          borderRadius: BorderRadius.circular(12),
-          child: DropdownButtonFormField<String?>(
-            initialValue: _selectedLineId,
-            decoration: _feedbackFieldDecoration(l10n.feedbackLineOptional),
-            items: [
-              DropdownMenuItem(
-                value: null,
-                child: Text(
-                  l10n.feedbackLineUnknown,
-                  style: _onSurfaceTextStyle(context),
-                ),
               ),
-              for (final line in lines)
-                DropdownMenuItem(
-                  value: line.id,
-                  child: Text(
-                    line.name(context.langCode),
-                    style: _onSurfaceTextStyle(context),
+              FilledButton.icon(
+                onPressed: canSave ? onSave : null,
+                icon: const Icon(Icons.save_outlined),
+                label: Text(
+                  l10n.feedbackSubmit,
+                  style: TextStyle(color: context.colors.onPrimary),
+                ),
+                style: FilledButton.styleFrom(
+                  foregroundColor: context.colors.onPrimary,
+                  backgroundColor: context.colors.primary,
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
+              ),
+              Text(
+                l10n.feedbackLocalNotice,
+                style: _onSurfaceTextStyle(context, context.text.bodySmall),
+              ),
             ],
-            onChanged: (value) => setState(() => _selectedLineId = value),
           ),
-        ),
-        AppFieldShadow(
-          child: TextField(
-            controller: _noteController,
-            style: appTextFieldStyle(context)
-                .copyWith(color: context.colors.onSurface),
-            maxLength: 280,
-            maxLines: 3,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: _feedbackFieldDecoration(
-              l10n.feedbackNote,
-              hintText: l10n.feedbackNoteHint,
-            ),
-          ),
-        ),
-        FilledButton.icon(
-          onPressed: canSave ? onSave : null,
-          icon: const Icon(Icons.save_outlined),
-          label: Text(
-            l10n.feedbackSubmit,
-            style: TextStyle(color: context.colors.onPrimary),
-          ),
-          style: FilledButton.styleFrom(
-            foregroundColor: context.colors.onPrimary,
-            backgroundColor: context.colors.primary,
-            minimumSize: const Size.fromHeight(52),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        ),
-        Text(
-          l10n.feedbackLocalNotice,
-          style: _onSurfaceTextStyle(context, context.text.bodySmall),
         ),
       ],
     );
@@ -522,5 +588,4 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       color: Theme.of(context).colorScheme.onSurface,
     );
   }
-
 }

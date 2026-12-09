@@ -45,12 +45,6 @@ abstract final class EmissionFactors2024 {
     year: year,
     sourceUrl: sourceUrl,
   );
-  static const microbus = EmissionFactor(
-    kgCo2PerPassengerKm: null,
-    sourceName: sourceName,
-    year: year,
-    sourceUrl: sourceUrl,
-  );
 }
 
 class SavingsResult {

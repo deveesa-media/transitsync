@@ -120,8 +120,8 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final subtitle = isDark ? AppColors.mutedOnCardDark : AppColors.mutedOnCard;
     final titleColor = isDark ? Colors.white : subtitle;
-    final isEdit = widget.place != null;
     final l10n = context.l10n;
+    final isEdit = widget.place != null;
 
     return Scaffold(
       appBar: TransitAppBar(

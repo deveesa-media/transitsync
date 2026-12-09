@@ -35,7 +35,6 @@ class JsonTransitRepository implements TransitRepository {
       if (m.country != 'EG') continue;
 
       final city = m.city.trim();
-      if (city.isEmpty) continue;
 
       final nameEn = m.nameEn.trim();
       final nameAr = m.nameAr.trim();
@@ -46,7 +45,6 @@ class JsonTransitRepository implements TransitRepository {
       final govId = governorateId == 'unknown'
           ? _cityToGovId(city)
           : governorateId;
-      if (govId == 'unknown') continue;
 
       final id = m.id.trim();
 
@@ -55,7 +53,7 @@ class JsonTransitRepository implements TransitRepository {
         final g = _govInfo(govId);
         return Governorate(
           id: govId,
-          name: LocalizedText({'en': g.$1, 'ar': g.$2, 'fr': g.$1, 'es': g.$1}),
+          name: LocalizedText({'en': g.$1, 'ar': g.$2}),
           latitude: g.$3,
           longitude: g.$4,
           hasOpenData: true,
@@ -130,6 +128,8 @@ class JsonTransitRepository implements TransitRepository {
         return TransitMode.electricTrain;
       case 'brt':
         return TransitMode.brt;
+      case 'cta':
+        return TransitMode.bus;
       case 'train':
       case 'rail':
       case 'railway':
@@ -138,9 +138,6 @@ class JsonTransitRepository implements TransitRepository {
         return TransitMode.tram;
       case 'bus':
         return TransitMode.bus;
-      case 'microbus':
-      case 'minibus':
-        return TransitMode.microbus;
       case 'ferry':
         return TransitMode.ferry;
       default:

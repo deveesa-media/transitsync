@@ -1,0 +1,2681 @@
+[
+  {
+    "id": "csv_station_0151eb7627a3b7eacb2e386aa868",
+    "name": "العميد",
+    "lat": 30.7497495,
+    "lng": 29.1596471
+  },
+  {
+    "id": "csv_station_02186f810547ddec7893619b6451",
+    "name": "دراو",
+    "lat": 24.405345,
+    "lng": 32.927387
+  },
+  {
+    "id": "enr-cairo-aswan-022",
+    "name": "المنيا",
+    "lat": 28.109,
+    "lng": 30.75
+  },
+  {
+    "id": "csv_station_029e5141fa3acf73ecfe77f9a140",
+    "name": "انشاص",
+    "lat": 30.3798071,
+    "lng": 31.4547718
+  },
+  {
+    "id": "csv_station_0420b3095657ca2b1c8fe54f4943",
+    "name": "الشهيد محمد البغدادي",
+    "lat": 30.5582379,
+    "lng": 32.0434351
+  },
+  {
+    "id": "csv_station_050edaee079cbc9e4586c86ba540",
+    "name": "كفر الدبوسي",
+    "lat": 31.188864,
+    "lng": 31.500472
+  },
+  {
+    "id": "csv_station_051558c21e97a9dfbd1e51db4b6e",
+    "name": "السباعية",
+    "lat": 25.1956019,
+    "lng": 32.6767181
+  },
+  {
+    "id": "csv_station_07b33349f3b065bd88a3113e9087",
+    "name": "برقين",
+    "lat": 30.8557222,
+    "lng": 31.5301212
+  },
+  {
+    "id": "csv_station_081124aba5f0e85c9e08b5cce48d",
+    "name": "قليوب",
+    "lat": 30.179785,
+    "lng": 31.225432
+  },
+  {
+    "id": "csv_station_089c593bdfb295f7868802591ee4",
+    "name": "شبرا قبالة",
+    "lat": 30.9162049,
+    "lng": 31.4435647
+  },
+  {
+    "id": "csv_station_090d4a6aaf5e50c2ff5b66a340ad",
+    "name": "ابو حماد",
+    "lat": 30.5333,
+    "lng": 31.67
+  },
+  {
+    "id": "csv_station_091e3481a99ba6072979c08233ef",
+    "name": "الشيخ زايد",
+    "lat": 29.9953102,
+    "lng": 31.750102
+  },
+  {
+    "id": "csv_station_0932f9a8295eb71090610fe91492",
+    "name": "الجباسات",
+    "lat": 30.7937872,
+    "lng": 29.1332595
+  },
+  {
+    "id": "csv_station_0a3ff83e27c3c6906c5688d6600a",
+    "name": "ميت الكرما",
+    "lat": 31.043478,
+    "lng": 31.330511
+  },
+  {
+    "id": "csv_station_0aa6e5cb83ad3eabf898a4e22969",
+    "name": "25 يناير",
+    "lat": 30.0640577,
+    "lng": 31.440084
+  },
+  {
+    "id": "csv_station_0ac0f07ee6a0690eb3b5b2bdd545",
+    "name": "شبرا الخيمة",
+    "lat": 30.12343,
+    "lng": 31.27615
+  },
+  {
+    "id": "csv_station_0b57eb59df3e3c1a2ff1af86785a",
+    "name": "الضبعية",
+    "lat": 30.5322825,
+    "lng": 32.276674
+  },
+  {
+    "id": "csv_station_0cd94f95557e33ea0fd6ae44f5ce",
+    "name": "منية القمح",
+    "lat": 30.5167,
+    "lng": 31.45
+  },
+  {
+    "id": "csv_station_0dd1edb14dc4e546c1047094843b",
+    "name": "فايد الجديدة",
+    "lat": 30.335,
+    "lng": 32.31
+  },
+  {
+    "id": "csv_station_0f49b42d139f934cb10d12b7c73a",
+    "name": "العسيرات",
+    "lat": 26.3912967,
+    "lng": 31.8201936
+  },
+  {
+    "id": "csv_station_101a1f9aadeeefbdd1db871fbc8a",
+    "name": "السنطة",
+    "lat": 30.7305486,
+    "lng": 31.1224677
+  },
+  {
+    "id": "csv_station_10bee6fc3d82660e26af28497f3a",
+    "name": "المتانية",
+    "lat": 29.5708929,
+    "lng": 31.2516922
+  },
+  {
+    "id": "csv_station_1179de3b84d471bb3cab241d6b97",
+    "name": "الصبرية",
+    "lat": 31.223914,
+    "lng": 31.577952
+  },
+  {
+    "id": "csv_station_11b197ea64a4feee546a06fdd1ad",
+    "name": "كفر المسلمية",
+    "lat": 30.6171937,
+    "lng": 31.5479621
+  },
+  {
+    "id": "csv_station_122c70ca6fd609ffbe0a8bafdaa6",
+    "name": "شبراقاص",
+    "lat": 30.7425348,
+    "lng": 31.0708779
+  },
+  {
+    "id": "csv_station_1269121e41b5d96cb3a59ae736a2",
+    "name": "الخلفاوي",
+    "lat": 30.0978453,
+    "lng": 31.2449992
+  },
+  {
+    "id": "csv_station_13f58e42fc143db546ab0267a9a5",
+    "name": "العياط",
+    "lat": 29.620058,
+    "lng": 31.255703
+  },
+  {
+    "id": "csv_station_142130cb7362ef8879b5e3ecfb88",
+    "name": "كفر سعد",
+    "lat": 31.355144,
+    "lng": 31.688937
+  },
+  {
+    "id": "csv_station_14f757be8ebed2a849d8fd2c4381",
+    "name": "سانت تريزا",
+    "lat": 30.0879569,
+    "lng": 31.2454927
+  },
+  {
+    "id": "csv_station_1516169f473a3144e63e00a23308",
+    "name": "البلينا",
+    "lat": 26.2333,
+    "lng": 32.0
+  },
+  {
+    "id": "csv_station_1837bd268ac291a6cb78fde333ed",
+    "name": "الرقة",
+    "lat": 29.465,
+    "lng": 31.24,
+    "approx": true
+  },
+  {
+    "id": "csv_station_19cc0bbcf51d8ce7437588eec09b",
+    "name": "ديسط",
+    "lat": 31.151026,
+    "lng": 31.434182
+  },
+  {
+    "id": "csv_station_1ae91d8569117c580d214b960d10",
+    "name": "بير عمارة",
+    "lat": 30.3952646,
+    "lng": 31.486908
+  },
+  {
+    "id": "csv_station_1afed7ac2b2aa6b0f30e9f9791b7",
+    "name": "سوهاج",
+    "lat": 26.551439,
+    "lng": 31.699088
+  },
+  {
+    "id": "csv_station_1bcd3a37e4c4741e9820b154f955",
+    "name": "سلوا",
+    "lat": 24.735971,
+    "lng": 32.93793
+  },
+  {
+    "id": "csv_station_1c8d9dbc08e2f246440a3dbffdc9",
+    "name": "الواصفية",
+    "lat": 30.5726761,
+    "lng": 32.1494531
+  },
+  {
+    "id": "csv_station_1d6884de8ff7c8ca486f2dac80ec",
+    "name": "بورسعيد",
+    "lat": 30.9979359,
+    "lng": 32.556183
+  },
+  {
+    "id": "csv_station_1e344ae49e3d8638f3e305600ac0",
+    "name": "القوصية",
+    "lat": 27.4444,
+    "lng": 30.6572
+  },
+  {
+    "id": "csv_station_1e9a1cefd8badb6bfdef76e9326d",
+    "name": "المطرية",
+    "lat": 30.1208952,
+    "lng": 31.3137335
+  },
+  {
+    "id": "csv_station_1efb00613dcdebd0fd5552c8076b",
+    "name": "قمة فايد",
+    "lat": 30.3024502,
+    "lng": 32.319646
+  },
+  {
+    "id": "csv_station_2083936c534e3e1a92e3fd8eb2d6",
+    "name": "بشتيل صعيد مصر",
+    "lat": 30.0660322,
+    "lng": 31.1887706
+  },
+  {
+    "id": "csv_station_21ef09872fc6ec2e40652b22826a",
+    "name": "البعالوة",
+    "lat": 30.548082,
+    "lng": 31.858166
+  },
+  {
+    "id": "csv_station_2215b5c209c283f0115fcc1920ce",
+    "name": "مطار برج العرب",
+    "lat": 30.9177,
+    "lng": 29.6964,
+    "approx": true
+  },
+  {
+    "id": "csv_station_221eb1bbad3e6073ed1c436660ca",
+    "name": "ايتاي البارود",
+    "lat": 30.8841951,
+    "lng": 30.6618086
+  },
+  {
+    "id": "csv_station_2475a8008e16e0585452e896125a",
+    "name": "القنطرة شرق",
+    "lat": 30.856,
+    "lng": 32.335
+  },
+  {
+    "id": "csv_station_2527abf3807edca73f7057559188",
+    "name": "طرة الأسمنت",
+    "lat": 29.9259651,
+    "lng": 31.2875497
+  },
+  {
+    "id": "csv_station_262743c44e2c60ad2e34c933f421",
+    "name": "النخاس",
+    "lat": 30.6229264,
+    "lng": 31.4270402
+  },
+  {
+    "id": "csv_station_27081b833b0c92b980fc8a38ff72",
+    "name": "نهطاي",
+    "lat": 30.7236959,
+    "lng": 31.1929569
+  },
+  {
+    "id": "csv_station_2781a0f9554aaa01524c108422ea",
+    "name": "المتراس",
+    "lat": 31.159443,
+    "lng": 29.872458
+  },
+  {
+    "id": "csv_station_28ef385947e13a0cde356eb50d50",
+    "name": "محجر ابو حماد",
+    "lat": 30.5547695,
+    "lng": 31.731917
+  },
+  {
+    "id": "csv_station_291544f870cb7f0ee34106d1a147",
+    "name": "مواصلة المكس",
+    "lat": 31.1516931,
+    "lng": 29.8511313
+  },
+  {
+    "id": "csv_station_295ab6c9c09438d2df2e04d3bab0",
+    "name": "30 يونيو",
+    "lat": 30.658,
+    "lng": 32.335,
+    "approx": true
+  },
+  {
+    "id": "csv_station_2b3757fee0d7d6d9e7d1d0af7b22",
+    "name": "غزل المحلة",
+    "lat": 30.969134,
+    "lng": 31.18392
+  },
+  {
+    "id": "csv_station_2b9374f0922169422a97159b59cf",
+    "name": "تل روزن",
+    "lat": 30.406509,
+    "lng": 31.5109785
+  },
+  {
+    "id": "csv_station_2f499ea062ca59318960ab3bc603",
+    "name": "فنارة",
+    "lat": 30.2767059,
+    "lng": 32.3479299
+  },
+  {
+    "id": "csv_station_2fd250d93f6db1b0d449c254bbc1",
+    "name": "قنا",
+    "lat": 26.1625853,
+    "lng": 32.7271236
+  },
+  {
+    "id": "csv_station_304966ba64db59752102e2222410",
+    "name": "شبرا بخوم",
+    "lat": 30.5714619,
+    "lng": 31.2311091
+  },
+  {
+    "id": "csv_station_306e45c36ce896b9ea0859961341",
+    "name": "منية شنتا عياش",
+    "lat": 30.9298923,
+    "lng": 31.1330796
+  },
+  {
+    "id": "csv_station_3141bd53c36035e03ac0abda812a",
+    "name": "طنطا",
+    "lat": 30.78651,
+    "lng": 31.00042
+  },
+  {
+    "id": "csv_station_31f183b4ebd0b6d96fae086eb2fa",
+    "name": "منفلوط",
+    "lat": 27.3122,
+    "lng": 30.9689
+  },
+  {
+    "id": "csv_station_329e22ef5f5fd3d86edccc543adc",
+    "name": "فايد",
+    "lat": 30.3225,
+    "lng": 32.2964
+  },
+  {
+    "id": "csv_station_32b8197b39af2bca9e75ef26f24c",
+    "name": "بقسا",
+    "lat": 30.548,
+    "lng": 31.148,
+    "approx": true
+  },
+  {
+    "id": "csv_station_32c72202029cc2d0ea80ab4f3b98",
+    "name": "المحاميد",
+    "lat": 25.134081,
+    "lng": 32.778199
+  },
+  {
+    "id": "csv_station_333419a381d0a652cedb8be0bf0b",
+    "name": "راس الحكمة",
+    "lat": 31.1314739,
+    "lng": 27.8338013
+  },
+  {
+    "id": "csv_station_3351312e80a7b67171a74ba24294",
+    "name": "الملك الصالح",
+    "lat": 30.0176827,
+    "lng": 31.2312066
+  },
+  {
+    "id": "csv_station_33cddb336ebf471c4670cb08ab90",
+    "name": "اطنوح",
+    "lat": 31.015,
+    "lng": 30.515,
+    "approx": true
+  },
+  {
+    "id": "csv_station_3425ad537f446f7153452e50c6af",
+    "name": "البليدة",
+    "lat": 29.685,
+    "lng": 31.248,
+    "approx": true
+  },
+  {
+    "id": "csv_station_357f46adbfbf911303a215b7ff22",
+    "name": "كفر عمار",
+    "lat": 29.4989626,
+    "lng": 31.2351679
+  },
+  {
+    "id": "csv_station_35d6f866f47d6a5aea2ff0a70850",
+    "name": "ساقية مكي",
+    "lat": 29.9955669,
+    "lng": 31.2084889
+  },
+  {
+    "id": "csv_station_37771e0de5cfeed06479013a3967",
+    "name": "المرج الجديدة",
+    "lat": 30.163551,
+    "lng": 31.338335
+  },
+  {
+    "id": "csv_station_37f9d0b35df46f9b3534cf78aef7",
+    "name": "ميت عنتر",
+    "lat": 31.083828,
+    "lng": 31.39885
+  },
+  {
+    "id": "csv_station_387feac585eeba045c0a233e46d1",
+    "name": "الواسطى",
+    "lat": 29.3333,
+    "lng": 31.2
+  },
+  {
+    "id": "csv_station_3a44471aea43c3de31d4d6eca439",
+    "name": "سمنود",
+    "lat": 30.964743,
+    "lng": 31.246642
+  },
+  {
+    "id": "csv_station_3a9b7140296c66522c4789b00850",
+    "name": "الرويسات",
+    "lat": 30.812337,
+    "lng": 29.3163908
+  },
+  {
+    "id": "csv_station_3b32438b3e05538f69234cb9bcab",
+    "name": "اسوان",
+    "lat": 24.0881,
+    "lng": 32.8998
+  },
+  {
+    "id": "csv_station_3c1c8343fa42062a6e57f361bbaf",
+    "name": "جمال عبد الناصر",
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  {
+    "id": "csv_station_3cb202f867ddcb100dacf37a519b",
+    "name": "سلام مصر",
+    "lat": 31.085,
+    "lng": 32.48,
+    "approx": true
+  },
+  {
+    "id": "csv_station_3dbd464381d6cd8ff5d9973e4c7a",
+    "name": "العدوة",
+    "lat": 29.3412287,
+    "lng": 30.9158331
+  },
+  {
+    "id": "csv_station_3f3209573ae1b2e1e58c9bb0d7bd",
+    "name": "الحاج خليل",
+    "lat": 31.178928,
+    "lng": 31.465318
+  },
+  {
+    "id": "csv_station_3f77525b6a346fe915b0df08047c",
+    "name": "برج العرب الجديدة",
+    "lat": 30.886979,
+    "lng": 29.593619
+  },
+  {
+    "id": "csv_station_403750ec99c0dd2dcd7557b32654",
+    "name": "السيدة زينب",
+    "lat": 30.02924,
+    "lng": 31.235429
+  },
+  {
+    "id": "csv_station_40977b955e608f0086aa2819fc9e",
+    "name": "دشنا",
+    "lat": 26.123327,
+    "lng": 32.461666
+  },
+  {
+    "id": "csv_station_409b98ffdf1c602e4ca9a5bb8150",
+    "name": "بدوي",
+    "lat": 30.8125992,
+    "lng": 31.610316
+  },
+  {
+    "id": "csv_station_414d87aeeabf706276f34972fe67",
+    "name": "شرشيمة",
+    "lat": 30.654,
+    "lng": 31.581,
+    "approx": true
+  },
+  {
+    "id": "csv_station_436f4dfac8ceff867412e61c2630",
+    "name": "دار السلام",
+    "lat": 29.9819859,
+    "lng": 31.2420434
+  },
+  {
+    "id": "csv_station_4411bc28468f6b390c87a7fce59e",
+    "name": "سلمنت",
+    "lat": 30.395,
+    "lng": 31.515,
+    "approx": true
+  },
+  {
+    "id": "csv_station_442d2eea3e2388593f57b4727e35",
+    "name": "ابا الوقف",
+    "lat": 28.5832181,
+    "lng": 30.8148245
+  },
+  {
+    "id": "csv_station_458d7db1a8d0ab9b3a8e979a7de1",
+    "name": "طلخا",
+    "lat": 31.054164,
+    "lng": 31.378275
+  },
+  {
+    "id": "csv_station_45d4e1d935fdaa671763fa9d5319",
+    "name": "شلوفة",
+    "lat": 30.1164716,
+    "lng": 32.5632979
+  },
+  {
+    "id": "csv_station_472fe3c3d5794ee28f5447b9733b",
+    "name": "نشرت",
+    "lat": 31.0876323,
+    "lng": 30.8342732,
+    "approx": false
+  },
+  {
+    "id": "csv_station_47cfcf64d8ec39f5647b98513043",
+    "name": "فوكة",
+    "lat": 31.067756,
+    "lng": 27.917162
+  },
+  {
+    "id": "csv_station_48582ded42c58e4f1a309738c433",
+    "name": "قوص",
+    "lat": 25.915358,
+    "lng": 32.758572
+  },
+  {
+    "id": "csv_station_48e8fccf49c93a8991ac70804b13",
+    "name": "القصاصين",
+    "lat": 30.5665,
+    "lng": 31.938,
+    "approx": true
+  },
+  {
+    "id": "csv_station_491d53db7756cd11bf3e52fbdf10",
+    "name": "ميت القايد",
+    "lat": 29.568,
+    "lng": 31.245,
+    "approx": true
+  },
+  {
+    "id": "csv_station_493cbbb139a6c5162c8dea465903",
+    "name": "سماد طلخا",
+    "lat": 31.071449,
+    "lng": 31.392274
+  },
+  {
+    "id": "csv_station_4a164247982c01333a327598becd",
+    "name": "المراغة",
+    "lat": 26.6963055,
+    "lng": 31.6023606,
+    "approx": false
+  },
+  {
+    "id": "csv_station_4a2af0eb88a6e9ca86caf79520fd",
+    "name": "محلة روح",
+    "lat": 30.873312,
+    "lng": 31.084058
+  },
+  {
+    "id": "csv_station_4a525f16c71869ce2b4ed46cf4f4",
+    "name": "سملا",
+    "lat": 31.2935397,
+    "lng": 27.3327878
+  },
+  {
+    "id": "csv_station_4a55d3b79d22730d4e157575cd0e",
+    "name": "سيلا",
+    "lat": 29.331323,
+    "lng": 30.973624
+  },
+  {
+    "id": "csv_station_4aedc1884708efdf1c2f89c597fc",
+    "name": "المرج",
+    "lat": 30.1521131,
+    "lng": 31.3358134
+  },
+  {
+    "id": "csv_station_4c0a2430d480a1448049c7efc905",
+    "name": "العداوية",
+    "lat": 29.965,
+    "lng": 31.248,
+    "approx": true
+  },
+  {
+    "id": "csv_station_4c710b0da249dd86049a97136bde",
+    "name": "السويس",
+    "lat": 29.989176,
+    "lng": 32.527669
+  },
+  {
+    "id": "csv_station_4d56b902695039c970e927d80c7e",
+    "name": "زفتى",
+    "lat": 30.723051,
+    "lng": 31.244786
+  },
+  {
+    "id": "csv_station_4de7af7d2ab844a999c2cc82c88c",
+    "name": "جلال",
+    "lat": 31.03556,
+    "lng": 28.181323
+  },
+  {
+    "id": "csv_station_5074a411a5ab55512fc1baad2417",
+    "name": "جامعة حلوان",
+    "lat": 29.8690198,
+    "lng": 31.3203657
+  },
+  {
+    "id": "csv_station_5130088e0a3963b0a91862ab4372",
+    "name": "غمرة",
+    "lat": 30.0689315,
+    "lng": 31.2646759
+  },
+  {
+    "id": "csv_station_51e4065f8d38dcd5fbe893a8f808",
+    "name": "السد العالي",
+    "lat": 23.9722497,
+    "lng": 32.8970371
+  },
+  {
+    "id": "csv_station_52218020a0398d9dc8bd93b6c7a1",
+    "name": "الروس",
+    "lat": 29.335,
+    "lng": 30.985,
+    "approx": true
+  },
+  {
+    "id": "csv_station_5229fc530120028429e16d8ac83f",
+    "name": "سيدي مرغب",
+    "lat": 31.055,
+    "lng": 28.15,
+    "approx": true
+  },
+  {
+    "id": "csv_station_52ef488da261c5a474bac4c8864d",
+    "name": "المنشأة الكبرى",
+    "lat": 30.785,
+    "lng": 31.115,
+    "approx": true
+  },
+  {
+    "id": "csv_station_5409f7977b4fee81adbd506d09bb",
+    "name": "منصور باشا",
+    "lat": 31.085,
+    "lng": 30.615,
+    "approx": true
+  },
+  {
+    "id": "csv_station_551134f2ba6c6e1ac4ea9786e313",
+    "name": "بساتين كفر البطيخ",
+    "lat": 31.4172993,
+    "lng": 31.7642467
+  },
+  {
+    "id": "csv_station_559789223c4a56cf9c2e52da2c63",
+    "name": "حدائق المعادي",
+    "lat": 29.9697833,
+    "lng": 31.2508303
+  },
+  {
+    "id": "csv_station_55af5ec17239053f5b1e50892fdb",
+    "name": "العلمين",
+    "lat": 30.824543,
+    "lng": 28.956264
+  },
+  {
+    "id": "csv_station_569111f9199c1e3ce2333d3a2652",
+    "name": "السنبلاوين",
+    "lat": 30.8842583,
+    "lng": 31.4616742
+  },
+  {
+    "id": "csv_station_5720fd3297709f22e49f80ff126e",
+    "name": "غزال",
+    "lat": 31.125,
+    "lng": 27.92,
+    "approx": true
+  },
+  {
+    "id": "csv_station_573ebd43303727c906ce4d94205e",
+    "name": "الدمرداش",
+    "lat": 30.0771948,
+    "lng": 31.2778616
+  },
+  {
+    "id": "csv_station_5782f178ef06eece4c7e5e63d120",
+    "name": "ادفو",
+    "lat": 24.98,
+    "lng": 32.87
+  },
+  {
+    "id": "csv_station_57df32140711a99feb4dbca13abc",
+    "name": "منشية البكري",
+    "lat": 30.968,
+    "lng": 31.165,
+    "approx": true
+  },
+  {
+    "id": "csv_station_5845f1a5db33ace8a27a73b75ebd",
+    "name": "رمانة",
+    "lat": 30.9975064,
+    "lng": 32.6820179
+  },
+  {
+    "id": "csv_station_584bf33ab4f9b90eea1d083bb35f",
+    "name": "ابو حمص",
+    "lat": 31.0849085,
+    "lng": 30.3097319
+  },
+  {
+    "id": "csv_station_586436de7df9034623e4700dcf33",
+    "name": "ورورة",
+    "lat": 30.4915586,
+    "lng": 31.1761978
+  },
+  {
+    "id": "csv_station_5897082ea7f634ef2100ebf95cfc",
+    "name": "جنينة القباري",
+    "lat": 31.1713194,
+    "lng": 29.885026
+  },
+  {
+    "id": "csv_station_58e8ee5f440e20ed7523f31b85e8",
+    "name": "الضبعة",
+    "lat": 31.0276366,
+    "lng": 28.4442506
+  },
+  {
+    "id": "csv_station_5a10ec2eab02c24446a749db8f8c",
+    "name": "الاسماعيلية",
+    "lat": 30.5933313,
+    "lng": 32.2700587
+  },
+  {
+    "id": "csv_station_5a5969f04cdbe826ab43ed996a27",
+    "name": "كفر الحطبه",
+    "lat": 31.1825099,
+    "lng": 31.4844554
+  },
+  {
+    "id": "csv_station_5a6bd2f3ef710887517649b6e4bc",
+    "name": "ابو تيج",
+    "lat": 27.3333,
+    "lng": 30.9333
+  },
+  {
+    "id": "csv_station_5a93e7be9d9862e7e5f5f68fe426",
+    "name": "بلانة",
+    "lat": 24.335,
+    "lng": 32.935,
+    "approx": true
+  },
+  {
+    "id": "csv_station_5b574ce36090ac61c14cf179e5b3",
+    "name": "العزيزية",
+    "lat": 30.4814047,
+    "lng": 31.2904676
+  },
+  {
+    "id": "csv_station_5bf707f989f2647bee6cb64bb8e1",
+    "name": "صدفا",
+    "lat": 26.9567,
+    "lng": 31.3783
+  },
+  {
+    "id": "csv_station_5db7ae67daea28900f052b469849",
+    "name": "سرابيوم",
+    "lat": 30.4782373,
+    "lng": 32.31942
+  },
+  {
+    "id": "csv_station_5ef6797000664ca6c8ff103fa482",
+    "name": "الورش",
+    "lat": 31.118317,
+    "lng": 31.672401
+  },
+  {
+    "id": "csv_station_5fc7168f24b07303acdbfb07da7d",
+    "name": "القاهرة",
+    "lat": 30.06263,
+    "lng": 31.24635
+  },
+  {
+    "id": "csv_station_60b7a303cb73d97689cbf64480f0",
+    "name": "مار جرجس",
+    "lat": 30.0061683,
+    "lng": 31.2295818
+  },
+  {
+    "id": "csv_station_60de3062ff5cb491b7f25e464459",
+    "name": "الطويلة",
+    "lat": 31.121483,
+    "lng": 31.418748
+  },
+  {
+    "id": "csv_station_6235b8ea72ac8ba4e077f22350af",
+    "name": "جامعة الزقازيق",
+    "lat": 30.5877,
+    "lng": 31.502
+  },
+  {
+    "id": "csv_station_6238abc3e9b654592cf86f83e042",
+    "name": "كفر صقر",
+    "lat": 30.7917,
+    "lng": 31.6278
+  },
+  {
+    "id": "csv_station_62761b081acf88de91f610c91412",
+    "name": "قلين",
+    "lat": 31.050203,
+    "lng": 30.840346
+  },
+  {
+    "id": "csv_station_644227bf1e2a75439c4ef98c1492",
+    "name": "البلاح",
+    "lat": 30.7708766,
+    "lng": 32.3166821
+  },
+  {
+    "id": "csv_station_64cb578420ed47bdaa6db3adb344",
+    "name": "كفر العرب",
+    "lat": 31.02265,
+    "lng": 31.307494
+  },
+  {
+    "id": "csv_station_64ec8ec1de4ea4f751746a3c9691",
+    "name": "الفردان",
+    "lat": 30.686647,
+    "lng": 32.335459
+  },
+  {
+    "id": "csv_station_64fe0580feae0926511313570213",
+    "name": "تل العيسى",
+    "lat": 30.8818124,
+    "lng": 28.8431316
+  },
+  {
+    "id": "csv_station_65b406b1f4df9c172448b832c32c",
+    "name": "الرسوة",
+    "lat": 31.218,
+    "lng": 32.295,
+    "approx": true
+  },
+  {
+    "id": "csv_station_667f55fe82a4571bc55a398e1044",
+    "name": "الأوبرا",
+    "lat": 30.0419317,
+    "lng": 31.2249899
+  },
+  {
+    "id": "csv_station_66ca106ca69e287f9ca53b1b84ce",
+    "name": "السادات",
+    "lat": 30.0443604,
+    "lng": 31.235563
+  },
+  {
+    "id": "csv_station_6728c22eebca87d6671708c141db",
+    "name": "اسماعيل باشا صدقي",
+    "lat": 30.6704785,
+    "lng": 31.2501977
+  },
+  {
+    "id": "csv_station_684976025c165461d8d6d7e2d266",
+    "name": "راس الخليج",
+    "lat": 31.24592,
+    "lng": 31.6160525
+  },
+  {
+    "id": "csv_station_685e35f5b54571a5fcb63be1e7ad",
+    "name": "ابو حلب",
+    "lat": 30.1978248,
+    "lng": 32.5047439
+  },
+  {
+    "id": "csv_station_688291d46e80eefdfa7111cf16cc",
+    "name": "الفشن",
+    "lat": 28.823203,
+    "lng": 30.903784
+  },
+  {
+    "id": "csv_station_692ea1c23d083a90d40d77d7964c",
+    "name": "كفر الزيات",
+    "lat": 30.819008,
+    "lng": 30.81535
+  },
+  {
+    "id": "csv_station_6997c900217d1b5e5412840a0c97",
+    "name": "ملوي",
+    "lat": 27.7306,
+    "lng": 30.8422
+  },
+  {
+    "id": "csv_station_6b00b5fa03e3e0cc27a68db0e336",
+    "name": "بالوظة",
+    "lat": 30.9979359,
+    "lng": 32.556183
+  },
+  {
+    "id": "csv_station_6c005cf17de3773cfccbcf1d189f",
+    "name": "سندوب",
+    "lat": 31.0158222,
+    "lng": 31.39332
+  },
+  {
+    "id": "csv_station_6cbcefd7d6ba1e5d5f22d5d47cdb",
+    "name": "ابو ياسين",
+    "lat": 30.785,
+    "lng": 31.678,
+    "approx": true
+  },
+  {
+    "id": "csv_station_6d446f875fd9470338a956ffad01",
+    "name": "ميت ابو عربي",
+    "lat": 30.6583153,
+    "lng": 31.3747222
+  },
+  {
+    "id": "csv_station_6d73474657a8ebc5438b77be23f4",
+    "name": "كوم حلين",
+    "lat": 30.4870492,
+    "lng": 31.3145257
+  },
+  {
+    "id": "csv_station_6d80e7d65e3ff62bef968d8d1419",
+    "name": "ميت بره",
+    "lat": 30.5457763,
+    "lng": 31.2089972
+  },
+  {
+    "id": "csv_station_6d98735c5bed2fecdd3cb68662ae",
+    "name": "كوبري القبة",
+    "lat": 30.087198,
+    "lng": 31.2941319
+  },
+  {
+    "id": "csv_station_6e2d048251e82f79a42cb270a9e4",
+    "name": "سنهور",
+    "lat": 29.415,
+    "lng": 30.855,
+    "approx": true
+  },
+  {
+    "id": "csv_station_6e5c7483515cd2e4224892f51268",
+    "name": "كاجوج",
+    "lat": 24.6697187,
+    "lng": 32.94719
+  },
+  {
+    "id": "csv_station_6ea2ab77fcd28339b6ccedf50764",
+    "name": "ارمنت",
+    "lat": 25.6167,
+    "lng": 32.5333
+  },
+  {
+    "id": "csv_station_703bba6a775832e3fa40a721c67d",
+    "name": "عرابي",
+    "lat": 30.0570274,
+    "lng": 31.2423062
+  },
+  {
+    "id": "csv_station_70beba059da5944ac19eaed18b48",
+    "name": "عبد الستار",
+    "lat": 30.985,
+    "lng": 28.65,
+    "approx": true
+  },
+  {
+    "id": "csv_station_713afa1f42ac4e55de426b974121",
+    "name": "هيكل باشا",
+    "lat": 30.8407132,
+    "lng": 31.5688048,
+    "approx": false
+  },
+  {
+    "id": "csv_station_71a749c982a5b77428e0c1aab9f4",
+    "name": "بني مزار",
+    "lat": 28.4951264,
+    "lng": 30.8063817
+  },
+  {
+    "id": "csv_station_71a8301e2d2e4d1849070ae41e29",
+    "name": "مطاي",
+    "lat": 28.4167,
+    "lng": 30.7667
+  },
+  {
+    "id": "csv_station_7271805b89dd77f8ddd4b88ef936",
+    "name": "سراي القبة",
+    "lat": 30.09772,
+    "lng": 31.3044691
+  },
+  {
+    "id": "csv_station_7403e8eb7185c634427d4cea7693",
+    "name": "شربين",
+    "lat": 31.191554,
+    "lng": 31.526592
+  },
+  {
+    "id": "csv_station_7489c2d76a0fa9aca1951f6717ca",
+    "name": "الزهراء",
+    "lat": 29.995539,
+    "lng": 31.2312341
+  },
+  {
+    "id": "csv_station_755452751d1e02c7cb5f9c186298",
+    "name": "المعصرة",
+    "lat": 29.9063622,
+    "lng": 31.2995338
+  },
+  {
+    "id": "csv_station_75a5a4ad88ea54f574d220463b2e",
+    "name": "سيدي حنيش",
+    "lat": 31.1633788,
+    "lng": 27.6285119
+  },
+  {
+    "id": "csv_station_75dce6962f5dfa6de9fb932fe495",
+    "name": "شبشير الحصة",
+    "lat": 30.859334,
+    "lng": 31.071961
+  },
+  {
+    "id": "csv_station_77dcf45e9c5292f8dd716a32ad73",
+    "name": "المنصورة",
+    "lat": 31.045433,
+    "lng": 31.388626
+  },
+  {
+    "id": "csv_station_79b7336f31984c0acdeecb2905b0",
+    "name": "الجيزة",
+    "lat": 30.0106557,
+    "lng": 31.2070513
+  },
+  {
+    "id": "csv_station_7a7002aa5194d172676cdc39def7",
+    "name": "شاوة",
+    "lat": 30.9992721,
+    "lng": 31.4016627
+  },
+  {
+    "id": "csv_station_7b7d1fd83c330d81f59b10f9c69a",
+    "name": "التل الكبير",
+    "lat": 30.545,
+    "lng": 32.2625
+  },
+  {
+    "id": "csv_station_7c2ea04fd8cf04285b6db8659332",
+    "name": "سيدي شبيب",
+    "lat": 31.0370006,
+    "lng": 28.2953817
+  },
+  {
+    "id": "csv_station_7ccbed77da094e46c651f767a5bf",
+    "name": "كلية الزراعة",
+    "lat": 30.1136611,
+    "lng": 31.2487543
+  },
+  {
+    "id": "csv_station_7e417d3f14d2072e480bd0f81b1f",
+    "name": "اسيوط",
+    "lat": 27.1803762,
+    "lng": 31.1881884
+  },
+  {
+    "id": "csv_station_7e8172c8e80ba7df32b381ec3f56",
+    "name": "ديروط",
+    "lat": 27.5592,
+    "lng": 30.8047
+  },
+  {
+    "id": "csv_station_7f5ff878be7961604a2ae97df6b1",
+    "name": "الحوامدية",
+    "lat": 29.894315,
+    "lng": 31.270374
+  },
+  {
+    "id": "csv_station_7f927652bff75de76a44bf28a088",
+    "name": "سخا",
+    "lat": 31.0889149,
+    "lng": 30.943595
+  },
+  {
+    "id": "csv_station_7fc4af4644cee87c6a1e7d252e9b",
+    "name": "برديس",
+    "lat": 26.2836506,
+    "lng": 31.9443399
+  },
+  {
+    "id": "csv_station_7fd43f47d7edfa77639be45cea06",
+    "name": "القنطرة غرب",
+    "lat": 30.8511,
+    "lng": 32.3111
+  },
+  {
+    "id": "csv_station_823d7f4ae2796e66d93825692b24",
+    "name": "محرم بك",
+    "lat": 31.1964,
+    "lng": 29.9692
+  },
+  {
+    "id": "csv_station_82c3564a449de71cbe57e7eeffd7",
+    "name": "ميت الحارون",
+    "lat": 30.620732,
+    "lng": 31.242639
+  },
+  {
+    "id": "csv_station_84a7aa1a87ce773a677aa34253fb",
+    "name": "سعد زغلول",
+    "lat": 30.0356671,
+    "lng": 31.2378216
+  },
+  {
+    "id": "csv_station_854bfc25d375a6a053671692a3da",
+    "name": "شبين القناطر",
+    "lat": 30.3129898,
+    "lng": 31.3154378
+  },
+  {
+    "id": "csv_station_8643e3752554afba0c44a2f015f4",
+    "name": "كلابشة",
+    "lat": 24.6237748,
+    "lng": 32.9496876
+  },
+  {
+    "id": "csv_station_867894304cce8c8cf9b8402267e9",
+    "name": "جامعة القاهرة",
+    "lat": 30.026151,
+    "lng": 31.2008715
+  },
+  {
+    "id": "csv_station_86df6497b4151beedf98157e38bb",
+    "name": "كفر سعد البلد",
+    "lat": 31.31959,
+    "lng": 31.656368
+  },
+  {
+    "id": "csv_station_87b811401930a69c1b92b723f649",
+    "name": "المزغونة",
+    "lat": 29.808918,
+    "lng": 31.271382
+  },
+  {
+    "id": "csv_station_88812eec0375382f63c9d0afcbda",
+    "name": "مريوط",
+    "lat": 31.015,
+    "lng": 29.785,
+    "approx": true
+  },
+  {
+    "id": "csv_station_88ad1f18297d12751cb50d19eb7e",
+    "name": "كسفريت",
+    "lat": 30.2519675,
+    "lng": 32.402195
+  },
+  {
+    "id": "csv_station_88c70cc0b91357d1d2766f2b7c31",
+    "name": "شرنقاش",
+    "lat": 31.095093,
+    "lng": 31.404796
+  },
+  {
+    "id": "csv_station_8935001f5ff4e695db8427ea21c2",
+    "name": "تفهنا الاشراف",
+    "lat": 30.6738935,
+    "lng": 31.3508006
+  },
+  {
+    "id": "csv_station_8a209c23e17ea3bb7f7228110576",
+    "name": "طما",
+    "lat": 26.9049,
+    "lng": 31.432011
+  },
+  {
+    "id": "csv_station_8ba2bf366d4143062aa84474d7b8",
+    "name": "مسرة",
+    "lat": 30.0708952,
+    "lng": 31.2451011
+  },
+  {
+    "id": "csv_station_8bb1e4c552dd79f937cbdfd28f95",
+    "name": "عين حلوان",
+    "lat": 29.862604,
+    "lng": 31.325026
+  },
+  {
+    "id": "csv_station_8dd0f6b3bcbd84b4e006eaa36306",
+    "name": "كوم امبو",
+    "lat": 24.476656,
+    "lng": 32.9470168
+  },
+  {
+    "id": "csv_station_8e3c91878614b48cae1907b5fbd2",
+    "name": "السملاوية",
+    "lat": 30.7242169,
+    "lng": 31.1798769
+  },
+  {
+    "id": "csv_station_8eb2a60919b3f60dfb5fafd17dd6",
+    "name": "البحوث",
+    "lat": 30.03584,
+    "lng": 31.200255
+  },
+  {
+    "id": "csv_station_8ec3a18cb8534a9fef5e6de59203",
+    "name": "ابو الشقوق",
+    "lat": 30.8323379,
+    "lng": 31.591333
+  },
+  {
+    "id": "csv_station_905c8b75a1e6a9158584cbd78b7c",
+    "name": "ميت خلف",
+    "lat": 30.99047,
+    "lng": 31.271945
+  },
+  {
+    "id": "csv_station_90660c40020a6bcd65c6c6157575",
+    "name": "نجع حمادي",
+    "lat": 26.043278,
+    "lng": 32.24105
+  },
+  {
+    "id": "csv_station_918494193e214564d59317dc9733",
+    "name": "الزهوين",
+    "lat": 30.345,
+    "lng": 31.335,
+    "approx": true
+  },
+  {
+    "id": "csv_station_91caf91fd6144cff920e49ca6cd7",
+    "name": "بهيج",
+    "lat": 30.9215106,
+    "lng": 29.595433
+  },
+  {
+    "id": "csv_station_920219151b60ea5c53f46b1aecaf",
+    "name": "الناصرية",
+    "lat": 29.3210817,
+    "lng": 31.0163164
+  },
+  {
+    "id": "csv_station_92223968da22f2c4d36504cd458f",
+    "name": "الزقازيق",
+    "lat": 30.582203,
+    "lng": 31.502011
+  },
+  {
+    "id": "csv_station_9251c247522faec542cc4ee3206a",
+    "name": "سيدي جابر",
+    "lat": 31.21911,
+    "lng": 29.94409
+  },
+  {
+    "id": "csv_station_92fae3f6a003c86723949dd506bc",
+    "name": "مرسى مطروح",
+    "lat": 31.348578,
+    "lng": 27.244366
+  },
+  {
+    "id": "csv_station_93328a96c355e5f258204cae759b",
+    "name": "ام الزين",
+    "lat": 30.6454216,
+    "lng": 31.3937313
+  },
+  {
+    "id": "csv_station_94af11f1f8d0c275515546abaa7d",
+    "name": "الحمام",
+    "lat": 30.8800018,
+    "lng": 29.4977651
+  },
+  {
+    "id": "csv_station_9537a247c9434694130a28f3a180",
+    "name": "ابو كبير",
+    "lat": 30.7270309,
+    "lng": 31.6685518
+  },
+  {
+    "id": "csv_station_99221012a8d77f4d4309a5c9df6e",
+    "name": "دماريس",
+    "lat": 28.1254125,
+    "lng": 30.7418315
+  },
+  {
+    "id": "csv_station_9996d5063936163115f8bf14cb07",
+    "name": "بني سويف",
+    "lat": 29.0762716,
+    "lng": 31.0947833
+  },
+  {
+    "id": "csv_station_99c3f80d1fcb7420db0484da994d",
+    "name": "حمامات القبة",
+    "lat": 30.0911897,
+    "lng": 31.2990081
+  },
+  {
+    "id": "enr-cairo-aswan-023",
+    "name": "أبو قرقاص",
+    "lat": 27.9339,
+    "lng": 30.8415
+  },
+  {
+    "id": "csv_station_9add0dbcaa12ecc076d7a12a06e0",
+    "name": "سعد باشا زغلول",
+    "lat": 30.633333,
+    "lng": 31.25
+  },
+  {
+    "id": "csv_station_9ae621e2ed86ec2aa8578dcef26a",
+    "name": "بركة السبع",
+    "lat": 30.636446,
+    "lng": 31.080248
+  },
+  {
+    "id": "csv_station_9c4f897e9a8c1821b13600e23189",
+    "name": "كفر البطيخ",
+    "lat": 31.405452,
+    "lng": 31.738516
+  },
+  {
+    "id": "csv_station_9d0d91643313dbf86ab2b0eda2ea",
+    "name": "الاقصر",
+    "lat": 25.6965417,
+    "lng": 32.6449661
+  },
+  {
+    "id": 4,
+    "name_ar": "محمد نجيب",
+    "name_en": "Mohamed Naguib",
+    "lat": 31.255,
+    "lng": 29.963,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": "csv_station_9e980311c4c2f0e133fe9af05eda",
+    "name": "جنيفة",
+    "lat": 30.2067292,
+    "lng": 32.4277744
+  },
+  {
+    "id": "csv_station_9f26f831544217135e6689679a5e",
+    "name": "البقلية",
+    "lat": 30.9593439,
+    "lng": 31.4217976
+  },
+  {
+    "id": "csv_station_9f863ebd0b1d8491e4f233b9ef66",
+    "name": "اطواب",
+    "lat": 29.3877117,
+    "lng": 31.1962519
+  },
+  {
+    "id": "csv_station_9fc27a9a2b74d0fbd81a4d1caf65",
+    "name": "ميت القرشي",
+    "lat": 30.6678976,
+    "lng": 31.3604861
+  },
+  {
+    "id": "csv_station_a039243ab53c8a69f490d49be2eb",
+    "name": "القطورى",
+    "lat": 29.4576478,
+    "lng": 31.2144961
+  },
+  {
+    "id": "csv_station_a04333dfeec7075a9b62c3e79a3c",
+    "name": "عين غصين",
+    "lat": 30.510275,
+    "lng": 32.2972625
+  },
+  {
+    "id": "csv_station_a05eb5741b958e7933115ba17c18",
+    "name": "عين شمس",
+    "lat": 30.1310007,
+    "lng": 31.3191247
+  },
+  {
+    "id": "csv_station_a188ec497d27266ba56e99c0ff94",
+    "name": "كفر طحا",
+    "lat": 30.2691612,
+    "lng": 31.2885509
+  },
+  {
+    "id": "csv_station_a18d29e2017f662bc326f8324d7d",
+    "name": "ابو تشت",
+    "lat": 26.1208998,
+    "lng": 32.0955816
+  },
+  {
+    "id": "csv_station_a2fdcf01b278c01abf01098b7d69",
+    "name": "السوالم",
+    "lat": 31.302682,
+    "lng": 31.64252
+  },
+  {
+    "id": "csv_station_a3a45a371bda6aeda6605f2f53ec",
+    "name": "سيدي عبد الرحمن",
+    "lat": 30.9691877,
+    "lng": 28.7227548
+  },
+  {
+    "id": "csv_station_a3c605fb26a29aef0a973ae3b711",
+    "name": "المنشأة",
+    "lat": 26.475705,
+    "lng": 31.7967128
+  },
+  {
+    "id": "csv_station_a3f0946df26f42dbe2dfab4e92ab",
+    "name": "كفر الشيخ",
+    "lat": 31.109459,
+    "lng": 30.939161
+  },
+  {
+    "id": "csv_station_a42bc9b4139f452b931fa8386f35",
+    "name": "الفردية",
+    "lat": 31.036148,
+    "lng": 28.083837
+  },
+  {
+    "id": "csv_station_a4c8638672af346cae2df2bd93fd",
+    "name": "كفر الوزير",
+    "lat": 30.6811661,
+    "lng": 31.3374435
+  },
+  {
+    "id": "csv_station_a562bbe4cc9223c6636ba35d9fc7",
+    "name": "جمصة",
+    "lat": 31.2776842,
+    "lng": 31.6221078
+  },
+  {
+    "id": "csv_station_a5a401f16a61c19802e9b015fbcd",
+    "name": "كوتسيكا",
+    "lat": 29.9364531,
+    "lng": 31.2814236
+  },
+  {
+    "id": "csv_station_a723154aec8ee1c65a66efa19f95",
+    "name": "بطره",
+    "lat": 31.1662726,
+    "lng": 31.4420088
+  },
+  {
+    "id": "csv_station_a77a859d767c39c493ef52e5fc4c",
+    "name": "الزريقي",
+    "lat": 30.9372187,
+    "lng": 31.4329575
+  },
+  {
+    "id": "csv_station_a78ed3cbb3264442e91027ef44ee",
+    "name": "قفط",
+    "lat": 25.994487,
+    "lng": 32.800889
+  },
+  {
+    "id": "csv_station_a7a3e5c811c522a4a4f96698780e",
+    "name": "الحلبي",
+    "lat": 30.6357811,
+    "lng": 31.407929
+  },
+  {
+    "id": "csv_station_a7af12f9bfb51568d4fc900a52ba",
+    "name": "كوم أبو راضي",
+    "lat": 29.365,
+    "lng": 31.198,
+    "approx": true
+  },
+  {
+    "id": "csv_station_a7cfc7d4a775c5c4b7fb39053e73",
+    "name": "المظلات",
+    "lat": 30.1040735,
+    "lng": 31.2455678
+  },
+  {
+    "id": "csv_station_a87ac4cfbded3d4210f0c9ca32b7",
+    "name": "ثكنات المعادي",
+    "lat": 29.9528426,
+    "lng": 31.2634668
+  },
+  {
+    "id": "csv_station_a9508f5b4d7e7f1d1233ad4f46a5",
+    "name": "الفيوم",
+    "lat": 29.309064,
+    "lng": 30.847736
+  },
+  {
+    "id": "csv_station_a9882f623ae7b14bd7f7cd0cd341",
+    "name": "قها",
+    "lat": 30.28499,
+    "lng": 31.208682
+  },
+  {
+    "id": "csv_station_ab23fa8f5312992d50b282d5d742",
+    "name": "ابو جريش",
+    "lat": 30.5536868,
+    "lng": 32.0795839
+  },
+  {
+    "id": "csv_station_ab3bb3bfcb3e42c99598e440c974",
+    "name": "التفرع",
+    "lat": 31.0614827,
+    "lng": 29.848217
+  },
+  {
+    "id": "csv_station_ac9ab3c0fd9412bc967d9e2114e3",
+    "name": "كفر شبين",
+    "lat": 30.2981237,
+    "lng": 31.3006664
+  },
+  {
+    "id": "csv_station_ad484c447440dd07cc7dd43b5c9d",
+    "name": "كنج مريوط",
+    "lat": 30.9981687,
+    "lng": 29.7643754
+  },
+  {
+    "id": "csv_station_ad741b9977f780fef18b7a530710",
+    "name": "دنديط",
+    "lat": 30.708,
+    "lng": 31.298,
+    "approx": true
+  },
+  {
+    "id": "csv_station_af4afd1d02231f62cec1ff9968d8",
+    "name": "الجناين",
+    "lat": 30.045,
+    "lng": 32.548,
+    "approx": true
+  },
+  {
+    "id": "csv_station_b0f7504013afd538c87310d51b60",
+    "name": "كيما",
+    "lat": 24.0682027,
+    "lng": 32.918248
+  },
+  {
+    "id": "csv_station_b20543234f3917235662e918884a",
+    "name": "جلبانة",
+    "lat": 30.9348704,
+    "lng": 32.5012148
+  },
+  {
+    "id": "csv_station_b22d9a5b96a7c0eb3e3d5da4ed4b",
+    "name": "دير مواس",
+    "lat": 27.9051402,
+    "lng": 30.8160818
+  },
+  {
+    "id": "csv_station_b2d38b5be41ebd2f827519c6a4da",
+    "name": "فرشوط",
+    "lat": 26.0581775,
+    "lng": 32.1655924
+  },
+  {
+    "id": "csv_station_b338749907fe86512973e2e8fc95",
+    "name": "بلبيس",
+    "lat": 30.428412,
+    "lng": 31.556445
+  },
+  {
+    "id": "csv_station_b352d0982950f6b2a130d12b2739",
+    "name": "نزلة خيال",
+    "lat": 30.7615,
+    "lng": 31.6745,
+    "approx": true
+  },
+  {
+    "id": "csv_station_b54f026fed5c624c8b15db4ec6d1",
+    "name": "جرجا",
+    "lat": 26.336407,
+    "lng": 31.889107
+  },
+  {
+    "id": "csv_station_b6e1ca6a41e90214363026459e07",
+    "name": "بنها",
+    "lat": 30.456075,
+    "lng": 31.180968
+  },
+  {
+    "id": "csv_station_b6e829c199dff7a0d83b3fb6949b",
+    "name": "الشراونة",
+    "lat": 25.2208477,
+    "lng": 32.6710362
+  },
+  {
+    "id": "csv_station_bb391d7b6cde539bd82519674c89",
+    "name": "الكاب",
+    "lat": 30.950556,
+    "lng": 32.307778
+  },
+  {
+    "id": "csv_station_bbd8ac784c217e2dad7769ffa803",
+    "name": "ههيا",
+    "lat": 30.670652,
+    "lng": 31.590209
+  },
+  {
+    "id": "csv_station_bd183079a94e474b0840f738acba",
+    "name": "البوها",
+    "lat": 30.7702,
+    "lng": 31.3073,
+    "approx": true
+  },
+  {
+    "id": "csv_station_bd8e26b952eb92f601d8919ce60f",
+    "name": "التوفيقية البلد",
+    "lat": 31.387961,
+    "lng": 31.703935
+  },
+  {
+    "id": "csv_station_bdcfd92658687823031dae008df4",
+    "name": "كفر رمادة",
+    "lat": 30.2098153,
+    "lng": 31.2435568
+  },
+  {
+    "id": "csv_station_c042c71bde7b7072860ffd4d81f4",
+    "name": "الاسكندرية",
+    "lat": 31.19334,
+    "lng": 29.69945
+  },
+  {
+    "id": "csv_station_c205160ab02e505a238c2cb9983d",
+    "name": "عامرية الفيوم",
+    "lat": 29.325,
+    "lng": 30.885,
+    "approx": true
+  },
+  {
+    "id": "csv_station_c24aba9c9af20c2a6b6aab41d688",
+    "name": "جراولة",
+    "lat": 31.2412978,
+    "lng": 27.3941156
+  },
+  {
+    "id": "csv_station_c2679251d0229d9f5ca7b11288c2",
+    "name": "طوخ",
+    "lat": 30.355592,
+    "lng": 31.197157
+  },
+  {
+    "id": "csv_station_c2a5cc5e048b0b1689cc6f877715",
+    "name": "سندنهور",
+    "lat": 30.411341,
+    "lng": 31.188164
+  },
+  {
+    "id": "csv_station_c2b6921a6653cfadb5d7f1d67f60",
+    "name": "كفر الاشراف",
+    "lat": 30.6123491,
+    "lng": 31.4421613
+  },
+  {
+    "id": "csv_station_c2f2e1f033159259bc23b12d9823",
+    "name": "طرانيس العرب",
+    "lat": 30.892,
+    "lng": 31.495,
+    "approx": true
+  },
+  {
+    "id": "csv_station_c3129ee6a111941f4ecaa2736cd1",
+    "name": "الشبانات",
+    "lat": 30.5726553,
+    "lng": 31.5751177
+  },
+  {
+    "id": "csv_station_c34e8f23ae2eb867004c14f34a3a",
+    "name": "ابو مشهور",
+    "lat": 30.6915,
+    "lng": 31.045,
+    "approx": true
+  },
+  {
+    "id": "csv_station_c3bdab0efae4eed37ca9f945eaf1",
+    "name": "ببا",
+    "lat": 28.920755,
+    "lng": 30.979373
+  },
+  {
+    "id": "csv_station_c6820dfd4b4a39e6cd0e53f24646",
+    "name": "الزاوية الحمراء",
+    "lat": 30.086625,
+    "lng": 31.267592
+  },
+  {
+    "id": "csv_station_c6cb726863a418f2949148ff1f62",
+    "name": "عزبة النخل",
+    "lat": 30.1392217,
+    "lng": 31.3246232
+  },
+  {
+    "id": "csv_station_c6d0cb8e806745bc899fc804456a",
+    "name": "الصداقة",
+    "lat": 24.0514023,
+    "lng": 32.9199777
+  },
+  {
+    "id": "csv_station_c7af8dad3102c65f587c475d6188",
+    "name": "شباس",
+    "lat": 31.115,
+    "lng": 30.725,
+    "approx": true
+  },
+  {
+    "id": "csv_station_c7f48fd8f58661f5fa88ab1a423e",
+    "name": "طحانوب",
+    "lat": 30.2810252,
+    "lng": 31.2934841
+  },
+  {
+    "id": "csv_station_c936b888a0cf9839d41aaccbf01a",
+    "name": "وادي حوف",
+    "lat": 29.879053,
+    "lng": 31.3134384
+  },
+  {
+    "id": "csv_station_c997b231d84357c406f610775c9c",
+    "name": "برج العرب",
+    "lat": 30.895504,
+    "lng": 29.548807
+  },
+  {
+    "id": "csv_station_c9d74896fe2d2000516a6a3a07be",
+    "name": "نفيشة",
+    "lat": 30.5700122,
+    "lng": 32.2352127
+  },
+  {
+    "id": "csv_station_caeb4809f23758f235e4f6b51689",
+    "name": "منقباد",
+    "lat": 27.193449,
+    "lng": 31.1155765
+  },
+  {
+    "id": "csv_station_cd7df14ce42e68eff3f30a8c9c0f",
+    "name": "منشية الصدر",
+    "lat": 30.0819807,
+    "lng": 31.2875497
+  },
+  {
+    "id": "csv_station_cdc172d27f25b1fa03aa09c21b7f",
+    "name": "ميت الحوفيين",
+    "lat": 30.5229476,
+    "lng": 31.1945819
+  },
+  {
+    "id": "csv_station_cfa4c0cbe75c6872fd619936c8a3",
+    "name": "كيلو 64",
+    "lat": 30.885,
+    "lng": 29.35,
+    "approx": true
+  },
+  {
+    "id": "csv_station_d02cb77ed3a60bd2898b272f3489",
+    "name": "المرازيق",
+    "lat": 29.811,
+    "lng": 31.275,
+    "approx": true
+  },
+  {
+    "id": "csv_station_d1fbc1902dffcb96219f0cbe5fde",
+    "name": "فيصل",
+    "lat": 30.0174932,
+    "lng": 31.2037468
+  },
+  {
+    "id": "csv_station_d213626bc6d19407394fca564b4e",
+    "name": "راس العش",
+    "lat": 31.137085,
+    "lng": 32.3043403
+  },
+  {
+    "id": "csv_station_d24395a1a0789f1263e99dad6ac8",
+    "name": "نوى",
+    "lat": 30.2335047,
+    "lng": 31.2670818
+  },
+  {
+    "id": "csv_station_d25af485d854315bb41df690d34f",
+    "name": "روض الفرج",
+    "lat": 30.0805881,
+    "lng": 31.2454015
+  },
+  {
+    "id": "csv_station_d3171e822a5c1eb008db4695529e",
+    "name": "البدرشين",
+    "lat": 29.853671,
+    "lng": 31.277442
+  },
+  {
+    "id": "csv_station_d319ce833ec68dd2bfcb451ad9e8",
+    "name": "التوفيقية",
+    "lat": 30.06509,
+    "lng": 31.202124
+  },
+  {
+    "id": "csv_station_d4e1eb6ad0017ac0755247f420e1",
+    "name": "صفط الحنة",
+    "lat": 30.5610747,
+    "lng": 31.6048453
+  },
+  {
+    "id": "csv_station_d5117f9359c8084893c64ba9b01b",
+    "name": "حدائق حلوان",
+    "lat": 29.897192,
+    "lng": 31.30404
+  },
+  {
+    "id": "csv_station_d7d4d4cc9934d6e5b3d978e629f1",
+    "name": "ميت عساس",
+    "lat": 31.006493,
+    "lng": 31.289627
+  },
+  {
+    "id": "csv_station_d7f1cc0a3ce2d62ac608c91edb90",
+    "name": "السعادوه",
+    "lat": 31.2078413,
+    "lng": 31.5516875
+  },
+  {
+    "id": "csv_station_d82cf520071c6b93e12424942045",
+    "name": "سيدي حنوش",
+    "lat": 31.225,
+    "lng": 27.685,
+    "approx": true
+  },
+  {
+    "id": "csv_station_d9822c0f3706fb71fc933e1932c0",
+    "name": "العصلوجي",
+    "lat": 30.55492,
+    "lng": 31.521037
+  },
+  {
+    "id": "csv_station_d994b5e45f496c6b616ffcd17524",
+    "name": "الدقي",
+    "lat": 30.0384665,
+    "lng": 31.2122431
+  },
+  {
+    "id": "csv_station_da29d915b32ce84e134efc437e6c",
+    "name": "حلمية الزيتون",
+    "lat": 30.1132481,
+    "lng": 31.3139963
+  },
+  {
+    "id": "csv_station_db76a069aeb941d1e379b3e8d9ab",
+    "name": "الصوة",
+    "lat": 30.525,
+    "lng": 31.685,
+    "approx": true
+  },
+  {
+    "id": "csv_station_dcbad244358bbbf976d1486730ab",
+    "name": "حدائق الزيتون",
+    "lat": 30.1059577,
+    "lng": 31.3103968
+  },
+  {
+    "id": "csv_station_dd41e3fe7067066a66513b35cf5f",
+    "name": "صفط تراب",
+    "lat": 30.904338,
+    "lng": 31.110821
+  },
+  {
+    "id": "csv_station_dda8d1d0ddc5e00c93c06a068a37",
+    "name": "الشيخ هارون",
+    "lat": 24.088,
+    "lng": 32.905,
+    "approx": true
+  },
+  {
+    "id": "csv_station_de9b73fb8a4a0de1d5ee3053bcac",
+    "name": "محلة ابو على القنطرة",
+    "lat": 30.995,
+    "lng": 31.185,
+    "approx": true
+  },
+  {
+    "id": "csv_station_e040e495ac80da7e312f55bfa10c",
+    "name": "ابو سلطان",
+    "lat": 30.4123671,
+    "lng": 32.312342
+  },
+  {
+    "id": "csv_station_e089584306f7863883a1d56af850",
+    "name": "ميت حبيش القبلية",
+    "lat": 30.7505779,
+    "lng": 31.0315883
+  },
+  {
+    "id": "csv_station_e153a73f9f7ce709077b5001baf6",
+    "name": "كفر الدوار",
+    "lat": 31.13235,
+    "lng": 30.130356
+  },
+  {
+    "id": "csv_station_e175b3417329fe707dc04761c845",
+    "name": "عرب الرمل",
+    "lat": 30.528,
+    "lng": 31.158,
+    "approx": true
+  },
+  {
+    "id": "csv_station_e1f62d3d726024ee472a118fb366",
+    "name": "الرجدية",
+    "lat": 30.830652,
+    "lng": 31.047175
+  },
+  {
+    "id": "csv_station_e21755ba3eb492375f7eab8f4495",
+    "name": "دسوق",
+    "lat": 31.1326,
+    "lng": 30.641441
+  },
+  {
+    "id": "csv_station_e24120ff94583c166a307237521c",
+    "name": "الرمادي",
+    "lat": 25.065,
+    "lng": 32.875,
+    "approx": true
+  },
+  {
+    "id": "csv_station_e2de3447986625821a17b2913ecd",
+    "name": "الراهبين",
+    "lat": 30.966227,
+    "lng": 31.215392
+  },
+  {
+    "id": "csv_station_e32dfaf1910e636662e2aaac2849",
+    "name": "المنيب",
+    "lat": 29.9810333,
+    "lng": 31.2123084
+  },
+  {
+    "id": "csv_station_e3ce77afee55598cabb728a0976a",
+    "name": "بردين",
+    "lat": 30.505234,
+    "lng": 31.5411234
+  },
+  {
+    "id": "csv_station_e4972eccc4e6cbaad7df404b0122",
+    "name": "الشهداء",
+    "lat": 30.061851,
+    "lng": 31.2460174
+  },
+  {
+    "id": "csv_station_e50641fb31c2965489259fae1a28",
+    "name": "حلوان",
+    "lat": 29.8488841,
+    "lng": 31.3342033
+  },
+  {
+    "id": "csv_station_e56e69a72f63a8242b9a1ec13b2f",
+    "name": "المحلة الكبرى",
+    "lat": 30.969076,
+    "lng": 31.169135
+  },
+  {
+    "id": "csv_station_e6080ab9698125e3e0a8dde93f74",
+    "name": "الغربانيات",
+    "lat": 30.8801742,
+    "lng": 29.4976319
+  },
+  {
+    "id": "csv_station_e6f8981eeb3ec6cdf1bb94b97c9d",
+    "name": "ناصر",
+    "lat": 30.0534568,
+    "lng": 31.2386477
+  },
+  {
+    "id": "csv_station_e7b530fa8535ae876789d901f7f8",
+    "name": "السعيدية",
+    "lat": 30.3818384,
+    "lng": 32.2896636
+  },
+  {
+    "id": "csv_station_e9df6c59ee92203f819496d079f8",
+    "name": "مغاغة",
+    "lat": 28.649551,
+    "lng": 30.838576
+  },
+  {
+    "id": "csv_station_ec2529a072c322a2aa5efa913bde",
+    "name": "أم المصريين",
+    "lat": 30.0059918,
+    "lng": 31.2081348
+  },
+  {
+    "id": "csv_station_ec4fadeac6e1d85a3de04c85db07",
+    "name": "الروضة",
+    "lat": 27.7948533,
+    "lng": 30.8433863
+  },
+  {
+    "id": "csv_station_ed15488eeea57337ee40edbd34fc",
+    "name": "عبد القادر",
+    "lat": 31.0392523,
+    "lng": 29.8285145
+  },
+  {
+    "id": "csv_station_ee47f5011deb6eda0c9b099ff42d",
+    "name": "منشأة الكرام",
+    "lat": 30.3315913,
+    "lng": 31.354029
+  },
+  {
+    "id": "csv_station_f06b6ed184dd905583fca6583771",
+    "name": "معسكر الجلاء",
+    "lat": 30.5844524,
+    "lng": 32.2541464
+  },
+  {
+    "id": "csv_station_f130ac8cf17ef204f4873762d0e8",
+    "name": "ميت غمر",
+    "lat": 30.719127,
+    "lng": 31.260498
+  },
+  {
+    "id": "csv_station_f1668701a81f239e781d10f2a35a",
+    "name": "دملو",
+    "lat": 30.5039394,
+    "lng": 31.1835829
+  },
+  {
+    "id": "csv_station_f18f8a2f4abf5d0af8a8ce2340a0",
+    "name": "بئر العبد",
+    "lat": 31.003426,
+    "lng": 33.007644
+  },
+  {
+    "id": "csv_station_f277fb16278e6849e1f4a23ba346",
+    "name": "العتبة",
+    "lat": 30.0523517,
+    "lng": 31.2467963
+  },
+  {
+    "id": "csv_station_f2d768e1ba66bd40c2f1c9787da7",
+    "name": "طهطا",
+    "lat": 26.7692,
+    "lng": 31.5
+  },
+  {
+    "id": "csv_station_f2eea51a70b45603d046ebc4b712",
+    "name": "المحسمة",
+    "lat": 30.5619958,
+    "lng": 32.013541
+  },
+  {
+    "id": "csv_station_f35026d9bb29cef760dfe612ec56",
+    "name": "محلة موسى",
+    "lat": 31.09088,
+    "lng": 30.8996165
+  },
+  {
+    "id": "csv_station_f3596e27df3743a90b6030f76315",
+    "name": "ابو صوير",
+    "lat": 30.5623104,
+    "lng": 32.1164724
+  },
+  {
+    "id": "csv_station_f3d27267bf8ab9d0a1306a60dd5f",
+    "name": "اسنا",
+    "lat": 25.3100294,
+    "lng": 32.5708378
+  },
+  {
+    "id": "csv_station_f53c73cc47b28ce375bde1add49d",
+    "name": "تفهنا العزب",
+    "lat": 30.5981235,
+    "lng": 31.239397
+  },
+  {
+    "id": "csv_station_f6a0c1ce7e73c1ecd0cf5bd2235e",
+    "name": "قويسنا",
+    "lat": 30.5474791,
+    "lng": 31.1399548
+  },
+  {
+    "id": "csv_station_f8638a17e920fcca882e85844023",
+    "name": "هرية رزنة",
+    "lat": 30.606083,
+    "lng": 31.5331398
+  },
+  {
+    "id": "csv_station_f890b2c971ebf6c4c755569a3e84",
+    "name": "التينة",
+    "lat": 31.0425076,
+    "lng": 32.3074707
+  },
+  {
+    "id": "csv_station_f96c79b0db7a1ea1b3a5bffa3094",
+    "name": "العامرية",
+    "lat": 31.008587,
+    "lng": 29.803338
+  },
+  {
+    "id": "csv_station_f9f5e5039b6f5a483786a1032f61",
+    "name": "شيبة النكارية",
+    "lat": 30.618,
+    "lng": 31.525,
+    "approx": true
+  },
+  {
+    "id": "csv_station_fa86016e782a794c2631ab3cf291",
+    "name": "طرة البلد",
+    "lat": 29.9463299,
+    "lng": 31.2735808
+  },
+  {
+    "id": "csv_station_fc6913660c599973a38a476ae67f",
+    "name": "المعادي",
+    "lat": 29.960298,
+    "lng": 31.2577343
+  },
+  {
+    "id": "csv_station_fc892b7ccdd08cd72378af86ffa4",
+    "name": "اولاد سيف",
+    "lat": 30.4671344,
+    "lng": 31.5500398
+  },
+  {
+    "id": "csv_station_fd1a29c2e5409059113139aa6c58",
+    "name": "مشتول",
+    "lat": 30.3491321,
+    "lng": 31.3902643,
+    "approx": false
+  },
+  {
+    "id": "csv_station_fd56e87cb371f5fc48ce4e0756ff",
+    "name": "دمياط",
+    "lat": 31.419695,
+    "lng": 31.807194
+  },
+  {
+    "id": "csv_station_ff544ecf3ccd03a032013a143035",
+    "name": "دمنهور",
+    "lat": 31.034291,
+    "lng": 30.468469
+  },
+  {
+    "id": "csv_station_ff5b89411727923bb34dd417e79a",
+    "name": "نجيلة",
+    "lat": 30.9997289,
+    "lng": 32.839544
+  },
+  {
+    "id": "csv_station_ffbb2cbd67d9c7d964a3e4a1974f",
+    "name": "شبلنجة",
+    "lat": 30.4750371,
+    "lng": 31.2630387
+  },
+  {
+    "id": "csv_station_ffbb70a08adf504eaa12eb929786",
+    "name": "عامر",
+    "lat": 26.1606338,
+    "lng": 32.5878808
+  },
+  {
+    "id": "exO5KKY9ym0G1DTXPeF6",
+    "name": "سمالوط",
+    "lat": 28.3067,
+    "lng": 30.7097
+  },
+  {
+    "id": "vNgca6zScuMQUb8h6H1b",
+    "name": "منيا",
+    "lat": 30.5146824,
+    "lng": 31.34161
+  },
+  {
+    "id": 1,
+    "name_ar": "فيكتوريا",
+    "name_en": "Victoria",
+    "lat": 31.248738,
+    "lng": 29.9795729,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 2,
+    "name_ar": "سيدي بشر",
+    "name_en": "Sidi Bishr",
+    "lat": 31.2575,
+    "lng": 29.968,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 3,
+    "name_ar": "سيدي بشر الترام",
+    "name_en": "Sidi Bishr Tram",
+    "lat": 31.256,
+    "lng": 29.966,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 5,
+    "name_ar": "العصافرة",
+    "name_en": "El Asafra",
+    "lat": 31.2815,
+    "lng": 30.0025,
+    "line": "blue",
+    "status": "approximate"
+  },
+  {
+    "id": 6,
+    "name_ar": "المندرة",
+    "name_en": "El Mandara",
+    "lat": 31.2784237,
+    "lng": 30.0136229,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 7,
+    "name_ar": "المنتزه",
+    "name_en": "El Montazah",
+    "lat": 31.2885,
+    "lng": 30.0175,
+    "line": "blue",
+    "status": "approximate"
+  },
+  {
+    "id": 8,
+    "name_ar": "قصر الصفا",
+    "name_en": "Kasr El Safa",
+    "lat": 31.2422071,
+    "lng": 29.9648043,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 9,
+    "name_ar": "زيزينيا",
+    "name_en": "Zezenia",
+    "lat": 31.2505,
+    "lng": 29.9665,
+    "line": "blue",
+    "status": "approximate"
+  },
+  {
+    "id": 10,
+    "name_ar": "سان ستيفانو",
+    "name_en": "San Stefano",
+    "lat": 31.245,
+    "lng": 29.965,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 11,
+    "name_ar": "لوران",
+    "name_en": "Laurent",
+    "lat": 31.242,
+    "lng": 29.959,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 12,
+    "name_ar": "سابا باشا",
+    "name_en": "Saba Basha",
+    "lat": 31.2360986,
+    "lng": 29.9570115,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 13,
+    "name_ar": "جليم",
+    "name_en": "Gleem",
+    "lat": 31.233,
+    "lng": 29.955,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 14,
+    "name_ar": "ثروت",
+    "name_en": "Tharwat",
+    "lat": 31.24751,
+    "lng": 29.96919,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 15,
+    "name_ar": "مصطفى كامل",
+    "name_en": "Mostafa Kamel",
+    "lat": 31.22421,
+    "lng": 29.94533,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 16,
+    "name_ar": "محمد محفوظ",
+    "name_en": "Mohamed Mahfouz",
+    "lat": 31.2269,
+    "lng": 29.94855,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 17,
+    "name_ar": "رشدي",
+    "name_en": "Rushdy",
+    "lat": 31.22895,
+    "lng": 29.9515,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 18,
+    "name_ar": "سيدي جابر المحطة",
+    "name_en": "Sidi Gaber Station",
+    "lat": 31.22047,
+    "lng": 29.94264,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 19,
+    "name_ar": "سيدي جابر الشيخ",
+    "name_en": "Sidi Gaber El Sheikh",
+    "lat": 31.22348,
+    "lng": 29.94174,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 20,
+    "name_ar": "سيدي جابر الكورنيش",
+    "name_en": "Sidi Gaber Corniche",
+    "lat": 31.22035,
+    "lng": 29.9424759,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 21,
+    "name_ar": "كليوباترا الكبرى",
+    "name_en": "Cleopatra El Kobra",
+    "lat": 31.21842,
+    "lng": 29.93825,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 22,
+    "name_ar": "كليوباترا",
+    "name_en": "Cleopatra",
+    "lat": 31.21851,
+    "lng": 29.93875,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 23,
+    "name_ar": "كليوباترا الحمامات",
+    "name_en": "Cleopatra Hammamat",
+    "lat": 31.2213323,
+    "lng": 29.9379641,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 24,
+    "name_ar": "سبورتنج الكبرى",
+    "name_en": "Grand Sporting",
+    "lat": 31.2186618,
+    "lng": 29.9330084,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 25,
+    "name_ar": "الرياضة الكبرى",
+    "name_en": "Sporting El Kobra",
+    "lat": 31.21824,
+    "lng": 29.93279,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 26,
+    "name_ar": "الرياضة الصغرى",
+    "name_en": "Sporting El Soghra",
+    "lat": 31.21686,
+    "lng": 29.93023,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 27,
+    "name_ar": "الإبراهيمية",
+    "name_en": "Ibrahimia",
+    "lat": 31.21452,
+    "lng": 29.92615,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 28,
+    "name_ar": "باب شرق",
+    "name_en": "Bab Sharq",
+    "lat": 31.2105,
+    "lng": 29.9225,
+    "line": "blue",
+    "status": "approximate"
+  },
+  {
+    "id": 29,
+    "name_ar": "الشاطبي",
+    "name_en": "El Shatby",
+    "lat": 31.2095,
+    "lng": 29.91738,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 30,
+    "name_ar": "الجامعة",
+    "name_en": "El Gamaa",
+    "lat": 31.206,
+    "lng": 29.912,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 31,
+    "name_ar": "الأزاريطة",
+    "name_en": "Azarita",
+    "lat": 31.203,
+    "lng": 29.908,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 32,
+    "name_ar": "الرمل",
+    "name_en": "El Raml",
+    "lat": 31.20141,
+    "lng": 29.90112,
+    "line": "blue",
+    "status": "confirmed"
+  },
+  {
+    "id": 34,
+    "name_ar": "المنشية",
+    "name_en": "El Manshiya",
+    "lat": 31.200002,
+    "lng": 29.890725,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 35,
+    "name_ar": "المحكمة",
+    "name_en": "El Mahkama",
+    "lat": 31.20058,
+    "lng": 29.88892,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 36,
+    "name_ar": "النبي دانيال",
+    "name_en": "Nabi Daniel",
+    "lat": 31.1935,
+    "lng": 29.9005,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 37,
+    "name_ar": "العطارين",
+    "name_en": "Attarine",
+    "lat": 31.18942,
+    "lng": 29.8998707,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 38,
+    "name_ar": "محطة مصر",
+    "name_en": "Mahatet Masr",
+    "lat": 31.1925,
+    "lng": 29.9045,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 39,
+    "name_ar": "الجمهورية",
+    "name_en": "El Gomhouria",
+    "lat": 31.1955,
+    "lng": 29.8975,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 40,
+    "name_ar": "سوق الجمعة",
+    "name_en": "Souk El Gomaa",
+    "lat": 31.1835,
+    "lng": 29.8885,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 41,
+    "name_ar": "البورصة",
+    "name_en": "El Borsa",
+    "lat": 31.1845469,
+    "lng": 29.887101,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 42,
+    "name_ar": "القباري",
+    "name_en": "El Qabary",
+    "lat": 31.201315,
+    "lng": 29.8877264,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 43,
+    "name_ar": "المفروزة",
+    "name_en": "El Mafrouza",
+    "lat": 31.1985,
+    "lng": 29.8835,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 44,
+    "name_ar": "الميناء الشرقي",
+    "name_en": "Mina Sharqi",
+    "lat": 31.2045,
+    "lng": 29.8785,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 45,
+    "name_ar": "الأنفوشي",
+    "name_en": "Anfushi",
+    "lat": 31.2099887,
+    "lng": 29.8799429,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 46,
+    "name_ar": "رأس التين",
+    "name_en": "Ras El Tin",
+    "lat": 31.20251,
+    "lng": 29.874,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 47,
+    "name_ar": "الجمرك",
+    "name_en": "El Gomrok",
+    "lat": 31.2065,
+    "lng": 29.8845,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 48,
+    "name_ar": "كرموز",
+    "name_en": "Karmouz",
+    "lat": 31.176268,
+    "lng": 29.89107,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": 49,
+    "name_ar": "غيط العنب",
+    "name_en": "Gheit El Enab",
+    "lat": 31.1735,
+    "lng": 29.8935,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 50,
+    "name_ar": "الحلمية",
+    "name_en": "Helmiya",
+    "lat": 31.1755,
+    "lng": 29.8895,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 51,
+    "name_ar": "الورديان",
+    "name_en": "Wardian",
+    "lat": 31.1685,
+    "lng": 29.8755,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 52,
+    "name_ar": "المكس",
+    "name_en": "El Max",
+    "lat": 31.1585,
+    "lng": 29.8615,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 53,
+    "name_ar": "الدخيلة البلد",
+    "name_en": "Dekheila Balad",
+    "lat": 31.1455,
+    "lng": 29.8385,
+    "line": "yellow",
+    "status": "approximate"
+  },
+  {
+    "id": 54,
+    "name_ar": "الاسناوي",
+    "name_en": "El Esnawy",
+    "lat": 31.1637306,
+    "lng": 29.867879,
+    "line": "yellow",
+    "status": "confirmed"
+  },
+  {
+    "id": "el-ashir",
+    "name": "العاشر من رمضان",
+    "lat": 30.2965,
+    "lng": 31.7412,
+    "approx": true
+  }
+]

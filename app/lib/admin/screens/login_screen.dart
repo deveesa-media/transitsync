@@ -48,8 +48,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       } else {
         setState(() => _error = strings.invalidCredentials);
       }
-    } on AdminNotAuthorizedException {
-      if (mounted) setState(() => _error = 'Not authorized');
+    } on AdminNotAuthorizedException catch (error) {
+      if (mounted) setState(() => _error = error.diagnostic);
+    } on AdminAuthorizationLookupException catch (error) {
+      if (mounted) setState(() => _error = error.diagnostic);
+    } on AdminFirebaseNotInitializedException {
+      if (mounted) {
+        setState(
+          () => _error = AdminStrings.of(context).firebaseInitializationFailed,
+        );
+      }
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
       final invalidCredentials = {
@@ -71,6 +79,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = AdminStrings.of(context);
+    final firebaseInitialization = ref.watch(
+      adminFirebaseInitializationProvider,
+    );
+    if (firebaseInitialization.isLoading || firebaseInitialization.hasError) {
+      final isLoading = firebaseInitialization.isLoading;
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: ContentWidth(
+                maxWidth: 420,
+                child: BorderedCard(
+                  hardShadow: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppSpacing.md,
+                    children: [
+                      if (isLoading)
+                        const Center(child: CircularProgressIndicator()),
+                      Text(
+                        isLoading
+                            ? strings.firebaseInitializing
+                            : strings.firebaseInitializationFailed,
+                        textAlign: TextAlign.center,
+                        style: context.text.bodyLarge,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Scaffold(
       body: SafeArea(
         child: Center(

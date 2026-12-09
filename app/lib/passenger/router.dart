@@ -25,11 +25,13 @@ import 'screens/saved_items_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/trip_detail_screen.dart';
+import 'screens/urban_transit_screen.dart';
 import 'screens/my_places_screen.dart';
 import 'screens/notification_settings_screen.dart';
 import 'screens/add_place_screen.dart';
 import 'screens/map_picker_screen.dart';
 import 'screens/ai_chat_screen.dart';
+import 'screens/station_details_screen.dart';
 import '../models/saved_place.dart';
 import 'widgets/passenger_navigation_shell.dart';
 
@@ -111,6 +113,15 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             appPage(state: state, child: const FavoritesScreen()),
       ),
+      GoRoute(
+        path: '/station/:stationId',
+        pageBuilder: (context, state) => appPage(
+          state: state,
+          child: StationDetailsScreen(
+            stationId: state.pathParameters['stationId']!,
+          ),
+        ),
+      ),
       StatefulShellRoute(
         builder: (context, state, navigationShell) =>
             PassengerNavigationShell(navigationShell: navigationShell),
@@ -135,6 +146,11 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                 ],
+              ),
+              GoRoute(
+                path: '/urban-transit',
+                pageBuilder: (context, state) =>
+                    appPage(state: state, child: const UrbanTransitScreen()),
               ),
             ],
           ),
@@ -195,6 +211,7 @@ final passengerRouterProvider = Provider<GoRouter>((ref) {
                             fromId: params['from'] ?? '',
                             toId: params['to'] ?? '',
                             departMinuteOfDay: int.tryParse(params['at'] ?? ''),
+                            regionId: params['region'],
                           ),
                           trainMode: params['mode'] == 'train',
                           safeMode: params['safe'] == 'true',

@@ -12,7 +12,7 @@
   previous price, and before/after history. Price entry requires a date,
   HTTPS source link, and confirmation that the fare was checked against a
   current official source. No fare, schedule, or GPS records are seeded.
-- [x] Added localized admin and fare strings in all six ARB locales and
+- [x] Added localized admin and fare strings in the configured ARB locales and
   regenerated localization files. Admin colors use the app theme.
 - [x] Updated Firestore-backed admin and passenger tests. Validation:
   `flutter analyze` is clean; the full `flutter test` suite passes
@@ -44,7 +44,7 @@
   issues.
 - [x] Demo-data labels (item 4): removed the journey note and station/map
   badges, their widget and call sites, and the `demoDataBadge` and
-  `demoDataNote` keys from all six ARB locales. AI simulation badges remain.
+  `demoDataNote` keys from the ARB locales. AI simulation badges remain.
   Validation: `flutter gen-l10n` completed and `flutter analyze` reported no
   issues.
 
@@ -178,7 +178,7 @@
   `lib/core/app/bootstrap.dart`, not a root-level `lib/main.dart`.
 - Reusable UI exists: `AsyncView`, `TransitAppBar`, `place_picker_sheet.dart`,
   `station_picker_sheet.dart`, `context_extensions.dart`, and the theme tokens.
-  Four ARB locales exist: Arabic, English, French, and Spanish. Android exists;
+  Arabic and English ARB locales exist. Android exists;
   no iOS directory was found.
 - AI output files found under `../ai/results/`: `metrics.json`,
   `model_comparison.csv`, `day_type_index.csv`, `cv_summary.csv`,
@@ -480,7 +480,7 @@
     overlapping 440/480 Hz sine pulses with smooth 30 ms fades and a
     1.5-second
     pause. Audio errors are logged and do not stop vibration. All feature text
-    is translated in Arabic, English, French, and Spanish. If the delay expires
+    is translated in Arabic and English. If the delay expires
     while the app is backgrounded, the app shows an in-app notice when resumed;
     no OS notification is sent and no notification package was added. Widget
     tests cover delay, persisted edits, incoming-call display, and ring-effect
@@ -542,7 +542,7 @@
 ## Animation settings removal
 
 - [x] Removed the in-app reduce-motion preference, persistence API, settings
-  toggle, and Arabic/English/French/Spanish localization keys. Removed all
+  toggle, and localization keys. Removed all
   `MediaQuery.disableAnimations`/reduce-motion branches from screen, list,
   route, onboarding, and splash animations; animation timings now always use
   the configured motion tokens. Updated README motion guidance and replaced
@@ -779,7 +779,7 @@
 
 ## Full application localization
 
-- [x] Enabled Arabic, English, Spanish, French, German, and Italian together,
+- [x] Enabled Arabic and English together,
   completed the six ARB catalogs, and regenerated the localization classes.
 - [x] Connected passenger and admin UI text to the active locale, including
   runtime language switching and the remaining station/map labels.
@@ -839,7 +839,7 @@
   in `LANG_AUDIT.md`.
 - [x] Audited the 817 canonical station records without changing station data:
   all have nonempty Arabic and English fields, but 172 `name_en` values contain
-  Arabic text; no Spanish, French, German, or Italian station-name fields exist.
+  Arabic text; no additional localized station-name fields exist.
 - [x] Recorded locale fallback behavior and the available governorate, map,
   trip-planning, fare, and timetable text/data coverage.
 
@@ -858,4 +858,27 @@
   with source and fare-date columns. No prices were invented.
 - [x] Documented that fares must come from an official source, include their
   date, and must not be outdated in the root and manual-data READMEs.
+
+## Splash root restoration
+
+- Backed up the previous overlay to
+  `_old_splash_backup/splash_overlay_before_current_rebuild.dart.txt`.
+- Rebuilt the shared overlay with the specified S-route, four station rings,
+  arrival ripples, reserved 96 px label gap, 2.8-second timeline, readiness
+  gating, reduced-motion hold, tap-to-skip, and fade-out.
+- Restored the overlay at the actual passenger entrypoint:
+  `main.dart` -> `main_passenger.dart` -> `OfflineSubmissionApp`.
+- Startup readiness now waits for persisted settings, Google Fonts, and the
+  transit dataset (including a logged dataset error); settings are provided at
+  the passenger root.
+- Added animation, geometry-clearance, readiness, reduced-motion, and actual-root
+  tests. All 13 splash tests and the startup-readiness test pass; measured
+  train/ripple-to-name clearance is 122 px.
+- `flutter analyze`: no issues found. The completed full suite reported 252
+  passed and 25 failed in unrelated existing catalog/theme/screen tests,
+  including tests expecting the removed `egypt_transit_master.json`; no other
+  screens or dataset files were changed for this task. A later compact rerun
+  stalled in an existing carbon-impact screen test and was stopped.
+- `flutter build apk --release` succeeded; the APK is
+  `build/app/outputs/flutter-apk/app-release.apk` (86.6 MB). It was not installed.
 

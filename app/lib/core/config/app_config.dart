@@ -1,12 +1,10 @@
+import 'package:flutter/foundation.dart' show debugPrint;
+
 /// Build-time configuration. No secrets live here: values come from
 /// `--dart-define` flags, for example:
-/// `flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://api.example.com`
+/// `flutter run --dart-define=API_BASE_URL=https://api.example.com`
 /// `--dart-define=BACKEND_LAN_HOST=192.168.1.8`
 abstract final class AppConfig {
-  static const bool useMock = bool.fromEnvironment(
-    'USE_MOCK',
-    defaultValue: true,
-  );
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: '',
@@ -27,6 +25,14 @@ abstract final class AppConfig {
     'TRIPS_API_BASE_URL',
     defaultValue: 'http://$backendLanHost:8000',
   );
+
+  static void debugPrintConfiguration() {
+    debugPrint(
+      'TransitSync config: tripsApiBaseUrl=$tripsApiBaseUrl, '
+      'backendLanHost=$backendLanHost',
+    );
+  }
+
   static const int nearestStationLimit = 20;
   static const int nearbyStationCoverageWarningMeters = 10000;
   static const int meetingPointSuggestionLimit = 3;

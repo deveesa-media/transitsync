@@ -8,17 +8,16 @@ String? egyptGovernorateName(
 }) {
   if (country != 'EG') return null;
 
-  if (nameAr == 'مغاغة' ||
-      const {'maghagha', 'maghagheh'}.contains(nameEn?.toLowerCase().trim())) {
-    return 'المنيا';
-  }
-
-  final normalized = city
+  final locationName = city.trim().isNotEmpty
+      ? city
+      : (nameAr?.trim().isNotEmpty == true ? nameAr! : nameEn ?? '');
+  final normalized = locationName
       .toLowerCase()
       .replaceAll(RegExp(r'[_-]+'), ' ')
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
-  return _governorateNamesByCity[normalized];
+  return _governorateNamesByCity[normalized] ??
+      _governorateNamesByCity[normalized.replaceAll(' ', '')];
 }
 
 const _governorateNamesByCity = <String, String>{
@@ -28,6 +27,13 @@ const _governorateNamesByCity = <String, String>{
   'aswan': 'أسوان',
   'beheira': 'البحيرة',
   'beni suef': 'بني سويف',
+  'abu qirqas': 'المنيا',
+  'abu qorgas': 'المنيا',
+  'abu qurqas': 'المنيا',
+  'beni mazar': 'المنيا',
+  'bani mazar': 'المنيا',
+  'beni mazzar': 'المنيا',
+  'بني مزار': 'المنيا',
   'cairo': 'القاهرة',
   'egypt': 'القاهرة',
   'greater cairo': 'القاهرة',
@@ -40,11 +46,16 @@ const _governorateNamesByCity = <String, String>{
   'giza': 'الجيزة',
   'ismailia': 'الإسماعيلية',
   'kafr el sheikh': 'كفر الشيخ',
+  'الكوم الاحمر': 'الجيزة',
+  'الكوم الأحمر': 'الجيزة',
   'luxor': 'الأقصر',
   'mansoura': 'الدقهلية',
   'menouf': 'المنوفية',
   'matrouh': 'مطروح',
   'matruh': 'مطروح',
+  'maghagha': 'المنيا',
+  'maghagheh': 'المنيا',
+  'مغاغة': 'المنيا',
   'minya': 'المنيا',
   'minia': 'المنيا',
   'monufia': 'المنوفية',
@@ -61,11 +72,16 @@ const _governorateNamesByCity = <String, String>{
   'qalyubiya': 'القليوبية',
   'qena': 'قنا',
   'red sea': 'البحر الأحمر',
+  'samalut': 'المنيا',
+  'samalout': 'المنيا',
+  'سمالوط': 'المنيا',
   'sharqia': 'الشرقية',
   'sharqiya': 'الشرقية',
   'shubra': 'القليوبية',
   'shubra el kheima': 'القليوبية',
   'shubra kheima': 'القليوبية',
+  'الشروق': 'القاهرة',
+  'برطس': 'الجيزة',
   'sohag': 'سوهاج',
   'zagazig': 'الشرقية',
   'south sinai': 'جنوب سيناء',

@@ -36,7 +36,7 @@ class SettingsPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
-    final currentLanguage = settings.locale?.languageCode;
+    final currentLanguage = settings.locale.languageCode;
     final dataset = onPickPlace == null
         ? null
         : switch (ref.watch(transitDatasetProvider)) {
@@ -187,7 +187,7 @@ class SettingsPanel extends ConsumerWidget {
               '[TransitSync] entryPoint=lib/main_passenger.dart; '
               'AppLocalizations=lib/l10n/generated/app_localizations_'
               '$languageCode.dart; source=lib/l10n/app_$languageCode.arb; '
-              'locale=${settings.locale?.languageCode ?? 'system'}; '
+              'locale=${settings.locale.languageCode}; '
               'onboardingKey=isOnboardingDone_v2; '
               'onboardingDone=${settings.onboardingDone}',
             );

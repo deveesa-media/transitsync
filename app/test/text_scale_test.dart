@@ -2,6 +2,7 @@ import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/theme/app_theme.dart';
 import 'package:app/core/widgets/settings_panel.dart';
 import 'package:app/core/app/transit_material_app.dart';
+import 'package:app/core/localization/app_languages.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,13 +34,7 @@ void main() {
             theme: AppTheme.light,
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: const [
-              Locale('ar'),
-              Locale('en'),
-              Locale('fr'),
-              Locale('de'),
-              Locale('it'),
-            ],
+            supportedLocales: appSupportedLocales,
             home: Builder(
               builder: (context) => MediaQuery(
                 data: MediaQuery.of(context)
@@ -59,14 +54,8 @@ void main() {
 
       expect(find.text('العربية'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
-      expect(find.text('Français'), findsOneWidget);
-      expect(find.text('Deutsch'), findsOneWidget);
-      expect(find.text('Italiano'), findsOneWidget);
-      expect(find.text('Español'), findsOneWidget);
-      expect(
-        IconTheme.of(tester.element(find.byIcon(Icons.brightness_auto))).size,
-        24,
-      );
+      expect(find.text('Dark / داكن'), findsOneWidget);
+      expect(find.text('Light / فاتح'), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
   });

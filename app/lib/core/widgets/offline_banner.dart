@@ -32,7 +32,7 @@ class _OfflineBannerState extends ConsumerState<OfflineBanner> {
     if (message == null) return const SizedBox.shrink();
 
     return Positioned(
-      top: MediaQuery.paddingOf(context).top + kToolbarHeight,
+      top: MediaQuery.paddingOf(context).top + kToolbarHeight + 8,
       left: 0,
       right: 0,
       child: Semantics(

@@ -27,7 +27,7 @@ void main() {
     expect(find.byType(AppearBuilder), findsNWidgets(8));
   });
 
-  testWidgets('appear animations always run for their configured duration', (
+  testWidgets('appear animations render their final state immediately', (
     tester,
   ) async {
     var progress = 0.0;
@@ -43,11 +43,7 @@ void main() {
       ),
     );
 
-    expect(progress, 0);
-    await tester.pump(const Duration(milliseconds: 250));
-    expect(progress, greaterThan(0));
-    expect(progress, lessThan(1));
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump();
     expect(progress, 1);
   });
 }

@@ -41,9 +41,6 @@ class TransitMaterialApp extends ConsumerWidget {
       supportedLocales: const [
         Locale('ar'),
         Locale('en'),
-        Locale('fr'),
-        Locale('de'),
-        Locale('it'),
       ],
       builder: (context, child) {
         final media = MediaQuery.of(context);

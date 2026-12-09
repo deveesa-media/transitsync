@@ -1,3 +1,8 @@
-import 'main_passenger.dart' as passenger;
+import 'package:flutter/widgets.dart';
 
-void main() => passenger.main();
+import 'offline_submission_app.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const OfflineSubmissionApp());
+}

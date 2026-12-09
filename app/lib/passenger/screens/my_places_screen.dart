@@ -37,6 +37,7 @@ class _MyPlacesScreenState extends State<MyPlacesScreen> {
   Future<void> _delete(SavedPlace place) async {
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) {
         final l10n = dialogContext.l10n;
         return AlertDialog(

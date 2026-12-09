@@ -10,18 +10,30 @@ class BigButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     this.filled = true,
+    this.iconSize = 20,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
   final bool filled;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
     final child = Text(label, textAlign: TextAlign.center);
     return filled
-        ? AppButton.primary(onPressed: onPressed, icon: icon, child: child)
-        : AppButton.secondary(onPressed: onPressed, icon: icon, child: child);
+        ? AppButton.primary(
+            onPressed: onPressed,
+            icon: icon,
+            iconSize: iconSize,
+            child: child,
+          )
+        : AppButton.secondary(
+            onPressed: onPressed,
+            icon: icon,
+            iconSize: iconSize,
+            child: child,
+          );
   }
 }

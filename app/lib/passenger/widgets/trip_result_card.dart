@@ -88,7 +88,7 @@ class TripResultCard extends ConsumerWidget {
         spacing: 6,
         children: [
           Text(
-            '${trip.totalMinutes} ${l10n.minUnit}',
+            l10n.durationShort(trip.totalMinutes),
             style: context.text.titleMedium?.copyWith(
               color: context.colors.onSurface,
             ),

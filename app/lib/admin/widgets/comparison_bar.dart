@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../core/motion/motion.dart';
-import '../../core/motion/motion_tokens.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_extensions.dart';
 
-/// A labelled horizontal bar that grows when it appears. Used for
+/// A labelled horizontal bar. Used for
 /// "now vs suggested" and "traditional vs TransitSync". The number is
 /// always written next to it.
 class ComparisonBar extends StatelessWidget {
@@ -48,18 +46,13 @@ class ComparisonBar extends StatelessWidget {
               color: context.colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0, end: fraction),
-              duration: motion(MotionTokens.comparisonBar),
-              curve: MotionTokens.standardCurve,
-              builder: (context, animated, _) => FractionallySizedBox(
-                alignment: AlignmentDirectional.centerStart,
-                widthFactor: animated,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+            child: FractionallySizedBox(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: fraction,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(8),
                 ),
               ),
             ),

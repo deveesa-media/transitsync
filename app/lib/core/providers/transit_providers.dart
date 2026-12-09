@@ -10,6 +10,7 @@ import '../models/backend_trip.dart';
 import '../models/governorate.dart';
 import '../models/network.dart';
 import '../models/trip.dart';
+import '../models/transit_data.dart';
 import '../services/passenger_schedule_live_service.dart';
 import '../services/station_rating_service.dart';
 import '../services/trips_api_service.dart';
@@ -18,35 +19,38 @@ import 'settings_provider.dart';
 import 'transit_data_provider.dart';
 
 /// Screen-facing repository provider; [ApiService] selects bundled JSON or API.
-final transitRepositoryProvider = Provider<TransitRepository>(
-  (ref) {
-    final dataset = ref.watch(stationDatasetProvider.future);
-    return JsonTransitRepository(datasetLoader: () => dataset);
-  },
-);
-
-final governoratesProvider = FutureProvider<List<Governorate>>((ref) async {
-  final stations = await ref.watch(stationsProvider.future);
-  final ids = stations.map((station) => station.governorateId).toSet();
-  return egyptGovernorates
-      .where((governorate) => ids.contains(governorate.id))
-      .toList(growable: false);
+final transitRepositoryProvider = Provider<TransitRepository>((ref) {
+  final dataset = ref.watch(stationDatasetProvider.future);
+  return JsonTransitRepository(datasetLoader: () => dataset);
 });
 
+final governoratesProvider = FutureProvider<List<Governorate>>((ref) async {
+  return List.unmodifiable(egyptGovernorates);
+}, retry: (_, _) => null);
+
 final stationsProvider = FutureProvider<List<Station>>((ref) async {
-  final dataset = await ref
-      .watch(firestoreTransitServiceProvider)
-      .fetchDataset();
+  final dataset = await ref.watch(stationDatasetProvider.future);
   return dataset.stations.map(toNetworkStation).toList(growable: false);
+}, retry: (_, _) => null);
+
+final mapTransitDatasetProvider = FutureProvider<TransitDataset>((ref) async {
+  return ref.watch(stationDatasetProvider.future);
+}, retry: (_, _) => null);
+
+final passengerFinalStationsProvider = StreamProvider<List<Station>>((
+  ref,
+) async* {
+  yield await ref.watch(stationsProvider.future);
 });
 
 final metroStationsProvider = FutureProvider<List<Station>>((ref) async {
   final stations = await ref.watch(stationsProvider.future);
   return stations.where((station) => station.isMetro).toList(growable: false);
-});
+}, retry: (_, _) => null);
 
 final planTripStationsProvider = FutureProvider<List<Station>>(
   (ref) => ref.watch(stationsProvider.future),
+  retry: (_, _) => null,
 );
 
 final localNearbyStationsProvider = FutureProvider<List<Station>>(

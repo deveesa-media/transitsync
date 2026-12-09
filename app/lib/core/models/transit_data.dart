@@ -6,17 +6,16 @@ import 'localized_text.dart';
 import '../utils/egypt_transit_regions.dart';
 
 final RegExp _arabicStationNamePattern = RegExp(
-  r'^[\u0621-\u064A\u064B-\u065F\u0670\u0671\u0640\s(),،.\-]+$',
+  r'^[\u0621-\u064A\u064B-\u065F\u0670\u0671\u0640٠-٩0-9\s(),،.\-]+$',
 );
 final RegExp _stationNamePunctuation = RegExp(
   r'[\p{P}\p{Z}\p{M}]',
   unicode: true,
 );
 
-/// Typed view of `assets/data/transit_data.json` (contract v1, see
-/// `assets/data/DATA_CONTRACT.md`).
+/// Typed view of the canonical FINAL dataset after conversion for app models.
 ///
-/// JSON keys are written EXACTLY as in the contract (snake_case). Dart names
+/// JSON keys are written exactly as in the contract (snake_case). Dart names
 /// are camelCase. If a required key is missing the parser throws a
 /// [FormatException] that says where, so a wrong file fails loudly.
 
@@ -45,10 +44,11 @@ enum TransportType {
   train('train'),
   monorail('monorail'),
   electricTrain('electric_train'),
+  lrt('lrt'),
   brt('brt'),
+  cta('cta'),
   tram('tram'),
   bus('bus'),
-  microbus('microbus'),
   ferry('ferry');
 
   const TransportType(this.json);
@@ -106,12 +106,17 @@ String? _optionalString(Map<String, dynamic> json, String key) {
   return _string(json[key], key);
 }
 
+String? _optionalNullableString(Map<String, dynamic> json, String key) {
+  if (!json.containsKey(key) || json[key] == null) return null;
+  return _string(json[key], key);
+}
+
 double? _optionalCoordinate(
   Map<String, dynamic> json,
   String key,
   String where,
 ) {
-  if (!json.containsKey(key)) return null;
+  if (!json.containsKey(key) || json[key] == null) return null;
   final value = json[key];
   if (value is! num) {
     throw FormatException('$where: "$key" must be a number when present');
@@ -138,9 +143,7 @@ double? _firestoreCoordinate(
 List<String> _firestoreStringList(Object? value, String documentId) {
   if (value == null) return const [];
   if (value is! List || value.any((item) => item is! String)) {
-    throw FormatException(
-      'station "$documentId": expected a list of strings',
-    );
+    throw FormatException('station "$documentId": expected a list of strings');
   }
   return value.cast<String>().toList(growable: false);
 }
@@ -221,6 +224,7 @@ class TransitMeta {
     required this.stationCount,
     required this.lineCount,
     required this.routeCount,
+    this.enrPricingNote,
   });
 
   factory TransitMeta.fromJson(Map<String, dynamic> json) {
@@ -235,7 +239,15 @@ class TransitMeta {
         'sources',
         'counts',
       },
-      optional: const {'generator'},
+      optional: const {
+        'generator',
+        'enr_pricing_note',
+        'manual_train_trips',
+        'manual_train_trip_source',
+        'route_only_journey_routes',
+        'route_only_source_counts',
+        'route_only_source_note',
+      },
     );
     final counts = _object(
       _required<Object>(json, 'counts', where),
@@ -256,6 +268,7 @@ class TransitMeta {
       stationCount: _required<int>(counts, 'stations', 'meta.counts'),
       lineCount: _required<int>(counts, 'lines', 'meta.counts'),
       routeCount: _required<int>(counts, 'routes', 'meta.counts'),
+      enrPricingNote: _optionalString(json, 'enr_pricing_note'),
     );
   }
 
@@ -266,6 +279,7 @@ class TransitMeta {
   final int stationCount;
   final int lineCount;
   final int routeCount;
+  final String? enrPricingNote;
 }
 
 @immutable
@@ -276,6 +290,7 @@ class TransitStation {
     required this.nameEn,
     required this.city,
     this.governorate = '',
+    this.region,
     this.lastUpdated = '',
     required this.country,
     required double? lat,
@@ -284,12 +299,16 @@ class TransitStation {
     required this.source,
     this.metroLines = const [],
     this.sourceRef,
+    this.addressAr,
+    this.landmark,
+    this.area,
     this.lit,
+    this.verificationStatus,
+    this.approx,
     this.isDemo = false,
   }) : lat = lat ?? 0,
        lng = lng ?? 0,
-       hasCoordinates =
-           lat != null && lng != null && (lat != 0 || lng != 0);
+       hasCoordinates = lat != null && lng != null && (lat != 0 || lng != 0);
 
   factory TransitStation.fromJson(Map<String, dynamic> json) {
     final id = _required<String>(json, 'id', 'station');
@@ -308,7 +327,19 @@ class TransitStation {
         'types',
         'source',
       },
-      optional: const {'lat', 'lng', 'source_ref', 'lit', 'is_demo'},
+      optional: const {
+        'lat',
+        'lng',
+        'source_ref',
+        'lit',
+        'is_demo',
+        'region',
+        'address_ar',
+        'landmark',
+        'area',
+        'verification_status',
+        'approx',
+      },
     );
     final nameAr = _required<String>(json, 'name_ar', where);
     if (!_isUsableArabicStationName(nameAr)) {
@@ -328,6 +359,7 @@ class TransitStation {
       nameEn: _required<String>(json, 'name_en', where),
       city: _required<String>(json, 'city', where),
       governorate: _required<String>(json, 'governorate', where),
+      region: _optionalString(json, 'region'),
       lastUpdated: _required<String>(json, 'last_updated', where),
       country: _required<String>(json, 'country', where),
       lat: lat,
@@ -336,8 +368,13 @@ class TransitStation {
           .map((e) => TransportType.parse(_string(e, '$where.types[]'), where))
           .toList(),
       source: DataSource.parse(_required<String>(json, 'source', where), where),
-      sourceRef: _optionalString(json, 'source_ref'),
+      sourceRef: _optionalNullableString(json, 'source_ref'),
+      addressAr: _optionalNullableString(json, 'address_ar'),
+      landmark: _optionalNullableString(json, 'landmark'),
+      area: _optionalNullableString(json, 'area'),
       lit: _optionalBool(json, 'lit', where),
+      verificationStatus: _optionalString(json, 'verification_status'),
+      approx: _optionalBool(json, 'approx', where),
       isDemo: _optionalBool(json, 'is_demo', where) ?? false,
     );
   }
@@ -354,11 +391,23 @@ class TransitStation {
         (json['name_en'] as String?) ?? nameMap['en'] as String? ?? '';
     final city = json['city'];
     final governorate = json['governorate'] ?? json['governorate_name'];
+    final region = json['region'];
     final country = json['country'];
-    final types = json['types'] ?? json['modes'];
+    final rawTypes = json['types'] ?? json['modes'];
+    final rawTransportType = json['transportType'] ?? json['transport_type'];
+    final types = rawTypes is String
+        ? <String>[rawTypes]
+        : rawTypes ?? (rawTransportType is String ? [rawTransportType] : null);
     final source = json['source'];
-    if (city is! String ||
-        governorate is! String ||
+    final addressAr = json['address_ar'] ?? json['addressAr'];
+    final landmark = json['landmark'];
+    final area = json['area'];
+    if ((city != null && city is! String) ||
+        (governorate != null && governorate is! String) ||
+        (region != null && region is! String) ||
+        (addressAr != null && addressAr is! String) ||
+        (landmark != null && landmark is! String) ||
+        (area != null && area is! String) ||
         country is! String ||
         types is! List ||
         types.any((type) => type is! String) ||
@@ -375,16 +424,18 @@ class TransitStation {
         'station "$documentId": latitude and longitude must be paired',
       );
     }
-    final parsedTypes = types.map((value) {
-      final type = value as String;
-      final normalized = switch (type) {
-        'electricTrain' => 'electric_train',
-        'brt' => 'brt',
-        'ferry' => 'ferry',
-        _ => type,
-      };
-      return TransportType.parse(normalized, 'station "$documentId"');
-    }).toList(growable: false);
+    final parsedTypes = types
+        .map((value) {
+          final type = value as String;
+          final normalized = switch (type) {
+            'electricTrain' => 'electric_train',
+            'brt' => 'brt',
+            'ferry' => 'ferry',
+            _ => type,
+          };
+          return TransportType.parse(normalized, 'station "$documentId"');
+        })
+        .toList(growable: false);
     final sourceType = DataSource.values
         .where((item) => item.json == source)
         .firstOrNull;
@@ -392,8 +443,9 @@ class TransitStation {
       id: documentId,
       nameAr: nameAr,
       nameEn: nameEn,
-      city: city,
-      governorate: governorate,
+      city: city as String? ?? '',
+      governorate: governorate as String? ?? '',
+      region: region as String?,
       lastUpdated: _firestoreDate(json['last_updated'] ?? json['updatedAt']),
       country: country,
       lat: lat,
@@ -405,7 +457,14 @@ class TransitStation {
         documentId,
       ),
       sourceRef: (json['source_ref'] ?? json['sourceRef']) as String?,
+      addressAr: addressAr as String?,
+      landmark: landmark as String?,
+      area: area as String?,
       lit: (json['lit'] is bool) ? json['lit'] as bool : null,
+      verificationStatus:
+          (json['verification_status'] ?? json['verificationStatus'])
+              as String?,
+      approx: _optionalBool(json, 'approx', 'station "$documentId"'),
       isDemo: json['is_demo'] == true || json['isDemo'] == true,
     );
   }
@@ -415,6 +474,7 @@ class TransitStation {
   final String nameEn;
   final String city;
   final String governorate;
+  final String? region;
   final String lastUpdated;
   final String country;
   final double lat;
@@ -424,7 +484,12 @@ class TransitStation {
   final DataSource source;
   final List<String> metroLines;
   final String? sourceRef;
+  final String? addressAr;
+  final String? landmark;
+  final String? area;
   final bool? lit;
+  final String? verificationStatus;
+  final bool? approx;
   final bool isDemo;
 
   List<TransportType> get transportTypes => types;
@@ -536,9 +601,7 @@ class TransitLine {
   final String? notes;
 
   String name(String languageCode) {
-    final preferred = languageCode == 'ar' ? nameAr : nameEn;
-    if (preferred.isNotEmpty) return preferred;
-    return nameAr.isNotEmpty ? nameAr : nameEn;
+    return LocalizedText({'ar': nameAr, 'en': nameEn}).of(languageCode);
   }
 }
 
@@ -675,6 +738,26 @@ class TransitDataset {
       json,
       'root',
       required: const {'meta', 'stations', 'lines', 'routes'},
+      optional: const {
+        'governorates',
+        'train_routes',
+        'urban_networks',
+        'transit_network',
+        'metro_gtfs_stations',
+        'schedules',
+        'station_review_records',
+        'journey_routes',
+        'journey_transfers',
+        'unverified_route_records',
+        'station_id_aliases',
+        'station_source_aliases',
+        'enr_fare_matrix',
+        'admin_dashboard_metrics',
+        'other_modes',
+        'submission_metadata',
+        'train',
+        'metro',
+      },
     );
     final dataset = TransitDataset(
       meta: TransitMeta.fromJson(
@@ -971,6 +1054,7 @@ bool _isPlaceholderStationName(String value) {
       candidate.contains('?') ||
       candidate.contains('؟') ||
       genericArabicNames.contains(candidate) ||
+      RegExp(r'^باب\s*\d+$').hasMatch(candidate) ||
       RegExp(
         r'^(?:(?:train\s+)?station\s*#?\s*\d+)$',
         caseSensitive: false,

@@ -1,0 +1,5035 @@
+{
+  "project": "transitsync-bd4f3",
+  "source": "C:\\Users\\Dev Eesa\\Desktop\\transitsync\\app\\lib\\core\\constants\\egypt_regions.dart",
+  "station_data_source": "Firestore stations collection",
+  "mode": "dry-run",
+  "station_count": 360,
+  "classified_count_after_normalization": 112,
+  "village_or_station_count": 248,
+  "matched_count": 120,
+  "unmatched_count": 240,
+  "manual_link_count": 248,
+  "match_type_counts": {
+    "normalized_governorate": 17,
+    "normalized_center": 94,
+    "alias_center": 1,
+    "alias_governorate": 8,
+    "ambiguous_center": 0,
+    "unmatched": 240
+  },
+  "center_lists_missing_for_governorates": [],
+  "classified_count_by_governorate": {
+    "القاهرة": 7,
+    "الجيزة": 6,
+    "القليوبية": 6,
+    "الإسكندرية": 7,
+    "البحيرة": 4,
+    "مطروح": 5,
+    "الدقهلية": 6,
+    "الشرقية": 6,
+    "الغربية": 6,
+    "المنوفية": 3,
+    "كفر الشيخ": 3,
+    "دمياط": 4,
+    "بورسعيد": 1,
+    "الإسماعيلية": 7,
+    "السويس": 3,
+    "شمال سيناء": 1,
+    "جنوب سيناء": 0,
+    "الفيوم": 1,
+    "بني سويف": 5,
+    "المنيا": 10,
+    "أسيوط": 5,
+    "الوادي الجديد": 0,
+    "سوهاج": 9,
+    "قنا": 7,
+    "الأقصر": 3,
+    "أسوان": 5,
+    "البحر الأحمر": 0
+  },
+  "governorates_with_zero_classified_stations": [
+    "جنوب سيناء",
+    "الوادي الجديد",
+    "البحر الأحمر"
+  ],
+  "manual_link_stations": [
+    {
+      "id": "csv_station_0151eb7627a3b7eacb2e386aa868",
+      "name": "العميد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_029e5141fa3acf73ecfe77f9a140",
+      "name": "انشاص",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0420b3095657ca2b1c8fe54f4943",
+      "name": "الشهيد محمد البغدادي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_050edaee079cbc9e4586c86ba540",
+      "name": "كفر الدبوسي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_07b33349f3b065bd88a3113e9087",
+      "name": "برقين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_089c593bdfb295f7868802591ee4",
+      "name": "شبرا قبالة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0932f9a8295eb71090610fe91492",
+      "name": "الجباسات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0a3ff83e27c3c6906c5688d6600a",
+      "name": "ميت الكرما",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0aa6e5cb83ad3eabf898a4e22969",
+      "name": "25 يناير",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0b57eb59df3e3c1a2ff1af86785a",
+      "name": "الضبعية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0cd94f95557e33ea0fd6ae44f5ce",
+      "name": "منية القمح",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0dd1edb14dc4e546c1047094843b",
+      "name": "فايد الجديدة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_10bee6fc3d82660e26af28497f3a",
+      "name": "المتانية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1179de3b84d471bb3cab241d6b97",
+      "name": "الصبرية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_11b197ea64a4feee546a06fdd1ad",
+      "name": "كفر المسلمية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_122c70ca6fd609ffbe0a8bafdaa6",
+      "name": "شبراقاص",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1269121e41b5d96cb3a59ae736a2",
+      "name": "الخلفاوي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_14f757be8ebed2a849d8fd2c4381",
+      "name": "سانت تريزا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1837bd268ac291a6cb78fde333ed",
+      "name": "الرقة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_19cc0bbcf51d8ce7437588eec09b",
+      "name": "ديسط",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1ae91d8569117c580d214b960d10",
+      "name": "بير عمارة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1bcd3a37e4c4741e9820b154f955",
+      "name": "سلوا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1c8d9dbc08e2f246440a3dbffdc9",
+      "name": "الواصفية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1e9a1cefd8badb6bfdef76e9326d",
+      "name": "المطرية",
+      "level": "village_or_station",
+      "known_governorate": "القاهرة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_1efb00613dcdebd0fd5552c8076b",
+      "name": "قمة فايد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2083936c534e3e1a92e3fd8eb2d6",
+      "name": "بشتيل صعيد مصر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_21ef09872fc6ec2e40652b22826a",
+      "name": "البعالوة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2527abf3807edca73f7057559188",
+      "name": "طرة الأسمنت",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_262743c44e2c60ad2e34c933f421",
+      "name": "النخاس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_27081b833b0c92b980fc8a38ff72",
+      "name": "نهطاي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2781a0f9554aaa01524c108422ea",
+      "name": "المتراس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_28ef385947e13a0cde356eb50d50",
+      "name": "محجر ابو حماد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_291544f870cb7f0ee34106d1a147",
+      "name": "مواصلة المكس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_295ab6c9c09438d2df2e04d3bab0",
+      "name": "30 يونيو",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2b3757fee0d7d6d9e7d1d0af7b22",
+      "name": "غزل المحلة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2b9374f0922169422a97159b59cf",
+      "name": "تل روزن",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2f499ea062ca59318960ab3bc603",
+      "name": "فنارة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_304966ba64db59752102e2222410",
+      "name": "شبرا بخوم",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_306e45c36ce896b9ea0859961341",
+      "name": "منية شنتا عياش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_32b8197b39af2bca9e75ef26f24c",
+      "name": "بقسا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_32c72202029cc2d0ea80ab4f3b98",
+      "name": "المحاميد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_333419a381d0a652cedb8be0bf0b",
+      "name": "راس الحكمة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3351312e80a7b67171a74ba24294",
+      "name": "الملك الصالح",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_33cddb336ebf471c4670cb08ab90",
+      "name": "اطنوح",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3425ad537f446f7153452e50c6af",
+      "name": "البليدة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_357f46adbfbf911303a215b7ff22",
+      "name": "كفر عمار",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_35d6f866f47d6a5aea2ff0a70850",
+      "name": "ساقية مكي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_37771e0de5cfeed06479013a3967",
+      "name": "المرج الجديدة",
+      "level": "village_or_station",
+      "known_governorate": "القاهرة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_37f9d0b35df46f9b3534cf78aef7",
+      "name": "ميت عنتر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3a9b7140296c66522c4789b00850",
+      "name": "الرويسات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3c1c8343fa42062a6e57f361bbaf",
+      "name": "جمال عبد الناصر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3cb202f867ddcb100dacf37a519b",
+      "name": "سلام مصر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3f3209573ae1b2e1e58c9bb0d7bd",
+      "name": "الحاج خليل",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_403750ec99c0dd2dcd7557b32654",
+      "name": "السيدة زينب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_409b98ffdf1c602e4ca9a5bb8150",
+      "name": "بدوي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_414d87aeeabf706276f34972fe67",
+      "name": "شرشيمة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4411bc28468f6b390c87a7fce59e",
+      "name": "سلمنت",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_442d2eea3e2388593f57b4727e35",
+      "name": "ابا الوقف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_45d4e1d935fdaa671763fa9d5319",
+      "name": "شلوفة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_472fe3c3d5794ee28f5447b9733b",
+      "name": "نشرت",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_47cfcf64d8ec39f5647b98513043",
+      "name": "فوكة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_491d53db7756cd11bf3e52fbdf10",
+      "name": "ميت القايد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_493cbbb139a6c5162c8dea465903",
+      "name": "سماد طلخا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a2af0eb88a6e9ca86caf79520fd",
+      "name": "محلة روح",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a525f16c71869ce2b4ed46cf4f4",
+      "name": "سملا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a55d3b79d22730d4e157575cd0e",
+      "name": "سيلا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4aedc1884708efdf1c2f89c597fc",
+      "name": "المرج",
+      "level": "village_or_station",
+      "known_governorate": "القاهرة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_4c0a2430d480a1448049c7efc905",
+      "name": "العداوية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4de7af7d2ab844a999c2cc82c88c",
+      "name": "جلال",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5074a411a5ab55512fc1baad2417",
+      "name": "جامعة حلوان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5130088e0a3963b0a91862ab4372",
+      "name": "غمرة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_51e4065f8d38dcd5fbe893a8f808",
+      "name": "السد العالي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_52218020a0398d9dc8bd93b6c7a1",
+      "name": "الروس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5229fc530120028429e16d8ac83f",
+      "name": "سيدي مرغب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_52ef488da261c5a474bac4c8864d",
+      "name": "المنشأة الكبرى",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5409f7977b4fee81adbd506d09bb",
+      "name": "منصور باشا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_551134f2ba6c6e1ac4ea9786e313",
+      "name": "بساتين كفر البطيخ",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_559789223c4a56cf9c2e52da2c63",
+      "name": "حدائق المعادي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5720fd3297709f22e49f80ff126e",
+      "name": "غزال",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_573ebd43303727c906ce4d94205e",
+      "name": "الدمرداش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_57df32140711a99feb4dbca13abc",
+      "name": "منشية البكري",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5845f1a5db33ace8a27a73b75ebd",
+      "name": "رمانة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_586436de7df9034623e4700dcf33",
+      "name": "ورورة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5897082ea7f634ef2100ebf95cfc",
+      "name": "جنينة القباري",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5a5969f04cdbe826ab43ed996a27",
+      "name": "كفر الحطبه",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5a6bd2f3ef710887517649b6e4bc",
+      "name": "ابو تيج",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5a93e7be9d9862e7e5f5f68fe426",
+      "name": "بلانة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5b574ce36090ac61c14cf179e5b3",
+      "name": "العزيزية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5db7ae67daea28900f052b469849",
+      "name": "سرابيوم",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5ef6797000664ca6c8ff103fa482",
+      "name": "الورش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_60b7a303cb73d97689cbf64480f0",
+      "name": "مار جرجس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_60de3062ff5cb491b7f25e464459",
+      "name": "الطويلة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6235b8ea72ac8ba4e077f22350af",
+      "name": "جامعة الزقازيق",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_644227bf1e2a75439c4ef98c1492",
+      "name": "البلاح",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64cb578420ed47bdaa6db3adb344",
+      "name": "كفر العرب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64ec8ec1de4ea4f751746a3c9691",
+      "name": "الفردان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64fe0580feae0926511313570213",
+      "name": "تل العيسى",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_65b406b1f4df9c172448b832c32c",
+      "name": "الرسوة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_667f55fe82a4571bc55a398e1044",
+      "name": "الأوبرا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_66ca106ca69e287f9ca53b1b84ce",
+      "name": "السادات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6728c22eebca87d6671708c141db",
+      "name": "اسماعيل باشا صدقي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_684976025c165461d8d6d7e2d266",
+      "name": "راس الخليج",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_685e35f5b54571a5fcb63be1e7ad",
+      "name": "ابو حلب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6b00b5fa03e3e0cc27a68db0e336",
+      "name": "بالوظة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6c005cf17de3773cfccbcf1d189f",
+      "name": "سندوب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6cbcefd7d6ba1e5d5f22d5d47cdb",
+      "name": "ابو ياسين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d446f875fd9470338a956ffad01",
+      "name": "ميت ابو عربي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d73474657a8ebc5438b77be23f4",
+      "name": "كوم حلين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d80e7d65e3ff62bef968d8d1419",
+      "name": "ميت بره",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d98735c5bed2fecdd3cb68662ae",
+      "name": "كوبري القبة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6e2d048251e82f79a42cb270a9e4",
+      "name": "سنهور",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6e5c7483515cd2e4224892f51268",
+      "name": "كاجوج",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_703bba6a775832e3fa40a721c67d",
+      "name": "عرابي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_70beba059da5944ac19eaed18b48",
+      "name": "عبد الستار",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_713afa1f42ac4e55de426b974121",
+      "name": "هيكل باشا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7271805b89dd77f8ddd4b88ef936",
+      "name": "سراي القبة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7489c2d76a0fa9aca1951f6717ca",
+      "name": "الزهراء",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_755452751d1e02c7cb5f9c186298",
+      "name": "المعصرة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_75a5a4ad88ea54f574d220463b2e",
+      "name": "سيدي حنيش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_75dce6962f5dfa6de9fb932fe495",
+      "name": "شبشير الحصة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7a7002aa5194d172676cdc39def7",
+      "name": "شاوة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7c2ea04fd8cf04285b6db8659332",
+      "name": "سيدي شبيب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7ccbed77da094e46c651f767a5bf",
+      "name": "كلية الزراعة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7f5ff878be7961604a2ae97df6b1",
+      "name": "الحوامدية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7f927652bff75de76a44bf28a088",
+      "name": "سخا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7fc4af4644cee87c6a1e7d252e9b",
+      "name": "برديس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_823d7f4ae2796e66d93825692b24",
+      "name": "محرم بك",
+      "level": "village_or_station",
+      "known_governorate": "الإسكندرية",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_82c3564a449de71cbe57e7eeffd7",
+      "name": "ميت الحارون",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_84a7aa1a87ce773a677aa34253fb",
+      "name": "سعد زغلول",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8643e3752554afba0c44a2f015f4",
+      "name": "كلابشة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_867894304cce8c8cf9b8402267e9",
+      "name": "جامعة القاهرة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_86df6497b4151beedf98157e38bb",
+      "name": "كفر سعد البلد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_87b811401930a69c1b92b723f649",
+      "name": "المزغونة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88812eec0375382f63c9d0afcbda",
+      "name": "مريوط",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88ad1f18297d12751cb50d19eb7e",
+      "name": "كسفريت",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88c70cc0b91357d1d2766f2b7c31",
+      "name": "شرنقاش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8935001f5ff4e695db8427ea21c2",
+      "name": "تفهنا الاشراف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8ba2bf366d4143062aa84474d7b8",
+      "name": "مسرة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8bb1e4c552dd79f937cbdfd28f95",
+      "name": "عين حلوان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8e3c91878614b48cae1907b5fbd2",
+      "name": "السملاوية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8eb2a60919b3f60dfb5fafd17dd6",
+      "name": "البحوث",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8ec3a18cb8534a9fef5e6de59203",
+      "name": "ابو الشقوق",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_905c8b75a1e6a9158584cbd78b7c",
+      "name": "ميت خلف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_918494193e214564d59317dc9733",
+      "name": "الزهوين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_91caf91fd6144cff920e49ca6cd7",
+      "name": "بهيج",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_920219151b60ea5c53f46b1aecaf",
+      "name": "الناصرية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9251c247522faec542cc4ee3206a",
+      "name": "سيدي جابر",
+      "level": "village_or_station",
+      "known_governorate": "الإسكندرية",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_93328a96c355e5f258204cae759b",
+      "name": "ام الزين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_99221012a8d77f4d4309a5c9df6e",
+      "name": "دماريس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_99c3f80d1fcb7420db0484da994d",
+      "name": "حمامات القبة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9add0dbcaa12ecc076d7a12a06e0",
+      "name": "سعد باشا زغلول",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9d5d40392e40d3161cfd6af8fb1f",
+      "name": "محمد نجيب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9e980311c4c2f0e133fe9af05eda",
+      "name": "جنيفة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9f26f831544217135e6689679a5e",
+      "name": "البقلية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9f863ebd0b1d8491e4f233b9ef66",
+      "name": "اطواب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9fc27a9a2b74d0fbd81a4d1caf65",
+      "name": "ميت القرشي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a039243ab53c8a69f490d49be2eb",
+      "name": "القطورى",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a04333dfeec7075a9b62c3e79a3c",
+      "name": "عين غصين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a05eb5741b958e7933115ba17c18",
+      "name": "عين شمس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a188ec497d27266ba56e99c0ff94",
+      "name": "كفر طحا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a2fdcf01b278c01abf01098b7d69",
+      "name": "السوالم",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a3a45a371bda6aeda6605f2f53ec",
+      "name": "سيدي عبد الرحمن",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a42bc9b4139f452b931fa8386f35",
+      "name": "الفردية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a4c8638672af346cae2df2bd93fd",
+      "name": "كفر الوزير",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a5a401f16a61c19802e9b015fbcd",
+      "name": "كوتسيكا",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a723154aec8ee1c65a66efa19f95",
+      "name": "بطره",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a77a859d767c39c493ef52e5fc4c",
+      "name": "الزريقي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a7a3e5c811c522a4a4f96698780e",
+      "name": "الحلبي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a7af12f9bfb51568d4fc900a52ba",
+      "name": "كوم أبو راضي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a7cfc7d4a775c5c4b7fb39053e73",
+      "name": "المظلات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a87ac4cfbded3d4210f0c9ca32b7",
+      "name": "ثكنات المعادي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ab23fa8f5312992d50b282d5d742",
+      "name": "ابو جريش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ab3bb3bfcb3e42c99598e440c974",
+      "name": "التفرع",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ac9ab3c0fd9412bc967d9e2114e3",
+      "name": "كفر شبين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ad484c447440dd07cc7dd43b5c9d",
+      "name": "كنج مريوط",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ad741b9977f780fef18b7a530710",
+      "name": "دنديط",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b0f7504013afd538c87310d51b60",
+      "name": "كيما",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b20543234f3917235662e918884a",
+      "name": "جلبانة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b352d0982950f6b2a130d12b2739",
+      "name": "نزلة خيال",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b6e829c199dff7a0d83b3fb6949b",
+      "name": "الشراونة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bb391d7b6cde539bd82519674c89",
+      "name": "الكاب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bd183079a94e474b0840f738acba",
+      "name": "البوها",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bd8e26b952eb92f601d8919ce60f",
+      "name": "التوفيقية البلد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bdcfd92658687823031dae008df4",
+      "name": "كفر رمادة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c205160ab02e505a238c2cb9983d",
+      "name": "عامرية الفيوم",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c24aba9c9af20c2a6b6aab41d688",
+      "name": "جراولة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2a5cc5e048b0b1689cc6f877715",
+      "name": "سندنهور",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2b6921a6653cfadb5d7f1d67f60",
+      "name": "كفر الاشراف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2f2e1f033159259bc23b12d9823",
+      "name": "طرانيس العرب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c3129ee6a111941f4ecaa2736cd1",
+      "name": "الشبانات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c34e8f23ae2eb867004c14f34a3a",
+      "name": "ابو مشهور",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c6820dfd4b4a39e6cd0e53f24646",
+      "name": "الزاوية الحمراء",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c6cb726863a418f2949148ff1f62",
+      "name": "عزبة النخل",
+      "level": "village_or_station",
+      "known_governorate": "القاهرة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_c6d0cb8e806745bc899fc804456a",
+      "name": "الصداقة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c7af8dad3102c65f587c475d6188",
+      "name": "شباس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c7f48fd8f58661f5fa88ab1a423e",
+      "name": "طحانوب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c936b888a0cf9839d41aaccbf01a",
+      "name": "وادي حوف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c9d74896fe2d2000516a6a3a07be",
+      "name": "نفيشة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_caeb4809f23758f235e4f6b51689",
+      "name": "منقباد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cd7df14ce42e68eff3f30a8c9c0f",
+      "name": "منشية الصدر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cdc172d27f25b1fa03aa09c21b7f",
+      "name": "ميت الحوفيين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cfa4c0cbe75c6872fd619936c8a3",
+      "name": "كيلو 64",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d02cb77ed3a60bd2898b272f3489",
+      "name": "المرازيق",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d213626bc6d19407394fca564b4e",
+      "name": "راس العش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d24395a1a0789f1263e99dad6ac8",
+      "name": "نوى",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d25af485d854315bb41df690d34f",
+      "name": "روض الفرج",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d319ce833ec68dd2bfcb451ad9e8",
+      "name": "التوفيقية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d4e1eb6ad0017ac0755247f420e1",
+      "name": "صفط الحنة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d5117f9359c8084893c64ba9b01b",
+      "name": "حدائق حلوان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d7d4d4cc9934d6e5b3d978e629f1",
+      "name": "ميت عساس",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d7f1cc0a3ce2d62ac608c91edb90",
+      "name": "السعادوه",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d82cf520071c6b93e12424942045",
+      "name": "سيدي حنوش",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d9822c0f3706fb71fc933e1932c0",
+      "name": "العصلوجي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d994b5e45f496c6b616ffcd17524",
+      "name": "الدقي",
+      "level": "village_or_station",
+      "known_governorate": "الجيزة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_da29d915b32ce84e134efc437e6c",
+      "name": "حلمية الزيتون",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_daed6a903794487ee9e850be2fde",
+      "name": "10 رمضان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_db76a069aeb941d1e379b3e8d9ab",
+      "name": "الصوة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dcbad244358bbbf976d1486730ab",
+      "name": "حدائق الزيتون",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dd41e3fe7067066a66513b35cf5f",
+      "name": "صفط تراب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dda8d1d0ddc5e00c93c06a068a37",
+      "name": "الشيخ هارون",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_de9b73fb8a4a0de1d5ee3053bcac",
+      "name": "محلة ابو على القنطرة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e040e495ac80da7e312f55bfa10c",
+      "name": "ابو سلطان",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e089584306f7863883a1d56af850",
+      "name": "ميت حبيش القبلية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e175b3417329fe707dc04761c845",
+      "name": "عرب الرمل",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e1f62d3d726024ee472a118fb366",
+      "name": "الرجدية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e24120ff94583c166a307237521c",
+      "name": "الرمادي",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e2de3447986625821a17b2913ecd",
+      "name": "الراهبين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e32dfaf1910e636662e2aaac2849",
+      "name": "المنيب",
+      "level": "village_or_station",
+      "known_governorate": "الجيزة",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_e3ce77afee55598cabb728a0976a",
+      "name": "بردين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e6080ab9698125e3e0a8dde93f74",
+      "name": "الغربانيات",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e7b530fa8535ae876789d901f7f8",
+      "name": "السعيدية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ec2529a072c322a2aa5efa913bde",
+      "name": "أم المصريين",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ed15488eeea57337ee40edbd34fc",
+      "name": "عبد القادر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ee47f5011deb6eda0c9b099ff42d",
+      "name": "منشأة الكرام",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f06b6ed184dd905583fca6583771",
+      "name": "معسكر الجلاء",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f1668701a81f239e781d10f2a35a",
+      "name": "دملو",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f277fb16278e6849e1f4a23ba346",
+      "name": "العتبة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f2eea51a70b45603d046ebc4b712",
+      "name": "المحسمة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f35026d9bb29cef760dfe612ec56",
+      "name": "محلة موسى",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f53c73cc47b28ce375bde1add49d",
+      "name": "تفهنا العزب",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f8638a17e920fcca882e85844023",
+      "name": "هرية رزنة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f890b2c971ebf6c4c755569a3e84",
+      "name": "التينة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f9f5e5039b6f5a483786a1032f61",
+      "name": "شيبة النكارية",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fa86016e782a794c2631ab3cf291",
+      "name": "طرة البلد",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fc892b7ccdd08cd72378af86ffa4",
+      "name": "اولاد سيف",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fd1a29c2e5409059113139aa6c58",
+      "name": "مشتول",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ffbb2cbd67d9c7d964a3e4a1974f",
+      "name": "شبلنجة",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ffbb70a08adf504eaa12eb929786",
+      "name": "عامر",
+      "level": "village_or_station",
+      "known_governorate": "",
+      "match_type": "unmatched"
+    }
+  ],
+  "planned_updates": [
+    {
+      "id": "csv_station_0151eb7627a3b7eacb2e386aa868",
+      "name": "العميد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_02186f810547ddec7893619b6451",
+      "name": "دراو",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "أسوان",
+      "city": "دراو",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_0247ba71cb4ea8fd832026db7e76",
+      "name": "المنيا",
+      "level": "governorate",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_029e5141fa3acf73ecfe77f9a140",
+      "name": "انشاص",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0420b3095657ca2b1c8fe54f4943",
+      "name": "الشهيد محمد البغدادي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_050edaee079cbc9e4586c86ba540",
+      "name": "كفر الدبوسي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_051558c21e97a9dfbd1e51db4b6e",
+      "name": "السباعية",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "أسوان",
+      "city": "السباعية",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_07b33349f3b065bd88a3113e9087",
+      "name": "برقين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_081124aba5f0e85c9e08b5cce48d",
+      "name": "قليوب",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "قليوب",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_089c593bdfb295f7868802591ee4",
+      "name": "شبرا قبالة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_090d4a6aaf5e50c2ff5b66a340ad",
+      "name": "ابو حماد",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "أبو حماد",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_091e3481a99ba6072979c08233ef",
+      "name": "الشيخ زايد",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "الشيخ زايد",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_0932f9a8295eb71090610fe91492",
+      "name": "الجباسات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0a3ff83e27c3c6906c5688d6600a",
+      "name": "ميت الكرما",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0aa6e5cb83ad3eabf898a4e22969",
+      "name": "25 يناير",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0ac0f07ee6a0690eb3b5b2bdd545",
+      "name": "شبرا الخيمة",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "شبرا الخيمة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_0b57eb59df3e3c1a2ff1af86785a",
+      "name": "الضبعية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0cd94f95557e33ea0fd6ae44f5ce",
+      "name": "منية القمح",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0dd1edb14dc4e546c1047094843b",
+      "name": "فايد الجديدة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_0f49b42d139f934cb10d12b7c73a",
+      "name": "العسيرات",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "العسيرات",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_101a1f9aadeeefbdd1db871fbc8a",
+      "name": "السنطة",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "السنطة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_10bee6fc3d82660e26af28497f3a",
+      "name": "المتانية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1179de3b84d471bb3cab241d6b97",
+      "name": "الصبرية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_11b197ea64a4feee546a06fdd1ad",
+      "name": "كفر المسلمية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_122c70ca6fd609ffbe0a8bafdaa6",
+      "name": "شبراقاص",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1269121e41b5d96cb3a59ae736a2",
+      "name": "الخلفاوي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_13f58e42fc143db546ab0267a9a5",
+      "name": "العياط",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "العياط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_142130cb7362ef8879b5e3ecfb88",
+      "name": "كفر سعد",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "دمياط",
+      "city": "كفر سعد",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_14f757be8ebed2a849d8fd2c4381",
+      "name": "سانت تريزا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1516169f473a3144e63e00a23308",
+      "name": "البلينا",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "البلينا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_1837bd268ac291a6cb78fde333ed",
+      "name": "الرقة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_19cc0bbcf51d8ce7437588eec09b",
+      "name": "ديسط",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1ae91d8569117c580d214b960d10",
+      "name": "بير عمارة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1afed7ac2b2aa6b0f30e9f9791b7",
+      "name": "سوهاج",
+      "level": "governorate",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_1bcd3a37e4c4741e9820b154f955",
+      "name": "سلوا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1c8d9dbc08e2f246440a3dbffdc9",
+      "name": "الواصفية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_1d6884de8ff7c8ca486f2dac80ec",
+      "name": "بورسعيد",
+      "level": "governorate",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "بورسعيد",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_1e344ae49e3d8638f3e305600ac0",
+      "name": "القوصية",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "أسيوط",
+      "city": "القوصية",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_1e9a1cefd8badb6bfdef76e9326d",
+      "name": "المطرية",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_1efb00613dcdebd0fd5552c8076b",
+      "name": "قمة فايد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2083936c534e3e1a92e3fd8eb2d6",
+      "name": "بشتيل صعيد مصر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_21ef09872fc6ec2e40652b22826a",
+      "name": "البعالوة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2215b5c209c283f0115fcc1920ce",
+      "name": "مطار برج العرب",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "برج العرب",
+      "match_type": "alias_center"
+    },
+    {
+      "id": "csv_station_221eb1bbad3e6073ed1c436660ca",
+      "name": "ايتاي البارود",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "البحيرة",
+      "city": "إيتاي البارود",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_2475a8008e16e0585452e896125a",
+      "name": "القنطرة شرق",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "القنطرة شرق",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_2527abf3807edca73f7057559188",
+      "name": "طرة الأسمنت",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_262743c44e2c60ad2e34c933f421",
+      "name": "النخاس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_27081b833b0c92b980fc8a38ff72",
+      "name": "نهطاي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2781a0f9554aaa01524c108422ea",
+      "name": "المتراس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_28ef385947e13a0cde356eb50d50",
+      "name": "محجر ابو حماد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_291544f870cb7f0ee34106d1a147",
+      "name": "مواصلة المكس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_295ab6c9c09438d2df2e04d3bab0",
+      "name": "30 يونيو",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2b3757fee0d7d6d9e7d1d0af7b22",
+      "name": "غزل المحلة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2b9374f0922169422a97159b59cf",
+      "name": "تل روزن",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2f499ea062ca59318960ab3bc603",
+      "name": "فنارة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_2fd250d93f6db1b0d449c254bbc1",
+      "name": "قنا",
+      "level": "governorate",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_304966ba64db59752102e2222410",
+      "name": "شبرا بخوم",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_306e45c36ce896b9ea0859961341",
+      "name": "منية شنتا عياش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3141bd53c36035e03ac0abda812a",
+      "name": "طنطا",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "طنطا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_31f183b4ebd0b6d96fae086eb2fa",
+      "name": "منفلوط",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "أسيوط",
+      "city": "منفلوط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_329e22ef5f5fd3d86edccc543adc",
+      "name": "فايد",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "فايد",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_32b8197b39af2bca9e75ef26f24c",
+      "name": "بقسا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_32c72202029cc2d0ea80ab4f3b98",
+      "name": "المحاميد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_333419a381d0a652cedb8be0bf0b",
+      "name": "راس الحكمة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3351312e80a7b67171a74ba24294",
+      "name": "الملك الصالح",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_33cddb336ebf471c4670cb08ab90",
+      "name": "اطنوح",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3425ad537f446f7153452e50c6af",
+      "name": "البليدة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_357f46adbfbf911303a215b7ff22",
+      "name": "كفر عمار",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_35d6f866f47d6a5aea2ff0a70850",
+      "name": "ساقية مكي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_37771e0de5cfeed06479013a3967",
+      "name": "المرج الجديدة",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_37f9d0b35df46f9b3534cf78aef7",
+      "name": "ميت عنتر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_387feac585eeba045c0a233e46d1",
+      "name": "الواسطى",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "بني سويف",
+      "city": "الواسطى",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_3a44471aea43c3de31d4d6eca439",
+      "name": "سمنود",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "سمنود",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_3a9b7140296c66522c4789b00850",
+      "name": "الرويسات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3b32438b3e05538f69234cb9bcab",
+      "name": "اسوان",
+      "level": "governorate",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "أسوان",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_3c1c8343fa42062a6e57f361bbaf",
+      "name": "جمال عبد الناصر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3cb202f867ddcb100dacf37a519b",
+      "name": "سلام مصر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3dbd464381d6cd8ff5d9973e4c7a",
+      "name": "العدوة",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "العدوة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_3f3209573ae1b2e1e58c9bb0d7bd",
+      "name": "الحاج خليل",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_3f77525b6a346fe915b0df08047c",
+      "name": "برج العرب الجديدة",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "برج العرب الجديدة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_403750ec99c0dd2dcd7557b32654",
+      "name": "السيدة زينب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_40977b955e608f0086aa2819fc9e",
+      "name": "دشنا",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "دشنا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_409b98ffdf1c602e4ca9a5bb8150",
+      "name": "بدوي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_414d87aeeabf706276f34972fe67",
+      "name": "شرشيمة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_436f4dfac8ceff867412e61c2630",
+      "name": "دار السلام",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "دار السلام",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_4411bc28468f6b390c87a7fce59e",
+      "name": "سلمنت",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_442d2eea3e2388593f57b4727e35",
+      "name": "ابا الوقف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_458d7db1a8d0ab9b3a8e979a7de1",
+      "name": "طلخا",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "طلخا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_45d4e1d935fdaa671763fa9d5319",
+      "name": "شلوفة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_472fe3c3d5794ee28f5447b9733b",
+      "name": "نشرت",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_47cfcf64d8ec39f5647b98513043",
+      "name": "فوكة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_48582ded42c58e4f1a309738c433",
+      "name": "قوص",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "قوص",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_48e8fccf49c93a8991ac70804b13",
+      "name": "القصاصين",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "القصاصين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_491d53db7756cd11bf3e52fbdf10",
+      "name": "ميت القايد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_493cbbb139a6c5162c8dea465903",
+      "name": "سماد طلخا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a164247982c01333a327598becd",
+      "name": "المراغة",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "المراغة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_4a2af0eb88a6e9ca86caf79520fd",
+      "name": "محلة روح",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a525f16c71869ce2b4ed46cf4f4",
+      "name": "سملا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4a55d3b79d22730d4e157575cd0e",
+      "name": "سيلا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4aedc1884708efdf1c2f89c597fc",
+      "name": "المرج",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_4c0a2430d480a1448049c7efc905",
+      "name": "العداوية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_4c710b0da249dd86049a97136bde",
+      "name": "السويس",
+      "level": "governorate",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "السويس",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_4d56b902695039c970e927d80c7e",
+      "name": "زفتى",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "زفتى",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_4de7af7d2ab844a999c2cc82c88c",
+      "name": "جلال",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5074a411a5ab55512fc1baad2417",
+      "name": "جامعة حلوان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5130088e0a3963b0a91862ab4372",
+      "name": "غمرة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_51e4065f8d38dcd5fbe893a8f808",
+      "name": "السد العالي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_52218020a0398d9dc8bd93b6c7a1",
+      "name": "الروس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5229fc530120028429e16d8ac83f",
+      "name": "سيدي مرغب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_52ef488da261c5a474bac4c8864d",
+      "name": "المنشأة الكبرى",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5409f7977b4fee81adbd506d09bb",
+      "name": "منصور باشا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_551134f2ba6c6e1ac4ea9786e313",
+      "name": "بساتين كفر البطيخ",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_559789223c4a56cf9c2e52da2c63",
+      "name": "حدائق المعادي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_55af5ec17239053f5b1e50892fdb",
+      "name": "العلمين",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "مطروح",
+      "city": "العلمين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_569111f9199c1e3ce2333d3a2652",
+      "name": "السنبلاوين",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "السنبلاوين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_5720fd3297709f22e49f80ff126e",
+      "name": "غزال",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_573ebd43303727c906ce4d94205e",
+      "name": "الدمرداش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5782f178ef06eece4c7e5e63d120",
+      "name": "ادفو",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "أسوان",
+      "city": "إدفو",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_57df32140711a99feb4dbca13abc",
+      "name": "منشية البكري",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5845f1a5db33ace8a27a73b75ebd",
+      "name": "رمانة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_584bf33ab4f9b90eea1d083bb35f",
+      "name": "ابو حمص",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "البحيرة",
+      "city": "أبو حمص",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_586436de7df9034623e4700dcf33",
+      "name": "ورورة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5897082ea7f634ef2100ebf95cfc",
+      "name": "جنينة القباري",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_58e8ee5f440e20ed7523f31b85e8",
+      "name": "الضبعة",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "مطروح",
+      "city": "الضبعة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_5a10ec2eab02c24446a749db8f8c",
+      "name": "الاسماعيلية",
+      "level": "governorate",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_5a5969f04cdbe826ab43ed996a27",
+      "name": "كفر الحطبه",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5a6bd2f3ef710887517649b6e4bc",
+      "name": "ابو تيج",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5a93e7be9d9862e7e5f5f68fe426",
+      "name": "بلانة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5b574ce36090ac61c14cf179e5b3",
+      "name": "العزيزية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5bf707f989f2647bee6cb64bb8e1",
+      "name": "صدفا",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "أسيوط",
+      "city": "صدفا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_5db7ae67daea28900f052b469849",
+      "name": "سرابيوم",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5ef6797000664ca6c8ff103fa482",
+      "name": "الورش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_5fc7168f24b07303acdbfb07da7d",
+      "name": "القاهرة",
+      "level": "governorate",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_60b7a303cb73d97689cbf64480f0",
+      "name": "مار جرجس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_60de3062ff5cb491b7f25e464459",
+      "name": "الطويلة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6235b8ea72ac8ba4e077f22350af",
+      "name": "جامعة الزقازيق",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6238abc3e9b654592cf86f83e042",
+      "name": "كفر صقر",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "كفر صقر",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_62761b081acf88de91f610c91412",
+      "name": "قلين",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "كفر الشيخ",
+      "city": "قلين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_644227bf1e2a75439c4ef98c1492",
+      "name": "البلاح",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64cb578420ed47bdaa6db3adb344",
+      "name": "كفر العرب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64ec8ec1de4ea4f751746a3c9691",
+      "name": "الفردان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_64fe0580feae0926511313570213",
+      "name": "تل العيسى",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_65b406b1f4df9c172448b832c32c",
+      "name": "الرسوة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_667f55fe82a4571bc55a398e1044",
+      "name": "الأوبرا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_66ca106ca69e287f9ca53b1b84ce",
+      "name": "السادات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6728c22eebca87d6671708c141db",
+      "name": "اسماعيل باشا صدقي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_684976025c165461d8d6d7e2d266",
+      "name": "راس الخليج",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_685e35f5b54571a5fcb63be1e7ad",
+      "name": "ابو حلب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_688291d46e80eefdfa7111cf16cc",
+      "name": "الفشن",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "بني سويف",
+      "city": "الفشن",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_692ea1c23d083a90d40d77d7964c",
+      "name": "كفر الزيات",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "كفر الزيات",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_6997c900217d1b5e5412840a0c97",
+      "name": "ملوي",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "ملوي",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_6b00b5fa03e3e0cc27a68db0e336",
+      "name": "بالوظة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6c005cf17de3773cfccbcf1d189f",
+      "name": "سندوب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6cbcefd7d6ba1e5d5f22d5d47cdb",
+      "name": "ابو ياسين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d446f875fd9470338a956ffad01",
+      "name": "ميت ابو عربي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d73474657a8ebc5438b77be23f4",
+      "name": "كوم حلين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d80e7d65e3ff62bef968d8d1419",
+      "name": "ميت بره",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6d98735c5bed2fecdd3cb68662ae",
+      "name": "كوبري القبة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6e2d048251e82f79a42cb270a9e4",
+      "name": "سنهور",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6e5c7483515cd2e4224892f51268",
+      "name": "كاجوج",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_6ea2ab77fcd28339b6ccedf50764",
+      "name": "ارمنت",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "الأقصر",
+      "city": "أرمنت",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_703bba6a775832e3fa40a721c67d",
+      "name": "عرابي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_70beba059da5944ac19eaed18b48",
+      "name": "عبد الستار",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_713afa1f42ac4e55de426b974121",
+      "name": "هيكل باشا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_71a749c982a5b77428e0c1aab9f4",
+      "name": "بني مزار",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "بني مزار",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_71a8301e2d2e4d1849070ae41e29",
+      "name": "مطاي",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "مطاي",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_7271805b89dd77f8ddd4b88ef936",
+      "name": "سراي القبة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7403e8eb7185c634427d4cea7693",
+      "name": "شربين",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "شربين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_7489c2d76a0fa9aca1951f6717ca",
+      "name": "الزهراء",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_755452751d1e02c7cb5f9c186298",
+      "name": "المعصرة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_75a5a4ad88ea54f574d220463b2e",
+      "name": "سيدي حنيش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_75dce6962f5dfa6de9fb932fe495",
+      "name": "شبشير الحصة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_77dcf45e9c5292f8dd716a32ad73",
+      "name": "المنصورة",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "المنصورة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_79b7336f31984c0acdeecb2905b0",
+      "name": "الجيزة",
+      "level": "governorate",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_7a7002aa5194d172676cdc39def7",
+      "name": "شاوة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7b7d1fd83c330d81f59b10f9c69a",
+      "name": "التل الكبير",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "التل الكبير",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_7c2ea04fd8cf04285b6db8659332",
+      "name": "سيدي شبيب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7ccbed77da094e46c651f767a5bf",
+      "name": "كلية الزراعة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7e417d3f14d2072e480bd0f81b1f",
+      "name": "اسيوط",
+      "level": "governorate",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "أسيوط",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_7e8172c8e80ba7df32b381ec3f56",
+      "name": "ديروط",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "أسيوط",
+      "city": "ديروط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_7f5ff878be7961604a2ae97df6b1",
+      "name": "الحوامدية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7f927652bff75de76a44bf28a088",
+      "name": "سخا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7fc4af4644cee87c6a1e7d252e9b",
+      "name": "برديس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_7fd43f47d7edfa77639be45cea06",
+      "name": "القنطرة غرب",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "القنطرة غرب",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_823d7f4ae2796e66d93825692b24",
+      "name": "محرم بك",
+      "level": "village_or_station",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_82c3564a449de71cbe57e7eeffd7",
+      "name": "ميت الحارون",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_84a7aa1a87ce773a677aa34253fb",
+      "name": "سعد زغلول",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_854bfc25d375a6a053671692a3da",
+      "name": "شبين القناطر",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "شبين القناطر",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_8643e3752554afba0c44a2f015f4",
+      "name": "كلابشة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_867894304cce8c8cf9b8402267e9",
+      "name": "جامعة القاهرة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_86df6497b4151beedf98157e38bb",
+      "name": "كفر سعد البلد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_87b811401930a69c1b92b723f649",
+      "name": "المزغونة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88812eec0375382f63c9d0afcbda",
+      "name": "مريوط",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88ad1f18297d12751cb50d19eb7e",
+      "name": "كسفريت",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_88c70cc0b91357d1d2766f2b7c31",
+      "name": "شرنقاش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8935001f5ff4e695db8427ea21c2",
+      "name": "تفهنا الاشراف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8a209c23e17ea3bb7f7228110576",
+      "name": "طما",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "طما",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_8ba2bf366d4143062aa84474d7b8",
+      "name": "مسرة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8bb1e4c552dd79f937cbdfd28f95",
+      "name": "عين حلوان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8dd0f6b3bcbd84b4e006eaa36306",
+      "name": "كوم امبو",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "أسوان",
+      "city": "كوم أمبو",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_8e3c91878614b48cae1907b5fbd2",
+      "name": "السملاوية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8eb2a60919b3f60dfb5fafd17dd6",
+      "name": "البحوث",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_8ec3a18cb8534a9fef5e6de59203",
+      "name": "ابو الشقوق",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_905c8b75a1e6a9158584cbd78b7c",
+      "name": "ميت خلف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_90660c40020a6bcd65c6c6157575",
+      "name": "نجع حمادي",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "نجع حمادي",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_918494193e214564d59317dc9733",
+      "name": "الزهوين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_91caf91fd6144cff920e49ca6cd7",
+      "name": "بهيج",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_920219151b60ea5c53f46b1aecaf",
+      "name": "الناصرية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_92223968da22f2c4d36504cd458f",
+      "name": "الزقازيق",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "الزقازيق",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_9251c247522faec542cc4ee3206a",
+      "name": "سيدي جابر",
+      "level": "village_or_station",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_92fae3f6a003c86723949dd506bc",
+      "name": "مرسى مطروح",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "مطروح",
+      "city": "مرسى مطروح",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_93328a96c355e5f258204cae759b",
+      "name": "ام الزين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_94af11f1f8d0c275515546abaa7d",
+      "name": "الحمام",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "مطروح",
+      "city": "الحمام",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_9537a247c9434694130a28f3a180",
+      "name": "ابو كبير",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "أبو كبير",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_99221012a8d77f4d4309a5c9df6e",
+      "name": "دماريس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9996d5063936163115f8bf14cb07",
+      "name": "بني سويف",
+      "level": "governorate",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "بني سويف",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_99c3f80d1fcb7420db0484da994d",
+      "name": "حمامات القبة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9a10791c3a563efaa8081bb82be1",
+      "name": "ابو قرقاص",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "أبو قرقاص",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_9add0dbcaa12ecc076d7a12a06e0",
+      "name": "سعد باشا زغلول",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9ae621e2ed86ec2aa8578dcef26a",
+      "name": "بركة السبع",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "المنوفية",
+      "city": "بركة السبع",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_9c4f897e9a8c1821b13600e23189",
+      "name": "كفر البطيخ",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "دمياط",
+      "city": "كفر البطيخ",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_9d0d91643313dbf86ab2b0eda2ea",
+      "name": "الاقصر",
+      "level": "governorate",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "الأقصر",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_9d5d40392e40d3161cfd6af8fb1f",
+      "name": "محمد نجيب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9e980311c4c2f0e133fe9af05eda",
+      "name": "جنيفة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9f26f831544217135e6689679a5e",
+      "name": "البقلية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9f863ebd0b1d8491e4f233b9ef66",
+      "name": "اطواب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_9fc27a9a2b74d0fbd81a4d1caf65",
+      "name": "ميت القرشي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a039243ab53c8a69f490d49be2eb",
+      "name": "القطورى",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a04333dfeec7075a9b62c3e79a3c",
+      "name": "عين غصين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a05eb5741b958e7933115ba17c18",
+      "name": "عين شمس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a188ec497d27266ba56e99c0ff94",
+      "name": "كفر طحا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a18d29e2017f662bc326f8324d7d",
+      "name": "ابو تشت",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "أبو تشت",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_a2fdcf01b278c01abf01098b7d69",
+      "name": "السوالم",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a3a45a371bda6aeda6605f2f53ec",
+      "name": "سيدي عبد الرحمن",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a3c605fb26a29aef0a973ae3b711",
+      "name": "المنشأة",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "المنشأة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_a3f0946df26f42dbe2dfab4e92ab",
+      "name": "كفر الشيخ",
+      "level": "governorate",
+      "region": "إقليم الدلتا",
+      "governorate": "كفر الشيخ",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_a42bc9b4139f452b931fa8386f35",
+      "name": "الفردية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a4c8638672af346cae2df2bd93fd",
+      "name": "كفر الوزير",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a562bbe4cc9223c6636ba35d9fc7",
+      "name": "جمصة",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "جمصة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_a5a401f16a61c19802e9b015fbcd",
+      "name": "كوتسيكا",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a723154aec8ee1c65a66efa19f95",
+      "name": "بطره",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a77a859d767c39c493ef52e5fc4c",
+      "name": "الزريقي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a78ed3cbb3264442e91027ef44ee",
+      "name": "قفط",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "قفط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_a7a3e5c811c522a4a4f96698780e",
+      "name": "الحلبي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a7af12f9bfb51568d4fc900a52ba",
+      "name": "كوم أبو راضي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a7cfc7d4a775c5c4b7fb39053e73",
+      "name": "المظلات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a87ac4cfbded3d4210f0c9ca32b7",
+      "name": "ثكنات المعادي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_a9508f5b4d7e7f1d1233ad4f46a5",
+      "name": "الفيوم",
+      "level": "governorate",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "الفيوم",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_a9882f623ae7b14bd7f7cd0cd341",
+      "name": "قها",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "قها",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_ab23fa8f5312992d50b282d5d742",
+      "name": "ابو جريش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ab3bb3bfcb3e42c99598e440c974",
+      "name": "التفرع",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ac9ab3c0fd9412bc967d9e2114e3",
+      "name": "كفر شبين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ad484c447440dd07cc7dd43b5c9d",
+      "name": "كنج مريوط",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ad741b9977f780fef18b7a530710",
+      "name": "دنديط",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_af4afd1d02231f62cec1ff9968d8",
+      "name": "الجناين",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "السويس",
+      "city": "الجناين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b0f7504013afd538c87310d51b60",
+      "name": "كيما",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b20543234f3917235662e918884a",
+      "name": "جلبانة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b22d9a5b96a7c0eb3e3d5da4ed4b",
+      "name": "دير مواس",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "دير مواس",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b2d38b5be41ebd2f827519c6a4da",
+      "name": "فرشوط",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "قنا",
+      "city": "فرشوط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b338749907fe86512973e2e8fc95",
+      "name": "بلبيس",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "بلبيس",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b352d0982950f6b2a130d12b2739",
+      "name": "نزلة خيال",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_b54f026fed5c624c8b15db4ec6d1",
+      "name": "جرجا",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "جرجا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b6e1ca6a41e90214363026459e07",
+      "name": "بنها",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "بنها",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_b6e829c199dff7a0d83b3fb6949b",
+      "name": "الشراونة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bb391d7b6cde539bd82519674c89",
+      "name": "الكاب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bbd8ac784c217e2dad7769ffa803",
+      "name": "ههيا",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الشرقية",
+      "city": "ههيا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_bd183079a94e474b0840f738acba",
+      "name": "البوها",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bd8e26b952eb92f601d8919ce60f",
+      "name": "التوفيقية البلد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_bdcfd92658687823031dae008df4",
+      "name": "كفر رمادة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c042c71bde7b7072860ffd4d81f4",
+      "name": "الاسكندرية",
+      "level": "governorate",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_c205160ab02e505a238c2cb9983d",
+      "name": "عامرية الفيوم",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c24aba9c9af20c2a6b6aab41d688",
+      "name": "جراولة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2679251d0229d9f5ca7b11288c2",
+      "name": "طوخ",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القليوبية",
+      "city": "طوخ",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_c2a5cc5e048b0b1689cc6f877715",
+      "name": "سندنهور",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2b6921a6653cfadb5d7f1d67f60",
+      "name": "كفر الاشراف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c2f2e1f033159259bc23b12d9823",
+      "name": "طرانيس العرب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c3129ee6a111941f4ecaa2736cd1",
+      "name": "الشبانات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c34e8f23ae2eb867004c14f34a3a",
+      "name": "ابو مشهور",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c3bdab0efae4eed37ca9f945eaf1",
+      "name": "ببا",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "بني سويف",
+      "city": "ببا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_c6820dfd4b4a39e6cd0e53f24646",
+      "name": "الزاوية الحمراء",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c6cb726863a418f2949148ff1f62",
+      "name": "عزبة النخل",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_c6d0cb8e806745bc899fc804456a",
+      "name": "الصداقة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c7af8dad3102c65f587c475d6188",
+      "name": "شباس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c7f48fd8f58661f5fa88ab1a423e",
+      "name": "طحانوب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c936b888a0cf9839d41aaccbf01a",
+      "name": "وادي حوف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_c997b231d84357c406f610775c9c",
+      "name": "برج العرب",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "برج العرب",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_c9d74896fe2d2000516a6a3a07be",
+      "name": "نفيشة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_caeb4809f23758f235e4f6b51689",
+      "name": "منقباد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cd7df14ce42e68eff3f30a8c9c0f",
+      "name": "منشية الصدر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cdc172d27f25b1fa03aa09c21b7f",
+      "name": "ميت الحوفيين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_cfa4c0cbe75c6872fd619936c8a3",
+      "name": "كيلو 64",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d02cb77ed3a60bd2898b272f3489",
+      "name": "المرازيق",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d1fbc1902dffcb96219f0cbe5fde",
+      "name": "فيصل",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "السويس",
+      "city": "فيصل",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_d213626bc6d19407394fca564b4e",
+      "name": "راس العش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d24395a1a0789f1263e99dad6ac8",
+      "name": "نوى",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d25af485d854315bb41df690d34f",
+      "name": "روض الفرج",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d3171e822a5c1eb008db4695529e",
+      "name": "البدرشين",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "البدرشين",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_d319ce833ec68dd2bfcb451ad9e8",
+      "name": "التوفيقية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d4e1eb6ad0017ac0755247f420e1",
+      "name": "صفط الحنة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d5117f9359c8084893c64ba9b01b",
+      "name": "حدائق حلوان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d7d4d4cc9934d6e5b3d978e629f1",
+      "name": "ميت عساس",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d7f1cc0a3ce2d62ac608c91edb90",
+      "name": "السعادوه",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d82cf520071c6b93e12424942045",
+      "name": "سيدي حنوش",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d9822c0f3706fb71fc933e1932c0",
+      "name": "العصلوجي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_d994b5e45f496c6b616ffcd17524",
+      "name": "الدقي",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_da29d915b32ce84e134efc437e6c",
+      "name": "حلمية الزيتون",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_daed6a903794487ee9e850be2fde",
+      "name": "10 رمضان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_db76a069aeb941d1e379b3e8d9ab",
+      "name": "الصوة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dcbad244358bbbf976d1486730ab",
+      "name": "حدائق الزيتون",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dd41e3fe7067066a66513b35cf5f",
+      "name": "صفط تراب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_dda8d1d0ddc5e00c93c06a068a37",
+      "name": "الشيخ هارون",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_de9b73fb8a4a0de1d5ee3053bcac",
+      "name": "محلة ابو على القنطرة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e040e495ac80da7e312f55bfa10c",
+      "name": "ابو سلطان",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e089584306f7863883a1d56af850",
+      "name": "ميت حبيش القبلية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e153a73f9f7ce709077b5001baf6",
+      "name": "كفر الدوار",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "البحيرة",
+      "city": "كفر الدوار",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e175b3417329fe707dc04761c845",
+      "name": "عرب الرمل",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e1f62d3d726024ee472a118fb366",
+      "name": "الرجدية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e21755ba3eb492375f7eab8f4495",
+      "name": "دسوق",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "كفر الشيخ",
+      "city": "دسوق",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e24120ff94583c166a307237521c",
+      "name": "الرمادي",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e2de3447986625821a17b2913ecd",
+      "name": "الراهبين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e32dfaf1910e636662e2aaac2849",
+      "name": "المنيب",
+      "level": "village_or_station",
+      "region": "القاهرة الكبرى",
+      "governorate": "الجيزة",
+      "city": "",
+      "match_type": "alias_governorate"
+    },
+    {
+      "id": "csv_station_e3ce77afee55598cabb728a0976a",
+      "name": "بردين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e4972eccc4e6cbaad7df404b0122",
+      "name": "الشهداء",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "المنوفية",
+      "city": "الشهداء",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e50641fb31c2965489259fae1a28",
+      "name": "حلوان",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "حلوان",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e56e69a72f63a8242b9a1ec13b2f",
+      "name": "المحلة الكبرى",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الغربية",
+      "city": "المحلة الكبرى",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e6080ab9698125e3e0a8dde93f74",
+      "name": "الغربانيات",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e6f8981eeb3ec6cdf1bb94b97c9d",
+      "name": "ناصر",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "بني سويف",
+      "city": "ناصر",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_e7b530fa8535ae876789d901f7f8",
+      "name": "السعيدية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_e9df6c59ee92203f819496d079f8",
+      "name": "مغاغة",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "مغاغة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_ec2529a072c322a2aa5efa913bde",
+      "name": "أم المصريين",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ec4fadeac6e1d85a3de04c85db07",
+      "name": "الروضة",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "دمياط",
+      "city": "الروضة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_ed15488eeea57337ee40edbd34fc",
+      "name": "عبد القادر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ee47f5011deb6eda0c9b099ff42d",
+      "name": "منشأة الكرام",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f06b6ed184dd905583fca6583771",
+      "name": "معسكر الجلاء",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f130ac8cf17ef204f4873762d0e8",
+      "name": "ميت غمر",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "الدقهلية",
+      "city": "ميت غمر",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f1668701a81f239e781d10f2a35a",
+      "name": "دملو",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f18f8a2f4abf5d0af8a8ce2340a0",
+      "name": "بئر العبد",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "شمال سيناء",
+      "city": "بئر العبد",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f277fb16278e6849e1f4a23ba346",
+      "name": "العتبة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f2d768e1ba66bd40c2f1c9787da7",
+      "name": "طهطا",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "سوهاج",
+      "city": "طهطا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f2eea51a70b45603d046ebc4b712",
+      "name": "المحسمة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f35026d9bb29cef760dfe612ec56",
+      "name": "محلة موسى",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f3596e27df3743a90b6030f76315",
+      "name": "ابو صوير",
+      "level": "center",
+      "region": "إقليم القناة وسيناء",
+      "governorate": "الإسماعيلية",
+      "city": "أبو صوير",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f3d27267bf8ab9d0a1306a60dd5f",
+      "name": "اسنا",
+      "level": "center",
+      "region": "إقليم جنوب الصعيد والبحر الأحمر",
+      "governorate": "الأقصر",
+      "city": "إسنا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f53c73cc47b28ce375bde1add49d",
+      "name": "تفهنا العزب",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f6a0c1ce7e73c1ecd0cf5bd2235e",
+      "name": "قويسنا",
+      "level": "center",
+      "region": "إقليم الدلتا",
+      "governorate": "المنوفية",
+      "city": "قويسنا",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f8638a17e920fcca882e85844023",
+      "name": "هرية رزنة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f890b2c971ebf6c4c755569a3e84",
+      "name": "التينة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_f96c79b0db7a1ea1b3a5bffa3094",
+      "name": "العامرية",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "الإسكندرية",
+      "city": "العامرية",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_f9f5e5039b6f5a483786a1032f61",
+      "name": "شيبة النكارية",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fa86016e782a794c2631ab3cf291",
+      "name": "طرة البلد",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fc6913660c599973a38a476ae67f",
+      "name": "المعادي",
+      "level": "center",
+      "region": "القاهرة الكبرى",
+      "governorate": "القاهرة",
+      "city": "المعادي",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_fc892b7ccdd08cd72378af86ffa4",
+      "name": "اولاد سيف",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fd1a29c2e5409059113139aa6c58",
+      "name": "مشتول",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_fd56e87cb371f5fc48ce4e0756ff",
+      "name": "دمياط",
+      "level": "governorate",
+      "region": "إقليم الدلتا",
+      "governorate": "دمياط",
+      "city": "",
+      "match_type": "normalized_governorate"
+    },
+    {
+      "id": "csv_station_ff544ecf3ccd03a032013a143035",
+      "name": "دمنهور",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "البحيرة",
+      "city": "دمنهور",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_ff5b89411727923bb34dd417e79a",
+      "name": "نجيلة",
+      "level": "center",
+      "region": "إقليم الإسكندرية",
+      "governorate": "مطروح",
+      "city": "النجيلة",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "csv_station_ffbb2cbd67d9c7d964a3e4a1974f",
+      "name": "شبلنجة",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "csv_station_ffbb70a08adf504eaa12eb929786",
+      "name": "عامر",
+      "level": "village_or_station",
+      "region": "",
+      "governorate": "",
+      "city": "",
+      "match_type": "unmatched"
+    },
+    {
+      "id": "exO5KKY9ym0G1DTXPeF6",
+      "name": "سمالوط",
+      "level": "center",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "سمالوط",
+      "match_type": "normalized_center"
+    },
+    {
+      "id": "vNgca6zScuMQUb8h6H1b",
+      "name": "منيا",
+      "level": "governorate",
+      "region": "إقليم شمال ووسط الصعيد",
+      "governorate": "المنيا",
+      "city": "",
+      "match_type": "normalized_governorate"
+    }
+  ]
+}

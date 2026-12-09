@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../models/enums.dart';
 import '../utils/context_extensions.dart';
 import '../../theme/app_theme.dart';
 import 'bordered_card.dart';
+import 'mode_ui.dart';
 
 class AppListRow extends StatelessWidget {
   const AppListRow({
@@ -11,12 +13,15 @@ class AppListRow extends StatelessWidget {
     this.titleContent,
     this.subtitle,
     this.icon = Icons.directions_transit_outlined,
+    this.mode,
     this.leading,
     this.trailing,
     this.details,
     this.onTap,
     this.selected = false,
     this.showArrow = true,
+    this.textColor,
+    this.subtitleTextColor,
     this.margin = EdgeInsets.zero,
     this.padding = const EdgeInsets.all(16),
   });
@@ -25,12 +30,15 @@ class AppListRow extends StatelessWidget {
   final Widget? titleContent;
   final String? subtitle;
   final IconData icon;
+  final TransitMode? mode;
   final Widget? leading;
   final Widget? trailing;
   final Widget? details;
   final VoidCallback? onTap;
   final bool selected;
   final bool showArrow;
+  final Color? textColor;
+  final Color? subtitleTextColor;
   final EdgeInsetsGeometry margin;
   final EdgeInsetsGeometry padding;
 
@@ -40,11 +48,12 @@ class AppListRow extends StatelessWidget {
     final titleText = title.trim().isEmpty
         ? context.l10n.optionTileMissingTitle
         : title;
-    final foreground = isDark ? AppColors.textOnCardDark : AppColors.textOnCard;
+    final foreground =
+        textColor ?? (isDark ? AppColors.textOnCardDark : AppColors.textOnCard);
     final iconForeground = AppColors.textOnCard;
-    final subtitleColor = isDark
-        ? AppColors.mutedOnCardDark
-        : AppColors.mutedOnCard;
+    final subtitleColor =
+        subtitleTextColor ??
+        (isDark ? AppColors.mutedOnCardDark : AppColors.mutedOnCard);
     final accent = AppColors.accent(Theme.of(context).brightness);
     return Semantics(
       button: onTap != null,
@@ -62,30 +71,33 @@ class AppListRow extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: accent,
-                    shape: BoxShape.circle,
+                if (mode case final mode?)
+                  ModeIcon(mode: mode, size: 48)
+                else
+                  Container(
+                    width: 48,
+                    height: 48,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                    ),
+                    child: leading == null
+                        ? IconTheme.merge(
+                            data: IconThemeData(
+                              size: context.scaleIcon(22),
+                              color: iconForeground,
+                            ),
+                            child: Icon(icon, color: iconForeground, size: 22),
+                          )
+                        : IconTheme.merge(
+                            data: IconThemeData(
+                              color: iconForeground,
+                              opacity: 1,
+                            ),
+                            child: leading!,
+                          ),
                   ),
-                  child: leading == null
-                      ? IconTheme.merge(
-                          data: IconThemeData(
-                            size: context.scaleIcon(22),
-                            color: iconForeground,
-                          ),
-                          child: Icon(icon, color: iconForeground, size: 22),
-                        )
-                      : IconTheme.merge(
-                          data: IconThemeData(
-                            color: iconForeground,
-                            opacity: 1,
-                          ),
-                          child: leading!,
-                        ),
-                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(

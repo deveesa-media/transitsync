@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../core/motion/app_page_transition.dart';
 import '../core/theme/app_colors.dart';
 
 export '../core/theme/app_colors.dart'
@@ -135,6 +136,17 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: AppPageTransitionsBuilder(),
+          TargetPlatform.iOS: AppPageTransitionsBuilder(),
+          TargetPlatform.linux: AppPageTransitionsBuilder(),
+          TargetPlatform.macOS: AppPageTransitionsBuilder(),
+          TargetPlatform.windows: AppPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: AppPageTransitionsBuilder(),
+        },
+      ),
+      splashFactory: NoSplash.splashFactory,
       hintColor: cardSubtitle,
       disabledColor: cardSubtitle,
       scaffoldBackgroundColor: background,
@@ -153,6 +165,9 @@ abstract final class AppTheme {
         margin: const EdgeInsets.only(bottom: 12),
         shape: cardShape,
         clipBehavior: Clip.antiAlias,
+      ),
+      expansionTileTheme: const ExpansionTileThemeData(
+        expansionAnimationStyle: AnimationStyle.noAnimation,
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: bottomSheetSurface,
@@ -194,6 +209,7 @@ abstract final class AppTheme {
       ],
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
+          animationDuration: Duration.zero,
           backgroundColor: primary,
           foregroundColor: primaryText,
           disabledBackgroundColor: primary,
@@ -212,6 +228,7 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          animationDuration: Duration.zero,
           backgroundColor: primary,
           foregroundColor: primaryText,
           disabledBackgroundColor: primary,
@@ -230,6 +247,7 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          animationDuration: Duration.zero,
           backgroundColor: cardSurface,
           foregroundColor: cardText,
           disabledBackgroundColor: cardSurface,
@@ -245,6 +263,7 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
+          animationDuration: Duration.zero,
           backgroundColor: cardSurface,
           foregroundColor: cardText,
           disabledBackgroundColor: cardSurface,
@@ -322,6 +341,7 @@ abstract final class AppTheme {
       ),
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
+          animationDuration: Duration.zero,
           backgroundColor: WidgetStatePropertyAll(cardSurface),
           foregroundColor: WidgetStatePropertyAll(cardText),
           side: WidgetStatePropertyAll(BorderSide(color: border, width: 1)),

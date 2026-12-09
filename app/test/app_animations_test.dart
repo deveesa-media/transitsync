@@ -8,10 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('page transition duration is 350 milliseconds', () {
+  test('page transition has no animation', () {
     final source = File('lib/core/motion/app_page.dart').readAsStringSync();
-    expect(source.contains('350'), isTrue);
-    expect(source.contains('Duration(milliseconds: 350)'), isTrue);
+    expect(source.contains('transitionDuration: Duration.zero'), isTrue);
+    expect(source.contains('reverseTransitionDuration: Duration.zero'), isTrue);
   });
 
   test('Android launch styles contain no animated splash icon', () {
@@ -50,7 +50,7 @@ void main() {
     );
   });
 
-  testWidgets('reduced motion shows ScaleOnAppear final state', (tester) async {
+  testWidgets('reduced motion bypasses ScaleOnAppear transform', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -61,15 +61,7 @@ void main() {
       ),
     );
     await tester.pump();
-    final scale = tester
-        .widget<Transform>(
-          find.descendant(
-            of: find.byType(ScaleOnAppear),
-            matching: find.byType(Transform),
-          ),
-        )
-        .transform
-        .storage[0];
-    expect(scale, 1);
+    expect(find.byType(SizedBox), findsOneWidget);
+    expect(find.byType(Transform), findsNothing);
   });
 }

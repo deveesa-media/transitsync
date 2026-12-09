@@ -6,7 +6,6 @@ import '../../core/models/trip.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/enums.dart';
 import '../../core/motion/appear_builder.dart';
-import '../../core/motion/count_up.dart';
 import '../../core/motion/motion_icon_switcher.dart';
 import '../../core/motion/motion_tokens.dart';
 import '../../core/providers/local_transit_provider.dart';
@@ -21,6 +20,7 @@ import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
 import '../../core/widgets/crowd_badge.dart';
 import '../../core/widgets/mode_ui.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../widgets/carbon_impact_card.dart';
 import '../widgets/ride_feedback.dart';
@@ -157,17 +157,12 @@ class _TripBody extends ConsumerWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CountUp(
-                      value: trip.totalMinutes.toDouble(),
+                    Text(
+                      l10n.durationShort(trip.totalMinutes),
+                      textAlign: TextAlign.center,
                       style: AppNumbers.display(
                         context,
-                        size: 64,
-                        color: colors.onPrimary,
-                      ),
-                    ),
-                    Text(
-                      l10n.minUnit,
-                      style: context.text.titleMedium?.copyWith(
+                        size: 42,
                         color: colors.onPrimary,
                       ),
                     ),
@@ -247,8 +242,12 @@ class _TripBody extends ConsumerWidget {
                     ShareParams(
                       title: l10n.shareTrip,
                       text: [
-                        l10n.shareOrigin(route.fromName),
-                        l10n.shareDestination(route.toName),
+                        l10n.shareOrigin(
+                          stationDisplayName(context, route.fromName),
+                        ),
+                        l10n.shareDestination(
+                          stationDisplayName(context, route.toName),
+                        ),
                         l10n.shareModes(modes),
                         l10n.shareDuration(trip.totalMinutes),
                         l10n.shareImportCode(code),

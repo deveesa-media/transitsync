@@ -5,11 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('warns only beyond 10 km and exposes both actions', (
+  testWidgets('warns only beyond 10 km and exposes manual selection', (
     tester,
   ) async {
     var choseManually = false;
-    var offeredHelp = false;
 
     await tester.pumpWidget(
       MaterialApp(
@@ -23,12 +22,10 @@ void main() {
               NearbyStationCoverageNotice(
                 distanceMeters: 10000,
                 onChooseManually: () => choseManually = true,
-                onHelpAddStation: () => offeredHelp = true,
               ),
               NearbyStationCoverageNotice(
                 distanceMeters: 10001,
                 onChooseManually: () => choseManually = true,
-                onHelpAddStation: () => offeredHelp = true,
               ),
             ],
           ),
@@ -37,12 +34,10 @@ void main() {
     );
 
     expect(find.text('اختار محطة يدوياً'), findsOneWidget);
-    expect(find.text('ساعدنا نضيف محطتك'), findsOneWidget);
+    expect(find.text('ساعدنا نضيف محطتك'), findsNothing);
     expect(find.textContaining('10.0 كم'), findsOneWidget);
 
     await tester.tap(find.text('اختار محطة يدوياً'));
-    await tester.tap(find.text('ساعدنا نضيف محطتك'));
     expect(choseManually, isTrue);
-    expect(offeredHelp, isTrue);
   });
 }

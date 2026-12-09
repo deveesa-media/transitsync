@@ -6,65 +6,50 @@ import '../core/providers/settings_provider.dart';
 
 @immutable
 class AdminAppSettings {
-  const AdminAppSettings({this.locale, this.themeMode = ThemeMode.system});
+  const AdminAppSettings({this.locale = const Locale('ar')});
 
-  final Locale? locale;
-  final ThemeMode themeMode;
+  final Locale locale;
 
-  AdminAppSettings copyWith({
-    Locale? locale,
-    bool clearLocale = false,
-    ThemeMode? themeMode,
-  }) {
-    return AdminAppSettings(
-      locale: clearLocale ? null : (locale ?? this.locale),
-      themeMode: themeMode ?? this.themeMode,
-    );
-  }
+  AdminAppSettings copyWith({Locale? locale}) =>
+      AdminAppSettings(locale: locale ?? this.locale);
 }
 
 class AdminSettingsNotifier extends Notifier<AdminAppSettings> {
-  static const _localeKey = 'admin.settings.locale';
-  static const _themeModeKey = 'admin.settings.themeMode';
+  static const _localeKey = 'app_language';
 
   @override
   AdminAppSettings build() {
     final preferences = ref.watch(sharedPreferencesProvider);
-    final localeCode = preferences.getString(_localeKey);
-    final locale =
-        appSupportedLocales.any(
-          (supported) => supported.languageCode == localeCode,
-        )
-        ? Locale(localeCode!)
-        : null;
-    final themeMode =
-        ThemeMode.values.asNameMap()[preferences.getString(_themeModeKey)] ??
-        ThemeMode.system;
-    return AdminAppSettings(locale: locale, themeMode: themeMode);
+    final localeCode =
+        preferences.getString(_localeKey) ??
+        preferences.getString('settings.locale_v2') ??
+        preferences.getString('settings.locale') ??
+        preferences.getString('admin.settings.locale');
+    final isSupported = appSupportedLocales.any(
+      (supported) => supported.languageCode == localeCode,
+    );
+    return AdminAppSettings(locale: Locale(isSupported ? localeCode! : 'ar'));
   }
 
   Future<void> setLocale(Locale? locale) async {
-    if (locale != null &&
-        !appSupportedLocales.any(
-          (supported) => supported.languageCode == locale.languageCode,
-        )) {
-      throw ArgumentError.value(locale, 'locale', 'Unsupported app language.');
+    final selectedLocale = locale ?? const Locale('ar');
+    if (!appSupportedLocales.any(
+      (supported) => supported.languageCode == selectedLocale.languageCode,
+    )) {
+      throw ArgumentError.value(
+        selectedLocale,
+        'locale',
+        'Unsupported app language.',
+      );
     }
 
-    state = state.copyWith(locale: locale, clearLocale: locale == null);
+    state = state.copyWith(locale: selectedLocale);
     final preferences = ref.read(sharedPreferencesProvider);
-    final saved = locale == null
-        ? await preferences.remove(_localeKey)
-        : await preferences.setString(_localeKey, locale.languageCode);
+    final saved = await preferences.setString(
+      _localeKey,
+      selectedLocale.languageCode,
+    );
     if (!saved) throw StateError('Could not save admin language preference.');
-  }
-
-  Future<void> setThemeMode(ThemeMode mode) async {
-    state = state.copyWith(themeMode: mode);
-    final saved = await ref
-        .read(sharedPreferencesProvider)
-        .setString(_themeModeKey, mode.name);
-    if (!saved) throw StateError('Could not save admin theme preference.');
   }
 }
 

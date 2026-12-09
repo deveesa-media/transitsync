@@ -24,6 +24,7 @@ class TransitFare {
     required this.sourceUrl,
     required this.updatedBy,
     required this.updatedAt,
+    this.lastUpdated,
     this.isFromCache = false,
   });
 
@@ -70,6 +71,13 @@ class TransitFare {
         data['updated_at'] ?? data['updatedAt'],
         'updated_at',
       ),
+      lastUpdated: _readOptionalDate(
+        data['lastUpdated'] ??
+            data['last_updated'] ??
+            data['updated_at'] ??
+            data['updatedAt'],
+        'lastUpdated',
+      ),
       isFromCache: isFromCache,
     );
   }
@@ -86,13 +94,15 @@ class TransitFare {
   final String sourceUrl;
   final String updatedBy;
   final DateTime? updatedAt;
+  final DateTime? lastUpdated;
   final bool isFromCache;
 
   bool hasSameFare(TransitFare other) =>
       id == other.id &&
       price == other.price &&
       fareDate == other.fareDate &&
-      updatedAt == other.updatedAt;
+      updatedAt == other.updatedAt &&
+      lastUpdated == other.lastUpdated;
 }
 
 abstract interface class TransitFirestoreSource {
@@ -148,8 +158,9 @@ class FirestoreTransitService implements TransitFirestoreSource {
       );
 
   @override
-  Stream<List<Station>> watchPassengerStations() =>
-      watchStations().map((stations) => stations.map(toNetworkStation).toList());
+  Stream<List<Station>> watchPassengerStations() => watchStations().map(
+    (stations) => stations.map(toNetworkStation).toList(),
+  );
 
   @override
   Stream<List<TransitFare>> watchFares({bool includeDeleted = false}) =>
@@ -174,7 +185,8 @@ class FirestoreTransitService implements TransitFirestoreSource {
 
   @override
   Stream<List<Map<String, dynamic>>> watchRoutes() =>
-      _watchCollection('routes');
+      _watchCollection('routes')
+          .map((routes) => routes.where(_isVisibleRoute).toList());
 
   @override
   Stream<List<Map<String, dynamic>>> watchSchedules() =>
@@ -196,7 +208,10 @@ class FirestoreTransitService implements TransitFirestoreSource {
             stations: stations!,
             routes: [
               for (final route in routes!)
-                TransitRoute.fromFirestore(route['document_id'] as String, route),
+                TransitRoute.fromFirestore(
+                  route['document_id'] as String,
+                  route,
+                ),
             ],
           ),
         );
@@ -205,20 +220,14 @@ class FirestoreTransitService implements TransitFirestoreSource {
       }
     }
 
-    stationSubscription = watchStations().listen(
-      (value) {
-        stations = value;
-        emitIfReady();
-      },
-      onError: controller.addError,
-    );
-    routeSubscription = watchRoutes().listen(
-      (value) {
-        routes = value;
-        emitIfReady();
-      },
-      onError: controller.addError,
-    );
+    stationSubscription = watchStations().listen((value) {
+      stations = value;
+      emitIfReady();
+    }, onError: controller.addError);
+    routeSubscription = watchRoutes().listen((value) {
+      routes = value;
+      emitIfReady();
+    }, onError: controller.addError);
     controller.onCancel = () async {
       await stationSubscription.cancel();
       await routeSubscription.cancel();
@@ -229,12 +238,12 @@ class FirestoreTransitService implements TransitFirestoreSource {
   @override
   Future<TransitDataset> fetchDataset() async {
     final results = await Future.wait([
-      _firestore.collection('stations').get(
-        const GetOptions(source: Source.serverAndCache),
-      ),
-      _firestore.collection('routes').get(
-        const GetOptions(source: Source.serverAndCache),
-      ),
+      _firestore
+          .collection('stations')
+          .get(const GetOptions(source: Source.serverAndCache)),
+      _firestore
+          .collection('routes')
+          .get(const GetOptions(source: Source.serverAndCache)),
     ]);
     final stations = results[0];
     final routes = results[1];
@@ -247,34 +256,37 @@ class FirestoreTransitService implements TransitFirestoreSource {
               _normalizeTimestamps(document.data()),
             ),
           ),
-      routes: routes.docs.map(
-        (document) => TransitRoute.fromFirestore(
-          document.id,
-          _normalizeTimestamps(document.data()),
-        ),
-      ),
+      routes: routes.docs
+          .where((document) => _isVisibleRoute(document.data()))
+          .map(
+            (document) => TransitRoute.fromFirestore(
+              document.id,
+              _normalizeTimestamps(document.data()),
+            ),
+          ),
     );
   }
 
   @override
   Future<List<BackendTrip>> getTrips(TripQuery query) async {
     final results = await Future.wait([
-      _firestore.collection('routes').get(
-        const GetOptions(source: Source.serverAndCache),
-      ),
-      _firestore.collection('schedules').get(
-        const GetOptions(source: Source.serverAndCache),
-      ),
-      _firestore.collection('stations').get(
-        const GetOptions(source: Source.serverAndCache),
-      ),
+      _firestore
+          .collection('routes')
+          .get(const GetOptions(source: Source.serverAndCache)),
+      _firestore
+          .collection('schedules')
+          .get(const GetOptions(source: Source.serverAndCache)),
+      _firestore
+          .collection('stations')
+          .get(const GetOptions(source: Source.serverAndCache)),
     ]);
     final routes = results[0];
     final schedules = results[1];
     final stations = results[2];
     final routeById = <String, Map<String, dynamic>>{
       for (final document in routes.docs)
-        document.id: _normalizeTimestamps(document.data()),
+        if (_isVisibleRoute(document.data()))
+          document.id: _normalizeTimestamps(document.data()),
     };
     final stationById = <String, Map<String, dynamic>>{
       for (final document in stations.docs)
@@ -421,6 +433,7 @@ class FirestoreTransitService implements TransitFirestoreSource {
         'previous_price': oldPrice,
         'updated_by': changedBy,
         'updated_at': now,
+        'lastUpdated': now,
         'is_deleted': false,
       }, SetOptions(merge: true));
       transaction.set(history, {
@@ -451,6 +464,7 @@ class FirestoreTransitService implements TransitFirestoreSource {
         'previous_price': oldPrice,
         'updated_by': changedBy,
         'updated_at': now,
+        'lastUpdated': now,
       });
       transaction.set(history, {
         'changed_by': changedBy,
@@ -479,26 +493,26 @@ class FirestoreTransitService implements TransitFirestoreSource {
           );
 }
 
-Map<String, dynamic> _normalizeTimestamps(Map<String, dynamic> value) =>
-    value.map((key, item) {
-      if (item is Timestamp) return MapEntry(key, item.toDate().toIso8601String());
-      if (item is Map<String, dynamic>) {
-        return MapEntry(key, _normalizeTimestamps(item));
-      }
-      if (item is List) {
-        return MapEntry(
-          key,
-          item
-              .map(
-                (entry) => entry is Timestamp
-                    ? entry.toDate().toIso8601String()
-                    : entry,
-              )
-              .toList(growable: false),
-        );
-      }
-      return MapEntry(key, item);
-    });
+Map<String, dynamic> _normalizeTimestamps(
+  Map<String, dynamic> value,
+) => value.map((key, item) {
+  if (item is Timestamp) return MapEntry(key, item.toDate().toIso8601String());
+  if (item is Map<String, dynamic>) {
+    return MapEntry(key, _normalizeTimestamps(item));
+  }
+  if (item is List) {
+    return MapEntry(
+      key,
+      item
+          .map(
+            (entry) =>
+                entry is Timestamp ? entry.toDate().toIso8601String() : entry,
+          )
+          .toList(growable: false),
+    );
+  }
+  return MapEntry(key, item);
+});
 
 DateTime _readDate(Object? value, String field) {
   if (value is Timestamp) return value.toDate();
@@ -518,11 +532,13 @@ DateTime? _readOptionalDate(Object? value, String field) {
 bool _isHidden(Map<String, dynamic> data) =>
     data['is_hidden'] == true || data['isHidden'] == true;
 
+bool _isVisibleRoute(Map<String, dynamic> data) =>
+    data['needs_review'] != true && data['route_only'] != true;
+
 Map<String, dynamic> _auditValues(
   Map<String, dynamic> before,
   Iterable<String> fields,
-) =>
-    {for (final field in fields) field: before[field]};
+) => {for (final field in fields) field: before[field]};
 
 String? _stringField(
   Map<String, dynamic> data,
@@ -544,17 +560,13 @@ String _stationName(Map<String, dynamic> data) {
 }
 
 Station toNetworkStation(TransitStation station) {
-  final governorate = _governorateId(station.governorate);
-  if (governorate == null) {
-    throw FormatException(
-      'Station "${station.id}" has an unrecognized governorate.',
-    );
-  }
+  final governorate = _governorateId(station.governorate) ?? '';
   return Station(
     id: station.id,
     name: LocalizedText({'ar': station.nameAr, 'en': station.nameEn}),
     governorateId: governorate,
     city: station.city,
+    region: station.region,
     metroLines: station.metroLines,
     latitude: station.lat,
     longitude: station.lng,
@@ -562,6 +574,7 @@ Station toNetworkStation(TransitStation station) {
     modes: station.types.map(_toTransitMode).toList(growable: false),
     source: station.source,
     lit: station.lit,
+    verificationStatus: station.verificationStatus,
     isDemo: station.isDemo,
   );
 }
@@ -583,9 +596,10 @@ TransitMode _toTransitMode(TransportType type) => switch (type) {
   TransportType.train => TransitMode.train,
   TransportType.monorail => TransitMode.monorail,
   TransportType.electricTrain => TransitMode.electricTrain,
+  TransportType.lrt => TransitMode.electricTrain,
   TransportType.brt => TransitMode.brt,
+  TransportType.cta => TransitMode.bus,
   TransportType.tram => TransitMode.tram,
   TransportType.bus => TransitMode.bus,
-  TransportType.microbus => TransitMode.microbus,
   TransportType.ferry => TransitMode.ferry,
 };

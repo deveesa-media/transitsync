@@ -12,6 +12,8 @@ enum TransitAssistantIntent {
   general,
 }
 
+enum TransitAssistantPreference { fastest, cheapest, fastAndCheap, greenest }
+
 class TransitAssistantPlaceMatch {
   const TransitAssistantPlaceMatch({
     required this.name,
@@ -25,6 +27,24 @@ class TransitAssistantPlaceMatch {
 }
 
 abstract final class TransitAssistantNlu {
+  static TransitAssistantPreference? preferenceFor(String question) {
+    final normalized = normalizeArabic(question);
+    final asksFast = RegExp(
+      r'(?:^|\s)(?:fast|fastest|quick|quickly|speedy|rapide|rapidement|schnell\w*)(?:\s|$)|اسرع|بسرعه|سرعه|سريع',
+    ).hasMatch(normalized);
+    final asksCheap = RegExp(
+      r'(?:^|\s)(?:cheap|cheapest|affordable|budget|bon marche|pas cher|moins cher|billig\w*|gunstig\w*)(?:\s|$)|ارخص|رخيص|اقل تكلفه|اقتصادي',
+    ).hasMatch(normalized);
+    final asksGreen = RegExp(
+      r'(?:^|\s)(?:green|greenest|vert(?:e|s|es)?|grun\w*)(?:\s|$)',
+    ).hasMatch(normalized);
+    if (asksGreen) return TransitAssistantPreference.greenest;
+    if (asksFast && asksCheap) return TransitAssistantPreference.fastAndCheap;
+    if (asksFast) return TransitAssistantPreference.fastest;
+    if (asksCheap) return TransitAssistantPreference.cheapest;
+    return null;
+  }
+
   static TransitAssistantIntent intentFor(String question) {
     final normalized = normalizeArabic(question);
     if (RegExp(r'(?:اقرب|قريب|nearest|closest).*(?:محطه|حاجه|مكان|station)')
@@ -50,8 +70,9 @@ abstract final class TransitAssistantNlu {
     if (RegExp(r'^(?:كام|قد ايه|بكام|how much)$').hasMatch(normalized)) {
       return TransitAssistantIntent.vagueAmount;
     }
-    if (RegExp(r'(?:عايز|عاوزه|وديني|اركب|اروح|ازاي|من|to|from|route)')
-            .hasMatch(normalized) ||
+    if (RegExp(
+          r'(?:عايز|عاوزه|وديني|اركب|اروح|ازاي|من|route|je veux aller|ich will|(?:^|\s)(?:to|from|de|a|von|nach)(?:\s|$))',
+        ).hasMatch(normalized) ||
         question.contains(RegExp(r'(?:->|→|➡|[-–—])')) ||
         findPlaces(question).length >= 2) {
       return TransitAssistantIntent.route;
@@ -65,7 +86,7 @@ abstract final class TransitAssistantNlu {
 
     final normalized = normalizeArabic(question);
     final hasRouteMarker = RegExp(
-      r'(?:^|\s)(?:من|الي|ل|لل|الى|to|from|رايح|اركب|وديني)(?:\s|$)|'
+      r'(?:^|\s)(?:من|الي|ل|لل|الى|to|from|de|a|von|nach|رايح|اركب|وديني)(?:\s|$)|'
       r'(?:عايز\s+اروح|وانا\s+في|و\s+انا\s+في)',
     ).hasMatch(normalized);
     final isShorthand = question.contains(RegExp(r'(?:->|→|➡|[-–—]|\u060C)'));
@@ -79,10 +100,7 @@ abstract final class TransitAssistantNlu {
       normalized.indexOf(' من '),
       normalized.indexOf(' from '),
     ].any((index) => index >= matches[0].end);
-    final reversePhrase = RegExp(
-      r'(?:وانا\s+في|و\s+انا\s+في|ازاي\s+اروح|عايز\s+اروح|وديني).*(?:من|from)',
-    ).hasMatch(normalized);
-    if (firstPlaceEndsBeforeFrom || reversePhrase) {
+    if (firstPlaceEndsBeforeFrom) {
       origin = matches[1].name;
       destination = matches[0].name;
     }
@@ -229,6 +247,32 @@ abstract final class TransitAssistantNlu {
     'الخط',
     'شغال',
     'واقف',
+    'je',
+    'veux',
+    'aller',
+    'de',
+    'a',
+    'vers',
+    'depuis',
+    'ich',
+    'will',
+    'von',
+    'nach',
+    'rapid',
+    'rapide',
+    'rapidement',
+    'schnell',
+    'billig',
+    'gunstig',
+    'green',
+    'vert',
+    'grun',
+    'cheap',
+    'cheapest',
+    'fast',
+    'fastest',
+    'bon',
+    'marche',
   };
 
   static final Map<String, String> _placeAliases = _buildPlaceAliases();
@@ -256,6 +300,7 @@ abstract final class TransitAssistantNlu {
       'مطاي': ['مطاي', 'مطاى', 'Matai', 'Matay'],
       'القاهرة': ['القاهرة', 'القاهره', 'قاهرة', 'Cairo', 'Greater Cairo'],
       'الجيزة': ['الجيزة', 'جيزة', 'جيزه', 'Giza', 'Gizeh'],
+      'أسيوط': ['أسيوط', 'اسيوط', 'Assiut', 'Assiout', 'Asyut'],
       'الإسكندرية': ['الإسكندرية', 'اسكندرية', 'اسكندريه', 'Alexandria'],
       'الشهداء': ['الشهداء', 'شهداء', 'رمسيس', 'Ramses', 'Shuhada', 'Shohadaa'],
       'شبرا الخيمة': [

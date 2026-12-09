@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../config.dart';
 import '../models/backend_trip.dart';
 import '../models/trip.dart';
+import '../models/transit_data.dart';
 import 'api_service.dart';
 
 class TripsApiService {
@@ -17,6 +18,7 @@ class TripsApiService {
     String? baseUrl,
     this.preferences,
     this.onCacheWritten,
+    this.stationsTimeout = const Duration(seconds: 10),
     this._timeout = const Duration(seconds: 20),
   }) : _client = client ?? http.Client(),
        _baseUri = Uri.parse(baseUrl ?? getBaseUrl());
@@ -25,14 +27,89 @@ class TripsApiService {
   final SharedPreferences? preferences;
   final Future<void> Function()? onCacheWritten;
   final Uri _baseUri;
+  final Duration stationsTimeout;
   final Duration _timeout;
   static const _cacheKey = 'transitsync.schedule_cache.v1';
+
+  String get stationsUrl => _baseUri.resolve('/stations').toString();
 
   static const _stationCodes = {
     'ramses': 'M1-Shohadaa',
     'eg-metro-ramses': 'M1-Shohadaa',
     'osm-node-3605745439': 'ENR-SIDI-GABER',
   };
+
+  Future<List<TransitStation>> getStations() async {
+    final uri = Uri.parse(stationsUrl);
+    debugPrint('Loading stations from $uri');
+
+    final http.Response response;
+    try {
+      response = await _client
+          .get(uri, headers: const {'Accept': 'application/json'})
+          .timeout(stationsTimeout);
+    } on TimeoutException catch (error, stackTrace) {
+      debugPrint(
+        'Loading stations from $uri timed out after '
+        '${stationsTimeout.inSeconds}s: $error\n$stackTrace',
+      );
+      throw ApiException(
+        'The station server at $uri took longer than '
+        '${stationsTimeout.inSeconds} seconds to answer',
+      );
+    } on SocketException catch (error, stackTrace) {
+      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+      throw ApiException('Could not reach the station server at $uri');
+    } on http.ClientException catch (error, stackTrace) {
+      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+      throw ApiException('The station request to $uri failed');
+    }
+
+    if (response.statusCode != 200) {
+      debugPrint(
+        'Loading stations from $uri failed with HTTP '
+        '${response.statusCode}: ${response.body}',
+      );
+      throw ApiException(
+        'The station server at $uri returned HTTP ${response.statusCode}',
+        statusCode: response.statusCode,
+      );
+    }
+
+    try {
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+      if (decoded is! List) {
+        throw const FormatException('stations: expected a JSON list');
+      }
+      final stationsById = <String, TransitStation>{};
+      for (final item in decoded) {
+        if (item is! Map<String, dynamic>) {
+          throw const FormatException(
+            'stations: each item must be a JSON object',
+          );
+        }
+        final station = Map<String, dynamic>.from(item);
+        final name = station['name'];
+        if (name is! String || name.trim().isEmpty) {
+          throw const FormatException('stations: name must not be empty');
+        }
+        station.remove('name');
+        station['name_ar'] ??= name;
+        final parsed = TransitStation.fromJson(station);
+        if (stationsById.containsKey(parsed.id)) {
+          debugPrint('Ignoring duplicate station id "${parsed.id}" from $uri');
+          continue;
+        }
+        stationsById[parsed.id] = parsed;
+      }
+      final stations = stationsById.values.toList(growable: false);
+      debugPrint('Loaded ${stations.length} stations from $uri');
+      return stations;
+    } on Object catch (error, stackTrace) {
+      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+      rethrow;
+    }
+  }
 
   Future<List<BackendTrip>> getTrips(TripQuery query) async {
     final fromCode = _stationCodes[query.fromId] ?? query.fromId;

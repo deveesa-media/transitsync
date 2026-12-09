@@ -126357,20 +126357,6 @@
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10651117398"
     },
     {
-      "id": "osm-node-10678380205",
-      "name_ar": "microbus to Qena - 150 (2/26)",
-      "name_en": "MicroBus to Qena 60 Egp",
-      "city": "Assiut",
-      "country": "EG",
-      "lat": 27.16939,
-      "lng": 31.198626,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10678380205"
-    },
-    {
       "id": "osm-node-10680908401",
       "name_ar": "محطة قطار الفرقة المدرعة الرابعة",
       "name_en": "4th Armored Division Train Station",
@@ -126663,20 +126649,6 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10716612550"
-    },
-    {
-      "id": "osm-node-10718742726",
-      "name_ar": "Microbus station (to Assyut 55egp)",
-      "name_en": "Microbus station (to Assyut 55egp)",
-      "city": "Sohag",
-      "country": "EG",
-      "lat": 26.569369,
-      "lng": 31.680358,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-10718742726"
     },
     {
       "id": "osm-node-10721174545",
@@ -129113,20 +129085,6 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-11463306369"
-    },
-    {
-      "id": "osm-node-11468764953",
-      "name_ar": "Microbus station",
-      "name_en": "Microbus station",
-      "city": "Suez",
-      "country": "EG",
-      "lat": 29.98804,
-      "lng": 32.528698,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-11468764953"
     },
     {
       "id": "osm-node-11478379813",
@@ -152033,20 +151991,6 @@
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-461630451"
     },
     {
-      "id": "osm-node-4621249931",
-      "name_ar": "Aswan bus station and long-distance microbuses",
-      "name_en": "Aswan bus station and long-distance microbuses",
-      "city": "Aswan",
-      "country": "EG",
-      "lat": 24.127244,
-      "lng": 32.896213,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-4621249931"
-    },
-    {
       "id": "osm-node-4621663893",
       "name_ar": "Service Taxi Station",
       "name_en": "Service Taxi Station",
@@ -152073,20 +152017,6 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-4621666790"
-    },
-    {
-      "id": "osm-node-4621674489",
-      "name_ar": "Long-distance Microbus Station",
-      "name_en": "Long-distance Microbus Station",
-      "city": "Qena",
-      "country": "EG",
-      "lat": 26.163485,
-      "lng": 32.694713,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-4621674489"
     },
     {
       "id": "osm-node-4621674490",
@@ -171157,20 +171087,6 @@
       "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6965522204"
     },
     {
-      "id": "osm-node-6970738202",
-      "name_ar": "Sahari Microbus Stop",
-      "name_en": "Sahari Microbus Stop",
-      "city": "Aswan",
-      "country": "EG",
-      "lat": 23.977591,
-      "lng": 32.849924,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-node-6970738202"
-    },
-    {
       "id": "osm-node-697095462",
       "name_ar": "Al Horreya Square (Shorouq City)",
       "name_en": "Al Horreya Square (Shorouq City)",
@@ -182063,20 +181979,6 @@
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1227305591"
     },
     {
-      "id": "osm-way-1231111105",
-      "name_ar": "Microbus Station",
-      "name_en": "Microbus Station",
-      "city": "Cairo",
-      "country": "EG",
-      "lat": 30.049598,
-      "lng": 31.23233,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1231111105"
-    },
-    {
       "id": "osm-way-1231111655",
       "name_ar": "Telephrique",
       "name_en": "Telephrique",
@@ -182719,20 +182621,6 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1413939454"
-    },
-    {
-      "id": "osm-way-1414257449",
-      "name_ar": "موقف ميكروباص هايبر - الشيخ زايد",
-      "name_en": "Hypter One Microbus Station",
-      "city": "Giza",
-      "country": "EG",
-      "lat": 30.029069,
-      "lng": 31.021905,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-way-1414257449"
     },
     {
       "id": "osm-way-1419363983",
@@ -184665,20 +184553,6 @@
       ],
       "source": "osm",
       "source_ref": "osm_egypt_geofabrik_20261123:osm-way-244362451"
-    },
-    {
-      "id": "osm-way-248165305",
-      "name_ar": "موقف الميكروباص الجديد",
-      "name_en": "New microbus station",
-      "city": "Giza",
-      "country": "EG",
-      "lat": 29.968477,
-      "lng": 30.937759,
-      "types": [
-        "bus"
-      ],
-      "source": "osm",
-      "source_ref": "osm_egypt_geofabrik_20261123:osm-way-248165305"
     },
     {
       "id": "osm-way-28800674",

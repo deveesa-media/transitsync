@@ -1,18 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
-import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../config.dart';
 import '../models/trip_feedback.dart';
 
 abstract interface class FeedbackRepository {
   Future<List<TripFeedback>> loadAll();
   Future<void> save(TripFeedback feedback);
   Future<void> submitPending();
+}
+
+abstract interface class FeedbackRemoteStore {
+  Future<void> submit(TripFeedback feedback);
 }
 
 class NotConnectedException implements Exception {
@@ -22,29 +25,120 @@ class NotConnectedException implements Exception {
 }
 
 class FeedbackSubmissionException implements Exception {
-  const FeedbackSubmissionException(this.statusCode, this.responseBody);
+  const FeedbackSubmissionException(this.cause);
 
-  final int statusCode;
-  final String responseBody;
+  final Object cause;
+}
+
+class FirebaseTripFeedbackStore implements FeedbackRemoteStore {
+  FirebaseTripFeedbackStore();
+
+  static const _requestTimeout = Duration(seconds: 20);
+  static const _transientFirebaseErrorCodes = {
+    'deadline-exceeded',
+    'network-request-failed',
+    'unavailable',
+  };
+
+  @override
+  Future<void> submit(TripFeedback feedback) async {
+    if (Firebase.apps.isEmpty) {
+      throw StateError('Firebase is not initialized.');
+    }
+
+    final auth = FirebaseAuth.instance;
+    final firestore = FirebaseFirestore.instance;
+    final User user;
+    try {
+      user =
+          auth.currentUser ??
+          (await auth.signInAnonymously().timeout(_requestTimeout)).user ??
+          (throw StateError('Firebase authentication returned no user.'));
+    } on TimeoutException catch (error) {
+      throw NotConnectedException(error);
+    } on FirebaseAuthException catch (error) {
+      if (_isTransient(error.code)) {
+        throw NotConnectedException(error);
+      }
+      throw FeedbackSubmissionException(error);
+    }
+
+    final email = user.email;
+    final displayName = user.displayName?.trim();
+    final userName = email?.trim().isNotEmpty == true
+        ? email!.trim()
+        : displayName?.isNotEmpty == true
+        ? displayName!
+        : 'Anonymous rider';
+    final reference = firestore.collection('trip_feedback').doc(feedback.id);
+    final data = <String, Object?>{
+      'tripId': feedback.tripId,
+      'tripName': feedback.tripName,
+      'fromStationId': feedback.fromStationId,
+      'toStationId': feedback.toStationId,
+      'stationId': feedback.stationId,
+      'regionId': feedback.regionId,
+      'lineId': feedback.lineId,
+      'rating': feedback.rating,
+      'driverFeedback': feedback.driverFeedback.name,
+      'issue': feedback.issue.name,
+      'note': feedback.note,
+      'userId': user.uid,
+      'userName': userName,
+      'email': email,
+      'createdAt': FieldValue.serverTimestamp(),
+      'submittedAt': FieldValue.serverTimestamp(),
+    };
+
+    try {
+      await firestore
+          .runTransaction<void>((transaction) async {
+            final existing = await transaction.get(reference);
+            if (existing.exists) {
+              final existingData = existing.data();
+              if (existingData?['userId'] == user.uid &&
+                  existingData?['tripId'] == feedback.tripId &&
+                  existingData?['tripName'] == feedback.tripName &&
+                  existingData?['fromStationId'] == feedback.fromStationId &&
+                  existingData?['toStationId'] == feedback.toStationId &&
+                  existingData?['stationId'] == feedback.stationId &&
+                  existingData?['regionId'] == feedback.regionId &&
+                  existingData?['lineId'] == feedback.lineId &&
+                  existingData?['rating'] == feedback.rating &&
+                  existingData?['driverFeedback'] ==
+                      feedback.driverFeedback.name &&
+                  existingData?['issue'] == feedback.issue.name &&
+                  existingData?['note'] == feedback.note &&
+                  existingData?['createdAt'] is Timestamp) {
+                return;
+              }
+              throw StateError(
+                'A different trip feedback record already uses this ID.',
+              );
+            }
+            transaction.set(reference, data);
+          })
+          .timeout(_requestTimeout);
+    } on TimeoutException catch (error) {
+      throw NotConnectedException(error);
+    } on FirebaseException catch (error) {
+      if (_isTransient(error.code)) {
+        throw NotConnectedException(error);
+      }
+      throw FeedbackSubmissionException(error);
+    }
+  }
+
+  bool _isTransient(String code) => _transientFirebaseErrorCodes.contains(code);
 }
 
 class LocalFeedbackRepository implements FeedbackRepository {
-  LocalFeedbackRepository(
-    this._preferences, {
-    http.Client? client,
-    String? baseUrl,
-  }) : _client = client ?? http.Client(),
-       _ratingsUri = Uri.parse(
-         baseUrl ?? getBaseUrl(),
-       ).resolve('/api/ratings');
+  LocalFeedbackRepository(this._preferences, {FeedbackRemoteStore? remoteStore})
+    : _remoteStore = remoteStore ?? FirebaseTripFeedbackStore();
 
   static const _storageKey = 'passenger.feedbackQueue.v1';
-  static const _userIdKey = 'passenger.feedbackUserId.v1';
-  static const _requestTimeout = Duration(seconds: 20);
-
   final SharedPreferences _preferences;
-  final http.Client _client;
-  final Uri _ratingsUri;
+  final FeedbackRemoteStore _remoteStore;
   Future<void>? _submission;
 
   @override
@@ -71,11 +165,7 @@ class LocalFeedbackRepository implements FeedbackRepository {
       throw StateError('Feedback ${feedback.id} is already queued.');
     }
     queue.add(feedback);
-    final saved = await _preferences.setString(
-      _storageKey,
-      jsonEncode(queue.map((item) => item.toJson()).toList()),
-    );
-    if (!saved) throw StateError('Could not save feedback locally.');
+    await _saveQueue(queue);
   }
 
   @override
@@ -93,76 +183,9 @@ class LocalFeedbackRepository implements FeedbackRepository {
 
   Future<void> _flushPending() async {
     final pending = await loadAll();
-    if (pending.isEmpty) return;
-    final userId = await _getOrCreateUserId();
     for (final feedback in pending) {
-      await _submit(feedback, userId);
+      await _remoteStore.submit(feedback);
       await _remove(feedback.id);
-    }
-  }
-
-  Future<String> _getOrCreateUserId() async {
-    final existing = _preferences.getString(_userIdKey);
-    if (existing != null && existing.isNotEmpty) return existing;
-    final userId = 'user_${DateTime.now().microsecondsSinceEpoch}';
-    if (!await _preferences.setString(_userIdKey, userId)) {
-      throw StateError('Could not save the feedback user ID.');
-    }
-    return userId;
-  }
-
-  Future<void> _submit(TripFeedback feedback, String userId) async {
-    final payload = {
-      'ratingId': feedback.id,
-      'tripId': feedback.tripId.isEmpty
-          ? '${feedback.fromStationId}>${feedback.toStationId}'
-          : feedback.tripId,
-      'tripName': feedback.tripName.isEmpty
-          ? '${feedback.fromStationId} → ${feedback.toStationId}'
-          : feedback.tripName,
-      'rating': feedback.rating,
-      'notes': feedback.note,
-      'stationId': feedback.stationId,
-      'issue': feedback.issue.name,
-      'userId': feedback.userId.isEmpty ? userId : feedback.userId,
-      'createdAt': feedback.createdAt.toUtc().toIso8601String(),
-    };
-
-    final http.Response response;
-    try {
-      response = await _client
-          .post(
-            _ratingsUri,
-            headers: const {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: jsonEncode(payload),
-          )
-          .timeout(_requestTimeout);
-    } on TimeoutException catch (error, stackTrace) {
-      debugPrint('Submitting trip feedback timed out: $error\n$stackTrace');
-      throw NotConnectedException(error);
-    } on SocketException catch (error, stackTrace) {
-      debugPrint('Submitting trip feedback failed: $error\n$stackTrace');
-      throw NotConnectedException(error);
-    } on http.ClientException catch (error, stackTrace) {
-      debugPrint('Submitting trip feedback failed: $error\n$stackTrace');
-      throw NotConnectedException(error);
-    }
-
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      debugPrint(
-        'Submitting trip feedback failed: HTTP ${response.statusCode}: '
-        '${response.body}',
-      );
-      throw FeedbackSubmissionException(response.statusCode, response.body);
-    }
-    final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    if (decoded is! Map<String, dynamic> ||
-        decoded['status'] is! String ||
-        decoded['rating'] is! Map<String, dynamic>) {
-      throw const FormatException('Invalid ratings API response.');
     }
   }
 
@@ -170,9 +193,13 @@ class LocalFeedbackRepository implements FeedbackRepository {
     final remaining = (await loadAll())
         .where((feedback) => feedback.id != id)
         .toList(growable: false);
+    await _saveQueue(remaining);
+  }
+
+  Future<void> _saveQueue(List<TripFeedback> queue) async {
     final saved = await _preferences.setString(
       _storageKey,
-      jsonEncode(remaining.map((feedback) => feedback.toJson()).toList()),
+      jsonEncode(queue.map((feedback) => feedback.toJson()).toList()),
     );
     if (!saved) throw StateError('Could not update the feedback queue.');
   }

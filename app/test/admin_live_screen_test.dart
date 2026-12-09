@@ -1,12 +1,18 @@
 import 'dart:async';
 
 import 'package:app/admin/admin_live_service.dart';
+import 'package:app/admin/admin_transit_catalog.dart';
 import 'package:app/admin/screens/admin_shell.dart';
 import 'package:app/admin/screens/overview_screen.dart';
+import 'package:app/admin/screens/reports_screen.dart';
+import 'package:app/admin/widgets/admin_page.dart';
+import 'package:app/core/models/admin_trip_feedback.dart';
 import 'package:app/core/models/rating_record.dart';
 import 'package:app/core/providers/admin_live_provider.dart';
 import 'package:app/core/providers/admin_ratings_provider.dart';
+import 'package:app/core/providers/firestore_trip_feedback_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
+import 'package:app/admin/firestore_admin_provider.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +21,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  const catalog = AdminTransitCatalog(
+    metrics: AdminTransitMetrics(
+      stationCount: 973,
+      trainPairCount: 625,
+      verifiedFareCount: 6,
+      verifiedCoordinateCount: 58,
+      coordinateTarget: 221,
+      todoManualCount: 125,
+    ),
+    stations: [],
+    missingCoordinates: [],
+  );
 
   testWidgets('shows live report updates with a red new badge and note', (
     tester,
@@ -39,14 +58,30 @@ void main() {
       note: 'التأخير مستمر',
       reportedAt: timestamp,
     );
+    final firestoreRating = AdminTripFeedback(
+      documentId: 'trip-feedback-1',
+      tripId: 'minya:cairo:123',
+      tripName: 'المنيا → القاهرة',
+      rating: 4,
+      userName: 'rider@example.com',
+      email: 'rider@example.com',
+      note: 'رحلة جيدة',
+      submittedAt: timestamp,
+    );
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          adminTransitCatalogProvider.overrideWith((ref) async => catalog),
           sharedPreferencesProvider.overrideWithValue(preferences),
+          adminLiveServerConfiguredProvider.overrideWith((ref) => true),
           adminLiveEventsProvider.overrideWith((ref) => Stream.value([event])),
           adminAiReportsProvider.overrideWith((ref) async => [report]),
           adminRatingsProvider.overrideWith((ref) async => <RatingRecord>[]),
+          firestoreTripFeedbackProvider.overrideWith(
+            (ref) => Stream.value([firestoreRating]),
+          ),
+          firestoreAdminTripCountProvider.overrideWith((ref) async => 0),
         ],
         child: const MaterialApp(
           locale: Locale('ar'),
@@ -58,20 +93,36 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('بلاغ رحلة جديد'), findsOneWidget);
+    expect(find.text('بلاغات الرحلات والتأخير'), findsOneWidget);
     expect(find.text('جديد'), findsOneWidget);
     expect(find.text('تأخير مُبلغ عنه: مغاغة → القاهرة'), findsOneWidget);
     expect(find.text('التأخير مستمر'), findsOneWidget);
-    expect(find.byType(Badge), findsOneWidget);
+    expect(find.text('المنيا → القاهرة'), findsOneWidget);
+    expect(find.textContaining('minya:cairo:123'), findsOneWidget);
+    expect(find.textContaining('rider@example.com'), findsOneWidget);
+    expect(find.textContaining('4/5'), findsOneWidget);
+    expect(find.textContaining('رحلة جيدة'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('لا توجد بيانات مقارنة'), findsNothing);
+    final liveRatingBadge = find.ancestor(
+      of: find.text('جديد'),
+      matching: find.byType(Badge),
+    );
+    expect(liveRatingBadge, findsOneWidget);
+    final badge = tester.widget<Badge>(liveRatingBadge);
     expect(
-      tester.widget<Badge>(find.byType(Badge)).backgroundColor,
-      Colors.red,
+      badge.backgroundColor,
+      Theme.of(tester.element(liveRatingBadge)).colorScheme.error,
     );
   });
 
   testWidgets('new Minya rating appears on the live admin overview', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     final events = StreamController<List<AdminLiveEvent>>();
@@ -92,7 +143,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          adminTransitCatalogProvider.overrideWith((ref) async => catalog),
           sharedPreferencesProvider.overrideWithValue(preferences),
+          adminLiveServerConfiguredProvider.overrideWith((ref) => true),
           adminLiveEventsProvider.overrideWith((ref) => events.stream),
           adminAiReportsProvider.overrideWith((ref) async => []),
           adminRatingsProvider.overrideWith((ref) async {
@@ -109,6 +162,17 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.byType(BottomNavigationBar), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('admin_web_header')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey<String>('admin_sidebar')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const ValueKey<String>('admin_sidebar'))).width,
+      260,
+    );
+    expect(find.text('المحطات'), findsWidgets);
     expect(find.text('المنيا → القاهرة'), findsNothing);
 
     events.add([
@@ -127,10 +191,109 @@ void main() {
     expect(ratingLoads, greaterThanOrEqualTo(2));
     expect(find.text('المنيا → القاهرة'), findsOneWidget);
     expect(find.textContaining('تأخير شديد'), findsOneWidget);
-    expect(find.byType(Badge), findsOneWidget);
+    final liveRatingBadge = find.ancestor(
+      of: find.text('جديد'),
+      matching: find.byType(Badge),
+    );
+    expect(liveRatingBadge, findsOneWidget);
+    final badge = tester.widget<Badge>(liveRatingBadge);
     expect(
-      tester.widget<Badge>(find.byType(Badge)).backgroundColor,
-      Colors.red,
+      badge.backgroundColor,
+      Theme.of(tester.element(liveRatingBadge)).colorScheme.error,
+    );
+  });
+
+  testWidgets('unconfigured live server shows a neutral disabled notice', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    const disabledMessage = 'التحديثات الحية غير مفعّلة حاليا.';
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          adminTransitCatalogProvider.overrideWith((ref) async => catalog),
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          firestoreAdminTripCountProvider.overrideWith((ref) async => 0),
+        ],
+        child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AdminShell(location: '/overview', child: OverviewScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final overviewNotices = find.text(disabledMessage);
+    expect(overviewNotices, findsNWidgets(2));
+    for (var index = 0; index < 2; index++) {
+      final notice = overviewNotices.at(index);
+      final element = tester.element(notice);
+      expect(
+        tester.widget<Text>(notice).style?.color,
+        Theme.of(element).colorScheme.onSurfaceVariant,
+      );
+    }
+
+    await tester.pumpWidget(
+      ProviderScope(
+        key: const ValueKey<String>('reports-screen-scope'),
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ReportsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(disabledMessage), findsOneWidget);
+  });
+
+  testWidgets('admin scroll viewport spans the screen and uses a thin thumb', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AdminShell(
+            location: '/overview',
+            child: AdminPage(
+              title: 'صفحة اختبار',
+              children: [SizedBox(height: 1800)],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final pageScrollView = find.byType(SingleChildScrollView).first;
+    expect(tester.getSize(pageScrollView).width, greaterThan(1200));
+    expect(
+      Directionality.of(tester.element(pageScrollView)),
+      TextDirection.rtl,
+    );
+
+    final scrollbarTheme = Theme.of(tester.element(pageScrollView))
+        .scrollbarTheme;
+    expect(scrollbarTheme.thickness?.resolve({}), 4);
+    expect(scrollbarTheme.trackVisibility?.resolve({}), isFalse);
+    expect(
+      scrollbarTheme.thumbColor?.resolve({}),
+      isNot(Theme.of(tester.element(pageScrollView)).colorScheme.primary),
     );
   });
 }

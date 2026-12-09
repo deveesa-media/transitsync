@@ -20,6 +20,7 @@ class AppMapStation {
     required this.longitude,
     required this.mode,
     this.crowdStatus,
+    this.approximate,
   });
 
   final String id;
@@ -29,6 +30,7 @@ class AppMapStation {
   final double longitude;
   final String mode;
   final String? crowdStatus;
+  final bool? approximate;
 }
 
 class AppMapRoute {
@@ -60,6 +62,7 @@ class AppMapControllerStore {
     await controller.animateCamera(
       center: Position(longitude, latitude),
       zoom: zoom,
+      nativeDuration: Duration.zero,
     );
   }
 
@@ -70,7 +73,7 @@ class AppMapControllerStore {
     await controller.animateCamera(
       center: camera.center,
       zoom: (camera.zoom + delta).clamp(3.0, 19.0).toDouble(),
-      nativeDuration: const Duration(milliseconds: 350),
+      nativeDuration: Duration.zero,
     );
   }
 }
@@ -375,6 +378,7 @@ class _AppMapState extends State<AppMap> {
   Future<bool> _installSources(StyleController style) async {
     final stationData = _stationGeoJson(widget.stations, _zoom);
     final routeData = _routeGeoJson(widget.routes);
+    final approximateLocationLabel = context.l10n.mapApproximateLocationPending;
     try {
       await style.addSource(GeoJsonSource(id: _sourceId, data: stationData));
       await style.addLayer(
@@ -399,34 +403,49 @@ class _AppMapState extends State<AppMap> {
               6,
             ],
             'circle-color': [
-              'match',
-              ['get', 'crowdStatus'],
-              'good',
-              '#2E7D32',
-              'warning',
-              '#FBC02D',
-              'bad',
-              '#D32F2F',
+              'case',
+              [
+                '==',
+                ['get', 'approximate'],
+                true,
+              ],
+              '#F59E0B',
+              [
+                '==',
+                ['get', 'approximate'],
+                false,
+              ],
+              '#2F80ED',
               [
                 'match',
-                ['get', 'mode'],
-                'user',
-                '#2F80ED',
-                'metro',
-                '#E53935',
-                'train',
-                '#EF6C00',
-                'monorail',
-                '#7E57C2',
-                'electric_train',
+                ['get', 'crowdStatus'],
+                'good',
                 '#2E7D32',
-                'brt',
-                '#1976D2',
-                'tram',
+                'warning',
                 '#FBC02D',
-                'meeting',
-                '#1A1A1A',
-                AppColors.tealHex,
+                'bad',
+                '#D32F2F',
+                [
+                  'match',
+                  ['get', 'mode'],
+                  'user',
+                  '#2F80ED',
+                  'metro',
+                  '#E53935',
+                  'train',
+                  '#EF6C00',
+                  'monorail',
+                  '#7E57C2',
+                  'electric_train',
+                  '#2E7D32',
+                  'brt',
+                  '#1976D2',
+                  'tram',
+                  '#FBC02D',
+                  'meeting',
+                  '#1A1A1A',
+                  AppColors.tealHex,
+                ],
               ],
             ],
             'circle-stroke-width': 2,
@@ -454,13 +473,34 @@ class _AppMapState extends State<AppMap> {
               ],
               ['get', 'label'],
               [
-                'format',
-                ['get', primaryNameKey],
-                {'font-scale': 1.0},
-                '\n',
-                {},
-                ['get', secondaryNameKey],
-                {'font-scale': 0.75},
+                'case',
+                [
+                  '==',
+                  ['get', 'approximate'],
+                  true,
+                ],
+                [
+                  'format',
+                  ['get', primaryNameKey],
+                  {'font-scale': 1.0},
+                  '\n',
+                  {},
+                  ['get', secondaryNameKey],
+                  {'font-scale': 0.75},
+                  '\n',
+                  {},
+                  approximateLocationLabel,
+                  {'font-scale': 0.75},
+                ],
+                [
+                  'format',
+                  ['get', primaryNameKey],
+                  {'font-scale': 1.0},
+                  '\n',
+                  {},
+                  ['get', secondaryNameKey],
+                  {'font-scale': 0.75},
+                ],
               ],
             ],
             'text-font': [
@@ -677,6 +717,7 @@ class _AppMapState extends State<AppMap> {
           'nameArabic': first.nameArabic,
           'nameLatin': first.nameLatin,
           'crowdStatus': isCluster ? null : first.crowdStatus,
+          'approximate': isCluster ? null : first.approximate,
         },
         'geometry': {
           'type': 'Point',

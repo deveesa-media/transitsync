@@ -43,6 +43,8 @@ class LocationService {
       return LocationPermissionResult.granted;
     } on PlatformException {
       return LocationPermissionResult.unavailable;
+    } on MissingPluginException {
+      return LocationPermissionResult.unavailable;
     }
   }
 

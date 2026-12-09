@@ -15,3 +15,11 @@ int parseClock(String value) {
   }
   return int.parse(parts[0]) * 60 + int.parse(parts[1]);
 }
+
+String formatDuration(int minutes) {
+  if (minutes < 0) {
+    throw ArgumentError.value(minutes, 'minutes', 'Must not be negative.');
+  }
+  if (minutes < 60) return '${minutes}m';
+  return '${minutes ~/ 60}h ${minutes % 60}m';
+}

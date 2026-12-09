@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "dataset_id": "transitsync-alexandria",
+    "governorate_id": "alexandria",
+    "generated_at": "2026-12-09",
+    "counts": {
+      "stations": 2,
+      "lines": 2,
+      "routes": 2,
+      "trips": 0
+    },
+    "notes": [
+      "Alexandria entries are demo data used only to verify lazy-loading; they are not official transit data.",
+      "Tram and microbus fares, durations, operating windows, and headways are estimates pending official confirmation."
+    ]
+  },
+  "stations": [
+    {
+      "id": "station-034",
+      "name_ar": "المنشية",
+      "name_en": "El Manshiya",
+      "city": "Alexandria",
+      "country": "EG",
+      "lat": 31.200002,
+      "lng": 29.890725,
+      "types": ["tram", "bus"],
+      "source": "unknown",
+      "source_ref": "estimated-local-service",
+      "governorate": "الإسكندرية",
+      "last_updated": "2026-12-09"
+    },
+    {
+      "id": "csv_station_9251c247522faec542cc4ee3206a",
+      "name_ar": "سيدي جابر",
+      "name_en": "Sidi Gaber",
+      "city": "Alexandria",
+      "country": "EG",
+      "lat": 31.21911,
+      "lng": 29.94409,
+      "types": ["tram", "bus"],
+      "source": "unknown",
+      "source_ref": "estimated-local-service",
+      "governorate": "الإسكندرية",
+      "last_updated": "2026-12-09"
+    }
+  ],
+  "lines": [
+    {
+      "id": "alexandria-tram",
+      "name_ar": "ترام الإسكندرية",
+      "name_en": "Alexandria Tram",
+      "transport_type": "tram",
+      "company": "Alexandria transit",
+      "city": "Alexandria",
+      "country": "EG",
+      "station_ids": ["station-034", "csv_station_9251c247522faec542cc4ee3206a"],
+      "source": "unknown",
+      "source_ref": "estimated-local-service"
+    },
+    {
+      "id": "alexandria-microbus",
+      "name_ar": "ميكروباص المنشية - سيدي جابر",
+      "name_en": "Mansheya - Sidi Gaber microbus",
+      "transport_type": "bus",
+      "company": "Local microbus",
+      "city": "Alexandria",
+      "country": "EG",
+      "station_ids": ["station-034", "csv_station_9251c247522faec542cc4ee3206a"],
+      "source": "unknown",
+      "source_ref": "estimated-local-service"
+    }
+  ],
+  "routes": [
+    {
+      "id": "alexandria-tram-mansheya-sidi-gaber",
+      "line_id": "alexandria-tram",
+      "from_station_id": "station-034",
+      "to_station_id": "csv_station_9251c247522faec542cc4ee3206a",
+      "transport_type": "tram",
+      "company": "Alexandria transit",
+      "departure": "09:00",
+      "arrival": "09:30",
+      "headway_min": 10,
+      "source": "unknown",
+      "source_ref": "estimated-local-service"
+    },
+    {
+      "id": "alexandria-microbus-mansheya-sidi-gaber",
+      "line_id": "alexandria-microbus",
+      "from_station_id": "station-034",
+      "to_station_id": "csv_station_9251c247522faec542cc4ee3206a",
+      "transport_type": "bus",
+      "company": "Local microbus",
+      "departure": "09:00",
+      "arrival": "09:23",
+      "headway_min": 5,
+      "source": "unknown",
+      "source_ref": "estimated-local-service"
+    }
+  ],
+  "trips": [],
+  "journey_routes": [
+    {
+      "id": "alexandria-tram-mansheya-sidi-gaber",
+      "from_station_id": "station-034",
+      "to_station_id": "csv_station_9251c247522faec542cc4ee3206a",
+      "mode": "tram_ferry",
+      "line": "Alexandria Tram",
+      "price_egp": 5,
+      "duration_minutes": 30,
+      "first_trip": "05:30",
+      "last_trip": "23:00",
+      "frequency_minutes": 10,
+      "verification_status": "estimated",
+      "source_ref": "estimated-local-service"
+    },
+    {
+      "id": "alexandria-microbus-mansheya-sidi-gaber",
+      "from_station_id": "station-034",
+      "to_station_id": "csv_station_9251c247522faec542cc4ee3206a",
+      "mode": "bus_brt",
+      "line": "Mansheya - Sidi Gaber microbus",
+      "price_egp": 12,
+      "duration_minutes": 23,
+      "first_trip": "05:00",
+      "last_trip": "23:00",
+      "frequency_minutes": 5,
+      "verification_status": "estimated",
+      "source_ref": "estimated-local-service"
+    }
+  ]
+}

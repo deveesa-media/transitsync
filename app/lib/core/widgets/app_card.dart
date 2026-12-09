@@ -104,10 +104,7 @@ class AppCard extends StatelessWidget {
         child: ClipRRect(borderRadius: radius, child: content),
       ),
     );
-    final scalableCard = TapScale(
-      enabled: onTap != null && !disableTapAnimation,
-      child: card,
-    );
+    final scalableCard = TapScale(child: card);
     final index = AppMotionScope.indexFor(context, this);
     return StaggeredCard(
       identity: 'app-card-$index',

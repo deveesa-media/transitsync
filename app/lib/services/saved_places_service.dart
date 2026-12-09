@@ -30,46 +30,23 @@ class SavedPlacesService {
 
   final SharedPreferences? _preferences;
 
-  Future<SharedPreferences> get _prefs =>
-      _preferences == null
-          ? SharedPreferences.getInstance()
-          : Future.value(_preferences);
+  Future<SharedPreferences> get _prefs => _preferences == null
+      ? SharedPreferences.getInstance()
+      : Future.value(_preferences);
 
   Future<List<SavedPlace>> getAll() async {
     final prefs = await _prefs;
     final raw = prefs.getString(key);
-    if (raw == null || raw.isEmpty) {
-      final seeded = [
-        SavedPlace(
-          id: 'home',
-          name: 'Home',
-          address: '',
-          lat: 0,
-          lng: 0,
-          type: PlaceType.home,
-          createdAt: DateTime.now(),
-        ),
-        SavedPlace(
-          id: 'work',
-          name: 'Work',
-          address: '',
-          lat: 0,
-          lng: 0,
-          type: PlaceType.work,
-          createdAt: DateTime.now(),
-        ),
-      ];
-      await _save(seeded);
-      return seeded;
-    }
+    if (raw == null || raw.isEmpty) return <SavedPlace>[];
     final decoded = jsonDecode(raw) as List<dynamic>;
     return decoded
         .map((item) => SavedPlace.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 
-  Future<List<SavedPlace>> getCustom() async =>
-      (await getAll()).where((place) => place.type == PlaceType.custom).toList();
+  Future<List<SavedPlace>> getCustom() async => (await getAll())
+      .where((place) => place.type == PlaceType.custom)
+      .toList();
 
   Future<SavedPlace?> getById(String id) async {
     for (final place in await getAll()) {

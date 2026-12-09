@@ -25,6 +25,7 @@ class _TrustedContactsSettingsState
     if (!preferences.trustedContactsConsent) {
       final consent = await showDialog<bool>(
         context: context,
+        animationStyle: AnimationStyle.noAnimation,
         builder: (dialogContext) => AlertDialog(
           title: Text(l10n.trustedContactsConsentTitle),
           content: Text(l10n.trustedContactsConsentDescription),
@@ -52,6 +53,7 @@ class _TrustedContactsSettingsState
     if (!mounted) return;
     final contact = await showDialog<TrustedContact>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (_) => _TrustedContactDialog(existing: existing),
     );
     if (contact == null || !mounted) return;
@@ -72,6 +74,7 @@ class _TrustedContactsSettingsState
     final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.trustedContactsDeleteTitle),
         content: Text(l10n.trustedContactsDeleteConfirmation),
@@ -102,6 +105,7 @@ class _TrustedContactsSettingsState
     final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: AnimationStyle.noAnimation,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.trustedContactsRevokeTitle),
         content: Text(l10n.trustedContactsRevokeConfirmation),
