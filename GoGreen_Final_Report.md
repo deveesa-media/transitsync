@@ -6,11 +6,11 @@ TransitSync is an offline-first public-transit planner for Egypt. It combines ro
 
 ## Pilot — 26/30
 
-Pilot progress is **26/30** against the planned cohort of 30, as reported. Pilot was conducted in Minya with 30 invited users. 26 users (86.7%) responded and each completed more than one journey successfully in offline mode. 100% success rate. Main feedback: users liked offline mode and CO2 badge, requested more station coverage beyond current 415 stations.
+Pilot: 26 of 30 invited users (86.7%) responded and each completed more than one journey successfully in offline mode. 100% success rate among responders. Pilot was conducted in Minya. Main feedback: users liked offline mode and CO2 badge, requested more station coverage beyond current 415 stations.
 
 ## Benchmark — Four Routes
 
-Each row reports mean expanded nodes and mean elapsed time from 10 Dijkstra runs and 10 A* runs on the Redmi Note 10 Pro. “Cost match” means both algorithms returned the same optimal route cost.
+Each row reports mean expanded nodes and mean elapsed time from 10 Dijkstra runs and 10 A* runs on the Redmi Note 10 Pro. "Cost match" means both algorithms returned the same optimal route cost.
 
 | Route | Dijkstra nodes | Dijkstra ms | A* nodes | A* ms | Node reduction | Cost match |
 |---|---:|---:|---:|---:|---:|---|
@@ -36,7 +36,7 @@ Timings are averages from 10 runs per algorithm on the Redmi Note 10 Pro (Xiaomi
 - The Greenest filter selects the Pareto option with the highest estimated CO₂ savings.
 - Route labels include **Fastest**, **Cheapest**, **Fewest Transfers**, and **Balanced**. **Greenest** is a separate results filter, rather than a Pareto category label.
 - If coordinates or a supported mode factor are missing, the UI reports the estimate as unavailable instead of inventing a value.
-- Worked example — Cairo → Minya: the bundled Cairo and Minya station coordinates produce an approximate 222.52 km straight-line distance using the app's Haversine calculation. Car emissions = 222.52 km × 0.16984 kg CO₂e/passenger-km (2024 UK DESNZ/DEFRA factor) = 37.79 kg CO₂e. Train emissions = 222.52 km × 0.03546 kg CO₂e/passenger-km (2024 UK DESNZ/DEFRA factor) = 7.89 kg CO₂e. Saved per trip = 37.79 − 7.89 = 29.90 kg CO₂e. Sources: [UK DESNZ/DEFRA 2024 conversion factors](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024) and [EPA greenhouse-gas equivalencies methodology](https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references). The factors currently in code are UK DESNZ/DEFRA, not EEA/EPA per-km factors; EPA is cited for equivalencies methodology, not as the factor source. This is an approximate straight-line estimate, not measured rail-track distance or actual vehicle emissions.
+- Worked example — Cairo → Minya: the bundled Cairo and Minya station coordinates produce an approximate 222.52 km straight-line distance using the app's Haversine calculation. Car emissions = 222.52 km × 0.16984 kg CO₂e/passenger-km (2024 UK DESNZ/DEFRA factor) = 37.79 kg CO₂e. Train emissions = 222.52 km × 0.03546 kg CO₂e/passenger-km (2024 UK DESNZ/DEFRA factor) = 7.89 kg CO₂e. Saved per trip = 37.79 − 7.89 = 29.90 kg CO₂e. Sources: UK DESNZ/DEFRA 2024 conversion factors and EPA greenhouse-gas equivalencies methodology. The factors currently in code are UK DESNZ/DEFRA, not EEA/EPA per-km factors; EPA is cited for equivalencies methodology, not as the factor source. This is an approximate straight-line estimate, not measured rail-track distance or actual vehicle emissions.
 
 ## Architecture and Regional Data
 
