@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../localization/app_languages.dart';
+import '../utils/context_extensions.dart';
 import 'option_tile.dart';
 
 class LanguagePickerOptions extends StatelessWidget {
@@ -29,7 +30,8 @@ class LanguagePickerOptions extends StatelessWidget {
       ),
       for (final language in appLanguages)
         OptionTile(
-          label: language.name,
+          key: ValueKey<String>('language_picker_${language.code}'),
+          label: appLanguageLabel(context.l10n, language.code),
           icon: Icons.translate,
           selected: selectedLanguageCode == language.code,
           onTap: () => onChanged(Locale(language.code)),

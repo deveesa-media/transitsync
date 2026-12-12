@@ -12,7 +12,7 @@
   "crowdNoBetterStation": "This is the best available station.",
   "transportCompareTitle": "Compare transport",
   "transportTrain": "Train",
-  "transportBus": "Bus",
+  "transportMetro": "Metro",
   "transportCompareFare": "Verified fare: {amount} {currency}",
   "@transportCompareFare": { "placeholders": { "amount": { "type": "String" }, "currency": { "type": "String" } } },
   "transportCompareNoFare": "Price unavailable",
@@ -22,8 +22,6 @@
   "transportCompareRecommendation": "[AI] Recommendation: {mode} — {reason}",
   "@transportCompareRecommendation": { "placeholders": { "mode": { "type": "String" }, "reason": { "type": "String" } } },
   "transportCompareReason": "Lowest verified fare with a verified schedule",
-  "stationBusName": "Bus station",
-  "stationTramName": "Tram station",
   "stationMetroName": "Metro station",
   "optionTileMissingTitle": "Missing title",
   "@@locale": "en",
@@ -71,7 +69,6 @@
   "@mapPartialStationsNotice": {
     "placeholders": { "count": { "type": "int" } }
   },
-  "mapFilterTram": "Tram",
   "mapNoStationsForType": "No {mode} stations in {city}.",
   "@mapNoStationsForType": {
     "placeholders": {
@@ -87,19 +84,11 @@
   "appName": "TransitSync",
   "loading": "Loading…",
   "errorTitle": "Something went wrong",
-  "errorBody": "Please check your internet connection and try again.",
+  "errorBody": "Could not load this data. Please try again.",
   "tripsServerUnavailable": "The trip service is not responding. Please try again.",
   "tripsApiError": "The trip service returned an error. Please try again.",
   "retry": "Try again",
   "retryStations": "Try again",
-  "stationsConnectionFailed": "Can't reach the server at {url}. Make sure your computer and phone are on the same Wi-Fi and the backend is running.",
-  "@stationsConnectionFailed": {
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    }
-  },
   "stationsLoadedCount": "{count} stations loaded",
   "@stationsLoadedCount": {
     "placeholders": {
@@ -167,11 +156,21 @@
   "fastestTag": "Fastest",
   "paretoCheapest": "Cheapest",
   "paretoGreenest": "Greenest",
+  "paretoFastAndCheap": "Fast and cheap",
+  "aiChatPreferenceLabel": "Preference: {preference}",
+  "@aiChatPreferenceLabel": { "placeholders": { "preference": { "type": "String" } } },
+  "resultsRouteSemantics": "Route result, {category}, {duration}",
+  "@resultsRouteSemantics": { "placeholders": { "category": { "type": "String" }, "duration": { "type": "String" } } },
+  "resultsRouteDuration": "{minutes} minutes",
+  "@resultsRouteDuration": { "placeholders": { "minutes": { "type": "String" } } },
+  "resultsPredictedEta": "Predicted: {minutes} minutes based on your trip history",
+  "@resultsPredictedEta": { "placeholders": { "minutes": { "type": "String" } } },
   "paretoFewestTransfers": "Fewest transfers",
   "paretoBalanced": "Balanced",
   "noTrips": "No trips found. Try another time.",
   "journeyNoRoute": "No route is available for this trip.",
   "journeyTotalPrice": "Total price: EGP {price}",
+  "journeyPriceUpdated": "Price updated",
   "journeyOfflinePrice": "Offline FINAL price",
   "@journeyTotalPrice": { "placeholders": { "price": { "type": "String" } } },
   "journeyTotalDuration": "Total time: {duration}",
@@ -255,7 +254,6 @@
     }
   },
   "modeMetro": "Metro",
-  "modeBus": "Bus",
   "modeWalk": "Walk",
   "legInstruction": "Take the {mode} {line} from {origin} to {destination}",
   "@legInstruction": {
@@ -290,6 +288,11 @@
   "themeDark": "Night mode",
   "language": "Language",
   "languageSystem": "Phone language",
+  "languageOptionArabic": "Arabic",
+  "languageOptionEnglish": "English",
+  "languageOptionFrench": "French",
+  "languageOptionGerman": "German",
+  "languageOptionItalian": "Italian",
   "largeText": "Large text",
   "largeTextHint": "Makes text bigger everywhere",
   "adminTitle": "TransitSync Admin",
@@ -524,8 +527,6 @@
   "mapSourceOsm": "OpenStreetMap · community",
   "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "No verified timetable data is available yet, so trip results cannot be displayed.",
-  "modeTram": "Tram",
-  "modeFerry": "Ferry",
   "onboardingTitle": "Set up TransitSync",
   "onboardingIntro": "Choose the options that make your trips easier. You can change them later in Settings.",
   "onboardingLanguageTitle": "Choose your language",
@@ -573,7 +574,6 @@
   "adminTextScaleExtraLarge": "Extra large",
   "settingsWalking": "Walking preferences",
   "resetOnboarding": "Run setup again",
-  "debugResetOnboardingShowLogs": "Reset Onboarding + Show Logs",
   "offlineBannerText": "You’re offline. Using saved transit data.",
   "offlineBannerUpdated": "Offline mode - last updated: {time}",
   "@offlineBannerUpdated": { "placeholders": { "time": { "type": "String" } } },
@@ -1145,6 +1145,7 @@
   "feedbackSubmitFailure": "Feedback is saved on this device, but could not be sent to admin.",
   "feedbackSubmitted": "Your feedback was submitted successfully.",
   "adminRatingsTitle": "Trip ratings",
+  "adminPassengerRatingsTitle": "Ratings",
   "adminRatingsEmpty": "No trip ratings have been submitted yet.",
   "adminRatingTripLabel": "Trip",
   "adminRatingDateLabel": "Submitted",
@@ -1503,7 +1504,8 @@
   "adminUrbanDeleteStationConfirm": "Remove \"{name}\" from this line?",
   "adminUrbanLatitudeOptional": "Latitude (optional)",
   "adminUrbanLongitudeOptional": "Longitude (optional)",
-  "adminUrbanTimeFormat": "HH:MM",
+  "adminUrbanTimeFormat": "14:30",
+  "adminDemoLoginLabel": "Demo Admin - No Login Needed",
   "adminMetroPreviewLoadError": "Could not load the unified source data.",
   "adminMetroPreviewTitle": "Metro data preview",
   "adminPreviewOnly": "Preview only",
@@ -1537,11 +1539,11 @@
   "adminMetroStationTransfer": "Transfer: {transfer}",
   "adminMetroStationVerified": "Verified",
   "adminMetroStationUnverifiedEstimate": "Unverified - estimated",
-  "adminMetroLineOneRoute": "Line 1 - حلوان - المرج الجديدة",
-  "adminMetroLineTwoRoute": "Line 2 - شبرا الخيمة - المنيب",
-  "adminMetroLineThreeRoute": "Line 3 - عدلي منصور - جامعة القاهرة / الكيت كات",
+  "adminMetroLineOneRoute": "Line 1 - Helwan - New Marg",
+  "adminMetroLineTwoRoute": "Line 2 - Shubra El-Kheima - El-Mounib",
+  "adminMetroLineThreeRoute": "Line 3 - Adly Mansour - Cairo University / Kit Kat",
   "adminMetroLineTitle": "{route} ({count} stations)",
-  "adminMetroLineThreeBranches": "Rod El-Farag branch: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nCairo University branch: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.",
+  "adminMetroLineThreeBranches": "Rod El-Farag branch: Kit Kat, Sudan, Imbaba, El Bohy, Arab El Qawmia, Ring Road, Rod El-Farag.\nCairo University branch: Kit Kat, Tewfikeya, Wadi El Nile, League of Arab States, Bolak El Dakrour, Cairo University.",
   "adminMetroJourneySummary": "From {from} to {to} = {count} stations = {fare}",
   "adminMetroEstimatedLabel": "Estimated",
   "adminMetroFareBandFare": "{price} EGP",
@@ -1680,7 +1682,7 @@
   "@mapNearestTripInfo": { "placeholders": { "time": { "type": "String" }, "destination": { "type": "String" } } },
   "mapTimeUnspecified": "Time not specified",
   "historicalScheduleNotice": "These times come from historical schedules and may differ from today's timetable.",
-  "aiChatStartRequired": "Enter the starting city and destination.",
+  "aiChatStartRequired": "Please select From and To",
   "aiChatTitle": "Trip assistant",
   "aiChatFromHint": "Starting city",
   "aiChatToHint": "Destination city",
@@ -1842,5 +1844,61 @@
   "adminBackendTokenRequired": "Sign in with the backend admin token to edit this data.",
   "modeMonorail": "Monorail",
   "modeElectricTrain": "Electric train",
-  "modeBrt": "Bus rapid transit"
+  "modeBrt": "BRT",
+  "offlinePlanTrainJourney": "Plan a train journey",
+  "offlineBundledDataDescription": "Search uses the bundled FINAL dataset offline.",
+  "offlineTotalLabel": "TOTAL",
+  "offlineLegLabel": "Leg {index} · Train",
+  "@offlineLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedStationLocations": "Verified station locations",
+  "offlineCoordinatePlotSummary": "Offline coordinate plot · {count} verified locations",
+  "@offlineCoordinatePlotSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedCoordinatesCount": "Stations with verified coordinates ({count})",
+  "@offlineVerifiedCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineMissingCoordinatesCount": "Locations to add manually ({count})",
+  "@offlineMissingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineLocationPending": "Location to be added manually",
+  "offlineDemoTitle": "Minya–Alexandria demo",
+  "offlineDemoButton": "Demo: Minya → Alexandria",
+  "offlineDemoLoadError": "Could not load the demo: {error}",
+  "@offlineDemoLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDemoTotalRoute": "TOTAL = Minya–Cairo + Cairo–Alexandria",
+  "offlineLoadError": "Unable to load the offline transit master: {message}",
+  "@offlineLoadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }

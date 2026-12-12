@@ -45,13 +45,8 @@ flutter test
 ## Run
 
 ```bash
-# Physical Android phone on the same Wi-Fi as the backend computer:
-flutter run --dart-define=BACKEND_LAN_HOST=192.168.1.8
-
-# Android emulator:
-flutter run -t lib/main_passenger.dart --dart-define=BACKEND_LAN_HOST=10.0.2.2
-
-# Web:
+# Passenger requires Firebase; no local backend is required.
+flutter run -t lib/main_passenger.dart
 flutter run -t lib/main_passenger.dart -d chrome
 flutter run -t lib/main_admin.dart -d chrome
 ```
@@ -61,9 +56,11 @@ In VS Code use the ready-made launch configurations (Run and Debug panel).
 ## Passenger planning, routing, and price sync
 
 Passenger screens read data through Riverpod providers in `lib/core/providers/`.
-Journey results are computed by `JourneyPlanner`; the bundled
-`assets/data/egypt_transit_FINAL.json` remains the offline source of station,
-route, and fare data.
+Passenger stations and prices stream directly from the shared Firestore
+project. Prices use the `prices` collection and update as Firestore snapshots
+arrive. Journey results are computed locally by `JourneyPlanner` from the
+bundled `assets/data/egypt_transit_FINAL.json`; a local API server is not
+required.
 
 The Plan Trip index contains Greater Cairo as a combined region and six named
 governorate options: Alexandria, Minya, Assiut, Port Said, Ismailia, and Suez.
@@ -79,11 +76,26 @@ five non-dominated alternatives; datasets with fewer alternatives are not
 filled with invented routes.
 
 Admin fare edits are written by `FirestoreTransitService` to Firestore's
-`prices` collection. The passenger uses a matching Firestore override when
-available and otherwise keeps the FINAL fare. Offline or failed lookups use the
-FINAL fare and display an offline-price badge. The automated mock-backed
-10 EGP → 12 EGP online/offline test passes; a manual live admin/passenger UI
-verification is still pending.
+`prices` collection. Passenger prices come from the live Firestore stream; when
+Firestore is offline and its local cache is empty, the bundled FINAL fares are
+used as an offline fallback. An online Firestore response with no matching fare
+still displays that the price is unavailable. Passenger delay and arrival
+reports are written directly to Firestore's `reports` collection.
+
+## One-time fare and station replacement
+
+The migration utility reads `assets/data/egypt_transit_FINAL.json`, replaces all
+documents in Firestore `prices` and `stations`, and verifies the resulting
+counts and fare bounds. It requires Firebase anonymous authentication to be
+enabled and Firestore rules that authorize the signed-in user to delete and
+write these collections. Do not deploy permissive rules to enable a migration.
+
+Run from `app/` in PowerShell and keep the browser open until verification
+finishes:
+
+```powershell
+flutter run -d chrome -t lib/scripts/migrate_fares.dart --dart-define=MIGRATE_APPLY=true
+```
 
 ## Verify and build
 
@@ -122,12 +134,9 @@ flutter devices
 flutter run -t lib/main_passenger.dart -d <simulator-id>
 ```
 
-The backend host comes from `BACKEND_LAN_HOST` and defaults to
-`192.168.1.8`; the app does not fall back to localhost. Keep a physical phone
-and the backend computer on the same Wi-Fi. For other networks, pass the
-computer's LAN IP with `--dart-define=BACKEND_LAN_HOST=<ip>`. The Android
-emulator configuration uses `10.0.2.2` explicitly. `API_BASE_URL` and
-`TRIPS_API_BASE_URL` remain available as explicit URL overrides.
+The Passenger app uses Firebase project `transitsync-bd4f3` for Firestore
+prices, stations, routes, schedules, and reports. Passenger fare sync does not
+depend on a local API server.
 
 Debug iOS builds permit local HTTP for development; release builds do not enable
 arbitrary HTTP. The app uses the same Flutter splash animation on iOS, preceded
@@ -232,11 +241,13 @@ departure or arrival times are estimated. See `docs/data-sources.md`.
 - Animations always run and use `MotionTokens` for consistent timing.
 - No extra package is needed for animation.
 
-## Add a language
+## Supported languages
 
-1. Copy `lib/l10n/app_en.arb` to `app_xx.arb`, set `"@@locale": "xx"`, translate the values.
-2. Add the language to `SettingsPanel._languages` (`core/widgets/settings_panel.dart`).
-3. `flutter gen-l10n`
+Arabic, English, French, German, and Italian are defined in
+`lib/l10n/app_*.arb`. Keep the resource keys and placeholder metadata aligned
+across all five files, then regenerate `lib/l10n/generated/` with
+`flutter gen-l10n`. The supported locale list and Settings language labels are
+maintained in `lib/core/localization/app_languages.dart`.
 
 ## Security notes
 

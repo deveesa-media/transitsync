@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/models/admin_trip_feedback.dart';
 import '../../core/models/rating_record.dart';
+import '../../core/models/passenger_rating.dart';
 import '../../core/providers/admin_live_provider.dart';
 import '../../core/providers/admin_ratings_provider.dart';
+import '../../core/providers/passenger_rating_provider.dart';
 import '../../core/providers/firestore_trip_feedback_provider.dart';
 import '../../core/utils/context_extensions.dart';
 import '../admin_live_service.dart';
@@ -31,6 +33,7 @@ class OverviewScreen extends ConsumerWidget {
     final ratings = liveServerConfigured
         ? ref.watch(adminRatingsProvider)
         : const AsyncData<List<RatingRecord>>([]);
+    final passengerRatings = ref.watch(adminPassengerRatingsProvider);
     final firestoreRatings = ref.watch(firestoreTripFeedbackProvider);
     final trips = liveServerConfigured
         ? ref.watch(firestoreAdminTripCountProvider)
@@ -121,7 +124,7 @@ class OverviewScreen extends ConsumerWidget {
                   _MetricCard(
                     width: width,
                     title: l10n.adminOverviewTransportModes,
-                    value: l10n.adminOverviewModeCount('6'),
+                    value: l10n.adminOverviewModeCount('5'),
                     icon: Icons.directions_transit_outlined,
                     details: [
                       l10n.modeTrain,
@@ -129,7 +132,6 @@ class OverviewScreen extends ConsumerWidget {
                       l10n.modeMonorail,
                       l10n.modeElectricTrain,
                       l10n.modeBrt,
-                      l10n.modeTram,
                     ],
                   ),
                 ],
@@ -201,9 +203,6 @@ class OverviewScreen extends ConsumerWidget {
                 child: Text(l10n.adminOverviewLoadingReports),
               ),
               error: (error, stackTrace) {
-                debugPrint(
-                  'Loading overview reports failed: $error\n$stackTrace',
-                );
                 return Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(
@@ -233,6 +232,29 @@ class OverviewScreen extends ConsumerWidget {
             const AdminLiveDisabledNotice(),
           const SizedBox(height: 16),
           Text(
+            l10n.adminPassengerRatingsTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          passengerRatings.when(
+            data: (items) => items.isEmpty
+                ? Text(l10n.adminRatingsEmpty)
+                : Column(
+                    children: [
+                      for (final rating in items)
+                        _PassengerRatingCard(rating: rating),
+                    ],
+                  ),
+            loading: () => Text(l10n.adminOverviewLoadingRatings),
+            error: (error, stackTrace) {
+              return Text(
+                l10n.adminLiveFeedUnavailable,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          Text(
             l10n.adminRatingsTitle,
             style: Theme.of(context).textTheme.titleLarge,
           ),
@@ -248,9 +270,6 @@ class OverviewScreen extends ConsumerWidget {
                   ),
             loading: () => Text(l10n.adminOverviewLoadingRatings),
             error: (error, stackTrace) {
-              debugPrint(
-                'Loading Firestore trip feedback failed: $error\n$stackTrace',
-              );
               return Text(
                 l10n.adminLiveFeedUnavailable,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -297,6 +316,46 @@ class _FirestoreRatingCard extends StatelessWidget {
               Icon(Icons.star, size: 16, color: starColor),
             const SizedBox(width: 4),
             Text('${rating.rating}/5'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PassengerRatingCard extends StatelessWidget {
+  const _PassengerRatingCard({required this.rating});
+
+  final PassengerRating rating;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localizations = MaterialLocalizations.of(context);
+    final submittedAt = rating.createdAt;
+    final submittedDate =
+        '${localizations.formatMediumDate(submittedAt)} '
+        '${localizations.formatTimeOfDay(TimeOfDay.fromDateTime(submittedAt))}';
+    final starColor = Theme.of(context).colorScheme.primary;
+
+    return Card(
+      child: ListTile(
+        title: Text('${rating.from} → ${rating.to}'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (rating.note.isNotEmpty) Text(rating.note),
+            Text('${l10n.adminRatingUserLabel}: ${rating.userId}'),
+            Text('${l10n.adminRatingDateLabel}: $submittedDate'),
+          ],
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var star = 0; star < rating.stars; star++)
+              Icon(Icons.star, size: 16, color: starColor),
+            const SizedBox(width: 4),
+            Text('${rating.stars}/5'),
           ],
         ),
       ),
@@ -398,7 +457,6 @@ class _RatingsList extends StatelessWidget {
           ),
     loading: () => Text(strings.l10n.adminOverviewLoadingRatings),
     error: (error, stackTrace) {
-      debugPrint('Loading overview ratings failed: $error\n$stackTrace');
       return Text(
         strings.liveFeedUnavailable,
         style: TextStyle(color: Theme.of(context).colorScheme.error),

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/data/egypt_governorates.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/local_transit_data.dart';
 import '../../core/models/localized_text.dart';
@@ -19,6 +20,7 @@ import '../../core/providers/transport_mode_settings_provider.dart';
 import '../../core/motion/app_motion_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/utils/arabic_normalize.dart';
 import '../../core/utils/governorate_display.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
@@ -81,6 +83,53 @@ String _localizedHomeLineName(TransitLine line, String languageCode) {
 String _homeStationName(BuildContext context, TransitStation station) =>
     stationDisplayName(context, station.nameAr, fallbackName: station.nameEn);
 
+List<TransitStation> _uniqueHomeStationsForDisplay(
+  BuildContext context,
+  Iterable<TransitStation> stations,
+) {
+  final seen = <String>{};
+  final uniqueStations = <TransitStation>[];
+  for (final station in stations) {
+    final name = _homeStationName(context, station);
+    if (!isUsableStationName(name)) continue;
+    final key = stationNameGovernorateKey(
+      name,
+      _homeStationGovernorateKey(station),
+    );
+    if (seen.add(key)) uniqueStations.add(station);
+  }
+  return List.unmodifiable(uniqueStations);
+}
+
+int _uniqueHomeStationCount(Iterable<TransitStation> stations) {
+  final seen = <String>{};
+  for (final station in stations) {
+    final rawName = station.nameAr.trim().isNotEmpty
+        ? station.nameAr
+        : station.nameEn;
+    final name = isUsableStationName(rawName) ? rawName : station.id;
+    seen.add(
+      stationNameGovernorateKey(name, _homeStationGovernorateKey(station)),
+    );
+  }
+  return seen.length;
+}
+
+String _homeStationGovernorateKey(TransitStation station) {
+  final governorateName = station.governorate.trim().isNotEmpty
+      ? station.governorate
+      : station.city;
+  final normalizedGovernorate = normalizeArabic(governorateName);
+  final governorate = egyptGovernorates
+      .where(
+        (item) => [item.id, item.name.of('ar'), item.name.of('en')].any(
+          (candidate) => normalizeArabic(candidate) == normalizedGovernorate,
+        ),
+      )
+      .firstOrNull;
+  return governorate?.id ?? normalizedGovernorate;
+}
+
 String? _homeStationCity(BuildContext context, TransitStation station) {
   final city = context.langCode == 'ar' ? station.governorate : station.city;
   if (city.trim().isEmpty) return null;
@@ -104,15 +153,18 @@ bool _matchesHomeTransportFilter(TransitStation station, TransitMode? filter) {
   if (filter == null) return true;
   return switch (filter) {
     TransitMode.train => station.types.contains(TransportType.train),
-    TransitMode.metro => station.types.contains(TransportType.metro),
+    TransitMode.metro =>
+      station.types.contains(TransportType.metro) ||
+          station.types.contains(TransportType.bus),
     TransitMode.brt => station.types.contains(TransportType.brt),
     TransitMode.monorail => station.types.contains(TransportType.monorail),
     TransitMode.electricTrain =>
       station.types.contains(TransportType.lrt) ||
           station.types.contains(TransportType.electricTrain),
-    TransitMode.tram => station.types.contains(TransportType.cta),
-    TransitMode.bus => station.types.contains(TransportType.bus),
-    TransitMode.ferry => station.types.contains(TransportType.ferry),
+    TransitMode.tram || TransitMode.ferry => false,
+    TransitMode.bus =>
+      station.types.contains(TransportType.metro) ||
+          station.types.contains(TransportType.bus),
     TransitMode.walk => false,
   };
 }
@@ -168,6 +220,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       AsyncData(:final value) => value,
       _ => null,
     };
+    final stationCountDataset = dataset ?? localDatasetState.asData?.value;
+    final stationCount = stationCountDataset == null
+        ? 0
+        : _uniqueHomeStationCount(stationCountDataset.stations);
 
     final quickPlaces = <({String label, PreferredPlace place, IconData icon})>[
       if (settings.homePlace != null)
@@ -210,6 +266,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     spacing: 12,
                     children: [
                       const _HomeHeader(),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(
+                          l10n.mapStationCount(stationCount),
+                          key: const ValueKey<String>(
+                            'home-final-station-count',
+                          ),
+                          style: context.text.bodySmall?.copyWith(
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                ? AppColors.mutedOnScaffoldDark
+                                : AppColors.mutedOnCard,
+                          ),
+                        ),
+                      ),
                       Semantics(
                         button: true,
                         label: l10n.searchTrips,
@@ -323,54 +394,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             loading: () => const Center(
                               child: CircularProgressIndicator(),
                             ),
-                            error: (error, stackTrace) => _HomeLineCards(
-                              lines: const [],
-                              onTap: (_) => context.push('/map'),
-                              emptyMessage: l10n.errorBody,
-                              emptyActionLabel: l10n.retry,
-                              onEmptyPressed: () =>
-                                  ref.invalidate(localTransitDatasetProvider),
-                              showRetry: true,
-                            ),
+                            error: (error, stackTrace) {
+                              return _HomeLineCards(
+                                lines: _homeLineCardData(
+                                  dataset?.lines ?? const <TransitLine>[],
+                                  context.langCode,
+                                  l10n.trainNumberLabel,
+                                ),
+                                onTap: (_) => context.push('/map'),
+                                emptyMessage: l10n.homeNoLinesAvailable,
+                                emptyActionLabel: l10n.exploreMap,
+                                onEmptyPressed: () => context.push('/map'),
+                                showRetry: false,
+                              );
+                            },
                           ),
                         ],
                       ),
                       _Section(
                         title: l10n.homeNearestTitle,
-                        trailing: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 140),
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 4),
-                            child: Text(
-                              l10n.mapStationCount(415),
-                              key: const ValueKey<String>(
-                                'home-final-station-count',
-                              ),
-                              maxLines: 2,
-                              softWrap: true,
-                              textAlign: TextAlign.end,
-                              style: context.text.bodySmall?.copyWith(
-                                color:
-                                    Theme.of(context).brightness ==
-                                        Brightness.dark
-                                    ? AppColors.mutedOnScaffoldDark
-                                    : AppColors.mutedOnCard,
-                              ),
-                            ),
-                          ),
-                        ),
                         children: [
                           nearestStationsState.when(
                             data: (stations) {
+                              final displayableStations =
+                                  _uniqueHomeStationsForDisplay(
+                                    context,
+                                    stations,
+                                  );
                               final operationalStation =
-                                  _nearestTrainStation(stations) ??
-                                  (stations.isEmpty ? null : stations.first);
+                                  _nearestTrainStation(displayableStations) ??
+                                  (displayableStations.isEmpty
+                                      ? null
+                                      : displayableStations.first);
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 spacing: 12,
                                 children: [
                                   _HomeStationCards(
-                                    stations: stations,
+                                    stations: displayableStations,
                                     onStationTap: (station) => context.push(
                                       Uri(
                                         path: '/map',
@@ -417,15 +478,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             loading: () => const Center(
                               child: CircularProgressIndicator(),
                             ),
-                            error: (error, stackTrace) => _HomeStationCards(
-                              stations: const [],
-                              onStationTap: (_) => context.push('/map'),
-                              emptyMessage: l10n.errorBody,
-                              emptyActionLabel: l10n.retry,
-                              onEmptyPressed: () =>
-                                  ref.invalidate(localTransitDatasetProvider),
-                              showRetry: true,
-                            ),
+                            error: (error, stackTrace) {
+                              return _HomeStationCards(
+                                stations:
+                                    localDatasetState.asData?.value.stations ??
+                                    dataset?.stations ??
+                                    const <TransitStation>[],
+                                onStationTap: (_) => context.push('/map'),
+                                emptyMessage: nearby.position == null
+                                    ? l10n.safeTripLocationUnavailable
+                                    : l10n.mapNoStations,
+                                emptyActionLabel: l10n.retry,
+                                onEmptyPressed: () {
+                                  if (nearby.position == null) {
+                                    unawaited(
+                                      ref
+                                          .read(nearbyStationsProvider.notifier)
+                                          .locate(),
+                                    );
+                                  } else {
+                                    ref.invalidate(homeNearestStationsProvider);
+                                  }
+                                },
+                                showRetry: true,
+                              );
+                            },
                           ),
                         ],
                       ),
@@ -691,7 +768,7 @@ class _HomeHeader extends StatelessWidget {
       const SizedBox(width: 8),
       Flexible(
         child: Text(
-          'TransitSync',
+          context.l10n.appName,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -848,7 +925,7 @@ class _HomeStationCardsState extends ConsumerState<_HomeStationCards> {
   Widget build(BuildContext context) {
     final modeSettingsState = ref.watch(passengerTransportModeSettingsProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final stations = widget.stations
+    final stations = _uniqueHomeStationsForDisplay(context, widget.stations)
         .where(
           (station) => _matchesHomeTransportFilter(station, _selectedFilter),
         )
@@ -924,12 +1001,14 @@ class _HomeStationCardsState extends ConsumerState<_HomeStationCards> {
             );
           },
           loading: () => const SizedBox.shrink(),
-          error: (_, _) => Text(
-            context.l10n.priceNotAvailable,
-            style: context.text.bodyMedium?.copyWith(
-              color: _homeCardSubtitleColor(context),
-            ),
-          ),
+          error: (error, stackTrace) {
+            return Text(
+              context.l10n.priceNotAvailable,
+              style: context.text.bodyMedium?.copyWith(
+                color: _homeCardSubtitleColor(context),
+              ),
+            );
+          },
         ),
         for (final station in stations)
           _HomeStationCard(

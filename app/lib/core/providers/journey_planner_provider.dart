@@ -7,6 +7,7 @@ import '../services/journey_planner.dart';
 import '../services/regional_journey_planner_source.dart';
 import '../services/api_service.dart';
 import '../utils/arabic_normalize.dart';
+import 'firestore_fares_provider.dart';
 import 'transit_data_provider.dart' show apiServiceProvider;
 
 typedef FinalTripStationPair = ({String fromId, String toId});
@@ -91,16 +92,26 @@ final effectiveJourneyRoutePriceProvider = FutureProvider.autoDispose
       ref,
       query,
     ) async {
+      final fareState = ref.watch(passengerTransitFaresProvider);
+      final fares =
+          fareState.asData?.value ??
+          await ref.watch(passengerTransitFaresProvider.future) ??
+          (throw StateError('Passenger fare stream produced no data.'));
       final planner = query.regionId == null
           ? await ref.watch(journeyPlannerProvider.future)
           : await ref.watch(
               regionalJourneyPlannerProvider(query.regionId!).future,
             );
-      return planner.getEffectivePrice(query.routeId, query.finalPrice);
+      return planner.priceFromFares(query.routeId, fares);
     });
 
 final effectiveJourneyPricesProvider = FutureProvider.autoDispose
     .family<List<EffectiveJourneyPrice>, TripQuery>((ref, query) async {
+      final fareState = ref.watch(passengerTransitFaresProvider);
+      final fares =
+          fareState.asData?.value ??
+          await ref.watch(passengerTransitFaresProvider.future) ??
+          (throw StateError('Passenger fare stream produced no data.'));
       final planner = query.regionId == null
           ? await ref.watch(journeyPlannerProvider.future)
           : await ref.watch(
@@ -108,19 +119,22 @@ final effectiveJourneyPricesProvider = FutureProvider.autoDispose
             );
       final plan = planner.findRoute(query);
       if (plan == null) return const <EffectiveJourneyPrice>[];
-      return Future.wait(
-        plan.legs.map(
-          (leg) => planner.getEffectivePrice(leg.route.id, leg.route.priceEgp),
-        ),
-      );
+      return plan.legs
+          .map((leg) => planner.priceFromFares(leg.route.id, fares))
+          .toList(growable: false);
     });
 
 final journeyFareQuoteProvider = FutureProvider.autoDispose
     .family<JourneyFareQuote?, TripQuery>((ref, query) async {
+      final fareState = ref.watch(passengerTransitFaresProvider);
+      final fares =
+          fareState.asData?.value ??
+          await ref.watch(passengerTransitFaresProvider.future) ??
+          (throw StateError('Passenger fare stream produced no data.'));
       final planner = query.regionId == null
           ? await ref.watch(journeyPlannerProvider.future)
           : await ref.watch(
               regionalJourneyPlannerProvider(query.regionId!).future,
             );
-      return planner.fareQuoteFor(query);
+      return planner.fareQuoteFromFares(query, fares);
     });

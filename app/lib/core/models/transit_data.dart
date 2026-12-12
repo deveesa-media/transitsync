@@ -56,6 +56,7 @@ enum TransportType {
   final String json;
 
   static TransportType parse(String value, String where) {
+    if (value.trim().toLowerCase() == 'bus') return TransportType.metro;
     for (final type in values) {
       if (type.json == value) return type;
     }
@@ -128,24 +129,30 @@ double? _firestoreCoordinate(
   Map<String, dynamic> json,
   String key,
   String alternateKey,
-  String documentId,
 ) {
   final value = json[key] ?? json[alternateKey];
   if (value == null) return null;
-  if (value is! num) {
-    throw FormatException(
-      'station "$documentId": "$key" must be a number when present',
-    );
-  }
-  return value.toDouble();
+  if (value is num && value.isFinite) return value.toDouble();
+  return null;
 }
 
-List<String> _firestoreStringList(Object? value, String documentId) {
+List<String> _firestoreStringList(Object? value) {
   if (value == null) return const [];
-  if (value is! List || value.any((item) => item is! String)) {
-    throw FormatException('station "$documentId": expected a list of strings');
-  }
-  return value.cast<String>().toList(growable: false);
+  if (value is! List) return const [];
+  return value
+      .whereType<String>()
+      .where((item) => item.trim().isNotEmpty)
+      .toList(growable: false);
+}
+
+String? _firestoreString(Object? value) =>
+    value is String && value.trim().isNotEmpty ? value.trim() : null;
+
+int _firestoreOrder(Object? value) {
+  if (value is int && value >= 0) return value;
+  if (value is num && value.isFinite && value >= 0) return value.toInt();
+  if (value is String) return int.tryParse(value) ?? 0;
+  return 0;
 }
 
 String _firestoreDate(Object? value) {
@@ -306,6 +313,10 @@ class TransitStation {
     this.verificationStatus,
     this.approx,
     this.isDemo = false,
+    this.order = 0,
+    this.lineId = 'unknown',
+    this.lineIds = const [],
+    this.isActive = true,
   }) : lat = lat ?? 0,
        lng = lng ?? 0,
        hasCoordinates = lat != null && lng != null && (lat != 0 || lng != 0);
@@ -339,6 +350,11 @@ class TransitStation {
         'area',
         'verification_status',
         'approx',
+        'order',
+        'StationOrder',
+        'lineId',
+        'lineIds',
+        'isActive',
       },
     );
     final nameAr = _required<String>(json, 'name_ar', where);
@@ -366,6 +382,7 @@ class TransitStation {
       lng: lng,
       types: _array(_required<Object>(json, 'types', where), '$where.types')
           .map((e) => TransportType.parse(_string(e, '$where.types[]'), where))
+          .toSet()
           .toList(),
       source: DataSource.parse(_required<String>(json, 'source', where), where),
       sourceRef: _optionalNullableString(json, 'source_ref'),
@@ -376,6 +393,13 @@ class TransitStation {
       verificationStatus: _optionalString(json, 'verification_status'),
       approx: _optionalBool(json, 'approx', where),
       isDemo: _optionalBool(json, 'is_demo', where) ?? false,
+      order: _firestoreOrder(json['order'] ?? json['StationOrder']),
+      lineIds: _firestoreStringList(json['lineIds']),
+      lineId:
+          _firestoreString(json['lineId']) ??
+          _firestoreStringList(json['lineIds']).firstOrNull ??
+          'unknown',
+      isActive: json['isActive'] is bool ? json['isActive'] as bool : true,
     );
   }
 
@@ -383,69 +407,89 @@ class TransitStation {
     String documentId,
     Map<String, dynamic> json,
   ) {
-    final names = json['name'];
-    final nameMap = names is Map<String, dynamic> ? names : const {};
+    final rawName = json['name'];
+    final nameMap = rawName is Map ? rawName : const <Object?, Object?>{};
+    final sharedName =
+        _firestoreString(rawName) ??
+        _firestoreString(nameMap['ar']) ??
+        _firestoreString(nameMap['en']);
     final nameAr =
-        (json['name_ar'] as String?) ?? nameMap['ar'] as String? ?? '';
+        _firestoreString(json['name_ar']) ??
+        sharedName ??
+        _firestoreString(json['name_en']) ??
+        'Unknown';
     final nameEn =
-        (json['name_en'] as String?) ?? nameMap['en'] as String? ?? '';
-    final city = json['city'];
-    final governorate = json['governorate'] ?? json['governorate_name'];
-    final region = json['region'];
-    final country = json['country'];
+        _firestoreString(json['name_en']) ??
+        _firestoreString(nameMap['en']) ??
+        sharedName ??
+        _firestoreString(json['name_ar']) ??
+        'Unknown';
+    final governorate =
+        _firestoreString(json['governorate']) ??
+        _firestoreString(json['governorate_name']) ??
+        _firestoreString(json['region']) ??
+        '';
+    final city = _firestoreString(json['city']) ?? governorate;
+    final region = _firestoreString(json['region']);
+    final country = _firestoreString(json['country']) ?? 'EG';
     final rawTypes = json['types'] ?? json['modes'];
     final rawTransportType = json['transportType'] ?? json['transport_type'];
-    final types = rawTypes is String
-        ? <String>[rawTypes]
-        : rawTypes ?? (rawTransportType is String ? [rawTransportType] : null);
-    final source = json['source'];
+    final typeValues = rawTypes is String
+        ? <Object?>[rawTypes]
+        : rawTypes is List
+        ? rawTypes
+        : const <Object?>[];
+    final parsedTypes = <TransportType>[];
+    for (final value in typeValues) {
+      final typeName = _firestoreString(value);
+      if (typeName == null) continue;
+      final normalized = switch (typeName) {
+        'electricTrain' => 'electric_train',
+        'bus' => 'metro',
+        _ => typeName.toLowerCase(),
+      };
+      final type = TransportType.values
+          .where((candidate) => candidate.json == normalized)
+          .firstOrNull;
+      if (type != null && !parsedTypes.contains(type)) parsedTypes.add(type);
+    }
+    if (parsedTypes.isEmpty) {
+      final typeName = _firestoreString(rawTransportType);
+      if (typeName != null) {
+        final normalized = typeName == 'electricTrain'
+            ? 'electric_train'
+            : typeName.toLowerCase() == 'bus'
+            ? 'metro'
+            : typeName.toLowerCase();
+        final type = TransportType.values
+            .where((candidate) => candidate.json == normalized)
+            .firstOrNull;
+        if (type != null) parsedTypes.add(type);
+      }
+    }
+    final source = _firestoreString(json['source']);
     final addressAr = json['address_ar'] ?? json['addressAr'];
     final landmark = json['landmark'];
     final area = json['area'];
-    if ((city != null && city is! String) ||
-        (governorate != null && governorate is! String) ||
-        (region != null && region is! String) ||
-        (addressAr != null && addressAr is! String) ||
-        (landmark != null && landmark is! String) ||
-        (area != null && area is! String) ||
-        country is! String ||
-        types is! List ||
-        types.any((type) => type is! String) ||
-        (source != null && source is! String)) {
-      throw FormatException(
-        'station "$documentId": Firestore document has invalid fields',
-      );
+    var lat = _firestoreCoordinate(json, 'lat', 'latitude');
+    var lng = _firestoreCoordinate(json, 'lng', 'longitude');
+    if (lat == null || lng == null) {
+      lat = null;
+      lng = null;
     }
-
-    final lat = _firestoreCoordinate(json, 'lat', 'latitude', documentId);
-    final lng = _firestoreCoordinate(json, 'lng', 'longitude', documentId);
-    if ((lat == null) != (lng == null)) {
-      throw FormatException(
-        'station "$documentId": latitude and longitude must be paired',
-      );
-    }
-    final parsedTypes = types
-        .map((value) {
-          final type = value as String;
-          final normalized = switch (type) {
-            'electricTrain' => 'electric_train',
-            'brt' => 'brt',
-            'ferry' => 'ferry',
-            _ => type,
-          };
-          return TransportType.parse(normalized, 'station "$documentId"');
-        })
-        .toList(growable: false);
     final sourceType = DataSource.values
         .where((item) => item.json == source)
         .firstOrNull;
+    final lineIds = _firestoreStringList(json['lineIds']);
+    final lineId =
+        _firestoreString(json['lineId']) ?? lineIds.firstOrNull ?? 'unknown';
     return TransitStation(
       id: documentId,
       nameAr: nameAr,
       nameEn: nameEn,
-      city: city as String? ?? '',
-      governorate: governorate as String? ?? '',
-      region: region as String?,
+      city: city,
+      governorate: governorate,
+      region: region,
       lastUpdated: _firestoreDate(json['last_updated'] ?? json['updatedAt']),
       country: country,
       lat: lat,
@@ -454,18 +498,21 @@ class TransitStation {
       source: sourceType ?? DataSource.unknown,
       metroLines: _firestoreStringList(
         json['metro_lines'] ?? json['metroLines'],
-        documentId,
       ),
-      sourceRef: (json['source_ref'] ?? json['sourceRef']) as String?,
-      addressAr: addressAr as String?,
-      landmark: landmark as String?,
-      area: area as String?,
+      sourceRef: _firestoreString(json['source_ref'] ?? json['sourceRef']),
+      addressAr: _firestoreString(addressAr),
+      landmark: _firestoreString(landmark),
+      area: _firestoreString(area),
       lit: (json['lit'] is bool) ? json['lit'] as bool : null,
-      verificationStatus:
-          (json['verification_status'] ?? json['verificationStatus'])
-              as String?,
-      approx: _optionalBool(json, 'approx', 'station "$documentId"'),
+      verificationStatus: _firestoreString(
+        json['verification_status'] ?? json['verificationStatus'],
+      ),
+      approx: json['approx'] is bool ? json['approx'] as bool : null,
       isDemo: json['is_demo'] == true || json['isDemo'] == true,
+      order: _firestoreOrder(json['order'] ?? json['StationOrder']),
+      lineId: lineId,
+      lineIds: lineIds.isEmpty && lineId != 'unknown' ? [lineId] : lineIds,
+      isActive: json['isActive'] is bool ? json['isActive'] as bool : true,
     );
   }
 
@@ -491,6 +538,10 @@ class TransitStation {
   final String? verificationStatus;
   final bool? approx;
   final bool isDemo;
+  final int order;
+  final String lineId;
+  final List<String> lineIds;
+  final bool isActive;
 
   List<TransportType> get transportTypes => types;
 

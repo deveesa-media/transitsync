@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../firestore_admin_provider.dart';
 import '../firestore_admin_service.dart';
 import '../widgets/admin_page.dart';
@@ -83,7 +84,9 @@ class LinesScreen extends ConsumerWidget {
               ? Text(l10n.adminLinesEmpty)
               : Column(
                   children: [
-                    for (final line in items)
+                    for (final line in items.where(
+                      (line) => transportModeLabel(line.mode, l10n).isNotEmpty,
+                    ))
                       BorderedCard(
                         key: ValueKey<String>('admin_line_${line.id}'),
                         margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -91,7 +94,7 @@ class LinesScreen extends ConsumerWidget {
                         child: ListTile(
                           title: Text(line.name),
                           subtitle: Text(
-                            '${_lineModeLabel(context, line.mode)} · ${line.color}',
+                            '${transportModeLabel(line.mode, l10n)} · ${line.color}',
                           ),
                           trailing: Wrap(
                             spacing: 0,
@@ -258,17 +261,6 @@ class _LineEditorDialogState extends State<_LineEditorDialog> {
 }
 
 void _showError(BuildContext context, Object error) {
-  debugPrint('Firestore line operation failed: $error');
   ScaffoldMessenger.of(context)
       .showSnackBar(SnackBar(content: Text(context.l10n.adminOperationFailed)));
 }
-
-String _lineModeLabel(BuildContext context, String mode) => switch (mode) {
-  'train' => context.l10n.modeTrain,
-  'metro' => context.l10n.modeMetro,
-  'monorail' => context.l10n.modeMonorail,
-  'lrt' => context.l10n.modeElectricTrain,
-  'brt' => context.l10n.modeBrt,
-  'tram' => context.l10n.modeTram,
-  _ => mode,
-};

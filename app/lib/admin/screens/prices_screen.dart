@@ -12,6 +12,7 @@ import '../../core/providers/transit_data_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../auth_provider.dart';
 import '../widgets/admin_page.dart';
 
@@ -36,7 +37,7 @@ class PricesScreen extends ConsumerWidget {
             mode: fare.mode,
             grade: fare.grade,
             price: price,
-            fareDate: fare.fareDate,
+            fareDate: fare.fareDate ?? DateTime.now(),
             sourceUrl: fare.sourceUrl,
             changedBy: ref.read(adminAuthProvider.notifier).currentAdminLabel,
           );
@@ -45,15 +46,13 @@ class PricesScreen extends ConsumerWidget {
           SnackBar(content: Text(context.l10n.adminPriceUpdatedLive)),
         );
       }
-    } on FirebaseException catch (error, stackTrace) {
-      debugPrint('Saving inline Firestore price failed: $error\n$stackTrace');
+    } on FirebaseException catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.adminCouldNotLoadStationData)),
         );
       }
-    } on FormatException catch (error, stackTrace) {
-      debugPrint('Invalid inline Firestore price: $error\n$stackTrace');
+    } on FormatException catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
@@ -137,8 +136,7 @@ class PricesScreen extends ConsumerWidget {
           SnackBar(content: Text(context.l10n.adminPriceUpdatedLive)),
         );
       }
-    } on FirebaseException catch (error, stackTrace) {
-      debugPrint('Deleting Firestore price failed: $error\n$stackTrace');
+    } on FirebaseException catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.adminCouldNotLoadStationData)),
@@ -150,28 +148,30 @@ class PricesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final fares = ref.watch(adminFaresProvider);
+    final isDemoMode = ref.watch(adminDemoModeProvider);
     final l10n = context.l10n;
     return AdminPage(
       title: l10n.adminPricesTitle,
       children: [
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            FilledButton.icon(
-              key: const ValueKey<String>('admin_add_price'),
-              onPressed: () => _editFare(context, ref),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.adminAddPrice),
-            ),
-            FilledButton.tonalIcon(
-              key: const ValueKey<String>('admin_add_station_fare'),
-              onPressed: () => context.push('/fares/add'),
-              icon: const Icon(Icons.train_outlined),
-              label: Text(context.l10n.adminAddPrice),
-            ),
-          ],
-        ),
+        if (!isDemoMode)
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              FilledButton.icon(
+                key: const ValueKey<String>('admin_add_price'),
+                onPressed: () => _editFare(context, ref),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.adminAddPrice),
+              ),
+              FilledButton.tonalIcon(
+                key: const ValueKey<String>('admin_add_station_fare'),
+                onPressed: () => context.push('/fares/add'),
+                icon: const Icon(Icons.train_outlined),
+                label: Text(context.l10n.adminAddPrice),
+              ),
+            ],
+          ),
         fares.when(
           data: (items) => items.isEmpty
               ? Text(l10n.adminNoPrices)
@@ -188,61 +188,89 @@ class PricesScreen extends ConsumerWidget {
                         DataColumn(label: Text(l10n.adminGrade)),
                         DataColumn(label: Text(l10n.adminPrice)),
                         DataColumn(label: Text(l10n.adminFareDate)),
-                        DataColumn(label: Text(l10n.adminEditStation)),
-                        DataColumn(label: Text(l10n.adminDeletePrice)),
+                        if (!isDemoMode) ...[
+                          DataColumn(label: Text(l10n.adminEditStation)),
+                          DataColumn(label: Text(l10n.adminDeletePrice)),
+                        ],
                       ],
                       rows: [
-                        for (final fare in items)
+                        for (final fare in items.where(
+                          (fare) =>
+                              transportModeLabel(fare.mode, l10n).isNotEmpty,
+                        ))
                           DataRow(
                             key: ValueKey<String>('admin_price_${fare.id}'),
                             cells: [
-                              DataCell(Text(fare.fromNameAr)),
-                              DataCell(Text(fare.toNameAr)),
-                              DataCell(Text(fare.mode)),
-                              DataCell(Text(fare.grade)),
                               DataCell(
-                                _InlineFarePriceCell(
-                                  key: ValueKey<String>(
-                                    'admin_price_inline_${fare.id}',
-                                  ),
-                                  fare: fare,
-                                  onSave: (price) => _saveInlineFarePrice(
+                                Text(
+                                  _fareGovernorateName(
                                     context,
-                                    ref,
-                                    fare,
-                                    price,
+                                    fare.fromGovernorateId,
                                   ),
                                 ),
                               ),
                               DataCell(
                                 Text(
-                                  MaterialLocalizations.of(
+                                  _fareGovernorateName(
                                     context,
-                                  ).formatMediumDate(fare.fareDate.toLocal()),
+                                    fare.toGovernorateId,
+                                  ),
                                 ),
                               ),
                               DataCell(
-                                IconButton(
-                                  key: ValueKey<String>(
-                                    'admin_price_edit_${fare.id}',
-                                  ),
-                                  tooltip: l10n.adminEditPrice,
-                                  onPressed: () =>
-                                      _editFare(context, ref, fare),
-                                  icon: const Icon(Icons.edit_outlined),
-                                ),
+                                Text(transportModeLabel(fare.mode, l10n)),
+                              ),
+                              DataCell(Text(fare.grade)),
+                              DataCell(
+                                isDemoMode
+                                    ? Text(fare.price.toStringAsFixed(2))
+                                    : _InlineFarePriceCell(
+                                        key: ValueKey<String>(
+                                          'admin_price_inline_${fare.id}',
+                                        ),
+                                        fare: fare,
+                                        onSave: (price) => _saveInlineFarePrice(
+                                          context,
+                                          ref,
+                                          fare,
+                                          price,
+                                        ),
+                                      ),
                               ),
                               DataCell(
-                                IconButton(
-                                  key: ValueKey<String>(
-                                    'admin_price_delete_${fare.id}',
-                                  ),
-                                  tooltip: l10n.adminDeletePrice,
-                                  onPressed: () =>
-                                      _deleteFare(context, ref, fare),
-                                  icon: const Icon(Icons.delete_outline),
+                                Text(
+                                  fare.fareDate == null
+                                      ? '-'
+                                      : MaterialLocalizations.of(context)
+                                            .formatMediumDate(
+                                              fare.fareDate!.toLocal(),
+                                            ),
                                 ),
                               ),
+                              if (!isDemoMode) ...[
+                                DataCell(
+                                  IconButton(
+                                    key: ValueKey<String>(
+                                      'admin_price_edit_${fare.id}',
+                                    ),
+                                    tooltip: l10n.adminEditPrice,
+                                    onPressed: () =>
+                                        _editFare(context, ref, fare),
+                                    icon: const Icon(Icons.edit_outlined),
+                                  ),
+                                ),
+                                DataCell(
+                                  IconButton(
+                                    key: ValueKey<String>(
+                                      'admin_price_delete_${fare.id}',
+                                    ),
+                                    tooltip: l10n.adminDeletePrice,
+                                    onPressed: () =>
+                                        _deleteFare(context, ref, fare),
+                                    icon: const Icon(Icons.delete_outline),
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                       ],
@@ -251,7 +279,6 @@ class PricesScreen extends ConsumerWidget {
                 ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading Firestore prices failed: $error\n$stackTrace');
             return Text(l10n.adminCouldNotLoadStationData);
           },
         ),
@@ -402,7 +429,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
     _fromId = fare?.fromGovernorateId;
     _toId = fare?.toGovernorateId;
     _mode = fare?.mode;
-    _fareDate = fare?.fareDate;
+    _fareDate = fare?.fareDate ?? DateTime.now();
     _confirmCurrentOfficialPrice = fare != null;
   }
 
@@ -459,8 +486,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
         ),
       );
       if (mounted) Navigator.pop(context, true);
-    } on FirebaseException catch (error, stackTrace) {
-      debugPrint('Saving Firestore price failed: $error\n$stackTrace');
+    } on FirebaseException catch (_) {
       if (mounted) {
         setState(() {
           _saving = false;
@@ -681,7 +707,12 @@ List<(String, String)> _fareModes(AppLocalizations l10n) => [
   ('monorail', l10n.modeMonorail),
   ('electric_train', l10n.modeElectricTrain),
   ('brt', l10n.modeBrt),
-  ('tram', l10n.modeTram),
-  ('bus', l10n.modeBus),
-  ('ferry', l10n.modeFerry),
 ];
+
+String _fareGovernorateName(BuildContext context, String governorateId) =>
+    egyptGovernorates
+        .where((governorate) => governorate.id == governorateId)
+        .firstOrNull
+        ?.name
+        .of(context.langCode) ??
+    '';

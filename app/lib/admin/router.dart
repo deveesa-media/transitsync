@@ -32,9 +32,10 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: signedIn ? '/overview' : '/login',
     redirect: (context, state) {
       final signedIn = ref.read(adminAuthProvider);
+      final isDemoMode = ref.read(adminDemoModeProvider);
       final atLogin = state.matchedLocation == '/login';
-      if (!signedIn && !atLogin) return '/login';
-      if (signedIn && atLogin) return '/overview';
+      if (!signedIn && !isDemoMode && !atLogin) return '/login';
+      if ((signedIn || isDemoMode) && atLogin) return '/overview';
       return null;
     },
     routes: [
@@ -149,6 +150,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
     ],
   );
   ref.listen<bool>(adminAuthProvider, (_, _) => router.refresh());
+  ref.listen<bool>(adminDemoModeProvider, (_, _) => router.refresh());
   ref.onDispose(router.dispose);
   return router;
 });

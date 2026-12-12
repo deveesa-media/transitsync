@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/core/data/json_transit_repository.dart';
+import 'package:app/core/models/enums.dart';
 import 'package:app/core/models/localized_text.dart';
 import 'package:app/core/models/network.dart';
 import 'package:app/core/models/transit_data.dart';
@@ -76,6 +77,7 @@ void main() {
         id: 'alex-tram',
         name: LocalizedText({'en': 'Alexandria Tram', 'ar': 'ترام الإسكندرية'}),
         governorateId: 'alexandria',
+        modes: [TransitMode.tram],
       ),
     ];
 
@@ -115,7 +117,7 @@ void main() {
 
     tester.widget<TextField>(find.byType(TextField)).onChanged!('الإسكندرية');
     await tester.pump();
-    expect(find.text('ترام الإسكندرية'), findsOneWidget);
+    expect(find.text('ترام الإسكندرية'), findsNothing);
     expect(find.text('القاهرة'), findsNothing);
   });
 }

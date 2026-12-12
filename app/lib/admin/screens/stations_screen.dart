@@ -585,7 +585,6 @@ class _StationsScreenState extends ConsumerState<StationsScreen> {
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading admin stations failed: $error\n$stackTrace');
             return Text(
               l10n.adminCouldNotLoadStations,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -930,9 +929,6 @@ class _StationEditorDialogState extends ConsumerState<_StationEditorDialog> {
                   data: _lineDropdown,
                   loading: () => const LinearProgressIndicator(),
                   error: (error, stackTrace) {
-                    debugPrint(
-                      'Loading admin lines failed: $error\n$stackTrace',
-                    );
                     return Text(
                       l10n.adminOperationFailed,
                       style: TextStyle(
@@ -1115,7 +1111,6 @@ class _StationEditorDialogState extends ConsumerState<_StationEditorDialog> {
 }
 
 void _showError(BuildContext context, Object error) {
-  debugPrint('Firestore station operation failed: $error');
   ScaffoldMessenger.of(context)
       .showSnackBar(SnackBar(content: Text(context.l10n.adminOperationFailed)));
 }

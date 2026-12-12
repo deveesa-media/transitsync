@@ -69,12 +69,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       setState(() {
         _error = invalidCredentials
             ? strings.invalidCredentials
-            : error.message ?? error.code;
+            : strings.adminServerUnavailable;
       });
     } finally {
       if (mounted) setState(() => _signingIn = false);
     }
   }
+
+  void _enterDemoMode() {
+    ref.read(adminDemoModeProvider.notifier).enterDemoMode();
+    context.pushReplacement('/overview');
+  }
+
+  Widget _demoButton() => FilledButton.icon(
+    key: const Key('admin_demo_login'),
+    onPressed: _enterDemoMode,
+    style: FilledButton.styleFrom(
+      backgroundColor: const Color(0xFF16803C),
+      foregroundColor: Colors.white,
+      minimumSize: const Size.fromHeight(56),
+      textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+    ),
+    icon: const Icon(Icons.visibility_outlined),
+    label: Text(context.l10n.adminDemoLoginLabel),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +125,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         textAlign: TextAlign.center,
                         style: context.text.bodyLarge,
                       ),
+                      _demoButton(),
                     ],
                   ),
                 ),
@@ -162,6 +181,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ? const CircularProgressIndicator()
                           : Text(strings.signIn),
                     ),
+                    _demoButton(),
                   ],
                 ),
               ),

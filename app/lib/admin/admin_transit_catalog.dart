@@ -4,14 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 const _finalTransitAsset = 'assets/data/egypt_transit_FINAL.json';
-const adminTransportModes = [
-  'train',
-  'metro',
-  'monorail',
-  'lrt',
-  'brt',
-  'tram',
-];
+const adminTransportModes = ['train', 'metro', 'monorail', 'lrt', 'brt'];
 const adminCities = [
   'Minya',
   'Cairo',

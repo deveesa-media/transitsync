@@ -120,14 +120,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       if (mounted) _showMessage(context.l10n.feedbackSubmitted);
     } on NotConnectedException {
       if (mounted) _showMessage(context.l10n.feedbackSavedWaiting);
-    } on FeedbackSubmissionException catch (error, stackTrace) {
-      debugPrint('Submitting trip feedback failed: $error\n$stackTrace');
+    } on FeedbackSubmissionException catch (_) {
       if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
-    } on FormatException catch (error, stackTrace) {
-      debugPrint('Reading trip feedback response failed: $error\n$stackTrace');
+    } on FormatException catch (_) {
       if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
-    } on StateError catch (error, stackTrace) {
-      debugPrint('Updating the feedback queue failed: $error\n$stackTrace');
+    } on StateError catch (_) {
       if (mounted) _showMessage(context.l10n.feedbackSubmitFailure);
     }
     ref.invalidate(feedbackRecordsProvider);
@@ -278,55 +275,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   Widget _buildNoTripRating(AppLocalizations l10n) {
-    return BorderedCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
-        children: [
-          Text(
-            l10n.feedbackNoRecentTrips,
-            style: _onSurfaceTextStyle(context, context.text.bodyMedium),
-          ),
-          Text(
-            l10n.feedbackRating,
-            style: _onSurfaceTextStyle(context, context.text.titleMedium),
-          ),
-          _buildRatingStars(l10n),
-          AppFieldShadow(
-            borderRadius: BorderRadius.circular(12),
-            child: TextField(
-              controller: _noteController,
-              style: appTextFieldStyle(context)
-                  .copyWith(color: context.colors.onSurface),
-              maxLength: 280,
-              maxLines: 3,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.feedbackNote,
-                hintText: l10n.feedbackNoteHint,
-                labelStyle: _onSurfaceTextStyle(context),
-                hintStyle: _onSurfaceTextStyle(context),
-                counterStyle: _onSurfaceTextStyle(context),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-          ),
-          FilledButton.icon(
-            onPressed: null,
-            icon: const Icon(Icons.save_outlined),
-            label: Text(
-              l10n.feedbackSubmit,
-              style: TextStyle(color: context.colors.onPrimary),
-            ),
-          ),
-          Text(
-            l10n.feedbackLocalNotice,
-            style: _onSurfaceTextStyle(context, context.text.bodySmall),
-          ),
-        ],
-      ),
+    return Text(
+      l10n.feedbackNoRecentTrips,
+      style: _onSurfaceTextStyle(context, context.text.bodyMedium),
     );
   }
 

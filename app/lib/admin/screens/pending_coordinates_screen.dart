@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../firestore_admin_provider.dart';
 import '../firestore_admin_service.dart';
 import '../widgets/admin_page.dart';
@@ -105,7 +106,6 @@ class PendingCoordinatesScreen extends ConsumerWidget {
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading pending-coordinate stations failed: $error');
             return Text(
               l10n.adminCouldNotLoadStations,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -160,7 +160,6 @@ class _PendingCoordinateCardState
         _showMessage(context.l10n.adminCoordinatesSaved(widget.station.name));
       }
     } catch (error) {
-      debugPrint('Saving station coordinates failed: $error');
       if (mounted) _showMessage(context.l10n.adminCoordinatesSaveError);
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -186,9 +185,9 @@ class _PendingCoordinateCardState
           style: Theme.of(context).textTheme.titleMedium,
         ),
         Text(
-          _modeLabel(
-            context,
+          transportModeLabel(
             widget.station.transportType ?? widget.station.lineId,
+            context.l10n,
           ),
         ),
         TextField(
@@ -215,13 +214,3 @@ class _PendingCoordinateCardState
     ),
   );
 }
-
-String _modeLabel(BuildContext context, String mode) => switch (mode) {
-  'train' => context.l10n.modeTrain,
-  'metro' => context.l10n.modeMetro,
-  'monorail' => context.l10n.modeMonorail,
-  'lrt' => context.l10n.modeElectricTrain,
-  'brt' => context.l10n.modeBrt,
-  'tram' => context.l10n.modeTram,
-  _ => mode,
-};

@@ -77,9 +77,9 @@ class _AddFareScreenState extends ConsumerState<AddFareScreen> {
         ),
       );
       context.go('/prices');
-    } on Exception catch (error) {
+    } on Exception catch (_) {
       if (!mounted) return;
-      debugPrint('Saving admin fare failed: $error');
+
       setState(() => _error = context.l10n.adminFareSaveError);
     } finally {
       if (mounted) setState(() => _saving = false);

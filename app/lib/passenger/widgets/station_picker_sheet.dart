@@ -101,21 +101,51 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                 value: ref.watch(passengerFinalStationsProvider),
                 onRetry: () => ref.invalidate(passengerFinalStationsProvider),
                 builder: (allStations) {
+                  final languageCode = context.langCode;
                   final normalized = normalizeArabic(_query.trim());
+                  final seenStations = <String>{};
+                  String displayName(Station station) =>
+                      metroStationDisplayName(
+                        context,
+                        station.name.of(languageCode),
+                        fallbackName: station.name.of('en'),
+                      );
                   final stations =
                       allStations.where((station) {
+                        if (station.modes.any(
+                          (mode) =>
+                              mode == TransitMode.tram ||
+                              mode == TransitMode.ferry,
+                        )) {
+                          return false;
+                        }
                         if (_governorate != _allLocationFilters &&
                             _governorateName(station) != _governorate) {
                           return false;
                         }
-                        return normalized.isEmpty ||
-                            station.name.values.values.any(
-                              (name) =>
-                                  normalizeArabic(name).contains(normalized),
-                            );
+                        final name = displayName(station);
+                        if (!isUsableStationName(name)) return false;
+                        if (normalized.isNotEmpty &&
+                            ![
+                              name,
+                              station.name.of('ar'),
+                              station.name.of('en'),
+                            ].any(
+                              (searchName) =>
+                                  normalizeArabic(searchName)
+                                      .contains(normalized),
+                            )) {
+                          return false;
+                        }
+                        return seenStations.add(
+                          stationNameGovernorateKey(
+                            name,
+                            station.governorateId,
+                          ),
+                        );
                       }).toList()..sort(
-                        (first, second) => normalizeArabic(first.name.of('ar'))
-                            .compareTo(normalizeArabic(second.name.of('ar'))),
+                        (first, second) => normalizeArabic(displayName(first))
+                            .compareTo(normalizeArabic(displayName(second))),
                       );
                   if (stations.isEmpty) {
                     return Center(
@@ -165,11 +195,7 @@ class _StationPickerSheetState extends ConsumerState<StationPickerSheet> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    metroStationDisplayName(
-                                      context,
-                                      station.name.of(context.langCode),
-                                      fallbackName: station.name.of('en'),
-                                    ),
+                                    displayName(station),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: context.text.bodyMedium,

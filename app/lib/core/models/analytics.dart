@@ -19,11 +19,7 @@ class OverviewStats {
 
 @immutable
 class DemandPoint {
-  const DemandPoint({
-    required this.hour,
-    required this.predicted,
-    this.actual,
-  });
+  const DemandPoint({required this.hour, required this.predicted, this.actual});
 
   final int hour;
   final int predicted;
@@ -83,8 +79,9 @@ class PerformanceMetric {
 
   int get improvementPercent {
     if (traditional == 0) return 0;
-    final diff =
-        lowerIsBetter ? traditional - transitSync : transitSync - traditional;
+    final diff = lowerIsBetter
+        ? traditional - transitSync
+        : transitSync - traditional;
     return (diff / traditional * 100).round();
   }
 }

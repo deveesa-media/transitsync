@@ -11,13 +11,9 @@ final adminRatingsApiClientProvider = Provider<http.Client>((ref) {
   return client;
 });
 
-final adminRatingsProvider = FutureProvider<List<RatingRecord>>(
-  (ref) {
-    ref.watch(adminAuthProvider);
-    final token = ref.read(adminAuthProvider.notifier).apiToken;
-    return RatingsApiService(
-      client: ref.watch(adminRatingsApiClientProvider),
-    ).getRatings(bearerToken: token);
-  },
-  retry: (_, _) => null,
-);
+final adminRatingsProvider = FutureProvider<List<RatingRecord>>((ref) {
+  ref.watch(adminAuthProvider);
+  final token = ref.read(adminAuthProvider.notifier).apiToken;
+  return RatingsApiService(client: ref.watch(adminRatingsApiClientProvider))
+      .getRatings(bearerToken: token);
+}, retry: (_, _) => null);

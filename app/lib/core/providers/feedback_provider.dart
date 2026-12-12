@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/feedback_repository.dart';
@@ -25,9 +24,7 @@ final Provider<FeedbackRepository> feedbackRepositoryProvider =
                   ref.invalidate(feedbackRecordsProvider);
                   ref.invalidate(stationRatingsProvider);
                 })
-                .catchError((Object error, StackTrace stack) {
-                  debugPrint('Retrying queued feedback failed: $error\n$stack');
-                }),
+                .catchError((Object error, StackTrace stack) {}),
           );
         });
       });

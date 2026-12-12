@@ -9,6 +9,7 @@ import 'app_localizations_ar.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
 
 // ignore_for_file: type=lint
 
@@ -100,6 +101,7 @@ abstract class AppLocalizations {
     Locale('de'),
     Locale('en'),
     Locale('fr'),
+    Locale('it'),
   ];
 
   /// No description provided for @mapStationPromptTitle.
@@ -168,11 +170,11 @@ abstract class AppLocalizations {
   /// **'Train'**
   String get transportTrain;
 
-  /// No description provided for @transportBus.
+  /// No description provided for @transportMetro.
   ///
   /// In en, this message translates to:
-  /// **'Bus'**
-  String get transportBus;
+  /// **'Metro'**
+  String get transportMetro;
 
   /// No description provided for @transportCompareFare.
   ///
@@ -209,18 +211,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lowest verified fare with a verified schedule'**
   String get transportCompareReason;
-
-  /// No description provided for @stationBusName.
-  ///
-  /// In en, this message translates to:
-  /// **'Bus station'**
-  String get stationBusName;
-
-  /// No description provided for @stationTramName.
-  ///
-  /// In en, this message translates to:
-  /// **'Tram station'**
-  String get stationTramName;
 
   /// No description provided for @stationMetroName.
   ///
@@ -390,12 +380,6 @@ abstract class AppLocalizations {
   /// **'Stations currently listed: {count}.'**
   String mapPartialStationsNotice(int count);
 
-  /// No description provided for @mapFilterTram.
-  ///
-  /// In en, this message translates to:
-  /// **'Tram'**
-  String get mapFilterTram;
-
   /// No description provided for @mapNoStationsForType.
   ///
   /// In en, this message translates to:
@@ -453,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorBody.
   ///
   /// In en, this message translates to:
-  /// **'Please check your internet connection and try again.'**
+  /// **'Could not load this data. Please try again.'**
   String get errorBody;
 
   /// No description provided for @tripsServerUnavailable.
@@ -479,12 +463,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retryStations;
-
-  /// No description provided for @stationsConnectionFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Can\'t reach the server at {url}. Make sure your computer and phone are on the same Wi-Fi and the backend is running.'**
-  String stationsConnectionFailed(String url);
 
   /// No description provided for @stationsLoadedCount.
   ///
@@ -738,6 +716,36 @@ abstract class AppLocalizations {
   /// **'Greenest'**
   String get paretoGreenest;
 
+  /// No description provided for @paretoFastAndCheap.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast and cheap'**
+  String get paretoFastAndCheap;
+
+  /// No description provided for @aiChatPreferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preference: {preference}'**
+  String aiChatPreferenceLabel(String preference);
+
+  /// No description provided for @resultsRouteSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Route result, {category}, {duration}'**
+  String resultsRouteSemantics(String category, String duration);
+
+  /// No description provided for @resultsRouteDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String resultsRouteDuration(String minutes);
+
+  /// No description provided for @resultsPredictedEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted: {minutes} minutes based on your trip history'**
+  String resultsPredictedEta(String minutes);
+
   /// No description provided for @paretoFewestTransfers.
   ///
   /// In en, this message translates to:
@@ -767,6 +775,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total price: EGP {price}'**
   String journeyTotalPrice(String price);
+
+  /// No description provided for @journeyPriceUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Price updated'**
+  String get journeyPriceUpdated;
 
   /// No description provided for @journeyOfflinePrice.
   ///
@@ -966,12 +980,6 @@ abstract class AppLocalizations {
   /// **'Metro'**
   String get modeMetro;
 
-  /// No description provided for @modeBus.
-  ///
-  /// In en, this message translates to:
-  /// **'Bus'**
-  String get modeBus;
-
   /// No description provided for @modeWalk.
   ///
   /// In en, this message translates to:
@@ -1042,6 +1050,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone language'**
   String get languageSystem;
+
+  /// No description provided for @languageOptionArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get languageOptionArabic;
+
+  /// No description provided for @languageOptionEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageOptionEnglish;
+
+  /// No description provided for @languageOptionFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get languageOptionFrench;
+
+  /// No description provided for @languageOptionGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get languageOptionGerman;
+
+  /// No description provided for @languageOptionItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get languageOptionItalian;
 
   /// No description provided for @largeText.
   ///
@@ -1859,18 +1897,6 @@ abstract class AppLocalizations {
   /// **'No verified timetable data is available yet, so trip results cannot be displayed.'**
   String get noSchedulesAvailable;
 
-  /// No description provided for @modeTram.
-  ///
-  /// In en, this message translates to:
-  /// **'Tram'**
-  String get modeTram;
-
-  /// No description provided for @modeFerry.
-  ///
-  /// In en, this message translates to:
-  /// **'Ferry'**
-  String get modeFerry;
-
   /// No description provided for @onboardingTitle.
   ///
   /// In en, this message translates to:
@@ -2110,12 +2136,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run setup again'**
   String get resetOnboarding;
-
-  /// No description provided for @debugResetOnboardingShowLogs.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset Onboarding + Show Logs'**
-  String get debugResetOnboardingShowLogs;
 
   /// No description provided for @offlineBannerText.
   ///
@@ -3850,6 +3870,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip ratings'**
   String get adminRatingsTitle;
+
+  /// No description provided for @adminPassengerRatingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get adminPassengerRatingsTitle;
 
   /// No description provided for @adminRatingsEmpty.
   ///
@@ -5804,8 +5830,14 @@ abstract class AppLocalizations {
   /// No description provided for @adminUrbanTimeFormat.
   ///
   /// In en, this message translates to:
-  /// **'HH:MM'**
+  /// **'14:30'**
   String get adminUrbanTimeFormat;
+
+  /// No description provided for @adminDemoLoginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Admin - No Login Needed'**
+  String get adminDemoLoginLabel;
 
   /// No description provided for @adminMetroPreviewLoadError.
   ///
@@ -6013,19 +6045,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminMetroLineOneRoute.
   ///
   /// In en, this message translates to:
-  /// **'Line 1 - حلوان - المرج الجديدة'**
+  /// **'Line 1 - Helwan - New Marg'**
   String get adminMetroLineOneRoute;
 
   /// No description provided for @adminMetroLineTwoRoute.
   ///
   /// In en, this message translates to:
-  /// **'Line 2 - شبرا الخيمة - المنيب'**
+  /// **'Line 2 - Shubra El-Kheima - El-Mounib'**
   String get adminMetroLineTwoRoute;
 
   /// No description provided for @adminMetroLineThreeRoute.
   ///
   /// In en, this message translates to:
-  /// **'Line 3 - عدلي منصور - جامعة القاهرة / الكيت كات'**
+  /// **'Line 3 - Adly Mansour - Cairo University / Kit Kat'**
   String get adminMetroLineThreeRoute;
 
   /// No description provided for @adminMetroLineTitle.
@@ -6037,7 +6069,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminMetroLineThreeBranches.
   ///
   /// In en, this message translates to:
-  /// **'Rod El-Farag branch: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nCairo University branch: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.'**
+  /// **'Rod El-Farag branch: Kit Kat, Sudan, Imbaba, El Bohy, Arab El Qawmia, Ring Road, Rod El-Farag.\nCairo University branch: Kit Kat, Tewfikeya, Wadi El Nile, League of Arab States, Bolak El Dakrour, Cairo University.'**
   String get adminMetroLineThreeBranches;
 
   /// No description provided for @adminMetroJourneySummary.
@@ -6786,7 +6818,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiChatStartRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter the starting city and destination.'**
+  /// **'Please select From and To'**
   String get aiChatStartRequired;
 
   /// No description provided for @aiChatTitle.
@@ -7482,8 +7514,92 @@ abstract class AppLocalizations {
   /// No description provided for @modeBrt.
   ///
   /// In en, this message translates to:
-  /// **'Bus rapid transit'**
+  /// **'BRT'**
   String get modeBrt;
+
+  /// No description provided for @offlinePlanTrainJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a train journey'**
+  String get offlinePlanTrainJourney;
+
+  /// No description provided for @offlineBundledDataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Search uses the bundled FINAL dataset offline.'**
+  String get offlineBundledDataDescription;
+
+  /// No description provided for @offlineTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL'**
+  String get offlineTotalLabel;
+
+  /// No description provided for @offlineLegLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg {index} · Train'**
+  String offlineLegLabel(int index);
+
+  /// No description provided for @offlineVerifiedStationLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified station locations'**
+  String get offlineVerifiedStationLocations;
+
+  /// No description provided for @offlineCoordinatePlotSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline coordinate plot · {count} verified locations'**
+  String offlineCoordinatePlotSummary(int count);
+
+  /// No description provided for @offlineVerifiedCoordinatesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations with verified coordinates ({count})'**
+  String offlineVerifiedCoordinatesCount(int count);
+
+  /// No description provided for @offlineMissingCoordinatesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations to add manually ({count})'**
+  String offlineMissingCoordinatesCount(int count);
+
+  /// No description provided for @offlineLocationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Location to be added manually'**
+  String get offlineLocationPending;
+
+  /// No description provided for @offlineDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Minya–Alexandria demo'**
+  String get offlineDemoTitle;
+
+  /// No description provided for @offlineDemoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: Minya → Alexandria'**
+  String get offlineDemoButton;
+
+  /// No description provided for @offlineDemoLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the demo: {error}'**
+  String offlineDemoLoadError(String error);
+
+  /// No description provided for @offlineDemoTotalRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL = Minya–Cairo + Cairo–Alexandria'**
+  String get offlineDemoTotalRoute;
+
+  /// No description provided for @offlineLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the offline transit master: {message}'**
+  String offlineLoadError(String message);
 }
 
 class _AppLocalizationsDelegate
@@ -7497,7 +7613,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'de', 'en', 'fr'].contains(locale.languageCode);
+      <String>['ar', 'de', 'en', 'fr', 'it'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -7514,6 +7630,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'fr':
       return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
   }
 
   throw FlutterError(

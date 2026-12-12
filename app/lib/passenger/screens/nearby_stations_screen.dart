@@ -169,7 +169,13 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                       child: TransportModeFilterChips(
                         keyPrefix: 'nearby-mode-filter',
                         selectedMode: nearby.modeFilter,
-                        modes: TransitMode.values,
+                        modes: const [
+                          TransitMode.train,
+                          TransitMode.metro,
+                          TransitMode.monorail,
+                          TransitMode.brt,
+                          TransitMode.electricTrain,
+                        ],
                         scrollable: true,
                         onSelected: (mode) => ref
                             .read(nearbyStationsProvider.notifier)
@@ -200,7 +206,15 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                           ref.invalidate(nearestStationsProvider);
                         },
                         builder: (results) {
-                          if (results.isEmpty) {
+                          final visibleResults = results.where((result) {
+                            final name = metroStationDisplayName(
+                              context,
+                              result.station.name.of(context.langCode),
+                              fallbackName: result.station.name.of('en'),
+                            );
+                            return isUsableStationName(name);
+                          }).toList();
+                          if (visibleResults.isEmpty) {
                             return Center(
                               child: Padding(
                                 padding: const EdgeInsets.all(AppSpacing.lg),
@@ -231,7 +245,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                           final showLocationNotice = position == null;
                           final showCoverageNotice =
                               position != null &&
-                              results.first.distanceMeters >
+                              visibleResults.first.distanceMeters >
                                   AppConfig.nearbyStationCoverageWarningMeters;
                           final noticeCount =
                               (showLocationNotice || showCoverageNotice)
@@ -239,7 +253,7 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                               : 0;
                           return ListView.separated(
                             padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                            itemCount: results.length + noticeCount,
+                            itemCount: visibleResults.length + noticeCount,
                             separatorBuilder: (context, index) =>
                                 const SizedBox(height: 8),
                             itemBuilder: (context, index) {
@@ -262,11 +276,13 @@ class _NearbyStationsScreenState extends ConsumerState<NearbyStationsScreen> {
                                   );
                                 }
                                 return NearbyStationCoverageNotice(
-                                  distanceMeters: results.first.distanceMeters,
+                                  distanceMeters:
+                                      visibleResults.first.distanceMeters,
                                   onChooseManually: _chooseStationManually,
                                 );
                               }
-                              final result = results[index - noticeCount];
+                              final result =
+                                  visibleResults[index - noticeCount];
                               final identity = 'nearby-${result.station.id}';
                               return StaggeredReveal(
                                 key: ValueKey(identity),

@@ -42,7 +42,12 @@ class _AddStationScreenState extends ConsumerState<AddStationScreen> {
     _lngController = TextEditingController(
       text: station?.lng?.toString() ?? '',
     );
-    _mode = station?.mode ?? 'train';
+    final mode = station?.mode.toLowerCase();
+    _mode = adminTransportModes.contains(mode)
+        ? mode!
+        : mode == 'bus'
+        ? 'metro'
+        : 'train';
     _city = station?.city ?? 'Cairo';
     _source = station?.source != null && adminSources.contains(station?.source)
         ? station!.source!
@@ -109,9 +114,9 @@ class _AddStationScreenState extends ConsumerState<AddStationScreen> {
       } else {
         context.go('/stations');
       }
-    } on Exception catch (error) {
+    } on Exception catch (_) {
       if (!mounted) return;
-      debugPrint('Saving admin station failed: $error');
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: Theme.of(context).colorScheme.error,
@@ -249,6 +254,5 @@ String _modeLabel(BuildContext context, String mode) => switch (mode) {
   'monorail' => context.l10n.modeMonorail,
   'lrt' => context.l10n.modeElectricTrain,
   'brt' => context.l10n.modeBrt,
-  'tram' => context.l10n.modeTram,
-  _ => mode,
+  _ => '',
 };

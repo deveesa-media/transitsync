@@ -1,10 +1,7 @@
 enum PlaceType { home, work, custom }
 
 class SavedPlaceSearchSelection {
-  const SavedPlaceSearchSelection({
-    required this.place,
-    required this.isFrom,
-  });
+  const SavedPlaceSearchSelection({required this.place, required this.isFrom});
 
   final SavedPlace place;
   final bool isFrom;
@@ -51,8 +48,8 @@ class SavedPlace {
       (value) => value.name == json['type'],
       orElse: () => PlaceType.custom,
     ),
-    createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
-        DateTime.now(),
+    createdAt:
+        DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
   );
 
   SavedPlace copyWith({

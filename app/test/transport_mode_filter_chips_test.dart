@@ -124,7 +124,7 @@ void main() {
       (badge.decoration! as BoxDecoration).color,
       AppColors.darkBackground,
     );
-    final icon = tester.widget<Icon>(find.byIcon(Icons.subway));
+    final icon = tester.widget<Icon>(find.byIcon(Icons.train));
     expect(icon.color, AppColors.primary);
   });
 }

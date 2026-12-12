@@ -8,13 +8,12 @@ import '../utils/context_extensions.dart';
 extension TransitModeUi on TransitMode {
   IconData get icon => switch (this) {
     TransitMode.metro => Icons.directions_subway,
-    TransitMode.monorail => Icons.tram,
+    TransitMode.monorail => Icons.train,
     TransitMode.electricTrain => Icons.train,
-    TransitMode.brt => Icons.directions_bus,
-    TransitMode.train => Icons.subway,
-    TransitMode.tram => Icons.tram,
-    TransitMode.bus => Icons.directions_bus,
-    TransitMode.ferry => Icons.directions_boat,
+    TransitMode.brt => Icons.route,
+    TransitMode.train => Icons.train,
+    TransitMode.tram || TransitMode.ferry => Icons.train,
+    TransitMode.bus => Icons.directions_subway,
     TransitMode.walk => Icons.directions_walk,
   };
 
@@ -24,9 +23,8 @@ extension TransitModeUi on TransitMode {
     TransitMode.electricTrain => const Color(0xFF2E7D32),
     TransitMode.brt => const Color(0xFF1976D2),
     TransitMode.train => t.train,
-    TransitMode.tram => t.metro,
-    TransitMode.bus => t.bus,
-    TransitMode.ferry => t.bus,
+    TransitMode.tram || TransitMode.ferry => t.metro,
+    TransitMode.bus => t.metro,
     TransitMode.walk => t.walk,
   };
 
@@ -36,9 +34,8 @@ extension TransitModeUi on TransitMode {
     TransitMode.electricTrain => l10n.mapFilterElectricTrain,
     TransitMode.brt => l10n.mapFilterBrt,
     TransitMode.train => l10n.modeTrain,
-    TransitMode.tram => l10n.modeTram,
-    TransitMode.bus => l10n.modeBus,
-    TransitMode.ferry => l10n.modeFerry,
+    TransitMode.tram || TransitMode.ferry => '',
+    TransitMode.bus => l10n.modeMetro,
     TransitMode.walk => l10n.modeWalk,
   };
 }
@@ -48,14 +45,24 @@ extension TransportTypeModeUi on TransportType {
     TransportType.metro => TransitMode.metro,
     TransportType.train => TransitMode.train,
     TransportType.monorail => TransitMode.monorail,
-    TransportType.electricTrain || TransportType.lrt =>
-      TransitMode.electricTrain,
+    TransportType.electricTrain ||
+    TransportType.lrt => TransitMode.electricTrain,
     TransportType.brt => TransitMode.brt,
     TransportType.cta || TransportType.tram => TransitMode.tram,
-    TransportType.bus => TransitMode.bus,
+    TransportType.bus => TransitMode.metro,
     TransportType.ferry => TransitMode.ferry,
   };
 }
+
+String transportModeLabel(String mode, AppLocalizations l10n) =>
+    switch (mode.trim().toLowerCase()) {
+      'train' || 'rail' => l10n.modeTrain,
+      'metro' || 'subway' || 'bus' => l10n.modeMetro,
+      'monorail' => l10n.modeMonorail,
+      'electric_train' || 'light_rail' || 'lrt' => l10n.modeElectricTrain,
+      'brt' => l10n.modeBrt,
+      _ => '',
+    };
 
 /// Round badge with the vehicle icon (icon first, color second).
 class ModeIcon extends StatelessWidget {

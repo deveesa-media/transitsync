@@ -27,7 +27,6 @@
   "crowdNoBetterStation": "Dies ist die beste verfügbare Station.",
   "transportCompareTitle": "Verkehrsmittel vergleichen",
   "transportTrain": "Zug",
-  "transportBus": "Bus",
   "transportCompareFare": "Verifizierter Fahrpreis: {amount} {currency}",
   "@transportCompareFare": {
     "placeholders": {
@@ -49,7 +48,7 @@
     }
   },
   "transportCompareNoSchedule": "Kein verifizierter Fahrplan",
-  "transportCompareRecommendation": "[AI] Empfehlung: {mode} — {reason}",
+  "transportCompareRecommendation": "[KI] Empfehlung: {mode} — {reason}",
   "@transportCompareRecommendation": {
     "placeholders": {
       "mode": {
@@ -61,8 +60,6 @@
     }
   },
   "transportCompareReason": "Niedrigster bestätigter Preis mit bestätigtem Fahrplan",
-  "stationBusName": "Bushaltestelle",
-  "stationTramName": "Straßenbahnhaltestelle",
   "stationMetroName": "U-Bahn-Station",
   "optionTileMissingTitle": "Titel fehlt",
   "@@locale": "de",
@@ -106,11 +103,11 @@
     }
   },
   "mapRegionEgypt": "Ägypten",
-  "mapFilterMetro": "Metro",
+  "mapFilterMetro": "U-Bahn",
   "mapFilterTrain": "Zug",
   "mapFilterMonorail": "Einschienenbahn",
   "mapFilterElectricTrain": "Leichte Elektro-Bahn",
-  "mapFilterBrt": "BRT",
+  "mapFilterBrt": "Bus-Schnellverkehr",
   "greaterCairo": "Großraum Kairo",
   "mapPartialStationsNotice": "{count} Stationen verfügbar — weitere folgen bald.",
   "@mapPartialStationsNotice": {
@@ -120,7 +117,6 @@
       }
     }
   },
-  "mapFilterTram": "Tram",
   "mapNoStationsForType": "Keine {mode}-Haltestellen in {city}.",
   "@mapNoStationsForType": {
     "placeholders": {
@@ -279,8 +275,7 @@
       }
     }
   },
-  "modeMetro": "Metro",
-  "modeBus": "Bus",
+  "modeMetro": "U-Bahn",
   "modeWalk": "Zu Fuß",
   "legInstruction": "Nimm die {mode} {line} von {origin} nach {destination}",
   "@legInstruction": {
@@ -570,8 +565,6 @@
   "mapSourceOsm": "OpenStreetMap · Community",
   "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "Es sind noch keine überprüften Fahrplandaten verfügbar, daher können keine Fahrt-Ergebnisse angezeigt werden.",
-  "modeTram": "Straßenbahn",
-  "modeFerry": "Fähre",
   "onboardingTitle": "TransitSync einrichten",
   "onboardingIntro": "Wähle die Optionen, die deine Fahrten erleichtern. Du kannst sie später in den Einstellungen ändern.",
   "onboardingLanguageTitle": "Sprache auswählen",
@@ -619,7 +612,6 @@
   "adminTextScaleExtraLarge": "Sehr groß",
   "settingsWalking": "Gehpräferenzen",
   "resetOnboarding": "Einrichtung erneut starten",
-  "debugResetOnboardingShowLogs": "Einrichtung zurücksetzen + Protokolle anzeigen",
   "offlineBannerText": "Du bist offline. Gespeicherte ÖPNV-Daten werden verwendet.",
   "offlineBannerUpdated": "Offline - zuletzt aktualisiert: {time}",
   "@offlineBannerUpdated": {
@@ -1321,7 +1313,7 @@
   "safetyUnlit": "In den Daten als unbeleuchtet angegeben",
   "safetyStationSources": "Haltestellen-Datenquellen",
   "feedbackTitle": "Kürzliche Fahrt bewerten",
-  "feedbackMenuTitle": "Feedback",
+  "feedbackMenuTitle": "Rückmeldungen",
   "feedbackOpenForm": "Eine Fahrt bewerten",
   "feedbackLatestTrip": "Letzte Fahrt",
   "feedbackAdminTitle": "Fahrgastfeedback",
@@ -1762,11 +1754,11 @@
   "adminMetroStationTransfer": "Umstieg: {transfer}",
   "adminMetroStationVerified": "Verifiziert",
   "adminMetroStationUnverifiedEstimate": "Nicht verifiziert - geschätzt",
-  "adminMetroLineOneRoute": "Linie 1 - حلوان - المرج الجديدة",
-  "adminMetroLineTwoRoute": "Linie 2 - شبرا الخيمة - المنيب",
-  "adminMetroLineThreeRoute": "Linie 3 - عدلي منصور - جامعة القاهرة / الكيت كات",
+  "adminMetroLineOneRoute": "Linie 1 — Helwan — Neu-El-Marg",
+  "adminMetroLineTwoRoute": "Linie 2 — Shubra El-Kheima — El Mounib",
+  "adminMetroLineThreeRoute": "Linie 3 — Adly Mansour — Universität Kairo / Ket Kat",
   "adminMetroLineTitle": "{route} ({count} Stationen)",
-  "adminMetroLineThreeBranches": "Zweig Rod El-Farag: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nZweig Universität Kairo: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.",
+  "adminMetroLineThreeBranches": "Zweig Rod El-Farag: Ket Kat, Sudan, Imbaba, El Bohy, El Qawmia, Ringstraße, Rod El-Farag.\nZweig Universität Kairo: Ket Kat, Tawfiqia, Wadi El-Nil, Arabische Liga, Bolak El-Dakrour, Universität Kairo.",
   "adminMetroJourneySummary": "Von {from} nach {to} = {count} Stationen = {fare}",
   "adminMetroEstimatedLabel": "Geschätzt",
   "adminMetroFareBandFare": "{price} EGP",
@@ -1930,7 +1922,7 @@
   },
   "mapTimeUnspecified": "Zeit nicht angegeben",
   "historicalScheduleNotice": "Diese Zeiten stammen aus historischen Fahrplänen und können vom heutigen Fahrplan abweichen.",
-  "aiChatStartRequired": "Gib Startstadt und Ziel ein.",
+  "aiChatStartRequired": "Bitte Start und Ziel auswählen.",
   "aiChatTitle": "Fahrtenassistent",
   "aiChatFromHint": "Startstadt",
   "aiChatToHint": "Zielstadt",
@@ -2149,9 +2141,8 @@
   "adminBackendTokenRequired": "Melde dich mit dem Backend-Admin-Token an, um diese Daten zu bearbeiten.",
   "modeMonorail": "Einschienenbahn",
   "modeElectricTrain": "Elektrozug",
-  "modeBrt": "Bus-Rapid-Transit",
+  "modeBrt": "Bus-Schnellverkehr",
   "retryStations": "Erneut versuchen",
-  "stationsConnectionFailed": "Der Server unter {url} ist nicht erreichbar. Stelle sicher, dass Computer und Smartphone dasselbe WLAN verwenden und der Backend-Server läuft.",
   "stationsLoadedCount": "{count} Stationen geladen",
   "journeyNoRoute": "Für diese Reise ist keine Route verfügbar.",
   "journeyTotalPrice": "Gesamtpreis: EGP {price}",
@@ -2211,5 +2202,186 @@
   "transportLastUpdated": "Zuletzt aktualisiert: {date}",
   "transportPricesUpdated": "Preise aktualisiert am {date}",
   "transportModePriceLabel": "{mode}: EGP {price}",
-  "transportPricesUnavailable": "Die aktuellen Preise konnten nicht geladen werden."
+  "transportPricesUnavailable": "Die aktuellen Preise konnten nicht geladen werden.",
+  "transportMetro": "U-Bahn",
+  "paretoFastAndCheap": "Schnell und günstig",
+  "aiChatPreferenceLabel": "Präferenz: {preference}",
+  "@aiChatPreferenceLabel": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteSemantics": "Routenergebnis, {category}, {duration}",
+  "@resultsRouteSemantics": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteDuration": "{minutes} Minuten",
+  "@resultsRouteDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsPredictedEta": "Prognose: {minutes} Minuten basierend auf Ihrem Fahrtverlauf",
+  "@resultsPredictedEta": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyPriceUpdated": "Preis aktualisiert",
+  "languageOptionArabic": "Arabisch",
+  "languageOptionEnglish": "Englisch",
+  "adminPassengerRatingsTitle": "Bewertungen",
+  "adminDemoLoginLabel": "Demo-Admin – keine Anmeldung erforderlich",
+  "languageOptionFrench": "Französisch",
+  "languageOptionGerman": "Deutsch",
+  "languageOptionItalian": "Italienisch",
+  "offlinePlanTrainJourney": "Zugfahrt planen",
+  "offlineBundledDataDescription": "Die Suche verwendet offline den eingebetteten endgültigen Datensatz.",
+  "offlineTotalLabel": "GESAMT",
+  "offlineLegLabel": "Teilstrecke {index} · Zug",
+  "@offlineLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedStationLocations": "Verifizierte Stationsstandorte",
+  "offlineCoordinatePlotSummary": "Offline-Koordinatenkarte · {count} verifizierte Standorte",
+  "@offlineCoordinatePlotSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedCoordinatesCount": "Stationen mit verifizierten Koordinaten ({count})",
+  "@offlineVerifiedCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineMissingCoordinatesCount": "Standorte zum manuellen Hinzufügen ({count})",
+  "@offlineMissingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineLocationPending": "Standort muss manuell hinzugefügt werden",
+  "offlineDemoTitle": "Demo Minya–Alexandria",
+  "offlineDemoButton": "Demo: Minya → Alexandria",
+  "offlineDemoLoadError": "Demo konnte nicht geladen werden: {error}",
+  "@offlineDemoLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDemoTotalRoute": "GESAMT = Minya–Kairo + Kairo–Alexandria",
+  "offlineLoadError": "Offline-Verkehrsdaten konnten nicht geladen werden: {message}",
+  "@offlineLoadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@stationsLoadedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@journeyTotalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyTotalDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareFirstClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareSecondClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareFirstTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareSecondTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminTransportSettingsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportPricesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportModePriceLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

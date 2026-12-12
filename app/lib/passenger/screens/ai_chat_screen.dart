@@ -42,27 +42,6 @@ const _assistantStopWords = <String>{
   'closest',
   'my',
   'me',
-  'vers',
-  'nach',
-  'von',
-  'proche',
-  'trajet',
-  'fahrt',
-  'günstig',
-  'schnell',
-  'de',
-  'depuis',
-  'je',
-  'veux',
-  'aller',
-  'ich',
-  'will',
-  'la',
-  'plus',
-  'rapide',
-  'rapidement',
-  'moins',
-  'cher',
   'bon',
   'marche',
   'billig',
@@ -150,11 +129,49 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
       ).showSnackBar(SnackBar(content: Text(context.l10n.aiChatStartRequired)));
       return;
     }
-    await _submitQuestion(
-      context.l10n.aiChatRouteEndpoints(from, to),
-      clearChatInput: false,
-      clearRouteFields: true,
-    );
+    if (_sending) return;
+    setState(() => _sending = true);
+    try {
+      final planner = await ref.read(journeyPlannerProvider.future);
+      if (!mounted) return;
+      final fromStation = _resolveRouteStation(from, planner.dataset.stations);
+      final toStation = _resolveRouteStation(to, planner.dataset.stations);
+      if (fromStation == null || toStation == null) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.aiChatNeedRoute)));
+        return;
+      }
+      await context.push<void>(
+        Uri(
+          path: '/search/results',
+          queryParameters: {'from': fromStation.id, 'to': toStation.id},
+        ).toString(),
+      );
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  TransitStation? _resolveRouteStation(
+    String value,
+    List<TransitStation> stations,
+  ) {
+    final trimmedValue = value.trim();
+    for (final station in stations) {
+      if (station.id.toLowerCase() == trimmedValue.toLowerCase()) {
+        return station;
+      }
+    }
+    final normalizedValue = normalizeArabic(trimmedValue);
+    if (normalizedValue.isEmpty) return null;
+    for (final station in stations) {
+      if (normalizeArabic(station.nameAr) == normalizedValue ||
+          normalizeArabic(station.nameEn) == normalizedValue) {
+        return station;
+      }
+    }
+    return null;
   }
 
   Future<void> _submitQuestion(
@@ -207,9 +224,9 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
         );
       });
       _scrollToEnd();
-    } on AiServiceException catch (error) {
+    } on AiServiceException {
       if (!mounted) return;
-      setState(() => _messages.add(_ChatMessage(text: error.message)));
+      setState(() => _messages.add(_ChatMessage(text: context.l10n.errorBody)));
       _scrollToEnd();
     } on FormatException {
       if (!mounted) return;
@@ -219,9 +236,9 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
         ),
       );
       _scrollToEnd();
-    } on Exception catch (error) {
+    } on Exception {
       if (!mounted) return;
-      setState(() => _messages.add(_ChatMessage(text: error.toString())));
+      setState(() => _messages.add(_ChatMessage(text: context.l10n.errorBody)));
       _scrollToEnd();
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -395,34 +412,14 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   }
 
   String _assistantPreferenceText(TransitAssistantPreference preference) {
-    final language = context.langCode;
-    return switch ((language, preference)) {
-      ('ar', TransitAssistantPreference.fastest) => 'التفضيل: الأسرع',
-      ('ar', TransitAssistantPreference.cheapest) => 'التفضيل: الأرخص',
-      ('ar', TransitAssistantPreference.fastAndCheap) => 'التفضيل: سريع ورخيص',
-      ('ar', TransitAssistantPreference.greenest) => 'التفضيل: الأقل انبعاثًا',
-      ('fr', TransitAssistantPreference.fastest) =>
-        'Préférence : le plus rapide',
-      ('fr', TransitAssistantPreference.cheapest) =>
-        'Préférence : le moins cher',
-      ('fr', TransitAssistantPreference.fastAndCheap) =>
-        'Préférence : rapide et économique',
-      ('fr', TransitAssistantPreference.greenest) =>
-        'Préférence : le plus écologique',
-      ('de', TransitAssistantPreference.fastest) =>
-        'Präferenz: schnellste Route',
-      ('de', TransitAssistantPreference.cheapest) =>
-        'Präferenz: günstigste Route',
-      ('de', TransitAssistantPreference.fastAndCheap) =>
-        'Präferenz: schnell und günstig',
-      ('de', TransitAssistantPreference.greenest) =>
-        'Präferenz: umweltfreundlichste Route',
-      (_, TransitAssistantPreference.fastest) => 'Preference: fastest',
-      (_, TransitAssistantPreference.cheapest) => 'Preference: cheapest',
-      (_, TransitAssistantPreference.fastAndCheap) =>
-        'Preference: fast + cheap',
-      (_, TransitAssistantPreference.greenest) => 'Preference: greenest',
+    final label = switch (preference) {
+      TransitAssistantPreference.fastest => context.l10n.fastestTag,
+      TransitAssistantPreference.cheapest => context.l10n.paretoCheapest,
+      TransitAssistantPreference.fastAndCheap =>
+        context.l10n.paretoFastAndCheap,
+      TransitAssistantPreference.greenest => context.l10n.paretoGreenest,
     };
+    return context.l10n.aiChatPreferenceLabel(label);
   }
 
   _ChatMessage _localJourneyMessage(
@@ -605,14 +602,12 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiArrivalReportSuccess)),
       );
-    } on AiServiceException catch (error) {
-      debugPrint('AI arrival report failed: ${error.message}');
+    } on AiServiceException catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiArrivalReportFailure)),
       );
-    } on FormatException catch (error) {
-      debugPrint('AI arrival report response was invalid: $error');
+    } on FormatException catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiArrivalReportFailure)),
@@ -651,14 +646,12 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiDelayReportSuccess)),
       );
-    } on AiServiceException catch (error) {
-      debugPrint('AI delay report failed: ${error.message}');
+    } on AiServiceException catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiArrivalReportFailure)),
       );
-    } on FormatException catch (error) {
-      debugPrint('AI delay report response was invalid: $error');
+    } on FormatException catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.aiArrivalReportFailure)),
@@ -1310,6 +1303,6 @@ class _TransportCompareCard extends StatelessWidget {
 
 String _transportModeName(BuildContext context, String mode) => switch (mode) {
   'train' => context.l10n.transportTrain,
-  'bus' => context.l10n.transportBus,
+  'bus' => context.l10n.transportMetro,
   _ => mode,
 };

@@ -94,11 +94,10 @@ class AdminSettingsScreen extends ConsumerWidget {
   ) async {
     try {
       await provider.setThemeMode(mode);
-    } catch (error) {
-      debugPrint('Saving admin theme preference failed: $error');
+    } on Object {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
+            .showSnackBar(SnackBar(content: Text(context.l10n.errorBody)));
       }
     }
   }

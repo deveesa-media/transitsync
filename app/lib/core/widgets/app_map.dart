@@ -10,6 +10,7 @@ import 'package:maplibre/maplibre.dart';
 
 import '../../theme/app_theme.dart' show AppColors;
 import '../utils/context_extensions.dart';
+import '../utils/non_fatal_error.dart';
 
 class AppMapStation {
   const AppMapStation({
@@ -230,8 +231,7 @@ class _AppMapState extends State<AppMap> {
         setState(() => _ready = true);
         widget.onFallbackChanged?.call(false);
       }
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Verifying map tiles failed: $error\n$stackTrace');
+    } on Exception catch (error) {
       _advanceStyle(error.toString());
     }
   }
@@ -245,8 +245,7 @@ class _AppMapState extends State<AppMap> {
         setState(() => _ready = true);
         widget.onFallbackChanged?.call(false);
       }
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Verifying vector map tiles failed: $error\n$stackTrace');
+    } on Exception catch (error) {
       _advanceStyle(error.toString());
     } finally {
       _tileValidationRunning = false;
@@ -551,8 +550,7 @@ class _AppMapState extends State<AppMap> {
       _lastStationData = stationData;
       _lastRouteData = routeData;
       return true;
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Adding TransitSync map layers failed: $error\n$stackTrace');
+    } on Exception catch (error) {
       _advanceStyle('Adding TransitSync map layers failed: $error');
       return false;
     }
@@ -617,9 +615,10 @@ class _AppMapState extends State<AppMap> {
         _lastRouteData = data;
       }
     } on Exception catch (error, stackTrace) {
-      debugPrint(
-        'Updating TransitSync ${isStationSource ? 'station' : 'route'} '
-        'layers failed: $error\n$stackTrace',
+      reportNonFatalError(
+        error,
+        stackTrace: stackTrace,
+        operation: 'Updating the map data source',
       );
     }
   }

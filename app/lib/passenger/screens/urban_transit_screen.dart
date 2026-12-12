@@ -34,7 +34,6 @@ class _UrbanTransitScreenState extends ConsumerState<UrbanTransitScreen> {
           data: (data) => _buildPlanner(context, data),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading local urban transit data failed: $error');
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -148,15 +147,16 @@ class _UrbanTransitScreenState extends ConsumerState<UrbanTransitScreen> {
           decoration: InputDecoration(labelText: l10n.fromStation),
           items: [
             for (final station in stations)
-              DropdownMenuItem(
-                value: station.id,
-                child: Text(
-                  _localizedStationName(context, station.name),
-                  textDirection: context.langCode == 'ar'
-                      ? TextDirection.rtl
-                      : TextDirection.ltr,
+              if (_localizedStationName(context, station.name).isNotEmpty)
+                DropdownMenuItem(
+                  value: station.id,
+                  child: Text(
+                    _localizedStationName(context, station.name),
+                    textDirection: context.langCode == 'ar'
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                  ),
                 ),
-              ),
           ],
           onChanged: stations.isEmpty
               ? null
@@ -173,7 +173,9 @@ class _UrbanTransitScreenState extends ConsumerState<UrbanTransitScreen> {
           decoration: InputDecoration(labelText: l10n.toStation),
           items: [
             for (final station in stations.where(
-              (station) => station.id != from?.id,
+              (station) =>
+                  station.id != from?.id &&
+                  _localizedStationName(context, station.name).isNotEmpty,
             ))
               DropdownMenuItem(
                 value: station.id,
@@ -276,16 +278,12 @@ class _UrbanTransitScreenState extends ConsumerState<UrbanTransitScreen> {
     if (line.stations.isEmpty) return title;
     final first = _localizedStationName(context, line.stations.first.name);
     final last = _localizedStationName(context, line.stations.last.name);
+    if (first.isEmpty || last.isEmpty) return title;
     return '$title · $first – $last';
   }
 
   String _localizedStationName(BuildContext context, String name) {
-    if (context.langCode == 'ar') return name;
-    final localized = LocalizedText({'ar': name}).of(context.langCode);
-    if (RegExp(r'[\u0600-\u06ff]').hasMatch(localized)) {
-      return LocalizedText({'ar': localized}).of(context.langCode);
-    }
-    return localized;
+    return LocalizedText({context.langCode: name}).of(context.langCode);
   }
 }
 

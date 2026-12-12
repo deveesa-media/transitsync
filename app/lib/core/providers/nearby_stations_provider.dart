@@ -97,6 +97,11 @@ class NearbyStationsNotifier extends Notifier<NearbyStationsState> {
         isLoadingLocation: false,
         locationIssue: error.issue,
       );
+    } on Object catch (_) {
+      state = state.copyWith(
+        isLoadingLocation: false,
+        locationIssue: LocationIssue.positionUnavailable,
+      );
     }
   }
 
@@ -143,6 +148,11 @@ class NearbyStationsNotifier extends Notifier<NearbyStationsState> {
     } on LocationAccessException catch (error) {
       state = state.copyWith(
         locationIssue: error.issue,
+        clearWalkingStation: true,
+      );
+    } on Object catch (_) {
+      state = state.copyWith(
+        locationIssue: LocationIssue.positionUnavailable,
         clearWalkingStation: true,
       );
     }
@@ -214,37 +224,54 @@ final homeNearestStationsProvider = FutureProvider<List<TransitStation>>((
   final position = ref.watch(
     nearbyStationsProvider.select((state) => state.position),
   );
-  if (position == null) return const [];
+  try {
+    final dataset = await ref.watch(passengerHomeDatasetProvider.future);
+    return _orderHomeStations(dataset.stations, position);
+  } on Object catch (_) {
+    final fallback = await ref.watch(localTransitDatasetProvider.future);
+    return _orderHomeStations(fallback.stations, position);
+  }
+}, retry: (_, _) => null);
 
-  final dataset = await ref.watch(localTransitDatasetProvider.future);
-  final nearest = dataset.stations
-      .where(
-        (station) =>
-            station.hasCoordinates &&
-            station.lat.isFinite &&
-            station.lng.isFinite &&
-            station.lat >= -90 &&
-            station.lat <= 90 &&
-            station.lng >= -180 &&
-            station.lng <= 180,
-      )
-      .toList();
-  nearest.sort((first, second) {
-    final order =
-        NearestStationService.distanceMeters(
-          position.latitude,
-          position.longitude,
-          first.lat,
-          first.lng,
-        ).compareTo(
+List<TransitStation> _orderHomeStations(
+  List<TransitStation> stations,
+  LatLng? position,
+) {
+  final orderedStations = List<TransitStation>.of(stations);
+  orderedStations.sort((first, second) {
+    final firstHasCoordinates = _hasValidCoordinates(first);
+    final secondHasCoordinates = _hasValidCoordinates(second);
+    if (position != null && firstHasCoordinates != secondHasCoordinates) {
+      return firstHasCoordinates ? -1 : 1;
+    }
+    if (position != null && firstHasCoordinates && secondHasCoordinates) {
+      final distanceOrder =
           NearestStationService.distanceMeters(
             position.latitude,
             position.longitude,
-            second.lat,
-            second.lng,
-          ),
-        );
-    return order != 0 ? order : first.id.compareTo(second.id);
+            first.lat,
+            first.lng,
+          ).compareTo(
+            NearestStationService.distanceMeters(
+              position.latitude,
+              position.longitude,
+              second.lat,
+              second.lng,
+            ),
+          );
+      if (distanceOrder != 0) return distanceOrder;
+    }
+    final stationOrder = first.order.compareTo(second.order);
+    return stationOrder != 0 ? stationOrder : first.id.compareTo(second.id);
   });
-  return List.unmodifiable(nearest);
-}, retry: (_, _) => null);
+  return List.unmodifiable(orderedStations);
+}
+
+bool _hasValidCoordinates(TransitStation station) =>
+    station.hasCoordinates &&
+    station.lat.isFinite &&
+    station.lng.isFinite &&
+    station.lat >= -90 &&
+    station.lat <= 90 &&
+    station.lng >= -180 &&
+    station.lng <= 180;

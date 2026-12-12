@@ -8,5 +8,5 @@ String adminDataErrorMessage(BuildContext context, Object error) {
       error.message == 'admin_backend_token_required') {
     return context.l10n.adminBackendTokenRequired;
   }
-  return error.toString();
+  return context.l10n.adminOperationFailed;
 }

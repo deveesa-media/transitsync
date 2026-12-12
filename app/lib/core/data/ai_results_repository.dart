@@ -22,12 +22,12 @@ class AiResultsRepository {
     final comparison = parseCsvRecords(
       await _bundle.loadString(modelComparisonPath),
     ).map(ModelComparisonRow.fromCsv).toList();
-    final peaks = parseCsvRecords(
-      await _bundle.loadString(peakHoursPath),
-    ).map(PeakHourRow.fromCsv).toList();
-    final rankings = parseCsvRecords(
-      await _bundle.loadString(routeRankingPath),
-    ).map(RouteRankingRow.fromCsv).toList();
+    final peaks = parseCsvRecords(await _bundle.loadString(peakHoursPath))
+        .map(PeakHourRow.fromCsv)
+        .toList();
+    final rankings = parseCsvRecords(await _bundle.loadString(routeRankingPath))
+        .map(RouteRankingRow.fromCsv)
+        .toList();
     return AiResultsBundle(
       metrics: metrics,
       modelComparison: comparison,
@@ -37,9 +37,7 @@ class AiResultsRepository {
   }
 
   Future<SourceConfiguration> loadSourceConfiguration() async {
-    final decoded = jsonDecode(
-      await _bundle.loadString(sourceConfigPath),
-    );
+    final decoded = jsonDecode(await _bundle.loadString(sourceConfigPath));
     return SourceConfiguration.fromJson(decoded as Map<String, dynamic>);
   }
 }

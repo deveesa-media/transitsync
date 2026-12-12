@@ -33,6 +33,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/utils/governorate_display.dart';
 import '../../core/utils/egypt_transit_regions.dart';
+import '../../core/utils/non_fatal_error.dart';
 import '../../core/utils/metro_station_utils.dart';
 import '../../core/widgets/app_map.dart';
 import '../../core/widgets/bordered_card.dart';
@@ -42,7 +43,7 @@ import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 import '../widgets/place_picker_sheet.dart';
 
-enum _MapTypeFilter { all, train, metro, monorail, brt, electricTrain, tram }
+enum _MapTypeFilter { all, train, metro, monorail, brt, electricTrain }
 
 const _supportedMapTypes = {
   TransportType.metro,
@@ -50,7 +51,7 @@ const _supportedMapTypes = {
   TransportType.electricTrain,
   TransportType.brt,
   TransportType.train,
-  TransportType.tram,
+  TransportType.bus,
 };
 const _mapGovernorateOrder = [
   'cairo',
@@ -90,7 +91,6 @@ extension on _MapTypeFilter {
     _MapTypeFilter.electricTrain => TransportType.electricTrain,
     _MapTypeFilter.brt => TransportType.brt,
     _MapTypeFilter.train => TransportType.train,
-    _MapTypeFilter.tram => TransportType.tram,
   };
 
   String label(AppLocalizations l10n) => switch (this) {
@@ -100,7 +100,6 @@ extension on _MapTypeFilter {
     _MapTypeFilter.electricTrain => l10n.mapFilterElectricTrain,
     _MapTypeFilter.brt => l10n.mapFilterBrt,
     _MapTypeFilter.train => l10n.mapFilterTrain,
-    _MapTypeFilter.tram => l10n.mapFilterTram,
   };
 
   IconData get icon => switch (this) {
@@ -110,7 +109,6 @@ extension on _MapTypeFilter {
     _MapTypeFilter.electricTrain => TransitMode.electricTrain.icon,
     _MapTypeFilter.brt => TransitMode.brt.icon,
     _MapTypeFilter.train => TransitMode.train.icon,
-    _MapTypeFilter.tram => TransitMode.tram.icon,
   };
 
   Color get color => switch (this) {
@@ -120,7 +118,6 @@ extension on _MapTypeFilter {
     _MapTypeFilter.electricTrain => const Color(0xFF2E7D32),
     _MapTypeFilter.brt => const Color(0xFF1976D2),
     _MapTypeFilter.train => AppColors.primary,
-    _MapTypeFilter.tram => const Color(0xFFFBC02D),
   };
 }
 
@@ -196,7 +193,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       if (!mounted) return;
       setState(() => _mapReferenceDataset = dataset);
     } on Object catch (error, stackTrace) {
-      debugPrint('Loading map reference data failed: $error\n$stackTrace');
+      reportNonFatalError(
+        error,
+        stackTrace: stackTrace,
+        operation: 'Loading map reference data',
+      );
     }
   }
 
@@ -237,7 +238,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   void _onMapError(String error) {
     if (!mounted) return;
     if (widget.gtfsMetroOnly) {
-      debugPrint('GTFS map is unavailable: $error');
       setState(() => _mapStyleUnavailable = true);
       return;
     }
@@ -437,10 +437,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
-  bool _matchesFilter(TransitStation station) => switch (_selectedFilter) {
-    _MapTypeFilter.all => station.types.any(_supportedMapTypes.contains),
-    _ => station.types.contains(_selectedFilter.transportType),
-  };
+  bool _matchesFilter(TransitStation station) {
+    if (_selectedFilter == _MapTypeFilter.all) {
+      return station.types.any(_supportedMapTypes.contains);
+    }
+    if (_selectedFilter == _MapTypeFilter.metro) {
+      return station.types.contains(TransportType.metro) ||
+          station.types.contains(TransportType.bus);
+    }
+    return station.types.contains(_selectedFilter.transportType);
+  }
 
   bool _matchesRegion(TransitStation station, String region) {
     if (region == 'EG|Egypt') return station.country == 'EG';
@@ -568,9 +574,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     );
                   }
                   if (snapshot.hasError) {
-                    debugPrint(
-                      'Loading map stations failed: ${snapshot.error}',
-                    );
                     return _buildMapWithoutStations(
                       context,
                       isOffline: isOffline,
@@ -1045,10 +1048,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ),
         ),
       );
-    } on Exception catch (error, stackTrace) {
-      debugPrint(
-        'Opening search from a metro station failed: $error\n$stackTrace',
-      );
+    } on Exception catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.mapOpenSearchFailure)),
@@ -1068,8 +1068,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           SnackBar(content: Text(context.l10n.mapOpenExternalMapsFailure)),
         );
       }
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Opening station directions failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.mapOpenExternalMapsFailure)),
@@ -1677,8 +1676,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: ActionChip(
-                          chipAnimationStyle:
-                              MotionTokens.noAnimationChipStyle,
+                          chipAnimationStyle: MotionTokens.noAnimationChipStyle,
                           avatar: MotionIconSwitcher(
                             icon: isFavorite ? Icons.star : Icons.star_border,
                             state: isFavorite,
@@ -2131,9 +2129,8 @@ String _mapModeKey(TransportType type) => switch (type) {
   TransportType.electricTrain => 'electric_train',
   TransportType.lrt => 'electric_train',
   TransportType.brt => 'brt',
-  TransportType.cta => 'bus',
+  TransportType.cta || TransportType.bus => 'metro',
   TransportType.tram => 'tram',
-  TransportType.bus => 'bus',
   TransportType.ferry => 'ferry',
 };
 

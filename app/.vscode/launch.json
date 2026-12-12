@@ -2,24 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run on Phone (LAN)",
+      "name": "Passenger (Android)",
       "request": "launch",
       "type": "dart",
       "cwd": "app",
-      "program": "lib/main_passenger.dart",
-      "args": [
-        "--dart-define=BACKEND_LAN_HOST=192.168.1.8"
-      ]
-    },
-    {
-      "name": "Run on Emulator",
-      "request": "launch",
-      "type": "dart",
-      "cwd": "app",
-      "program": "lib/main_passenger.dart",
-      "args": [
-        "--dart-define=BACKEND_LAN_HOST=10.0.2.2"
-      ]
+      "program": "lib/main_passenger.dart"
     },
     {
       "name": "Passenger (Chrome)",

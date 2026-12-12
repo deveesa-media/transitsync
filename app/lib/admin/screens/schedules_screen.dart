@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../admin_data_error.dart';
 import '../admin_data_provider.dart';
 import '../admin_data_service.dart';
@@ -124,13 +125,18 @@ class SchedulesScreen extends ConsumerWidget {
                       DataColumn(label: Text(l10n.adminDeleteSchedule)),
                     ],
                     rows: [
-                      for (final schedule in items)
+                      for (final schedule in items.where(
+                        (schedule) =>
+                            transportModeLabel(schedule.mode, l10n).isNotEmpty,
+                      ))
                         DataRow(
                           key: ValueKey<String>(
                             'admin_schedule_${schedule.id}',
                           ),
                           cells: [
-                            DataCell(Text(schedule.mode)),
+                            DataCell(
+                              Text(transportModeLabel(schedule.mode, l10n)),
+                            ),
                             DataCell(Text(schedule.line)),
                             DataCell(Text(schedule.firstTrip)),
                             DataCell(Text(schedule.lastTrip)),
@@ -176,7 +182,6 @@ class SchedulesScreen extends ConsumerWidget {
                 ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading backend schedules failed: $error\n$stackTrace');
             return Text(adminDataErrorMessage(context, error));
           },
         ),
@@ -318,7 +323,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
                   controller: _firstTripController,
                   decoration: InputDecoration(
                     labelText: l10n.adminFirstTrip,
-                    hintText: 'HH:MM',
+                    hintText: l10n.adminUrbanTimeFormat,
                   ),
                   validator: _time,
                 ),
@@ -327,7 +332,7 @@ class _ScheduleEditorDialogState extends State<_ScheduleEditorDialog> {
                   controller: _lastTripController,
                   decoration: InputDecoration(
                     labelText: l10n.adminLastTrip,
-                    hintText: 'HH:MM',
+                    hintText: l10n.adminUrbanTimeFormat,
                   ),
                   validator: _time,
                 ),

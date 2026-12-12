@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+
+import '../core/utils/non_fatal_error.dart';
 
 final adminFirebaseInitializationProvider = Provider<AsyncValue<void>>(
   (ref) => const AsyncLoading<void>(),
@@ -102,9 +103,10 @@ class AdminAuthNotifier extends Notifier<bool> {
         state = true;
       }
     } on Object catch (error, stackTrace) {
-      debugPrint(
-        'Restoring admin session failed for UID ${user.uid}: '
-        '$error\n$stackTrace',
+      reportNonFatalError(
+        error,
+        stackTrace: stackTrace,
+        operation: 'Restoring the admin session',
       );
     }
   }
@@ -125,11 +127,6 @@ class AdminAuthNotifier extends Notifier<bool> {
             .doc(user.uid)
             .get();
       } on FirebaseException catch (error) {
-        debugPrint(
-          'Admin document lookup failed: UID=${user.uid}, '
-          'path=admins/${user.uid}, code=${error.code}, '
-          'message=${error.message}',
-        );
         throw AdminAuthorizationLookupException(
           uid: user.uid,
           code: error.code,
@@ -139,13 +136,7 @@ class AdminAuthNotifier extends Notifier<bool> {
     final documentData = adminDocument?.data();
     final role = documentData?['role'];
     final docExists = adminDocument?.exists ?? false;
-    debugPrint(
-      'Admin auth check: UID: ${user?.uid ?? 'null'} / '
-      'document: admins/${user?.uid ?? 'null'} / '
-      'doc exists: $docExists / '
-      'fields: ${documentData?.keys.toList() ?? const <String>[]} / '
-      'role: ${role ?? 'null'}',
-    );
+
     if (user == null || role != 'admin') {
       if (user != null) {
         await ref.read(adminFirebaseAuthProvider).signOut();
@@ -171,4 +162,17 @@ class AdminAuthNotifier extends Notifier<bool> {
 
 final adminAuthProvider = NotifierProvider<AdminAuthNotifier, bool>(
   AdminAuthNotifier.new,
+);
+
+class AdminDemoModeNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void enterDemoMode() => state = true;
+
+  void exitDemoMode() => state = false;
+}
+
+final adminDemoModeProvider = NotifierProvider<AdminDemoModeNotifier, bool>(
+  AdminDemoModeNotifier.new,
 );

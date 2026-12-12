@@ -226,9 +226,7 @@ class AdminStation {
     'station_order': stationOrder,
     'arrival_time': arrivalTime,
     'departure_time': departureTime,
-    'line_schedules': [
-      for (final schedule in lineSchedules) schedule.toJson(),
-    ],
+    'line_schedules': [for (final schedule in lineSchedules) schedule.toJson()],
   };
 }
 

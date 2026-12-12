@@ -8,9 +8,7 @@ import '../models/rating_record.dart';
 class RatingsApiService {
   RatingsApiService({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
-      _ratingsUri = Uri.parse(
-        baseUrl ?? getBaseUrl(),
-      ).resolve('/api/ratings');
+      _ratingsUri = Uri.parse(baseUrl ?? getBaseUrl()).resolve('/api/ratings');
 
   final http.Client _client;
   final Uri _ratingsUri;

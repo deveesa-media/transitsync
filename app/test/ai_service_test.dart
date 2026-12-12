@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:app/core/data/transit_report_store.dart';
 import 'package:app/services/ai_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+final _testTripsBaseUri = Uri.parse('http://127.0.0.1:8000');
 
 http.Response _jsonResponse(Object body) => http.Response.bytes(
   utf8.encode(jsonEncode(body)),
@@ -11,7 +14,59 @@ http.Response _jsonResponse(Object body) => http.Response.bytes(
   headers: const {'content-type': 'application/json; charset=utf-8'},
 );
 
+class _MemoryTransitReportStore implements TransitReportStore {
+  _MemoryTransitReportStore({this.failure});
+
+  final Object? failure;
+  Map<String, Object?>? lastReport;
+
+  @override
+  Future<void> submit({
+    required String scheduleId,
+    required String reportType,
+    int? delayMinutes,
+    DateTime? actualArrivalAt,
+    String? note,
+  }) async {
+    if (failure case final error?) throw error;
+    final report = <String, Object?>{
+      'schedule_id': scheduleId,
+      'report_type': reportType,
+    };
+    if (delayMinutes != null) report['delay_minutes'] = delayMinutes;
+    if (actualArrivalAt != null) {
+      report['actual_arrival_at'] = actualArrivalAt.toUtc();
+    }
+    final trimmedNote = note?.trim();
+    if (trimmedNote != null && trimmedNote.isNotEmpty) {
+      report['note'] = trimmedNote;
+    }
+    lastReport = report;
+  }
+}
+
 void main() {
+  test(
+    'route assistant does not request a backend when none is configured',
+    () async {
+      var requestCount = 0;
+      final client = MockClient((_) async {
+        requestCount++;
+        return http.Response('', 500);
+      });
+
+      final result = await AiService(
+        client: client,
+        tripsBaseUri: Uri.parse(''),
+      ).askRoute('من الشهداء إلى مصر الجديدة');
+      client.close();
+
+      expect(requestCount, 0);
+      expect(result.routeFound, isFalse);
+      expect(result.source, 'unavailable');
+    },
+  );
+
   test(
     'shows verified schedules and rule-based estimates for a route',
     () async {
@@ -75,8 +130,10 @@ void main() {
         });
       });
 
-      final result = await AiService(client: client)
-          .askRoute('من الشهداء إلى مصر الجديدة الساعة 10:15');
+      final result = await AiService(
+        client: client,
+        tripsBaseUri: _testTripsBaseUri,
+      ).askRoute('من الشهداء إلى مصر الجديدة الساعة 10:15');
 
       expect(requests, hasLength(3));
       expect(requests.first.path, '/api/trips/compare');
@@ -124,8 +181,10 @@ void main() {
       return _jsonResponse({'status': 'unavailable', 'schedules': []});
     });
 
-    final result = await AiService(client: client)
-        .askRoute('من الشهداء إلى مصر الجديدة');
+    final result = await AiService(
+      client: client,
+      tripsBaseUri: _testTripsBaseUri,
+    ).askRoute('من الشهداء إلى مصر الجديدة');
 
     expect(requestCount, 2);
     expect(result.routeFound, isFalse);
@@ -152,7 +211,10 @@ void main() {
       return _jsonResponse({'status': 'unavailable', 'schedules': []});
     });
 
-    final result = await AiService(client: client).askRoute('مغاغة -> القاهرة');
+    final result = await AiService(
+      client: client,
+      tripsBaseUri: _testTripsBaseUri,
+    ).askRoute('مغاغة -> القاهرة');
     client.close();
 
     expect(requests.first.queryParameters['from'], 'مغاغة');
@@ -172,8 +234,10 @@ void main() {
         (_) async => throw http.ClientException('Connection refused'),
       );
 
-      final result = await AiService(client: client)
-          .askRoute('من الشهداء إلى مصر الجديدة');
+      final result = await AiService(
+        client: client,
+        tripsBaseUri: _testTripsBaseUri,
+      ).askRoute('من الشهداء إلى مصر الجديدة');
 
       expect(result.routeFound, isFalse);
       expect(result.source, 'unavailable');
@@ -193,7 +257,10 @@ void main() {
     );
 
     expect(
-      AiService(client: client).askRoute('من الشهداء إلى مصر الجديدة'),
+      AiService(
+        client: client,
+        tripsBaseUri: _testTripsBaseUri,
+      ).askRoute('من الشهداء إلى مصر الجديدة'),
       throwsA(isA<AiServiceException>()),
     );
     client.close();
@@ -203,42 +270,37 @@ void main() {
     'submits the passenger-reported actual arrival for a schedule',
     () async {
       final actualArrival = DateTime.utc(2026, 11, 30, 12, 45);
-      http.Request? submittedRequest;
-      final client = MockClient((request) async {
-        submittedRequest = request;
-        return http.Response(
-          '{"status":"stored"}',
-          201,
-          headers: const {'content-type': 'application/json'},
-        );
-      });
+      final reportStore = _MemoryTransitReportStore();
+      final client = MockClient((_) async => http.Response('{}', 200));
 
       await AiService(
         client: client,
         tripsBaseUri: Uri.parse('https://transit.example'),
+        reportStore: reportStore,
       ).reportActualArrival(
         scheduleId: 'schedule-1',
         actualArrivalAt: actualArrival,
       );
 
-      expect(submittedRequest?.method, 'POST');
-      expect(submittedRequest?.url.path, '/api/ai/report');
-      expect(jsonDecode(submittedRequest!.body), {
+      expect(reportStore.lastReport, {
         'schedule_id': 'schedule-1',
-        'actual_arrival_at': actualArrival.toIso8601String(),
+        'report_type': 'arrival',
+        'actual_arrival_at': actualArrival,
       });
       client.close();
     },
   );
 
   test('reports failed actual-arrival submissions explicitly', () async {
-    final client = MockClient(
-      (_) async => http.Response('{"detail":"invalid schedule"}', 404),
-    );
+    final client = MockClient((_) async => http.Response('{}', 200));
 
     expect(
-      AiService(client: client)
-          .reportActualArrival(scheduleId: 'unknown-schedule'),
+      AiService(
+        client: client,
+        reportStore: _MemoryTransitReportStore(
+          failure: const TransitReportSubmissionException('permission-denied'),
+        ),
+      ).reportActualArrival(scheduleId: 'unknown-schedule'),
       throwsA(isA<AiServiceException>()),
     );
     client.close();
@@ -247,28 +309,20 @@ void main() {
   test(
     'submits a delay report with validated minutes and an optional note',
     () async {
-      http.Request? submittedRequest;
-      final client = MockClient((request) async {
-        submittedRequest = request;
-        return http.Response(
-          '{"status":"stored"}',
-          201,
-          headers: const {'content-type': 'application/json'},
-        );
-      });
+      final reportStore = _MemoryTransitReportStore();
+      final client = MockClient((_) async => http.Response('{}', 200));
 
       await AiService(
         client: client,
         tripsBaseUri: Uri.parse('https://transit.example'),
+        reportStore: reportStore,
       ).reportDelay(
         scheduleId: 'schedule-1',
         delayMinutes: 10,
         note: 'التأخير مستمر',
       );
 
-      expect(submittedRequest?.method, 'POST');
-      expect(submittedRequest?.url.path, '/api/ai/report');
-      expect(jsonDecode(submittedRequest!.body), {
+      expect(reportStore.lastReport, {
         'schedule_id': 'schedule-1',
         'report_type': 'delay',
         'delay_minutes': 10,

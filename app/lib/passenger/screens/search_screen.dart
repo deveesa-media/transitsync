@@ -98,8 +98,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           _to = placeSelection;
         }
       });
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Loading a saved metro place failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.searchNearestMetroFailure)),
@@ -149,8 +148,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 isFrom ? pair.fromId : pair.toId,
           };
         }
-      } on Object catch (error, stackTrace) {
-        debugPrint('Loading trip destinations failed: $error\n$stackTrace');
+      } on Object catch (_) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(errorMessage)));
@@ -184,11 +182,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         await ref.read(
           regionalJourneyPlannerProvider(region.governorate.id).future,
         );
-      } on Object catch (error, stackTrace) {
-        debugPrint(
-          'Loading ${region.governorate.id} transit data failed: '
-          '$error\n$stackTrace',
-        );
+      } on Object catch (_) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(context.l10n.errorBody)));
@@ -249,11 +243,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     );
     final fromStation = from?.station;
     final toStation = to?.station;
-    debugPrint(
-      'Trip search validation: '
-      'fromStation=${fromStation == null ? 'null' : '${fromStation.id} ${fromStation.modes}'}, '
-      'toStation=${toStation == null ? 'null' : '${toStation.id} ${toStation.modes}'}',
-    );
 
     if (fromStation == null ||
         toStation == null ||
@@ -502,12 +491,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       modes: const [
                         TransitMode.train,
                         TransitMode.metro,
-                        TransitMode.brt,
                         TransitMode.monorail,
+                        TransitMode.brt,
                         TransitMode.electricTrain,
-                        TransitMode.tram,
-                        TransitMode.bus,
-                        TransitMode.ferry,
                       ],
                       onSelected: (mode) => setState(
                         () => _selectedModes = mode == null ? null : {mode},

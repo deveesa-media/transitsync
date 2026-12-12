@@ -33,50 +33,83 @@ class TransitFare {
     Map<String, dynamic> data, {
     bool isFromCache = false,
   }) {
+    final fromNameAr =
+        _safeFirestoreString(data['from_name_ar'] ?? data['fromNameAr']) ??
+        _safeFirestoreString(data['from_station']) ??
+        _safeFirestoreString(data['from']) ??
+        _safeFirestoreString(data['from_governorate']) ??
+        _safeFirestoreString(data['from_governorate_id']) ??
+        'Unknown';
+    final toNameAr =
+        _safeFirestoreString(data['to_name_ar'] ?? data['toNameAr']) ??
+        _safeFirestoreString(data['to_station']) ??
+        _safeFirestoreString(data['to']) ??
+        _safeFirestoreString(data['to_governorate']) ??
+        _safeFirestoreString(data['to_governorate_id']) ??
+        'Unknown';
     final fromGovernorateId =
-        data['from_governorate_id'] ?? data['fromGovernorateId'];
+        _fareGovernorateId(
+          data['from_governorate_id'] ??
+              data['fromGovernorateId'] ??
+              data['from_governorate'] ??
+              data['from_name_ar'] ??
+              data['from_station'] ??
+              data['from'],
+        ) ??
+        'unknown';
     final toGovernorateId =
-        data['to_governorate_id'] ?? data['toGovernorateId'];
-    final fromNameAr = data['from_name_ar'] ?? data['from'];
-    final toNameAr = data['to_name_ar'] ?? data['to'];
-    final mode = data['mode'];
-    final grade = data['grade'];
-    final price = data['price'];
-    final sourceUrl = data['source_url'] ?? data['sourceUrl'];
-    final updatedBy = data['updated_by'] ?? data['updatedBy'];
-    if (fromGovernorateId is! String ||
-        toGovernorateId is! String ||
-        fromNameAr is! String ||
-        toNameAr is! String ||
-        mode is! String ||
-        grade is! String ||
-        price is! num ||
-        sourceUrl is! String ||
-        updatedBy is! String) {
-      throw FormatException('Price "$id" has invalid Firestore fields.');
-    }
+        _fareGovernorateId(
+          data['to_governorate_id'] ??
+              data['toGovernorateId'] ??
+              data['to_governorate'] ??
+              data['to_name_ar'] ??
+              data['to_station'] ??
+              data['to'],
+        ) ??
+        'unknown';
+    final rawMode =
+        _safeFirestoreString(
+          data['mode'] ?? data['transportType'] ?? data['transport_type'],
+        ) ??
+        'train';
+    final normalizedMode = rawMode.trim().toLowerCase();
+    final grade =
+        _safeFirestoreString(data['grade'] ?? data['class']) ?? 'Standard';
+    final rawPrice = data['price'] ?? data['priceEgp'];
+    final parsedPrice = rawPrice is num
+        ? rawPrice.toDouble()
+        : rawPrice is String
+        ? double.tryParse(rawPrice)
+        : null;
+    final price =
+        parsedPrice != null && parsedPrice.isFinite && parsedPrice >= 0
+        ? parsedPrice
+        : 0.0;
+    final sourceUrl =
+        _safeFirestoreString(data['source_url'] ?? data['sourceUrl']) ?? '';
+    final updatedBy =
+        _safeFirestoreString(data['updated_by'] ?? data['updatedBy']) ?? '';
+    final updatedAtValue = data['updated_at'] ?? data['updatedAt'];
+    final fareDateValue =
+        data['fare_date'] ?? data['fareDate'] ?? updatedAtValue;
     return TransitFare(
       id: id,
       fromGovernorateId: fromGovernorateId,
       toGovernorateId: toGovernorateId,
       fromNameAr: fromNameAr,
       toNameAr: toNameAr,
-      mode: mode,
+      mode: normalizedMode == 'bus' ? 'metro' : normalizedMode,
       grade: grade,
-      price: price.toDouble(),
-      fareDate: _readDate(data['fare_date'] ?? data['fareDate'], 'fare_date'),
+      price: price,
+      fareDate: _readOptionalDate(fareDateValue),
       sourceUrl: sourceUrl,
       updatedBy: updatedBy,
-      updatedAt: _readOptionalDate(
-        data['updated_at'] ?? data['updatedAt'],
-        'updated_at',
-      ),
+      updatedAt: _readOptionalDate(updatedAtValue),
       lastUpdated: _readOptionalDate(
         data['lastUpdated'] ??
             data['last_updated'] ??
             data['updated_at'] ??
             data['updatedAt'],
-        'lastUpdated',
       ),
       isFromCache: isFromCache,
     );
@@ -90,7 +123,7 @@ class TransitFare {
   final String mode;
   final String grade;
   final double price;
-  final DateTime fareDate;
+  final DateTime? fareDate;
   final String sourceUrl;
   final String updatedBy;
   final DateTime? updatedAt;
@@ -105,10 +138,23 @@ class TransitFare {
       lastUpdated == other.lastUpdated;
 }
 
+class FareCollectionSnapshot {
+  const FareCollectionSnapshot({
+    required this.fares,
+    required this.isFromCache,
+  });
+
+  final List<TransitFare> fares;
+  final bool isFromCache;
+}
+
 abstract interface class TransitFirestoreSource {
   Stream<List<TransitStation>> watchStations();
   Stream<List<Station>> watchPassengerStations();
   Stream<List<TransitFare>> watchFares({bool includeDeleted = false});
+  Stream<FareCollectionSnapshot> watchFareSnapshots({
+    bool includeDeleted = false,
+  });
   Stream<List<Map<String, dynamic>>> watchRoutes();
   Stream<List<Map<String, dynamic>>> watchSchedules();
   Stream<TransitDataset> watchDataset();
@@ -145,43 +191,64 @@ class FirestoreTransitService implements TransitFirestoreSource {
   Stream<List<TransitStation>> watchStations() => _firestore
       .collection('stations')
       .snapshots(includeMetadataChanges: true)
-      .map(
-        (snapshot) => snapshot.docs
-            .where((document) => !_isHidden(document.data()))
-            .map(
-              (document) => TransitStation.fromFirestore(
-                document.id,
-                _normalizeTimestamps(document.data()),
-              ),
-            )
-            .toList(growable: false),
-      );
+      .map((snapshot) {
+        final stations = <TransitStation>[];
+        for (final document in snapshot.docs) {
+          final data = document.data();
+          if (_isHidden(data)) continue;
+          final station = _tryParseFirestoreDocument(
+            'stations',
+            document.id,
+            () => TransitStation.fromFirestore(
+              document.id,
+              _normalizeTimestamps(data),
+            ),
+          );
+          if (station != null && station.isActive) stations.add(station);
+        }
+        return stations.toList(growable: false);
+      });
 
   @override
   Stream<List<Station>> watchPassengerStations() => watchStations().map(
-    (stations) => stations.map(toNetworkStation).toList(),
+    (stations) => stations
+        .where(_isPassengerVisibleStation)
+        .map(toNetworkStation)
+        .toList(growable: false),
   );
 
   @override
   Stream<List<TransitFare>> watchFares({bool includeDeleted = false}) =>
-      _firestore
-          .collection('prices')
-          .snapshots(includeMetadataChanges: true)
-          .map(
-            (snapshot) => snapshot.docs
-                .where(
-                  (document) =>
-                      includeDeleted || document.data()['is_deleted'] != true,
-                )
-                .map(
-                  (document) => TransitFare.fromFirestore(
-                    document.id,
-                    _normalizeTimestamps(document.data()),
-                    isFromCache: snapshot.metadata.isFromCache,
-                  ),
-                )
-                .toList(growable: false),
+      watchFareSnapshots(includeDeleted: includeDeleted)
+          .map((snapshot) => snapshot.fares);
+
+  @override
+  Stream<FareCollectionSnapshot> watchFareSnapshots({
+    bool includeDeleted = false,
+  }) => _firestore
+      .collection('prices')
+      .snapshots(includeMetadataChanges: true)
+      .map((snapshot) {
+        final fares = <TransitFare>[];
+        for (final document in snapshot.docs) {
+          final data = document.data();
+          if (!includeDeleted && data['is_deleted'] == true) continue;
+          final fare = _tryParseFirestoreDocument(
+            'prices',
+            document.id,
+            () => TransitFare.fromFirestore(
+              document.id,
+              _normalizeTimestamps(data),
+              isFromCache: snapshot.metadata.isFromCache,
+            ),
           );
+          if (fare != null) fares.add(fare);
+        }
+        return FareCollectionSnapshot(
+          fares: fares.toList(growable: false),
+          isFromCache: snapshot.metadata.isFromCache,
+        );
+      });
 
   @override
   Stream<List<Map<String, dynamic>>> watchRoutes() =>
@@ -203,16 +270,15 @@ class FirestoreTransitService implements TransitFirestoreSource {
     void emitIfReady() {
       if (stations == null || routes == null || controller.isClosed) return;
       try {
+        final parsedRoutes = <TransitRoute>[];
+        for (final routeData in routes!) {
+          final route = _parseFirestoreRoute(routeData);
+          if (route != null) parsedRoutes.add(route);
+        }
         controller.add(
           TransitDataset.fromFirestore(
             stations: stations!,
-            routes: [
-              for (final route in routes!)
-                TransitRoute.fromFirestore(
-                  route['document_id'] as String,
-                  route,
-                ),
-            ],
+            routes: parsedRoutes,
           ),
         );
       } on Object catch (error, stackTrace) {
@@ -247,23 +313,41 @@ class FirestoreTransitService implements TransitFirestoreSource {
     ]);
     final stations = results[0];
     final routes = results[1];
+    final parsedStations = <TransitStation>[];
+    for (final document in stations.docs) {
+      final data = document.data();
+      if (_isHidden(data)) continue;
+      final station = _tryParseFirestoreDocument(
+        'stations',
+        document.id,
+        () => TransitStation.fromFirestore(
+          document.id,
+          _normalizeTimestamps(data),
+        ),
+      );
+      if (station != null &&
+          station.isActive &&
+          _isPassengerVisibleStation(station)) {
+        parsedStations.add(station);
+      }
+    }
+
+    final parsedRoutes = <TransitRoute>[];
+    for (final document in routes.docs) {
+      final data = document.data();
+      if (!_isVisibleRoute(data)) continue;
+      final route = _tryParseFirestoreDocument(
+        'routes',
+        document.id,
+        () =>
+            TransitRoute.fromFirestore(document.id, _normalizeTimestamps(data)),
+      );
+      if (route != null) parsedRoutes.add(route);
+    }
+
     return TransitDataset.fromFirestore(
-      stations: stations.docs
-          .where((document) => !_isHidden(document.data()))
-          .map(
-            (document) => TransitStation.fromFirestore(
-              document.id,
-              _normalizeTimestamps(document.data()),
-            ),
-          ),
-      routes: routes.docs
-          .where((document) => _isVisibleRoute(document.data()))
-          .map(
-            (document) => TransitRoute.fromFirestore(
-              document.id,
-              _normalizeTimestamps(document.data()),
-            ),
-          ),
+      stations: parsedStations,
+      routes: parsedRoutes,
     );
   }
 
@@ -290,7 +374,8 @@ class FirestoreTransitService implements TransitFirestoreSource {
     };
     final stationById = <String, Map<String, dynamic>>{
       for (final document in stations.docs)
-        if (!_isHidden(document.data()))
+        if (!_isHidden(document.data()) &&
+            _isPassengerVisibleStationData(document.data()))
           document.id: _normalizeTimestamps(document.data()),
     };
     final matchingRoutes = routeById.entries.where((entry) {
@@ -514,26 +599,80 @@ Map<String, dynamic> _normalizeTimestamps(
   return MapEntry(key, item);
 });
 
-DateTime _readDate(Object? value, String field) {
+String? _safeFirestoreString(Object? value) =>
+    value is String && value.trim().isNotEmpty ? value.trim() : null;
+
+DateTime? _readOptionalDate(Object? value) {
   if (value is Timestamp) return value.toDate();
   if (value is DateTime) return value;
   if (value is String) {
-    final date = DateTime.tryParse(value);
-    if (date != null) return date;
+    return DateTime.tryParse(value);
   }
-  throw FormatException('Price document has invalid $field.');
+  return null;
 }
 
-DateTime? _readOptionalDate(Object? value, String field) {
-  if (value == null) return null;
-  return _readDate(value, field);
+T? _tryParseFirestoreDocument<T>(
+  String collection,
+  String documentId,
+  T Function() parse,
+) {
+  try {
+    return parse();
+  } on Object catch (_) {
+    return null;
+  }
+}
+
+TransitRoute? _parseFirestoreRoute(Map<String, dynamic> data) {
+  final documentId = data['document_id'];
+  if (documentId is! String || documentId.trim().isEmpty) {
+    return null;
+  }
+  return _tryParseFirestoreDocument(
+    'routes',
+    documentId,
+    () => TransitRoute.fromFirestore(documentId, data),
+  );
 }
 
 bool _isHidden(Map<String, dynamic> data) =>
     data['is_hidden'] == true || data['isHidden'] == true;
 
-bool _isVisibleRoute(Map<String, dynamic> data) =>
-    data['needs_review'] != true && data['route_only'] != true;
+bool _isVisibleRoute(Map<String, dynamic> data) {
+  if (data['needs_review'] == true || data['route_only'] == true) return false;
+  final mode =
+      data['transport_type'] ??
+      data['transportType'] ??
+      data['mode'] ??
+      data['types'];
+  return _isPassengerVisibleModeValue(mode);
+}
+
+bool _isPassengerVisibleModeValue(Object? value) {
+  if (value is Iterable) {
+    return !value.any((item) => !_isPassengerVisibleModeValue(item));
+  }
+  if (value is! String) return true;
+  final mode = value.trim().toLowerCase().replaceAll('-', '_');
+  return mode != 'tram' &&
+      mode != 'ferry' &&
+      mode != 'cta' &&
+      mode != 'tram_ferry';
+}
+
+bool _isPassengerVisibleStation(TransitStation station) => !station.types.any(
+  (type) =>
+      type == TransportType.tram ||
+      type == TransportType.ferry ||
+      type == TransportType.cta,
+);
+
+bool _isPassengerVisibleStationData(Map<String, dynamic> data) {
+  final types = data['types'] ?? data['modes'];
+  if (types != null && !_isPassengerVisibleModeValue(types)) return false;
+  final mode = data['transportType'] ?? data['transport_type'];
+  return _isPassengerVisibleModeValue(mode);
+}
 
 Map<String, dynamic> _auditValues(
   Map<String, dynamic> before,
@@ -556,7 +695,9 @@ String _stationName(Map<String, dynamic> data) {
   if (names is Map<String, dynamic> && names['ar'] is String) {
     return names['ar'] as String;
   }
-  throw const FormatException('Station record has no Arabic name.');
+  if (names is String && names.trim().isNotEmpty) return names;
+  final english = data['name_en'] ?? data['english_name'];
+  return english is String && english.trim().isNotEmpty ? english : 'Unknown';
 }
 
 Station toNetworkStation(TransitStation station) {
@@ -591,6 +732,12 @@ String? _governorateId(String value) {
   return null;
 }
 
+String? _fareGovernorateId(Object? value) {
+  if (value is! String || value.trim().isEmpty) return null;
+  final normalized = value.trim();
+  return _governorateId(normalized) ?? normalized.toLowerCase();
+}
+
 TransitMode _toTransitMode(TransportType type) => switch (type) {
   TransportType.metro => TransitMode.metro,
   TransportType.train => TransitMode.train,
@@ -598,8 +745,8 @@ TransitMode _toTransitMode(TransportType type) => switch (type) {
   TransportType.electricTrain => TransitMode.electricTrain,
   TransportType.lrt => TransitMode.electricTrain,
   TransportType.brt => TransitMode.brt,
-  TransportType.cta => TransitMode.bus,
+  TransportType.cta => TransitMode.tram,
   TransportType.tram => TransitMode.tram,
-  TransportType.bus => TransitMode.bus,
+  TransportType.bus => TransitMode.metro,
   TransportType.ferry => TransitMode.ferry,
 };

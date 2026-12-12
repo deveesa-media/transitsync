@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/transport_mode_settings_service.dart';
 import '../models/transport_mode_settings.dart';
 import '../models/transit_data.dart';
+import 'firestore_fares_provider.dart';
 import 'transit_data_provider.dart';
 
 final transportModeSettingsSourceProvider =
@@ -17,37 +18,30 @@ final transportModeSettingsProvider =
     );
 
 final passengerTransportModeSettingsProvider =
-    FutureProvider<List<TransportModeSettings>>((ref) async {
-      final finalData = await ref.watch(apiServiceProvider).fetchFinalDataset();
-      var lowestFare = double.infinity;
-      DateTime? latestUpdate;
-
-      for (final trip in finalData.trips) {
-        final fares = trip['fares'];
-        if (fares is List) {
-          for (final fare in fares) {
-            if (fare is! Map<String, dynamic>) continue;
-            final price = fare['price'];
-            if (price is num && price.isFinite && price > 0) {
-              if (price < lowestFare) lowestFare = price.toDouble();
+    StreamProvider<List<TransportModeSettings>>((ref) {
+      return logTransitFareStream(
+        ref.watch(firestoreTransitServiceProvider).watchFares().map((fares) {
+          final trainFares = fares.where((fare) => fare.mode == 'train');
+          double? lowestFare;
+          DateTime? latestUpdate;
+          for (final fare in trainFares) {
+            if (lowestFare == null || fare.price < lowestFare) {
+              lowestFare = fare.price;
+            }
+            final updatedAt =
+                fare.updatedAt ?? fare.lastUpdated ?? fare.fareDate;
+            if (updatedAt != null &&
+                (latestUpdate == null || updatedAt.isAfter(latestUpdate))) {
+              latestUpdate = updatedAt;
             }
           }
-        }
-        final lastUpdated = trip['lastUpdated'];
-        final parsedUpdate = lastUpdated is String
-            ? DateTime.tryParse(lastUpdated)
-            : null;
-        if (parsedUpdate != null &&
-            (latestUpdate == null || parsedUpdate.isAfter(latestUpdate))) {
-          latestUpdate = parsedUpdate;
-        }
-      }
-
-      return [
-        TransportModeSettings(
-          transportType: TransportType.train,
-          priceEgp: lowestFare.isFinite ? lowestFare : null,
-          lastUpdated: latestUpdate,
-        ),
-      ];
+          return [
+            TransportModeSettings(
+              transportType: TransportType.train,
+              priceEgp: lowestFare,
+              lastUpdated: latestUpdate,
+            ),
+          ];
+        }),
+      );
     }, retry: (_, _) => null);

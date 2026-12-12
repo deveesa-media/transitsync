@@ -537,6 +537,7 @@ void main() {
               _arabicStationName.hasMatch(station.nameAr) &&
               station.governorate.trim().isNotEmpty &&
               station.types.isNotEmpty &&
+              station.types.toSet().length == station.types.length &&
               DateTime.tryParse(station.lastUpdated) != null,
         ),
         isTrue,

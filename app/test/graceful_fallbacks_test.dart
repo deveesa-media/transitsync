@@ -88,7 +88,6 @@ service cloud.firestore {
               query.routeId,
               query.finalPrice,
               firestore: firestore,
-              isOnline: true,
             ),
           ),
         ],

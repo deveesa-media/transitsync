@@ -222,62 +222,103 @@ void main() {
     router.dispose();
   });
 
-  testWidgets('city fields are spaced and send a route without auto-launch', (
+  testWidgets('city fields validate and open results for the selected route', (
     tester,
   ) async {
-    var requestCount = 0;
-    String? question;
-    final client = MockClient((request) async {
-      requestCount++;
-      question = request.url.queryParameters['from'];
-      expect(request.url.path, anyOf('/api/trips/compare', '/api/trips/next'));
-      return http.Response(
-        request.url.path == '/api/trips/compare'
-            ? '{"status":"unavailable","modes":[],"recommendation":null}'
-            : '{"status":"unavailable","schedules":[]}',
-        200,
-        headers: const {'content-type': 'application/json'},
-      );
-    });
+    final planner = JourneyPlanner.fromMaster(
+      {
+        'journey_routes': [
+          {
+            'id': 'minya-assiut',
+            'from_station_id': 'minya',
+            'to_station_id': 'assiut',
+            'mode': 'train',
+            'line': 'Test train',
+            'price_egp': 25,
+            'duration_minutes': 45,
+            'first_trip': '06:00',
+            'last_trip': '20:00',
+            'frequency_minutes': 30,
+            'verification_status': 'verified',
+            'source_ref': 'test data',
+          },
+        ],
+      },
+      datasetOverride: TransitDataset(
+        stations: const [
+          TransitStation(
+            id: 'minya',
+            nameAr: 'المنيا',
+            nameEn: 'Minya',
+            city: 'Minya',
+            country: 'EG',
+            lat: 28,
+            lng: 30,
+            types: [TransportType.train],
+            source: DataSource.unknown,
+          ),
+          TransitStation(
+            id: 'assiut',
+            nameAr: 'أسيوط',
+            nameEn: 'Assiut',
+            city: 'Assiut',
+            country: 'EG',
+            lat: 27,
+            lng: 31,
+            types: [TransportType.train],
+            source: DataSource.unknown,
+          ),
+        ],
+        lines: const [],
+        routes: const [],
+      ),
+    );
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (context, state) => const AiChatScreen()),
+        GoRoute(
+          path: '/search/results',
+          builder: (context, state) => Scaffold(
+            body: Text(
+              '${state.uri.queryParameters['from']}|'
+              '${state.uri.queryParameters['to']}',
+            ),
+          ),
+        ),
+      ],
+    );
 
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('ar'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: AiChatScreen(
-          aiService: AiService(
-            client: client,
-            tripsBaseUri: Uri.parse('http://192.168.1.8:8001'),
-          ),
+      ProviderScope(
+        overrides: [
+          journeyPlannerProvider.overrideWith((ref) async => planner),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(requestCount, 0);
-    expect(find.textContaining('AI تجريبي'), findsNothing);
-    expect(find.textContaining('من مغاغة لمطاي'), findsOneWidget);
     final fromRect = tester.getRect(find.byKey(const ValueKey('ai-chat-from')));
     final toRect = tester.getRect(find.byKey(const ValueKey('ai-chat-to')));
     expect(toRect.top - fromRect.bottom, 16);
+    await tester.tap(find.byKey(const ValueKey('ai-chat-route-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('Please select From and To'), findsOneWidget);
 
-    await tester.enterText(
-      find.byKey(const ValueKey('ai-chat-from')),
-      'المنيا',
-    );
-    await tester.enterText(find.byKey(const ValueKey('ai-chat-to')), 'القاهرة');
+    await tester.enterText(find.byKey(const ValueKey('ai-chat-from')), 'Minya');
+    await tester.enterText(find.byKey(const ValueKey('ai-chat-to')), 'Assiut');
     await tester.tap(find.byKey(const ValueKey('ai-chat-route-submit')));
     await tester.pumpAndSettle();
 
-    expect(requestCount, 2);
-    expect(question, 'المنيا');
-    expect(
-      find.textContaining('لا أملك مواعيد موثقة لهذا المسار.'),
-      findsOneWidget,
-    );
+    expect(find.text('minya|assiut'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
-    client.close();
+    router.dispose();
   });
 
   testWidgets('does not show unverified route metrics', (tester) async {
@@ -296,7 +337,7 @@ void main() {
         home: AiChatScreen(
           aiService: AiService(
             client: client,
-            tripsBaseUri: Uri.parse('http://192.168.1.8:8001'),
+            tripsBaseUri: Uri.parse('http://127.0.0.1:8001'),
           ),
         ),
       ),
@@ -332,7 +373,7 @@ void main() {
         home: AiChatScreen(
           aiService: AiService(
             client: client,
-            tripsBaseUri: Uri.parse('http://192.168.1.8:8001'),
+            tripsBaseUri: Uri.parse('http://127.0.0.1:8001'),
           ),
         ),
       ),

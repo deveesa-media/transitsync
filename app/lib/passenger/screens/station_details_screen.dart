@@ -227,7 +227,6 @@ class StationDetailsScreen extends ConsumerWidget {
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading station details failed: $error\n$stackTrace');
             return Center(child: Text(l10n.stationDetailsLoadError));
           },
         ),

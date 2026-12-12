@@ -55,8 +55,7 @@ class _NotificationSettingsScreenState
       if (enabled) {
         await NotificationService.checkLocalFeedbackAlerts(_preferences);
       }
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Updating notification settings failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       if (mounted) {
         setState(() {
           _enabled =
@@ -87,8 +86,7 @@ class _NotificationSettingsScreenState
         trips: FavoritesService(_preferences).loadTrips(),
       );
       if (mounted) setState(() => _reminderMinutes = minutes);
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Updating the trip reminder time failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.notificationReminderSaveFailed)),

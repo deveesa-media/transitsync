@@ -8,7 +8,6 @@ import '../../core/providers/transport_mode_settings_provider.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/app_map.dart';
 import '../widgets/admin_data_table.dart';
-import 'metro_preview_screen.dart';
 
 class UrbanNetworksAdminScreen extends ConsumerStatefulWidget {
   const UrbanNetworksAdminScreen({super.key});
@@ -43,7 +42,6 @@ class _UrbanNetworksAdminScreenState
         data: (data) => _buildEditor(context, data),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) {
-          debugPrint('Loading urban transit admin data failed: $error');
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -144,17 +142,6 @@ class _UrbanNetworksAdminScreenState
                     icon: const Icon(Icons.tune),
                     label: Text(context.l10n.adminUrbanSchedulesAndFares),
                   ),
-                  if (_mode == UrbanTransportMode.metro)
-                    OutlinedButton.icon(
-                      key: const ValueKey('urban-admin-metro-preview'),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => MetroPreviewScreen(network: data),
-                        ),
-                      ),
-                      icon: const Icon(Icons.route_outlined),
-                      label: Text(context.l10n.adminUrbanMetroPreview),
-                    ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -368,8 +355,7 @@ class _UrbanNetworksAdminScreenState
       ref.invalidate(urbanTransitNetworkProvider);
       ref.invalidate(urbanTransitAdminNetworkProvider);
       if (mounted) _showMessage(l10n.adminUrbanStationsSaved);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Saving urban stations failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (mounted) _showMessage(l10n.adminUrbanStationsSaveError);
     }
   }
@@ -424,8 +410,7 @@ class _UrbanNetworksAdminScreenState
       ref.invalidate(urbanTransitAdminNetworkProvider);
       ref.invalidate(transportModeSettingsProvider);
       if (mounted) _showMessage(l10n.adminUrbanServiceSaved);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Saving urban service settings failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (mounted) _showMessage(l10n.adminUrbanServiceSaveError);
     }
   }

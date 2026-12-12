@@ -12,18 +12,16 @@
   "crowdNoBetterStation": "دي افضل محطة متاحة",
   "transportCompareTitle": "مقارنة وسائل النقل",
   "transportTrain": "قطار",
-  "transportBus": "أتوبيس",
+  "transportMetro": "مترو",
   "transportCompareFare": "السعر الموثق: {amount} {currency}",
   "@transportCompareFare": { "placeholders": { "amount": { "type": "String" }, "currency": { "type": "String" } } },
   "transportCompareNoFare": "لا توجد قيمة سعر موثقة لهذا المسار",
   "transportCompareDeparture": "موعد المغادرة: {time}",
   "@transportCompareDeparture": { "placeholders": { "time": { "type": "String" } } },
   "transportCompareNoSchedule": "لا توجد مواعيد موثقة لهذا الخط",
-  "transportCompareRecommendation": "[AI] الترشيح: {mode} — {reason}",
+  "transportCompareRecommendation": "ترشيح الذكاء الاصطناعي: {mode} — {reason}",
   "@transportCompareRecommendation": { "placeholders": { "mode": { "type": "String" }, "reason": { "type": "String" } } },
   "transportCompareReason": "أقل سعر موثق مع موعد مؤكد",
-  "stationBusName": "محطة أتوبيس",
-  "stationTramName": "محطة ترام",
   "stationMetroName": "محطة مترو",
   "optionTileMissingTitle": "عنصر بدون اسم",
   "@@locale": "ar",
@@ -61,17 +59,16 @@
     }
   },
   "mapRegionEgypt": "مصر",
-  "mapFilterMetro": "مترو",
-  "mapFilterTrain": "قطار",
+  "mapFilterMetro": "المترو",
+  "mapFilterTrain": "القطار",
   "mapFilterMonorail": "مونوريل",
-  "mapFilterElectricTrain": "قطار كهربائي خفيف",
-  "mapFilterBrt": "BRT الترددي",
+  "mapFilterElectricTrain": "قطار كهربائي",
+  "mapFilterBrt": "الترددي",
   "greaterCairo": "القاهرة الكبرى",
   "mapPartialStationsNotice": "المحطات المدرجة حاليًا: {count}.",
   "@mapPartialStationsNotice": {
     "placeholders": { "count": { "type": "int" } }
   },
-  "mapFilterTram": "ترام",
   "mapNoStationsForType": "لا توجد محطات {mode} في {city}.",
   "@mapNoStationsForType": {
     "placeholders": {
@@ -84,22 +81,14 @@
   "mapZoomOut": "تصغير الخريطة",
   "mapFullscreen": "ملء الشاشة",
   "mapExitFullscreen": "إنهاء ملء الشاشة",
-  "appName": "TransitSync",
+  "appName": "ترانزيت سينك",
   "loading": "جارٍ التحميل…",
   "errorTitle": "حدث خطأ ما",
-  "errorBody": "تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.",
+  "errorBody": "تعذر تحميل البيانات. حاول مرة أخرى.",
   "tripsServerUnavailable": "خدمة الرحلات لا تستجيب الآن. حاول مرة أخرى.",
   "tripsApiError": "أعاد خادم الرحلات خطأ. حاول مرة أخرى.",
   "retry": "حاول مرة أخرى",
   "retryStations": "حاول تاني",
-  "stationsConnectionFailed": "مش قادر أوصل للسيرفر على {url} - اتأكد إن الكمبيوتر والتليفون على نفس الواي فاي وإن الـ Backend شغال",
-  "@stationsConnectionFailed": {
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    }
-  },
   "stationsLoadedCount": "وصلت {count} محطة",
   "@stationsLoadedCount": {
     "placeholders": {
@@ -146,7 +135,7 @@
     }
   },
   "mapDownloadCancel": "إلغاء",
-  "mapDownloadProviderUnavailable": "اختر مزود مربعات خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات OSM العامة بالجملة.",
+  "mapDownloadProviderUnavailable": "اختر مزود خرائط يسمح بالتخزين والتنزيل؛ لا يجوز تنزيل مربعات خرائط الشوارع المفتوحة العامة بالجملة.",
   "mapDownloadFailed": "تعذر تنزيل الخريطة. تحقق من الاتصال وحاول مرة أخرى.",
   "mapDownloadCompleted": "أصبحت خريطة المنطقة متاحة للاستخدام دون اتصال.",
   "whereTo": "خطط لرحلتك",
@@ -167,22 +156,32 @@
   "fastestTag": "الأسرع",
   "paretoCheapest": "الأرخص",
   "paretoGreenest": "الأقل انبعاثًا",
+  "paretoFastAndCheap": "سريع ورخيص",
+  "aiChatPreferenceLabel": "التفضيل: {preference}",
+  "@aiChatPreferenceLabel": { "placeholders": { "preference": { "type": "String" } } },
+  "resultsRouteSemantics": "نتيجة المسار، {category}، {duration}",
+  "@resultsRouteSemantics": { "placeholders": { "category": { "type": "String" }, "duration": { "type": "String" } } },
+  "resultsRouteDuration": "{minutes} دقيقة",
+  "@resultsRouteDuration": { "placeholders": { "minutes": { "type": "String" } } },
+  "resultsPredictedEta": "متوقع: {minutes} دقيقة بناءً على سجل رحلاتك",
+  "@resultsPredictedEta": { "placeholders": { "minutes": { "type": "String" } } },
   "paretoFewestTransfers": "أقل تبديلات",
   "paretoBalanced": "متوازن",
   "noTrips": "لم نجد رحلات. جرّب وقتًا آخر.",
   "journeyNoRoute": "لا توجد رحلة لهذا المسار.",
   "journeyTotalPrice": "إجمالي السعر: {price} جنيه",
-  "journeyOfflinePrice": "سعر FINAL دون اتصال",
+  "journeyPriceUpdated": "تم تحديث السعر",
+  "journeyOfflinePrice": "السعر النهائي دون اتصال",
   "@journeyTotalPrice": { "placeholders": { "price": { "type": "String" } } },
   "journeyTotalDuration": "إجمالي الوقت: {duration}",
   "@journeyTotalDuration": { "placeholders": { "duration": { "type": "String" } } },
-  "journeyCarbonEstimate": "توفير CO2 تقديري مقارنة بالسيارة (خط مستقيم): {amount} كجم",
+  "journeyCarbonEstimate": "توفير تقديري لثاني أكسيد الكربون مقارنة بالسيارة (خط مستقيم): {amount} كجم",
   "@journeyCarbonEstimate": { "placeholders": { "amount": { "type": "String" } } },
-  "journeyTotalCarbonEstimate": "إجمالي توفير CO2 التقديري مقارنة بالسيارة (خط مستقيم): {amount} كجم",
+  "journeyTotalCarbonEstimate": "إجمالي التوفير التقديري لثاني أكسيد الكربون مقارنة بالسيارة (خط مستقيم): {amount} كجم",
   "@journeyTotalCarbonEstimate": { "placeholders": { "amount": { "type": "String" } } },
-  "journeyCarbonUnavailable": "تقدير CO2 غير متاح لهذا المسار.",
+  "journeyCarbonUnavailable": "تقدير ثاني أكسيد الكربون غير متاح لهذا المسار.",
   "journeyFareGuidanceOnly": "إرشاد سعري فقط؛ الجداول ومدد الرحلات غير موثقة.",
-  "journeyFareCheckBooking": "تحقق من موقع حجز السكك الحديدية المصرية (ENR)",
+  "journeyFareCheckBooking": "تحقق من موقع حجز السكك الحديدية المصرية.",
   "journeyFareFirstClass": "الدرجة الأولى: {price}",
   "@journeyFareFirstClass": { "placeholders": { "price": { "type": "String" } } },
   "journeyFareSecondClass": "الدرجة الثانية: {price}",
@@ -191,8 +190,8 @@
   "@journeyFareFirstTotal": { "placeholders": { "price": { "type": "String" } } },
   "journeyFareSecondTotal": "إجمالي الدرجة الثانية: {price} جنيه",
   "@journeyFareSecondTotal": { "placeholders": { "price": { "type": "String" } } },
-  "journeyFareFirstTotalUnknown": "إجمالي الدرجة الأولى غير متاح؛ تحقق من موقع ENR.",
-  "journeyFareSecondTotalUnknown": "إجمالي الدرجة الثانية غير متاح؛ تحقق من موقع ENR.",
+  "journeyFareFirstTotalUnknown": "إجمالي الدرجة الأولى غير متاح؛ تحقق من موقع السكك الحديدية المصرية.",
+  "journeyFareSecondTotalUnknown": "إجمالي الدرجة الثانية غير متاح؛ تحقق من موقع السكك الحديدية المصرية.",
   "minUnit": "دقيقة",
   "durationShort": "{minutes} د",
   "waitMinutes": "{minutes, plural, =1{ستنتظر دقيقة واحدة} =2{ستنتظر دقيقتين} few{ستنتظر {minutes} دقائق} other{ستنتظر {minutes} دقيقة}}",
@@ -213,7 +212,6 @@
   "tripTitle": "رحلتك",
   "stepNumber": "الخطوة {n}",
   "modeMetro": "المترو",
-  "modeBus": "الأتوبيس",
   "modeWalk": "المشي",
   "legInstruction": "اركب {mode} {line} من {origin} إلى {destination}",
   "walkInstruction": "امشِ إلى {destination}",
@@ -225,9 +223,14 @@
   "themeDark": "وضع ليلي",
   "language": "اللغة",
   "languageSystem": "لغة الجهاز",
+  "languageOptionArabic": "العربية",
+  "languageOptionEnglish": "الإنجليزية",
+  "languageOptionFrench": "الفرنسية",
+  "languageOptionGerman": "الألمانية",
+  "languageOptionItalian": "الإيطالية",
   "largeText": "نص كبير",
   "largeTextHint": "يكبّر النص في كل الشاشات",
-  "adminTitle": "لوحة تحكم TransitSync",
+  "adminTitle": "لوحة تحكم ترانزيت سينك",
   "adminNavTrips": "الرحلات",
   "adminNavReports": "البلاغات",
   "adminSidebarMissingCoordinates": "الإحداثيات الناقصة",
@@ -241,9 +244,9 @@
   "adminLastSevenDays": "الرحلات خلال آخر ٧ أيام",
   "adminNoTripActivity": "لا توجد رحلات مسجلة خلال آخر ٧ أيام.",
   "adminDashboardTrendUnavailable": "غير متاح",
-  "adminDashboardFirestoreTotal": "الإجمالي من Firestore",
-  "adminDashboardTripCountSource": "إجمالي مجموعة trips",
-  "adminDashboardReportCountSource": "عدد سجلات البلاغات من API",
+  "adminDashboardFirestoreTotal": "الإجمالي من قاعدة البيانات",
+  "adminDashboardTripCountSource": "إجمالي مجموعة الرحلات",
+  "adminDashboardReportCountSource": "عدد سجلات البلاغات من واجهة البرمجة",
   "adminDashboardUserCountUnavailable": "مصدر عدد المستخدمين غير متصل",
   "adminViewAll": "عرض الكل",
   "adminRecordId": "رقم السجل",
@@ -282,11 +285,11 @@
   "healthDelayed": "تأخيرات",
   "fleetTitle": "المركبات على كل خط",
   "fleetNow": "الآن",
-  "fleetSuggested": "اقتراح TransitSync",
-  "fleetSummary": "يقترح TransitSync نقل {count, plural, =1{مركبة واحدة} =2{مركبتين} few{{count} مركبات} other{{count} مركبة}} بين الخطوط.",
-  "perfTitle": "TransitSync مقابل الطريقة التقليدية",
+  "fleetSuggested": "اقتراح ترانزيت سينك",
+  "fleetSummary": "يقترح ترانزيت سينك نقل {count, plural, =1{مركبة واحدة} =2{مركبتين} few{{count} مركبات} other{{count} مركبة}} بين الخطوط.",
+  "perfTitle": "ترانزيت سينك مقابل الطريقة التقليدية",
   "perfTraditional": "التقليدي",
-  "perfTransitSync": "TransitSync",
+  "perfTransitSync": "ترانزيت سينك",
   "metricAvgWait": "متوسط الانتظار (دقيقة)",
   "metricUtilization": "استغلال المركبات (%)",
   "metricCrowded": "ساعات الازدحام على الخطوط",
@@ -357,7 +360,7 @@
   "mapOfflineRoadNotice": "وضع بدون إنترنت - المحطات متاحة، وقد لا تتوفر خريطة الشوارع.",
   "mapReload": "إعادة تحميل الخريطة",
   "mapUnavailable": "تعذّر تشغيل الخريطة على هذا الجهاز.",
-  "mapLoadFailure": "تعذر تحميل الخريطة، تأكد من اتصالك وحاول تاني.",
+  "mapLoadFailure": "تعذّر تحميل الخريطة.",
   "mapCancelLoading": "إلغاء التحميل",
   "mapLoadCancelled": "تم إلغاء تحميل الخريطة.",
   "mapPickerSearchHint": "ابحث عن مكان أو محطة...",
@@ -397,15 +400,13 @@
   "@preferencesLoadError": {
     "placeholders": { "error": { "type": "String" } }
   },
-  "mapOsmAttribution": "© مساهمو OpenStreetMap",
+  "mapOsmAttribution": "© مساهمو خرائط الشوارع المفتوحة",
   "mapSourceOfficial": "مصدر رسمي",
   "mapSourceOpenData": "بيانات مفتوحة",
-  "mapSourceOsm": "OpenStreetMap · مجتمعي",
-  "mapSourceGoogleMaps": "خرائط Google",
+  "mapSourceOsm": "خرائط الشوارع المفتوحة · مجتمعي",
+  "mapSourceGoogleMaps": "خرائط جوجل",
   "noSchedulesAvailable": "لا تتوفر جداول مواعيد موثوقة بعد؛ لذلك لا يمكن عرض نتائج رحلات.",
-  "modeTram": "الترام",
-  "modeFerry": "العبّارة",
-  "onboardingTitle": "إعداد TransitSync",
+  "onboardingTitle": "إعداد ترانزيت سينك",
   "onboardingIntro": "اختر ما يجعل رحلاتك أسهل. يمكنك تغيير اختياراتك لاحقًا من الإعدادات.",
   "onboardingLanguageTitle": "اختر لغتك",
   "onboardingTextSizeTitle": "اختر حجم النص",
@@ -452,7 +453,6 @@
   "adminTextScaleExtraLarge": "كبير جدا",
   "settingsWalking": "تفضيلات المشي",
   "resetOnboarding": "إعادة التجهيز",
-  "debugResetOnboardingShowLogs": "إعادة التهيئة + عرض السجلات",
   "offlineBannerText": "أنت أوفلاين. نستخدم بيانات المواصلات المحفوظة.",
   "offlineBannerUpdated": "وضع أوفلاين - آخر تحديث: {time}",
   "@offlineBannerUpdated": { "placeholders": { "time": { "type": "String" } } },
@@ -515,7 +515,7 @@
   "showStationOnMap": "عرض على الخريطة",
   "stationRegionUnavailable": "اختر محطة البداية يدويًا لتحديد منطقة المحطة.",
   "mapTilesUnavailable": "الخريطة غير متصلة، لكن المحطات والخطوط ما زالت ظاهرة.",
-  "aiModelComparisonTitle": "مقارنة WAPE بين النماذج",
+  "aiModelComparisonTitle": "مقارنة دقة التنبؤ بين النماذج",
   "aiDashboardTitle": "تحليلات الذكاء الاصطناعي",
   "aiArrivalReportButton": "القطر وصل فعلاً",
   "aiChatWelcome": "اكتب سؤالك باختصار، مثل: «من مغاغة لمطاي» أو «أقرب محطة ليا».",
@@ -591,7 +591,7 @@
   "aiDelayMinutesLabel": "مدة التأخير بالدقائق",
   "aiDelayReportSuccess": "شكرًا، تم إرسال بلاغ التأخير.",
   "aiReportSubmit": "إرسال البلاغ",
-  "aiBestModel": "أقل WAPE لهذه الفترة: {model}",
+  "aiBestModel": "أقل نسبة خطأ لهذه الفترة: {model}",
   "@aiBestModel": {
     "placeholders": {
       "model": {
@@ -614,7 +614,7 @@
   },
   "aiForecastGeneratedAt": "وقت الإنشاء: {date}",
   "@aiForecastGeneratedAt": { "placeholders": { "date": { "type": "String" } } },
-  "aiForecastWape": "WAPE: {value}",
+  "aiForecastWape": "نسبة خطأ التنبؤ: {value}",
   "@aiForecastWape": { "placeholders": { "value": { "type": "String" } } },
   "aiForecastPredictionsTitle": "التوقعات",
   "aiForecastLine": "الخط: {lineId}",
@@ -678,7 +678,7 @@
       }
     }
   },
-  "comparisonTitle": "التقليدي مقابل TransitSync",
+  "comparisonTitle": "الطريقة التقليدية مقابل ترانزيت سينك",
   "transparencyTitle": "شفافية البيانات",
   "sourceBreakdownTitle": "سجلات المواصلات حسب المصدر",
   "sourceCountPercent": "{count} سجل · {percent}٪",
@@ -737,30 +737,30 @@
     }
   },
   "importRoute": "استيراد رمز طريق",
-  "routeCodeHint": "الصق رمز طريق TransitSync.",
+  "routeCodeHint": "الصق رمز الطريق.",
   "invalidRouteCode": "رمز الطريق غير صالح أو غير مدعوم.",
   "routeImported": "تم استيراد الطريق وحفظه للاستخدام دون اتصال.",
   "routeAlreadySaved": "هذا الطريق محفوظ بالفعل.",
   "pasteRouteCode": "لصق من الحافظة",
-  "pitchTitle": "TransitSync في لمحة",
+  "pitchTitle": "ترانزيت سينك في لمحة",
   "pitchProblemTitle": "المشكلة",
   "pitchProblemBody": "بيانات النقل متفرقة، ولا يتضمن الملف الحالي جداول رحلات مكتملة.",
   "pitchSolutionTitle": "الحل",
-  "pitchBaseline": "أقوى خط أساس: {model} · WAPE {wape}٪",
+  "pitchBaseline": "أقوى خط أساس: {model} · نسبة الخطأ {wape}٪",
   "@pitchBaseline": {
     "placeholders": {
       "model": { "type": "String" },
       "wape": { "type": "String" }
     }
   },
-  "pitchBestModel": "أفضل نموذج مُقيّم: {model} · WAPE {wape}٪",
+  "pitchBestModel": "أفضل نموذج مُقيّم: {model} · نسبة الخطأ {wape}٪",
   "@pitchBestModel": {
     "placeholders": {
       "model": { "type": "String" },
       "wape": { "type": "String" }
     }
   },
-  "pitchRelativeImprovement": "انخفاض WAPE مقارنة بأقوى خط أساس: {percent}٪",
+  "pitchRelativeImprovement": "انخفاض نسبة الخطأ مقارنة بأقوى خط أساس: {percent}٪",
   "@pitchRelativeImprovement": {
     "placeholders": {
       "percent": { "type": "String" }
@@ -775,19 +775,19 @@
   "carbonStraightLineEstimate": "تقريبي (خط مستقيم)",
   "carbonEstimateDisclaimer": "التوفير المعروض محسوب من القيم الفعلية التي تدخلها بعد الرحلة.",
   "carbonUnavailable": "أدخل تفاصيل الرحلة الفعلية لحساب تأثيرها.",
-  "carbonSavings": "وفرت {amount} كيلو CO2",
+  "carbonSavings": "وفرت {amount} كيلو من ثاني أكسيد الكربون",
   "@carbonSavings": {
     "placeholders": {
       "amount": { "type": "String" }
     }
   },
-  "carbonAdded": "انبعاثات إضافية تقديريًا مقارنة بسيارة خاصة: {amount} كجم مكافئ CO2",
+  "carbonAdded": "انبعاثات إضافية تقديريًا مقارنة بسيارة خاصة: {amount} كجم مكافئ من ثاني أكسيد الكربون",
   "@carbonAdded": {
     "placeholders": {
       "amount": { "type": "String" }
     }
   },
-  "carbonTreeEquivalent": "ما يعادل امتصاص {count} سنة-شجرة حضرية من CO2 تقريبًا",
+  "carbonTreeEquivalent": "ما يعادل امتصاص {count} سنة-شجرة حضرية من ثاني أكسيد الكربون تقريبًا",
   "@carbonTreeEquivalent": {
     "placeholders": {
       "count": { "type": "String" }
@@ -806,9 +806,9 @@
   "@carbonMoneySaved": { "placeholders": { "amount": { "type": "String" } } },
   "carbonMoneyExtra": "دفعت {amount} جنيه أكثر من أجرة السيارة أو التاكسي",
   "@carbonMoneyExtra": { "placeholders": { "amount": { "type": "String" } } },
-  "carbonCo2Saved": "وفّرت {amount} كجم CO2",
+  "carbonCo2Saved": "وفّرت {amount} كجم من ثاني أكسيد الكربون",
   "@carbonCo2Saved": { "placeholders": { "amount": { "type": "String" } } },
-  "carbonCo2Unavailable": "لا يمكن حساب توفير CO2 لهذا النوع لعدم توفر معامل انبعاثات موثّق له.",
+  "carbonCo2Unavailable": "لا يمكن حساب توفير ثاني أكسيد الكربون لهذا النوع لعدم توفر معامل انبعاثات موثّق له.",
   "carbonTripDuration": "وقت الرحلة: {minutes} دقيقة",
   "@carbonTripDuration": { "placeholders": { "minutes": { "type": "String" } } },
   "carbonTicketPaid": "أجرة التذكرة: {amount} جنيه",
@@ -823,22 +823,22 @@
   "carbonRecordFailure": "تعذّر حفظ الرحلة محليًا. تحقّق من مساحة الجهاز وحاول مرة أخرى.",
   "carbonLedgerError": "تعذّرت قراءة بيانات أثرك الأخضر المحلية.",
   "carbonHowCalculated": "كيف نحسب التقدير؟",
-  "carbonFormula": "التوفير المالي = أجرة السيارة أو التاكسي − أجرة التذكرة. توفير CO2 = المسافة الفعلية × (معامل السيارة − معامل وسيلة النقل).",
-  "carbonFactorsSource": "تقدير CO2 يستخدم معاملات الانبعاثات لكل راكب/كم من UK DESNZ / DEFRA لعام 2024.",
+  "carbonFormula": "التوفير المالي = أجرة السيارة أو التاكسي − أجرة التذكرة. توفير ثاني أكسيد الكربون = المسافة الفعلية × (معامل السيارة − معامل وسيلة النقل).",
+  "carbonFactorsSource": "يستخدم تقدير ثاني أكسيد الكربون معاملات الانبعاثات لكل راكب/كم من الجهات الحكومية البريطانية لعام ٢٠٢٤.",
   "carbonImpactTitle": "أثري الأخضر",
   "myImpactTitle": "تأثيري",
   "communityImpactTitle": "تأثيرنا",
-  "myImpactCo2Saved": "انبعاثات CO2 التي وفرتها",
-  "myImpactCo2Amount": "{amount} كجم CO2",
+  "myImpactCo2Saved": "انبعاثات ثاني أكسيد الكربون التي وفرتها",
+  "myImpactCo2Amount": "{amount} كجم من ثاني أكسيد الكربون",
   "@myImpactCo2Amount": { "placeholders": { "amount": { "type": "String" } } },
   "carbonJourneyCount": "{count} رحلة مسجلة",
   "@carbonJourneyCount": { "placeholders": { "count": { "type": "String" } } },
   "carbonDistanceTotal": "إجمالي المسافة: {amount} كم",
   "@carbonDistanceTotal": { "placeholders": { "amount": { "type": "String" } } },
-  "carbonShareText": "وفرت {amount} كيلو CO2 مع TransitSync",
+  "carbonShareText": "وفرت {amount} كيلو من ثاني أكسيد الكربون مع ترانزيت سينك",
   "@carbonShareText": { "placeholders": { "amount": { "type": "String" } } },
   "carbonShareAction": "شارك تأثيرك",
-  "myImpactShareText": "وفرت {savedEgp} جنيهًا، وقمت بـ{tripCount} رحلة، ووفرت {co2Saved} كجم CO2 مع TransitSync",
+  "myImpactShareText": "وفرت {savedEgp} جنيهًا، وقمت بـ{tripCount} رحلة، ووفرت {co2Saved} كجم من ثاني أكسيد الكربون مع ترانزيت سينك",
   "@myImpactShareText": {
     "placeholders": {
       "savedEgp": { "type": "String" },
@@ -846,7 +846,7 @@
       "co2Saved": { "type": "String" }
     }
   },
-  "carbonTotal": "صافي الأثر التقديري المسجل: {amount} كجم مكافئ CO2",
+  "carbonTotal": "صافي الأثر التقديري المسجل: {amount} كجم مكافئ من ثاني أكسيد الكربون",
   "@carbonTotal": {
     "placeholders": {
       "amount": { "type": "String" }
@@ -863,7 +863,7 @@
   },
   "chooseStationManually": "اختار محطة يدوياً",
   "helpAddYourStation": "ساعدنا نضيف محطتك",
-  "helpAddStationOpenFailed": "تعذر فتح OpenStreetMap. حاول مرة أخرى لاحقاً.",
+  "helpAddStationOpenFailed": "تعذر فتح خرائط الشوارع المفتوحة. حاول مرة أخرى لاحقاً.",
   "fakeCallMenuTitle": "مكالمة وهمية",
   "fakeCallMenuSubtitle": "اضغط للاتصال الوهمي",
   "fakeCallEmergencyButton": "مكالمة وهمية للطوارئ",
@@ -1014,6 +1014,7 @@
   "feedbackSubmitFailure": "تم حفظ التقييم على هذا الجهاز، لكن تعذّر إرساله إلى الإدارة.",
   "feedbackSubmitted": "تم إرسال التقييم بنجاح.",
   "adminRatingsTitle": "تقييمات الرحلات",
+  "adminPassengerRatingsTitle": "التقييمات",
   "adminRatingsEmpty": "لا توجد تقييمات مرسلة بعد.",
   "adminRatingTripLabel": "الرحلة",
   "adminRatingDateLabel": "تاريخ الإرسال",
@@ -1107,10 +1108,10 @@
   "adminMetroLinesLabel": "خطوط المترو",
   "adminNoUsers": "لم تُربط حسابات المستخدمين بالخادم بعد.",
   "adminServerAdminToken": "رمز دخول الخادم للإدارة",
-  "adminServerAdminTokenHelp": "أدخل الرمز المُعدّ في TRANSITSYNC_ADMIN_TOKEN على الخادم.",
+  "adminServerAdminTokenHelp": "أدخل رمز المشرف المُعدّ على الخادم.",
   "adminInvalidCredentials": "بيانات دخول الإدارة غير صحيحة",
-  "adminFirebaseInitializing": "جارٍ تهيئة Firebase...",
-  "adminFirebaseInitializationFailed": "تعذرت تهيئة Firebase. راجع إعدادات Firebase للويب ثم أعد تحميل الصفحة.",
+  "adminFirebaseInitializing": "جارٍ تهيئة الخدمة...",
+  "adminFirebaseInitializationFailed": "تعذرت تهيئة الخدمة. راجع إعدادات التطبيق ثم أعد تحميل الصفحة.",
   "adminServerUnavailable": "تعذر الاتصال بخادم الإدارة. تحقق من الاتصال وحاول مجددًا.",
   "homeUrbanTransitButton": "خطوط المترو ووسائل النقل الكهربائي",
   "stationDetailsTitle": "تفاصيل المحطة",
@@ -1179,7 +1180,7 @@
   "adminLoadingStations": "جارٍ تحميل المحطات...",
   "adminFarePriceLabel": "السعر بالجنيه",
   "adminFareDateLabel": "التاريخ",
-  "adminDateFormatHint": "YYYY-MM-DD",
+  "adminDateFormatHint": "سنة-شهر-يوم",
   "adminSaveFare": "حفظ السعر",
   "adminMissingCoordsTitle": "الإحداثيات الناقصة",
   "adminMissingCoordsProgress": "{completed} / {total} مكتمل",
@@ -1196,7 +1197,7 @@
   "adminFareSelectStations": "اختر محطتي البداية والنهاية",
   "adminFareDifferentStations": "يجب أن تختلف محطتا القيام والوصول",
   "adminFarePriceRange": "السعر يجب أن يكون أكبر من 0 وحتى 1000",
-  "adminFareDateInvalid": "صيغة التاريخ غير صحيحة (YYYY-MM-DD)",
+  "adminFareDateInvalid": "صيغة التاريخ غير صحيحة (سنة-شهر-يوم)",
   "adminCityMinya": "المنيا",
   "adminCityCairo": "القاهرة",
   "adminCityGiza": "الجيزة",
@@ -1279,12 +1280,12 @@
   "adminTrainStatusColumn": "الحالة",
   "adminTrainActionsColumn": "إجراءات",
   "adminTrainDataLoadError": "تعذر تحميل بيانات القطارات.",
-  "adminTrainFirebaseUnavailable": "Firebase غير مهيأ؛ لم يتم تنفيذ العملية.",
+  "adminTrainFirebaseUnavailable": "الخدمة غير مهيأة؛ لم يتم تنفيذ العملية.",
   "adminTrainSaveError": "تعذر حفظ الرحلة. تحقق من الاتصال.",
   "adminTrainDeleteError": "تعذر حذف الرحلة. تحقق من الاتصال.",
   "adminTrainSaved": "تم حفظ رحلة القطار.",
   "adminTrainEstimated": "تقديري",
-  "adminTrainVerifiedViaEnr": "موثق عبر ENR",
+  "adminTrainVerifiedViaEnr": "موثق عبر هيئة السكك الحديدية",
   "adminTrainActive": "نشط",
   "adminTrainInactive": "متوقف",
   "adminTrainEdit": "تعديل",
@@ -1302,8 +1303,8 @@
   "adminTrainSecondClassPrice": "سعر الدرجة الثانية",
   "adminTrainDepartureTime": "ميعاد القيام (24 ساعة)",
   "adminTrainArrivalTime": "ميعاد الوصول (24 ساعة)",
-  "adminTrainDurationLabel": "المدة (مثال: 2h 30m)",
-  "adminTrainSourceUrl": "رابط المصدر الرسمي (HTTPS)",
+  "adminTrainDurationLabel": "المدة (بالساعات والدقائق)",
+  "adminTrainSourceUrl": "رابط المصدر الرسمي الآمن",
   "adminTrainVerifiedTitle": "تم التحقق من البيانات من المصدر",
   "adminTrainVerifiedHelp": "تظل الرحلة مسودة ومخفية للمستخدمين حتى توثيق جميع البيانات من رابط رسمي.",
   "adminTrainStopsOrder": "محطات التوقف بالترتيب",
@@ -1319,10 +1320,10 @@
   "adminTrainLengthLimit": "الحد الأقصى {count} حرف",
   "@adminTrainLengthLimit": {"placeholders": {"count": {"type": "String"}}},
   "adminTrainNumberValidation": "اكتب رقم القطار أو اتركه كمسودة",
-  "adminTrainTimeValidation": "اكتب الوقت بصيغة 24 ساعة HH:MM",
+  "adminTrainTimeValidation": "اكتب الوقت بنظام ٢٤ ساعة، مثل ١٤:٣٠.",
   "adminTrainPriceValidation": "أدخل سعراً صحيحاً بالجنيه",
-  "adminTrainDurationValidation": "اكتب المدة مثل 2h 30m",
-  "adminTrainSourceValidation": "أدخل رابطاً رسمياً من enr.gov.eg بصيغة HTTPS",
+  "adminTrainDurationValidation": "اكتب المدة بالساعات والدقائق.",
+  "adminTrainSourceValidation": "أدخل رابطاً رسمياً آمناً.",
   "adminScheduleSectionTitle": "مواعيد القطارات الثابتة",
   "adminScheduleAdd": "إضافة موعد قطار",
   "adminScheduleVerificationNotice": "لا تظهر عبارة «مواعيد ثابتة من جدول الهيئة» إلا للمواعيد الموثقة برابط رسمي من هيئة السكك الحديدية.",
@@ -1334,13 +1335,13 @@
   "adminScheduleSaveError": "تعذر حفظ الموعد.",
   "adminScheduleDeleteError": "تعذر حذف الموعد.",
   "adminScheduleLoadError": "تعذر تحميل مواعيد القطارات.",
-  "adminPendingCoordinatesInstructions": "أدخل رابط Google Maps كاملًا للموقع الدقيق لكل محطة.",
+  "adminPendingCoordinatesInstructions": "أدخل رابط خرائط كاملًا للموقع الدقيق لكل محطة.",
   "adminPendingCoordinatesEmpty": "لا توجد محطات معلّمة بإحداثيات ناقصة.",
   "adminPendingCoordinatesCount": "عدد المحطات: {count}",
   "@adminPendingCoordinatesCount": {"placeholders": {"count": {"type": "String"}}},
-  "adminGoogleMapsLink": "رابط Google Maps",
+  "adminGoogleMapsLink": "رابط خرائط جوجل",
   "adminSaveCoordinates": "حفظ الإحداثيات",
-  "adminCoordinatesUrlError": "تعذر استخراج الإحداثيات من الرابط. استخدم رابط Google Maps كاملًا.",
+  "adminCoordinatesUrlError": "تعذر استخراج الإحداثيات من الرابط. استخدم رابط خرائط كاملًا.",
   "adminCoordinatesSaved": "تم حفظ إحداثيات {name}",
   "@adminCoordinatesSaved": {"placeholders": {"name": {"type": "String"}}},
   "adminCoordinatesSaveError": "فشل حفظ الإحداثيات.",
@@ -1355,9 +1356,9 @@
   "adminUrbanMetroPreview": "معاينة المترو",
   "adminUrbanStationAlreadyExists": "المحطة موجودة بالفعل في هذا الخط.",
   "adminUrbanStationsSaved": "تم حفظ المحطات.",
-  "adminUrbanStationsSaveError": "تعذر حفظ المحطات في Firestore.",
+  "adminUrbanStationsSaveError": "تعذر حفظ المحطات في قاعدة البيانات.",
   "adminUrbanServiceSaved": "تم حفظ المواعيد والأسعار.",
-  "adminUrbanServiceSaveError": "تعذر حفظ المواعيد والأسعار في Firestore.",
+  "adminUrbanServiceSaveError": "تعذر حفظ المواعيد والأسعار في قاعدة البيانات.",
   "adminUrbanMoveUp": "تحريك لأعلى",
   "adminUrbanMoveDown": "تحريك لأسفل",
   "adminUrbanMapHelp": "اضغط على الخريطة لاختيار موقع المحطة وملء الإحداثيات.",
@@ -1372,7 +1373,8 @@
   "adminUrbanDeleteStationConfirm": "هل تريد حذف \"{name}\" من هذا الخط؟",
   "adminUrbanLatitudeOptional": "خط العرض (اختياري)",
   "adminUrbanLongitudeOptional": "خط الطول (اختياري)",
-  "adminUrbanTimeFormat": "HH:MM",
+  "adminUrbanTimeFormat": "مثال: ١٤:٣٠",
+  "adminDemoLoginLabel": "الدخول التجريبي كمشرف - دون تسجيل",
   "adminMetroPreviewLoadError": "تعذر تحميل بيانات المصدر الموحد.",
   "adminMetroPreviewTitle": "معاينة بيانات المترو",
   "adminPreviewOnly": "معاينة فقط",
@@ -1419,7 +1421,7 @@
   "adminDuplicateReportTitle": "تقرير المحطات المكررة",
   "adminDuplicateReportDescription": "يقتصر الدمج التلقائي على محطات المصدر الموحد ذات الاسم المتطابق حرفياً والمسافة الأقل من 100 متر. يُخفى سجل الاسم البديل فقط ولا يُحذف أي سجل. وتبقى الحالات الأخرى للمراجعة اليدوية.",
   "adminDuplicateSeedLoadError": "تعذر تحميل قائمة المحطات الموحدة.",
-  "adminDuplicateCloudLoadError": "تعذر تحميل محطات Firestore.",
+  "adminDuplicateCloudLoadError": "تعذر تحميل المحطات من قاعدة البيانات.",
   "adminDuplicateAllRecords": "كل سجلات المحطات",
   "adminDuplicateAutoCandidates": "مرشحة للدمج التلقائي",
   "adminDuplicateManualPairs": "أزواج للمراجعة اليدوية",
@@ -1427,7 +1429,7 @@
   "adminDuplicateMergeInProgress": "جارٍ الدمج الآمن...",
   "adminDuplicateMergeAll": "تنفيذ الدمج الآمن جماعياً",
   "adminDuplicateSuggestedMerges": "الدمج التلقائي المقترح",
-  "adminDuplicateCanonicalExplanation": "اختيار المحطة الأساسية يعتمد على دقة الإحداثيات المعلنة إن وُجدت، ثم أولوية المصدر، ثم نقطة OSM من نوع node؛ وعند التعادل يُستخدم معرّف ثابت لضمان نتيجة قابلة للتكرار.",
+  "adminDuplicateCanonicalExplanation": "اختيار المحطة الأساسية يعتمد على دقة الإحداثيات المعلنة إن وُجدت، ثم أولوية المصدر، ثم نقطة خرائط الشوارع المفتوحة؛ وعند التعادل يُستخدم معرّف ثابت لضمان نتيجة قابلة للتكرار.",
   "adminDuplicateNeedsReview": "تحتاج مراجعة يدوية",
   "adminDuplicateNoReviewPairs": "لا توجد أزواج تحتاج مراجعة يدوية.",
   "adminDuplicateDistance": "{distance} م",
@@ -1530,7 +1532,7 @@
   "homeNextTrainAlternative": "البديل: القطار التالي الساعة {time}.",
   "@homeNextTrainAlternative": { "placeholders": { "time": { "type": "String" } } },
   "homeAddDistanceToEstimate": "أضف المسافة للتقدير",
-  "homeEstimateSource": "المصدر: DEFRA 2024 وIPCC",
+  "homeEstimateSource": "المصدر: الجهات الحكومية البريطانية لعام ٢٠٢٤ والهيئة الحكومية الدولية المعنية بتغير المناخ",
   "homeShowDetails": "عرض التفاصيل",
   "homeHideDetails": "إخفاء التفاصيل",
   "mapNeedInternet": "الخريطة تحتاج إلى اتصال بالإنترنت.",
@@ -1549,7 +1551,7 @@
   "@mapNearestTripInfo": { "placeholders": { "time": { "type": "String" }, "destination": { "type": "String" } } },
   "mapTimeUnspecified": "—",
   "historicalScheduleNotice": "هذه المواعيد من جداول تاريخية وقد تختلف عن جدول اليوم.",
-  "aiChatStartRequired": "اكتب مدينة البداية والوجهة.",
+  "aiChatStartRequired": "يرجى اختيار نقطة الانطلاق والوجهة.",
   "aiChatTitle": "مساعد الرحلات",
   "aiChatFromHint": "مدينة البداية",
   "aiChatToHint": "مدينة الوجهة",
@@ -1593,7 +1595,7 @@
   "@tripDepartureTime": { "placeholders": { "time": { "type": "String" } } },
   "tripShowOnMap": "عرض على الخريطة",
   "resultsSchedulesAdmin": "ستُضاف المواعيد من الإدارة.",
-  "resultsOsmStations": "محطات OSM",
+  "resultsOsmStations": "محطات خرائط الشوارع المفتوحة",
   "approximateTrainRoute": "رحلة قطار تقريبية",
   "approximateDirectTrainRoute": "رحلة مباشرة تقريبية",
   "approximateOneTransferTrainRoute": "رحلة بتحويلة واحدة تقريبية",
@@ -1615,8 +1617,8 @@
   "homeDelayLeaveAt": "إذا تأخر القطار {minutes} دقيقة، اخرج من المنزل الساعة {time}.",
   "@homeDelayLeaveAt": { "placeholders": { "minutes": { "type": "int" }, "time": { "type": "String" } } },
   "homeCarbonEstimateTitle": "تقدير الكربون",
-  "homeCarbonEstimateDescription": "تقدير مبني على عوامل DEFRA",
-  "homeOsmCoverageTitle": "توجد أقل من 5 محطات على OpenStreetMap في 7.4٪ من المحافظات",
+  "homeCarbonEstimateDescription": "تقدير مبني على عوامل الانبعاثات الحكومية البريطانية",
+  "homeOsmCoverageTitle": "توجد أقل من ٥ محطات على خرائط الشوارع المفتوحة في ٧٫٤٪ من المحافظات",
   "homeOsmCoverageDescription": "لذلك نستخدم بلاغات الركاب والبيانات المحلية، لا الخرائط وحدها.",
   "resultsNoStations": "لا توجد محطات متاحة.",
   "aiChatServerResponseUnreadable": "تعذر فهم رد الخادم. حاول مرة أخرى.",
@@ -1688,7 +1690,7 @@
   "adminRequiredField": "هذا الحقل مطلوب",
   "adminFareInvalid": "تحقق من السعر والتاريخ والرابط الرسمي وتأكيد سريانه.",
   "adminFareSameGovernorate": "اختر محافظتين مختلفتين.",
-  "adminPriceUpdatedLive": "تم التحديث Live",
+  "adminPriceUpdatedLive": "تم التحديث مباشرة",
   "adminFaresLabel": "الأسعار",
   "adminSchedulesLabel": "المواعيد",
   "adminMinStations": "أقل عدد محطات",
@@ -1711,5 +1713,196 @@
   "adminBackendTokenRequired": "سجّل الدخول برمز مسؤول الخادم لتعديل هذه البيانات.",
   "modeMonorail": "مونوريل",
   "modeElectricTrain": "قطار كهربائي",
-  "modeBrt": "حافلات سريعة"
+  "modeBrt": "الترددي",
+  "offlinePlanTrainJourney": "خطط رحلة بالقطار",
+  "offlineBundledDataDescription": "يستخدم البحث بيانات الرحلات المحفوظة داخل التطبيق دون اتصال.",
+  "offlineTotalLabel": "الإجمالي",
+  "offlineLegLabel": "الرحلة {index} · القطار",
+  "@offlineLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedStationLocations": "مواقع المحطات الموثقة",
+  "offlineCoordinatePlotSummary": "خريطة إحداثيات دون اتصال · {count} موقع موثق",
+  "@offlineCoordinatePlotSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedCoordinatesCount": "محطات بإحداثيات موثقة ({count})",
+  "@offlineVerifiedCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineMissingCoordinatesCount": "مواقع تحتاج إلى إضافة يدوية ({count})",
+  "@offlineMissingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineLocationPending": "ستتم إضافة الموقع يدويًا",
+  "offlineDemoTitle": "تجربة المنيا–الإسكندرية",
+  "offlineDemoButton": "تجربة: المنيا ← الإسكندرية",
+  "offlineDemoLoadError": "تعذر تحميل التجربة: {error}",
+  "@offlineDemoLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDemoTotalRoute": "الإجمالي = المنيا–القاهرة + القاهرة–الإسكندرية",
+  "offlineLoadError": "تعذر تحميل بيانات النقل المحفوظة دون اتصال: {message}",
+  "@offlineLoadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@durationShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@waitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@transfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@departsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@arriveAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@legInstruction": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@walkInstruction": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@peakHourLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@loadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@vehiclesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@fleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@improvedBy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@placesIn": {
+    "placeholders": {
+      "governorate": {
+        "type": "String"
+      }
+    }
+  },
+  "@mapStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@mapLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@fakeCallCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@fakeCallDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

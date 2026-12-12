@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../core/utils/non_fatal_error.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -43,8 +45,10 @@ class _TransitSyncAppState extends State<TransitSyncApp> {
     try {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     } on PlatformException catch (error, stackTrace) {
-      debugPrint(
-        'Configuring edge-to-edge system UI failed: $error\n$stackTrace',
+      reportNonFatalError(
+        error,
+        stackTrace: stackTrace,
+        operation: 'Configuring the passenger system UI',
       );
     }
   }
@@ -65,8 +69,7 @@ class _TransitSyncAppState extends State<TransitSyncApp> {
           debugShowCheckedModeBanner: false,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: appSupportedLocales,
-          home: _PreferencesError(
-            error: snapshot.error!,
+          home:           _PreferencesError(
             onRetry: () => setState(
               () => _preferences = PreferencesService.loadForStartup(),
             ),
@@ -99,20 +102,15 @@ class _PreferencesLoading extends StatelessWidget {
     child: ColoredBox(
       color: AppColors.tealColor,
       child: Center(
-        child: Icon(
-          Icons.alt_route,
-          size: 64,
-          color: Color(0xFFFFFFFF),
-        ),
+        child: Icon(Icons.alt_route, size: 64, color: Color(0xFFFFFFFF)),
       ),
     ),
   );
 }
 
 class _PreferencesError extends StatelessWidget {
-  const _PreferencesError({required this.error, required this.onRetry});
+  const _PreferencesError({required this.onRetry});
 
-  final Object error;
   final VoidCallback onRetry;
 
   @override
@@ -137,7 +135,7 @@ class _PreferencesError extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                context.l10n.preferencesLoadError(error.toString()),
+                context.l10n.errorBody,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(0xFFFFFFFF)),
               ),

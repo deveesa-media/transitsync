@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -68,7 +67,4 @@ Future<void> _disposeRingerSafely(FakeCallRinger ringer) async {
   }
 }
 
-void logFakeCallRingerFailure(String action, Object error, StackTrace stack) {
-  debugPrint('Fake call $action failed: $error');
-  debugPrintStack(stackTrace: stack);
-}
+void logFakeCallRingerFailure(String action, Object error, StackTrace stack) {}

@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../data/firestore_transit_service.dart';
 import '../data/json_transit_repository.dart';
 import '../data/transit_repository.dart';
 import '../data/egypt_governorates.dart';
@@ -13,9 +12,7 @@ import '../models/trip.dart';
 import '../models/transit_data.dart';
 import '../services/passenger_schedule_live_service.dart';
 import '../services/station_rating_service.dart';
-import '../services/trips_api_service.dart';
 import 'connectivity_provider.dart';
-import 'settings_provider.dart';
 import 'transit_data_provider.dart';
 
 /// Screen-facing repository provider; [ApiService] selects bundled JSON or API.
@@ -28,20 +25,20 @@ final governoratesProvider = FutureProvider<List<Governorate>>((ref) async {
   return List.unmodifiable(egyptGovernorates);
 }, retry: (_, _) => null);
 
-final stationsProvider = FutureProvider<List<Station>>((ref) async {
-  final dataset = await ref.watch(stationDatasetProvider.future);
-  return dataset.stations.map(toNetworkStation).toList(growable: false);
-}, retry: (_, _) => null);
+final stationsProvider = FutureProvider<List<Station>>(
+  (ref) =>
+      ref.watch(firestoreTransitServiceProvider).watchPassengerStations().first,
+  retry: (_, _) => null,
+);
 
 final mapTransitDatasetProvider = FutureProvider<TransitDataset>((ref) async {
   return ref.watch(stationDatasetProvider.future);
 }, retry: (_, _) => null);
 
-final passengerFinalStationsProvider = StreamProvider<List<Station>>((
-  ref,
-) async* {
-  yield await ref.watch(stationsProvider.future);
-});
+final passengerFinalStationsProvider = StreamProvider<List<Station>>(
+  (ref) => ref.watch(firestoreTransitServiceProvider).watchPassengerStations(),
+  retry: (_, _) => null,
+);
 
 final metroStationsProvider = FutureProvider<List<Station>>((ref) async {
   final stations = await ref.watch(stationsProvider.future);
@@ -66,16 +63,6 @@ final tripsApiClientProvider = Provider<http.Client>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
   return client;
-});
-
-final tripsApiServiceProvider = Provider<TripsApiService>((ref) {
-  return TripsApiService(
-    client: ref.watch(tripsApiClientProvider),
-    preferences: ref.watch(sharedPreferencesProvider),
-    onCacheWritten: () => ref
-        .read(offlineCacheUpdatedAtProvider.notifier)
-        .recordUpdate(DateTime.now()),
-  );
 });
 
 final passengerScheduleLiveServiceProvider =

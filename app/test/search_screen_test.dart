@@ -195,7 +195,7 @@ void main() {
     expect(find.text('محطة القاهرة'), findsNothing);
   });
 
-  testWidgets('search mode box exposes all nine supported modes', (
+  testWidgets('search mode box exposes the five supported modes', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -228,20 +228,17 @@ void main() {
     expect(find.text(l10n.modeMonorail), findsOneWidget);
     expect(find.text(l10n.modeElectricTrain), findsOneWidget);
     expect(find.text(l10n.mapFilterBrt), findsOneWidget);
-    expect(find.text(l10n.modeBus), findsOneWidget);
-    expect(find.text(l10n.mapFilterTram), findsOneWidget);
-    expect(find.text(l10n.modeFerry), findsOneWidget);
+    expect(find.text('ترام'), findsNothing);
+    expect(find.text('الأتوبيس'), findsNothing);
+    expect(find.text('العبارة'), findsNothing);
 
     for (final key in [
       'all',
       'train',
       'metro',
       'monorail',
-      'electricTrain',
       'brt',
-      'bus',
-      'tram',
-      'ferry',
+      'electricTrain',
     ]) {
       expect(find.byKey(ValueKey('search-mode-$key')), findsOneWidget);
     }

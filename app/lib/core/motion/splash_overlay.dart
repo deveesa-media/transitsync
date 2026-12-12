@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/startup_provider.dart';
 import '../theme/app_colors.dart';
+import '../utils/context_extensions.dart';
 
 const _animationDuration = Duration(milliseconds: 2800);
 const _fadeDuration = Duration(milliseconds: 350);
@@ -82,7 +83,6 @@ class _SplashOverlayState extends ConsumerState<SplashOverlay>
       ..addStatusListener(_handleAnimationStatus)
       ..forward();
     _readinessTimer = Timer(_readinessLimit, () {
-      debugPrint('Splash startup readiness timed out after $_readinessLimit.');
       _markReady();
     });
 
@@ -94,7 +94,6 @@ class _SplashOverlayState extends ConsumerState<SplashOverlay>
         readiness.then<void>(
           (_) => _markReady(),
           onError: (Object error, StackTrace stackTrace) {
-            debugPrint('Splash startup readiness failed: $error\n$stackTrace');
             _markReady();
           },
         ),
@@ -210,7 +209,7 @@ class _SplashOverlayState extends ConsumerState<SplashOverlay>
               behavior: HitTestBehavior.opaque,
               onTap: _handleSkip,
               child: Semantics(
-                label: 'TransitSync',
+                label: context.l10n.appName,
                 excludeSemantics: true,
                 child: AnimatedBuilder(
                   animation: _controller,
@@ -358,9 +357,9 @@ class _OpeningScene extends StatelessWidget {
                     opacity: nameProgress,
                     child: Transform.translate(
                       offset: Offset(0, 24 * (1 - nameProgress)),
-                      child: const Text(
-                        'TransitSync',
-                        style: TextStyle(
+                      child: Text(
+                        context.l10n.appName,
+                        style: const TextStyle(
                           color: splashText,
                           fontSize: 40,
                           fontWeight: FontWeight.bold,

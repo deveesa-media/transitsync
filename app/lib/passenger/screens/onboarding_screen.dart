@@ -81,7 +81,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         children: [
           for (final language in appLanguages)
             OptionTile(
-              label: language.name,
+              label: appLanguageLabel(l10n, language.code),
               selected: settings.locale.languageCode == language.code,
               onTap: () => ref
                   .read(settingsProvider.notifier)

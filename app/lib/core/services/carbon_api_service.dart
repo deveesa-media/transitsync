@@ -180,14 +180,11 @@ class CarbonApiService {
   ) async {
     try {
       return await request();
-    } on TimeoutException catch (error, stackTrace) {
-      debugPrint('Carbon API request timed out: $error\n$stackTrace');
+    } on TimeoutException catch (_) {
       throw const CarbonApiException('Carbon API request timed out');
-    } on SocketException catch (error, stackTrace) {
-      debugPrint('Carbon API is unreachable: $error\n$stackTrace');
+    } on SocketException catch (_) {
       throw const CarbonApiException('Carbon API is unavailable offline');
-    } on http.ClientException catch (error, stackTrace) {
-      debugPrint('Carbon API request failed: $error\n$stackTrace');
+    } on http.ClientException catch (_) {
       throw const CarbonApiException('Carbon API request failed');
     }
   }

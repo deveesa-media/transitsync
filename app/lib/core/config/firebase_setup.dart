@@ -8,8 +8,9 @@ import 'firebase_options.dart';
 Future<bool> initializeTransitFirebase() async {
   WidgetsFlutterBinding.ensureInitialized();
   final hasExplicitConfig = FirebaseRuntimeOptions.isConfigured;
-  if (!hasExplicitConfig && defaultTargetPlatform != TargetPlatform.android) {
-    debugPrint('Firebase skipped - running without push notifications');
+  if (!hasExplicitConfig &&
+      !kIsWeb &&
+      defaultTargetPlatform != TargetPlatform.android) {
     return false;
   }
 
@@ -18,6 +19,8 @@ Future<bool> initializeTransitFirebase() async {
       await Firebase.initializeApp(
         options: FirebaseRuntimeOptions.currentPlatform,
       );
+    } else if (kIsWeb) {
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.web);
     } else {
       await Firebase.initializeApp();
     }
@@ -25,11 +28,7 @@ Future<bool> initializeTransitFirebase() async {
       persistenceEnabled: true,
     );
     return true;
-  } on Object catch (error, stackTrace) {
-    debugPrint(
-      'Firebase initialization failed; continuing without Firebase: '
-      '$error\n$stackTrace',
-    );
+  } on Object catch (_) {
     return false;
   }
 }

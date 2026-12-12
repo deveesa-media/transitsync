@@ -119,10 +119,7 @@ class TicketCard extends StatelessWidget {
     );
 
     return DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: shape,
-        shadows: const [],
-      ),
+      decoration: ShapeDecoration(shape: shape, shadows: const []),
       child: DefaultTextStyle(
         style: context.text.bodyMedium!.copyWith(
           color: context.colors.onSurface,

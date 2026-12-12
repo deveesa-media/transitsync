@@ -114,8 +114,7 @@ class _TrainRoutesScreenState extends ConsumerState<TrainRoutesScreen> {
       ref.invalidate(trainRoutesProvider);
       ref.invalidate(adminTrainRoutesProvider);
       if (mounted) _showMessage(context.l10n.adminTrainSaved);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Saving train route failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (mounted) _showMessage(context.l10n.adminTrainSaveError);
     }
   }
@@ -151,8 +150,7 @@ class _TrainRoutesScreenState extends ConsumerState<TrainRoutesScreen> {
       await service.delete(route.id);
       ref.invalidate(trainRoutesProvider);
       ref.invalidate(adminTrainRoutesProvider);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Deleting train route failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (mounted) _showMessage(context.l10n.adminTrainDeleteError);
     }
   }
@@ -260,7 +258,6 @@ class _TrainRoutesScreenState extends ConsumerState<TrainRoutesScreen> {
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading train routes failed: $error\n$stackTrace');
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -637,8 +634,7 @@ class _TrainRouteDialogState extends State<_TrainRouteDialog> {
           'verificationSource': _fields['verificationSource']!.text.trim(),
       });
       Navigator.pop(context, route.copyWith(id: widget.route?.id ?? ''));
-    } on FormatException catch (error) {
-      debugPrint('Invalid train route data: ${error.message}');
+    } on FormatException catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.adminTrainInvalidRouteData)),
       );

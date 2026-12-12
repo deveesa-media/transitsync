@@ -1,0 +1,2488 @@
+{
+  "mapStationPromptTitle": "La stazione più vicina a te",
+  "mapStationPromptSubtitle": "Tocca per scegliere una stazione",
+  "crowdRatingLegend": "Valutazioni delle stazioni",
+  "crowdGood": "Buona valutazione",
+  "crowdModerate": "Valutazione discreta",
+  "crowdBad": "Valutazione scarsa",
+  "crowdStationAlert": "Attenzione: questa stazione ha una valutazione bassa: {station}",
+  "@crowdStationAlert": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdBetterStation": "Stazione vicina con valutazione migliore: {station} ({distance} m)",
+  "@crowdBetterStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdNoBetterStation": "Questa è la stazione migliore disponibile.",
+  "transportCompareTitle": "Confronta i mezzi di trasporto",
+  "transportTrain": "Treno",
+  "transportMetro": "Metropolitana",
+  "transportCompareFare": "Tariffa verificata: {amount} {currency}",
+  "@transportCompareFare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "transportCompareNoFare": "Prezzo non disponibile",
+  "transportCompareDeparture": "Partenza: {time}",
+  "@transportCompareDeparture": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "transportCompareNoSchedule": "Nessun orario verificato",
+  "transportCompareRecommendation": "[IA] Consiglio: {mode} — {reason}",
+  "@transportCompareRecommendation": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "transportCompareReason": "La tariffa verificata più bassa con orario verificato",
+  "stationMetroName": "Stazione della metropolitana",
+  "optionTileMissingTitle": "Titolo mancante",
+  "@@locale": "it",
+  "homeFromPrompt": "Da dove?",
+  "homeToPrompt": "Verso dove?",
+  "homeLinesTitle": "Le tue linee",
+  "homeNearestTitle": "Stazione più vicina",
+  "homeLineStationCount": "{count} stazioni",
+  "@homeLineStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingPointPrompt": "Scegli un punto d’incontro",
+  "homeOperationalPressureTitle": "Affollamento previsto",
+  "homePressureLoadFailed": "Le informazioni sull’affollamento non sono al momento disponibili.",
+  "homePressureLoading": "Caricamento delle informazioni sull’affollamento…",
+  "homePressureLow": "Affollamento basso",
+  "homePressureMedium": "Affollamento medio",
+  "homePressureHigh": "Affollamento alto",
+  "homePressureUnknown": "Sconosciuto",
+  "homeScheduledTripsPerHour": "Corse programmate all’ora: {count}",
+  "@homeScheduledTripsPerHour": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homePressureDisclaimer": "Una stima basata sugli orari, non una misurazione diretta dell’affollamento dei passeggeri.",
+  "homeNoLinesAvailable": "Nessuna linea di trasporto pubblico disponibile.",
+  "settingsMyPlaces": "I miei luoghi",
+  "settingsPlacesCount": "{count} luoghi",
+  "@settingsPlacesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapRegionEgypt": "Egitto",
+  "mapFilterMetro": "Metropolitana",
+  "mapFilterTrain": "Treno",
+  "mapFilterMonorail": "Monorotaia",
+  "mapFilterElectricTrain": "Treno elettrico",
+  "mapFilterBrt": "Autobus rapido",
+  "greaterCairo": "Grande Cairo",
+  "mapPartialStationsNotice": "Stazioni attualmente elencate: {count}.",
+  "@mapPartialStationsNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNoStationsForType": "Nessuna stazione di {mode} a {city}.",
+  "@mapNoStationsForType": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "mapLegend": "Legenda della mappa",
+  "mapZoomIn": "Ingrandisci",
+  "mapZoomOut": "Riduci",
+  "mapFullscreen": "Schermo intero",
+  "mapExitFullscreen": "Esci dallo schermo intero",
+  "appName": "TransitSync",
+  "loading": "Caricamento…",
+  "errorTitle": "Si è verificato un problema",
+  "errorBody": "Impossibile caricare questi dati. Riprova.",
+  "tripsServerUnavailable": "Il servizio dei percorsi non risponde. Riprova.",
+  "tripsApiError": "Il servizio dei percorsi ha restituito un errore. Riprova.",
+  "retry": "Riprova",
+  "retryStations": "Riprova",
+  "stationsLoadedCount": "{count} stazioni caricate",
+  "@stationsLoadedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Dove vuoi andare oggi?",
+  "navigationHome": "Casa",
+  "navigationMap": "Mappa",
+  "navigationPlanTrip": "Pianifica il viaggio",
+  "navigationProfile": "Profilo",
+  "moreTitle": "Altro",
+  "mapTilesOfflineCache": "Modalità offline: la mappa salvata e le stazioni sono disponibili.",
+  "mapAutoCacheDescription": "La mappa viene salvata automaticamente mentre la esplori e sarà disponibile offline nei luoghi già visitati.",
+  "mapAutoCacheEnabled": "Il salvataggio automatico della mappa è attivo.",
+  "mapAutoCacheUnavailable": "Il salvataggio automatico delle mappe offline non è disponibile su questa piattaforma.",
+  "mapClearSaved": "chiaro salvato mappa",
+  "mapCacheCleared": "Riquadri della mappa salvata eliminati.",
+  "mapCacheClearFailed": "Impossibile eliminare i riquadri della mappa salvata.",
+  "mapDownloadArea": "scaricamento mappa zona",
+  "mapDownloadMinya": "Scarica la mappa di Minya per usarla offline.",
+  "mapOfflineMapStatusTitle": "Stato della mappa offline",
+  "mapOfflineMapStatus": "Mappa offline: {tiles} riquadri salvati · {megabytes} MB",
+  "@mapOfflineMapStatus": {
+    "placeholders": {
+      "tiles": {
+        "type": "int"
+      },
+      "megabytes": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDownloadEstimate": "Stima: {tiles} riquadri, circa {megabytes} MB (20 KB per riquadro).",
+  "@mapDownloadEstimate": {
+    "placeholders": {
+      "tiles": {
+        "type": "int"
+      },
+      "megabytes": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDownloadProgress": "{percent}% · {tiles} riquadri tentati",
+  "@mapDownloadProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      }
+    }
+  },
+  "mapDownloadCancel": "Annulla",
+  "mapDownloadProviderUnavailable": "I scaricamento non sono disponibili. Configura un fornitore di riquadri che ne consenta l’archiviazione e il scaricamento; i riquadri pubblici di OSM non possono essere scaricati in blocco.",
+  "mapDownloadFailed": "scaricamento della mappa non riuscito. Controlla la connessione e riprova.",
+  "mapDownloadCompleted": "L’area della mappa è pronta per l’uso offline.",
+  "whereTo": "Plan a viaggio",
+  "settings": "Impostazioni",
+  "fromLabel": "Da",
+  "toLabel": "A",
+  "leaveAt": "A che ora parti?",
+  "leaveNow": "Parti ora",
+  "chooseTime": "Scegli un orario",
+  "chooseStation": "Scegli un luogo",
+  "clearSelection": "Cancella la selezione",
+  "searchNoTripsFromStation": "Non sono disponibili percorsi da questa stazione.",
+  "searchNoOriginsToStation": "Non sono disponibili percorsi verso questa stazione.",
+  "chooseBothPlaces": "Scegli il punto di partenza e la destinazione.",
+  "searchTrips": "Cerca percorsi",
+  "swapPlaces": "Inverti i luoghi",
+  "resultsTitle": "I tuoi percorsi",
+  "fastestTag": "Più veloce",
+  "paretoCheapest": "Più economico",
+  "paretoGreenest": "Più ecologico",
+  "paretoFastAndCheap": "Veloce ed economico",
+  "aiChatPreferenceLabel": "Preferenza: {preference}",
+  "@aiChatPreferenceLabel": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteSemantics": "Risultato del percorso, {category}, {duration}",
+  "@resultsRouteSemantics": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteDuration": "{minutes} minuti",
+  "@resultsRouteDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsPredictedEta": "Previsione: {minutes} minuti, in base alla cronologia dei tuoi viaggi.",
+  "@resultsPredictedEta": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "paretoFewestTransfers": "Meno cambi",
+  "paretoBalanced": "Equilibrato",
+  "noTrips": "Nessun percorso trovato. Prova un altro orario.",
+  "journeyNoRoute": "Non è disponibile un percorso per questo viaggio.",
+  "journeyTotalPrice": "Prezzo totale: {price} EGP",
+  "journeyPriceUpdated": "Prezzo aggiornato",
+  "journeyOfflinePrice": "Prezzo FINALE offline",
+  "@journeyTotalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyTotalDuration": "Durata totale: {duration}",
+  "@journeyTotalDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyCarbonEstimate": "CO₂ risparmiata stimata rispetto all’auto (in linea retta): {amount} kg",
+  "@journeyCarbonEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyTotalCarbonEstimate": "CO₂ totale risparmiata stimata rispetto all’auto (in linea retta): {amount} kg",
+  "@journeyTotalCarbonEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyCarbonUnavailable": "Stima della CO₂ non disponibile per questo percorso.",
+  "journeyFareGuidanceOnly": "Solo indicazioni sulle tariffe; orari e durata del viaggio non sono verificati.",
+  "journeyFareCheckBooking": "Consulta il sito di prenotazione ENR",
+  "journeyFareFirstClass": "Prima classe: {price}",
+  "@journeyFareFirstClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFareSecondClass": "Seconda classe: {price}",
+  "@journeyFareSecondClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFareFirstTotal": "Totale prima classe: {price} EGP",
+  "@journeyFareFirstTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFareSecondTotal": "Totale seconda classe: {price} EGP",
+  "@journeyFareSecondTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFareFirstTotalUnknown": "Totale prima classe non disponibile; consulta il sito di prenotazione ENR.",
+  "journeyFareSecondTotalUnknown": "Totale seconda classe non disponibile; consulta il sito di prenotazione ENR.",
+  "minUnit": "min",
+  "durationShort": "{minutes} min",
+  "@durationShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutes": "{minutes, plural, =1{Attendi 1 minuto} other{Attendi {minutes} minuti}}",
+  "@waitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersCount": "{count, plural, =0{Nessun cambio} =1{1 cambio} other{{count} cambi}}",
+  "@transfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departsAt": "Partenza alle {time}",
+  "@departsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arriveAt": "Arrivo alle {time}",
+  "@arriveAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLive": "attivo",
+  "statusScheduled": "Secondo l’orario",
+  "sourceLive": "attivo",
+  "sourcePredicted": "stimato",
+  "crowdLow": "Posti disponibili",
+  "crowdMedium": "Alcuni passeggeri in piedi",
+  "crowdHigh": "Molto affollato",
+  "expectedCrowdingLabel": "Affollamento previsto (in base tutti’orario)",
+  "expectedCrowdingLight": "chiaro",
+  "expectedCrowdingModerate": "Moderato",
+  "expectedCrowdingBusy": "affollato",
+  "tripTitle": "Il tuo viaggio",
+  "stepNumber": "Fase {n}",
+  "@stepNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "modeMetro": "Metropolitana",
+  "modeWalk": "A piedi",
+  "legInstruction": "Prendi {mode} {line} da {origin} a {destination}",
+  "@legInstruction": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "walkInstruction": "Raggiungi {destination} a piedi",
+  "@walkInstruction": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "rateTitle": "Com’è andato il viaggio?",
+  "rateThanks": "Grazie! Il tuo contributo aiuta gli altri passeggeri.",
+  "appearance": "Aspetto",
+  "themeSystem": "Automatico",
+  "themeLight": "Modalità chiara",
+  "themeDark": "Modalità scura",
+  "language": "Lingua",
+  "languageSystem": "Lingua del telefono",
+  "languageOptionArabic": "Arabo",
+  "languageOptionEnglish": "Inglese",
+  "languageOptionFrench": "Francese",
+  "languageOptionGerman": "Tedesco",
+  "languageOptionItalian": "Italiano",
+  "largeText": "Testo grande",
+  "largeTextHint": "Ingrandisce il testo in tutta l’app",
+  "adminTitle": "TransitSync amministratore",
+  "adminNavTrips": "viaggi",
+  "adminNavReports": "segnalazioni",
+  "adminSidebarMissingCoordinates": "Coordinate mancanti",
+  "adminSidebarTrains": "Treni",
+  "adminTrainRoutesTitle": "Trains - orari e tariffe",
+  "adminExpandSidebar": "Espandi la barra laterale",
+  "adminCollapseSidebar": "Comprimi la barra laterale",
+  "adminWorkspaceLabel": "AREA DI LAVORO",
+  "adminDashboardSearchHint": "Cerca nel pannello...",
+  "adminLastTrips": "Ultimi viaggi",
+  "adminLastSevenDays": "Viaggi negli ultimi 7 giorni",
+  "adminNoTripActivity": "Nessun viaggio registrato negli ultimi 7 giorni.",
+  "adminDashboardTrendUnavailable": "Non disponibile",
+  "adminDashboardFirestoreTotal": "Totale da Firestore",
+  "adminDashboardTripCountSource": "Numero totale di documenti in trips",
+  "adminDashboardReportCountSource": "Segnalazioni restituite dall’API",
+  "adminDashboardUserCountUnavailable": "La fonte per il conteggio degli utenti non è collegata",
+  "adminViewAll": "Mostra tutto",
+  "adminRecordId": "ID record",
+  "adminStationCoordinates": "Coordinate",
+  "adminStatus": "Stato",
+  "adminActions": "Azioni",
+  "adminStatusActive": "Attivo",
+  "adminStatusInactive": "Inattivo",
+  "adminAllOption": "Tutti",
+  "adminStationSearchHint": "Cerca il nome della stazione",
+  "adminPageOfPages": "Pagina {page} di {pages}",
+  "adminPreviousPage": "Pagina precedente",
+  "adminNextPage": "Pagina successiva",
+  "signIn": "Accedi",
+  "signOut": "Esci",
+  "email": "E-mail",
+  "password": "password",
+  "fieldRequired": "Questo campo è obbligatorio",
+  "navOverview": "Panoramica",
+  "navDemand": "Domanda",
+  "navLines": "Linee",
+  "navFleet": "Flotta",
+  "navPerformance": "Risultati",
+  "kpiPassengers": "Passeggeri di oggi",
+  "kpiAvgWait": "Attesa media",
+  "kpiBusyLines": "Linee affollate",
+  "kpiFleetUse": "Utilizzo dei mezzi",
+  "busiestLines": "Linee più affollate al momento",
+  "demandTitle": "previsto passeggeri da ora",
+  "legendPredicted": "Previsione",
+  "legendActual": "Finora oggi",
+  "peakHourLabel": "Ora di maggiore affluenza: {time}",
+  "@peakHourLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loadPercent": "{percent}% di capienza",
+  "@loadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "vehiclesCount": "{count, plural, =1{1 mezzo} other{{count} mezzi}}",
+  "@vehiclesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthNormal": "Regolare",
+  "healthDelayed": "Ritardi",
+  "fleetTitle": "Veicoli per linea",
+  "fleetNow": "Ora",
+  "fleetSuggested": "TransitSync consiglia",
+  "fleetSummary": "TransitSync suggerisce di spostare {count, plural, =1{1 mezzo} other{{count} mezzi}} tra le linee.",
+  "@fleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfTitle": "TransitSync a confronto con il metodo tradizionale",
+  "perfTraditional": "tradizionale",
+  "perfTransitSync": "TransitSync",
+  "metricAvgWait": "Attesa media (min)",
+  "metricUtilization": "Utilizzo dei mezzi (%)",
+  "metricCrowded": "affollato linea-ore",
+  "improvedBy": "{percent}% migliore",
+  "@improvedBy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "modeTrain": "Treno",
+  "chooseGovernorate": "scegli a governatorato",
+  "searchHint": "Cerca",
+  "stationSearchHint": "Cerca una stazione",
+  "chooseCityHint": "scegli a città",
+  "placesIn": "luoghi in {governorate}",
+  "@placesIn": {
+    "placeholders": {
+      "governorate": {
+        "type": "String"
+      }
+    }
+  },
+  "noDataForGovernorate": "Non ci sono ancora dati sui trasporti per questo governatorato.",
+  "noData": "Nessun dato",
+  "exploreMap": "Esplora la mappa",
+  "mapTitle": "Mappa dei trasporti",
+  "priceNotAvailable": "Prezzo non disponibile",
+  "trainNumberLabel": "Treno {number}",
+  "@trainNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "mapRegion": "Città",
+  "mapModes": "Tipi di trasporto",
+  "mapStationCount": "{count} stazioni",
+  "mapLimitedCoverage": "Dati limitati",
+  "@mapStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLineCount": "{count} linee sulla mappa",
+  "@mapLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNoStations": "In questa regione non sono disponibili stazioni di questi mezzi di trasporto.",
+  "stationEnglishOnly": "Solo nome in inglese",
+  "stationWithoutName": "Stazione senza nome",
+  "mapNoLineRoutes": "Non sono disponibili percorsi delle linee per questa città.",
+  "mapTilesError": "Impossibile caricare i riquadri della mappa; le stazioni e le linee sono comunque visibili.",
+  "mapMeetingPointFirstPrompt": "Scegli il primo punto sulla mappa.",
+  "mapMeetingPointSecondPrompt": "Scegli il secondo punto sulla mappa.",
+  "mapMeetingPointError": "Impossibile trovare una stazione d’incontro.",
+  "mapMeetingPointDistanceFirst": "Distanza dal primo punto: {distance}",
+  "@mapMeetingPointDistanceFirst": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapMeetingPointDistanceSecond": "Distanza dal secondo punto: {distance}",
+  "@mapMeetingPointDistanceSecond": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDistanceKilometers": "{distance} km",
+  "@mapDistanceKilometers": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDistanceMeters": "{distance} m",
+  "@mapDistanceMeters": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
+  "mapCompareDistance": "Distanza: {distance}",
+  "@mapCompareDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCompareWalkingTime": "Tempo di percorrenza a piedi stimato: {minutes} min",
+  "@mapCompareWalkingTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mapComparePrice": "Prezzo: {price}",
+  "@mapComparePrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mapStartTrip": "Avvia il viaggio",
+  "mapMeetingPointButton": "Confronta due punti",
+  "mapOfflineNotice": "Modalità offline: le stazioni sono disponibili.",
+  "mapOfflineRoadNotice": "Modalità offline: le stazioni sono disponibili; le mappe stradali potrebbero non esserlo.",
+  "mapReload": "Ricarica la mappa",
+  "mapUnavailable": "Le mappe non sono disponibili su questo dispositivo.",
+  "mapLoadFailure": "Impossibile caricare la mappa. Controlla la connessione e riprova.",
+  "mapCancelLoading": "Annulla caricamento",
+  "mapLoadCancelled": "mappa caricamento era cancelled.",
+  "mapPickerSearchHint": "Cerca un luogo o una stazione...",
+  "mapPickerSearchFailure": "Ricerca dell’indirizzo non riuscita.",
+  "mapPickerResolvingAddress": "Finding il indirizzo...",
+  "mapPickerConfirm": "Conferma luogo",
+  "editPlace": "Modifica luogo",
+  "placeNameExample": "e.g. Gym, Grandma's house, classe",
+  "placeOnMap": "Posizione sulla mappa",
+  "placeChooseOnMap": "tocca a scegli a posizione",
+  "placeNameRequired": "inserisci a luogo nome.",
+  "placeNameLength": "I nomi dei luoghi devono contenere da {min} a {max} caratteri.",
+  "@placeNameLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "placeSelectOnMap": "Scegli prima il luogo sulla mappa.",
+  "placeOutsideEgypt": "scegli a posizione in Egypt.",
+  "placeNotFound": "Luogo non trovato.",
+  "placeSaved": "{name} salvato.",
+  "@placeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeDeleteTitle": "Eliminare il luogo?",
+  "placeDeleteConfirmation": "Vuoi davvero eliminare {name}?",
+  "@placeDeleteConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesFixedTitle": "Luoghi fissi",
+  "emptyCustomPlacesTitle": "Nessun luogo personalizzato",
+  "emptyCustomPlacesHint": "Aggiungi la palestra, il luogo di studio o un altro posto.",
+  "savedPlacesLimit": "Puoi salvare fino a {count} luoghi personalizzati.",
+  "@savedPlacesLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyLocationRequired": "attiva posizione a trova vicino stazioni.",
+  "nearbyDistanceUnavailable": "La distanza non è disponibile finché non attivi la posizione.",
+  "preferencesLoadError": "Impossibile caricare le impostazioni: {error}",
+  "@preferencesLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mapOsmAttribution": "© Collaboratori di OpenStreetMap",
+  "mapSourceOfficial": "ufficiale fonte",
+  "mapSourceOpenData": "apri dati",
+  "mapSourceOsm": "OpenStreetMap · comunità",
+  "mapSourceGoogleMaps": "Google Maps",
+  "noSchedulesAvailable": "Non sono ancora disponibili orari verificati, quindi non è possibile mostrare i risultati dei percorsi.",
+  "onboardingTitle": "Set su TransitSync",
+  "onboardingIntro": "Scegli le opzioni che renderanno più semplici i tuoi viaggi. Potrai modificarle in seguito nelle Impostazioni.",
+  "onboardingLanguageTitle": "Scegli la lingua",
+  "onboardingTextSizeTitle": "Scegli la dimensione del testo",
+  "textSizeHint": "Visualizza l’anteprima mentre modifichi la scelta.",
+  "textPreview": "Un viaggio più semplice inizia dalle impostazioni giuste.",
+  "textSizeSmall": "Piccolo",
+  "textSizeNormal": "Normale",
+  "textSizeLarge": "Grande",
+  "textSizeVeryLarge": "Molto grande",
+  "onboardingThemeTitle": "Scegli l’aspetto",
+  "themePreviewHint": "Visualizza l’anteprima dello stile dell’app e, se preferisci, usa quello del dispositivo.",
+  "onboardingWalkingTitle": "Come preferisci camminare?",
+  "walkingTimeHint": "Queste opzioni stimano il tempo per raggiungere una stazione a piedi; la distanza è approssimativa.",
+  "walkingSpeedTitle": "Andatura a piedi",
+  "paceSlow": "Rilassata",
+  "paceNormal": "Media",
+  "paceFast": "Sostenuta",
+  "maxWalkingDistanceTitle": "massimo cammina a a stazione",
+  "walkDistance": "{meters, plural, other{{meters} m}}",
+  "@walkDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingPlacesTitle": "Salva luoghi utili",
+  "onboardingPlacesHint": "Facoltativo: scegli casa o lavoro dall’elenco delle stazioni esistenti.",
+  "homePlace": "Casa",
+  "workPlace": "lavoro",
+  "onboardingLocationTitle": "Usa la tua posizione",
+  "locationRationale": "La posizione aiuta a trovare le stazioni vicine e aggiornare l’avanzamento a piedi. I dati restano su questo dispositivo.",
+  "requestLocation": "Consenti l’accesso alla posizione",
+  "locationGranted": "Autorizzazione alla posizione concessa.",
+  "locationDenied": "Posizione non disponibile o autorizzazione negata. Puoi scegliere manualmente una stazione.",
+  "chooseManually": "Sceglierò manualmente",
+  "onboardingNext": "Avanti",
+  "onboardingSkip": "Salta",
+  "onboardingFinish": "Fine",
+  "settingsFontSize": "Dimensione del testo",
+  "adminTextScaleSmall": "Piccolo",
+  "adminTextScaleNormal": "normale",
+  "adminTextScaleLarge": "Grande",
+  "adminTextScaleExtraLarge": "Molto grande",
+  "settingsWalking": "a piedi preferences",
+  "resetOnboarding": "Ripeti la configurazione iniziale",
+  "offlineBannerText": "Sei offline. Stai usando i dati dei trasporti salvati.",
+  "offlineBannerUpdated": "Modalità offline - ultimo aggiornamento: {time}",
+  "@offlineBannerUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineBannerNoUpdate": "Modalità offline - nessun aggiornamento salvato disponibile",
+  "connectionStatusUnavailable": "Stato della rete non disponibile.",
+  "savedItemsTitle": "salvato",
+  "savedItemUnavailable": "Non disponibile nell’insieme di dati attuale",
+  "cancel": "Annulla",
+  "savedPlacesTitle": "Luoghi salvati",
+  "savedRoutesTitle": "Percorsi salvati",
+  "recentTripsTitle": "Viaggi recenti",
+  "favoritesTitle": "Stazioni e linee preferite",
+  "addPlace": "Aggiungi un luogo",
+  "placeName": "Nome del luogo",
+  "emptySavedPlaces": "Nessun luogo salvato.",
+  "emptySavedRoutes": "Nessun percorso salvato.",
+  "emptyRecentTrips": "Le tue ricerche recenti appariranno qui.",
+  "emptyFavorites": "Non hai ancora stazioni o linee preferite.",
+  "saveRoute": "Salva percorso",
+  "routeSaved": "Percorso salvato per l’accesso offline.",
+  "clearRecentTrips": "Cancella i viaggi recenti",
+  "deleteItem": "Elimina",
+  "savePlace": "salva luogo",
+  "nearestStationButton": "Stazione più vicina",
+  "nearestStationsTitle": "Stazioni vicino a me",
+  "modeAll": "Tutti",
+  "locationServicesDisabled": "Attiva i servizi di localizzazione oppure scegli un punto sulla mappa.",
+  "locationPositionUnavailable": "Impossibile rilevare la tua posizione. Scegli un punto sulla mappa.",
+  "manualLocationTitle": "Scegli una posizione sulla mappa",
+  "manualLocationHint": "Tocca la mappa per impostare il punto di partenza.",
+  "noNearbyStations": "Nessuna stazione corrisponde a questo filtro.",
+  "distanceEstimate": "Circa {meters} m in linea retta",
+  "@distanceEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "walkingDuration": "Circa {minutes} min a piedi",
+  "@walkingDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideWalkingRange": "Oltre la distanza a piedi che hai scelto",
+  "arrivalNotification": "Hai raggiunto {station}.",
+  "@arrivalNotification": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "startWalking": "Raggiungi la stazione a piedi",
+  "stopWalking": "Interrompi la modalità a piedi",
+  "startTripFromStation": "Inizia un viaggio da qui",
+  "showStationOnMap": "Mostra sulla mappa",
+  "stationRegionUnavailable": "Informazioni sull’zona della stazione non disponibili; scegli manualmente una stazione di partenza.",
+  "mapTilesUnavailable": "I riquadri della mappa non sono disponibili offline. Le stazioni e i percorsi restano visibili.",
+  "aiModelComparisonTitle": "Confronto WAPE dei modelli",
+  "aiDashboardTitle": "Analisi AI",
+  "aiArrivalReportButton": "Il treno è arrivato",
+  "aiChatWelcome": "Scrivi una richiesta breve, ad esempio: «Da Maghagha a Matay» oppure «Stazione più vicina a me».",
+  "aiChatQuickNearest": "Stazione più vicina a me",
+  "startJourney": "Inizia il viaggio",
+  "aiChatQuickCheapest": "Viaggio più economico",
+  "aiChatQuickFastest": "Viaggio più veloce",
+  "aiChatStationSuggestions": "Non ho trovato «{query}». Intendevi: {stations}?",
+  "@aiChatStationSuggestions": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      },
+      "stations": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatNoFinalRoute": "Nei dati non è stato trovato alcun percorso verificato tra queste stazioni.",
+  "carbonImpactEmptyExplainer": "Registra i tuoi viaggi per visualizzare il numero di percorsi, la distanza, il denaro risparmiato e l’impatto sulla CO₂.",
+  "aiChatNeedRoute": "Da dove parti e dove vuoi andare? Inserisci entrambi i luoghi.",
+  "aiChatSinglePlaceDestination": "Considererò {place} la tua destinazione. Da dove parti?",
+  "@aiChatSinglePlaceDestination": {
+    "description": "Asks for the origin after interpreting a single place as the destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatCurrentPlaceNeedsDestination": "Va bene. Parti da {place}. Dove vuoi andare?",
+  "@aiChatCurrentPlaceNeedsDestination": {
+    "description": "Asks for the destination after the user states their current location.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatNeedDestination": "Va bene. Parti da {place}. Inserisci la destinazione.",
+  "@aiChatNeedDestination": {
+    "description": "Asks for the destination after the user provides only an origin.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatRouteEndpoints": "Partenza: {origin} · Destinazione: {destination}",
+  "@aiChatRouteEndpoints": {
+    "description": "Displays the route endpoints provided by the passenger.",
+    "placeholders": {
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatRouteDetailsUnavailable": "I dettagli verificati su linee e cambi non sono disponibili per questo percorso.",
+  "aiChatClarifyFareOrTime": "Intendi la tariffa o l’orario di arrivo?",
+  "aiChatNearestLocationRequired": "per trovare la stazione più vicina, attiva l’autorizzazione alla posizione: l’app potrà usare la tua posizione attuale.",
+  "aiChatNearestStation": "La stazione più vicina nei dati dell’app è {station}, a circa {distance} m in linea retta.",
+  "@aiChatNearestStation": {
+    "description": "Shows the nearest station and its straight-line distance from the current location.",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatNearestUnavailable": "Al momento i dati sulle stazioni non bastano per individuare quella più vicina.",
+  "aiChatLineStatusUnavailable": "Non ci sono dati verificati sullo stato delle linee in tempo reale; non posso confermare il servizio né suggerire alternative senza informazioni affidabili.",
+  "aiArrivalReportSuccess": "Grazie, la segnalazione dell’arrivo effettivo è stata inviata.",
+  "aiArrivalReportFailure": "Impossibile inviare la segnalazione. Controlla la connessione e riprova.",
+  "aiDelayReportButton": "segnalazione a ritardo",
+  "aiDelayReportTitle": "Segnala un ritardo del treno",
+  "aiDelayMinutesLabel": "ritardo in minuti",
+  "aiDelayReportSuccess": "Grazie, la segnalazione del ritardo è stata inviata.",
+  "aiReportSubmit": "invia segnalazione",
+  "aiBestModel": "WAPE più basso in questo periodo: {model}",
+  "@aiBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTestPeriod": "Test",
+  "aiValidationPeriod": "Convalida",
+  "aiForecastCapacityTitle": "Domanda prevista e capienza",
+  "aiForecastUnavailable": "Non sono stati forniti previsioni orarie o file sulla capienza.",
+  "aiForecastRunId": "Esecuzione della previsione: {runId}",
+  "@aiForecastRunId": {
+    "placeholders": {
+      "runId": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastModelVersion": "Modello: {model} · {version}",
+  "@aiForecastModelVersion": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastGeneratedAt": "Generato: {date}",
+  "@aiForecastGeneratedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastWape": "WAPE: {value}",
+  "@aiForecastWape": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastPredictionsTitle": "Previsioni",
+  "aiForecastLine": "linea: {lineId}",
+  "@aiForecastLine": {
+    "placeholders": {
+      "lineId": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastTargetStart": "Orario obiettivo: {date}",
+  "@aiForecastTargetStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastHorizonHours": "Orizzonte: {hours} ore",
+  "@aiForecastHorizonHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastPredictedPassengers": "Passeggeri previsti: {count}",
+  "@aiForecastPredictedPassengers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastCongestion": "Affollamento relativo: {level}",
+  "@aiForecastCongestion": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastConfidence": "Affidabilità: {value}",
+  "@aiForecastConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiForecastRealBadge": "Dati reali",
+  "aiForecastDisclaimer": "I livelli di affollamento sono stime relativo, non misurazioni dell’occupazione effettiva.",
+  "aiForecastCongestionLow": "basso",
+  "aiForecastCongestionMedium": "medio",
+  "aiForecastCongestionHigh": "alto",
+  "aiHeatmapTitle": "Mappa di calore della domanda oraria",
+  "aiHourlyUnavailable": "Non sono ancora disponibili previsioni orarie per singola linea.",
+  "aiRouteFilter": "Linea",
+  "aiPeriodFilter": "Periodo di valutazione",
+  "aiTrainPeriod": "Periodo di addestramento: {start} – {end}",
+  "@aiTrainPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPeakHour": "{hour} · {passengers} passeggeri",
+  "@aiPeakHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "passengers": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAveragePerHour": "Media oraria: {value}",
+  "@aiAveragePerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaxHour": "Massimo in un’ora: {value}",
+  "@aiMaxHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "comparisonTitle": "Tradizionale e TransitSync a confronto",
+  "transparencyTitle": "Trasparenza dei dati",
+  "sourceBreakdownTitle": "Record dei trasporti per fonte",
+  "sourceCountPercent": "{count} record · {percent}%",
+  "@sourceCountPercent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBreakdownNote": "Le percentuali si riferiscono al campo «fonte» nei record di stazioni, linee e percorsi; non rappresentano dati sui passeggeri.",
+  "sourceLicenseTitle": "Fonti e licenze",
+  "sourceAttribution": "Attribuzione",
+  "shareTrip": "Condividi il viaggio",
+  "shareOrigin": "Da: {place}",
+  "@shareOrigin": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDestination": "A: {place}",
+  "@shareDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shareModes": "modalità: {modes}",
+  "@shareModes": {
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDuration": "Durata: {minutes} min",
+  "@shareDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImportCode": "Codice di importazione: {code}",
+  "@shareImportCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "importRoute": "Importa codice del percorso",
+  "routeCodeHint": "Incolla un codice di percorso TransitSync.",
+  "invalidRouteCode": "Questo codice del percorso non è valido o non è supportato.",
+  "routeImported": "Percorso importato e salvato per l’accesso offline.",
+  "routeAlreadySaved": "Questo percorso è già salvato.",
+  "pasteRouteCode": "Incolla dagli appunti",
+  "pitchTitle": "TransitSync in breve",
+  "pitchProblemTitle": "Il problema",
+  "pitchProblemBody": "I dati sui trasporti sono frammentati e l’insieme di dati attuale non contiene orari completi.",
+  "pitchSolutionTitle": "La soluzione",
+  "pitchBaseline": "Riferimento migliore: {model} · WAPE {wape}%",
+  "@pitchBaseline": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "wape": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchBestModel": "Miglior modello valutato: {model} · WAPE {wape}%",
+  "@pitchBestModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "wape": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchRelativeImprovement": "Riduzione relativa del WAPE rispetto al miglior riferimento: {percent}%",
+  "@pitchRelativeImprovement": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchNoComparison": "Nei file dei risultati non sono disponibili dati di test confrontabili.",
+  "pitchViewAi": "Visualizza le analisi AI",
+  "navPitch": "Presentazione",
+  "sourceUnknown": "Fonte non disponibile",
+  "navMore": "Altro",
+  "carbonTitle": "Impatto ecologico",
+  "carbonStraightLineEstimate": "approssimativo (straight-linea)",
+  "carbonEstimateDisclaimer": "Il risparmio mostrato usa i valori effettivi inseriti dopo il viaggio.",
+  "carbonUnavailable": "Inserisci i dati effettivi del viaggio per calcolarne l’impatto.",
+  "carbonSavings": "Stima: scegliendo il treno invece dell’auto si risparmiano circa {amount} kg di CO₂.",
+  "@carbonSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonAdded": "Emissioni aggiuntive stimate rispetto a un’auto privata: {amount} kg CO₂e",
+  "@carbonAdded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonTreeEquivalent": "Assorbimento di CO₂ pari a circa {count} anni di crescita di un albero urbano",
+  "@carbonTreeEquivalent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonRecordTitle": "Registra un viaggio completato",
+  "carbonRecordConfirmation": "Inserisci la distanza effettiva, la durata, il costo del biglietto e la tariffa dell’auto o del taxi per la stessa distanza.",
+  "carbonRecordTrip": "Ho completato questo viaggio",
+  "carbonActualValuesHint": "Al termine del viaggio, inserisci i valori effettivi. I valori mancanti non vengono mai stimati.",
+  "carbonActualDistance": "Distanza effettivamente percorsa (km)",
+  "carbonActualDuration": "Durata effettiva del viaggio (minuti)",
+  "carbonTicketFare": "Tariffa pagata per il biglietto (EGP)",
+  "carbonAlternativeFareInput": "Tariffa dell’auto o del taxi per la stessa distanza (EGP)",
+  "carbonSaveCompletedTrip": "Salva l’impatto del viaggio",
+  "carbonMoneySaved": "Risparmio rispetto all’auto o al taxi: {amount} EGP",
+  "@carbonMoneySaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonMoneyExtra": "Hai speso {amount} EGP in più rispetto alla tariffa dell’auto o del taxi",
+  "@carbonMoneyExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonCo2Saved": "CO₂ risparmiata: {amount} kg",
+  "@carbonCo2Saved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonCo2Unavailable": "Risparmio di CO₂ non disponibile: per questo mezzo non esiste un fattore di emissione verificato.",
+  "carbonTripDuration": "Durata del viaggio: {minutes} minuti",
+  "@carbonTripDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonTicketPaid": "Biglietto pagato: {amount} EGP",
+  "@carbonTicketPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonAlternativeFare": "Confronto con auto o taxi: {amount} EGP",
+  "@carbonAlternativeFare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonPositiveValueRequired": "Inserisci un numero maggiore di zero.",
+  "carbonFareValueRequired": "Inserisci una tariffa valida pari o superiore a zero.",
+  "carbonDurationValueRequired": "Inserisci un numero intero di minuti.",
+  "carbonRecordSuccess": "Viaggio aggiunto al tuo impatto ecologico sul dispositivo.",
+  "carbonAlreadyRecorded": "Questo viaggio è già stato registrato.",
+  "carbonRecordFailure": "Impossibile salvare il viaggio sul dispositivo. Controlla lo spazio disponibile e riprova.",
+  "carbonLedgerError": "Impossibile leggere i dati locali dell’impatto ecologico.",
+  "carbonHowCalculated": "Come calcoliamo la stima",
+  "carbonFormula": "Risparmio = tariffa auto/taxi − tariffa del biglietto. CO₂ risparmiata = distanza effettiva × (fattore di emissione dell’auto − fattore di emissione del trasporto pubblico).",
+  "carbonFactorsSource": "CO2 stima usa UK DESNZ / DEFRA 2024 per-passeggero-kilometre fattori.",
+  "carbonImpactTitle": "Il mio impatto ecologico",
+  "myImpactTitle": "Il mio impatto",
+  "communityImpactTitle": "Il nostro impatto",
+  "myImpactCo2Saved": "CO₂ risparmiata",
+  "myImpactCo2Amount": "{amount} kg CO₂",
+  "@myImpactCo2Amount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonJourneyCount": "{count} viaggi registrati",
+  "@carbonJourneyCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonDistanceTotal": "Distanza totale: {amount} km",
+  "@carbonDistanceTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonShareText": "Stima delle emissioni di TransitSync: circa {amount} kg di CO₂ in meno",
+  "@carbonShareText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonShareAction": "Condividi il tuo impatto",
+  "myImpactShareText": "TransitSync stima: {tripCount} viaggi, {co2Saved} kg CO2 differenza",
+  "@myImpactShareText": {
+    "placeholders": {
+      "savedEgp": {
+        "type": "String"
+      },
+      "tripCount": {
+        "type": "String"
+      },
+      "co2Saved": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonTotal": "Impatto netto stimato registrato: {amount} kg CO₂e",
+  "@carbonTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "carbonImpactEmpty": "Non è ancora stato registrato alcun viaggio.",
+  "cityCarbonTitle": "città-wide green impatto",
+  "feedbackStationsUnavailable": "I dettagli delle stazioni per questo viaggio non sono disponibili. Non è possibile inviare il feedback.",
+  "nearestStationOutOfRange": "La stazione dei trasporti più vicina dista {distance} km, oltre il raggio di copertura di 10 km. I dati delle stazioni potrebbero essere incompleti.",
+  "@nearestStationOutOfRange": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseStationManually": "scegli a stazione manually",
+  "helpAddYourStation": "aiuto us aggiungi tuo stazione",
+  "helpAddStationOpenFailed": "Impossibile aprire OpenStreetMap. Riprova più tardi.",
+  "fakeCallMenuTitle": "Chiamata simulata",
+  "fakeCallMenuSubtitle": "Tocca per simulare una chiamata",
+  "fakeCallEmergencyButton": "Chiamata simulata di emergenza",
+  "safetyTitle": "sicurezza",
+  "fakeCallButton": "Programma una chiamata",
+  "fakeCallSetupTitle": "Configura una chiamata programmata",
+  "fakeCallSetupHint": "Scegli il nome del chiamante e il ritardo. Le impostazioni restano su questo dispositivo.",
+  "fakeCallCallerName": "Nome del chiamante",
+  "fakeCallDelay": "Ritardo in secondi",
+  "fakeCallDelayRangeHint": "Scegli un valore da 1 a 3600 secondi.",
+  "fakeCallStart": "Avvia il conto alla rovescia",
+  "fakeCallCountdown": "La chiamata inizierà tra {seconds, plural, =1{1 secondo} other{{seconds} secondi}}.",
+  "@fakeCallCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "fakeCallIncoming": "Chiamata in arrivo",
+  "fakeCallAnswer": "Rispondi",
+  "fakeCallDecline": "Rifiuta",
+  "fakeCallEnd": "Termina chiamata",
+  "fakeCallDuration": "Durata della chiamata: {time}",
+  "@fakeCallDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fakeCallBackgroundNotice": "Il conto alla rovescia della chiamata è terminato mentre l’app era in background. Non è stata inviata alcuna notifica di sistema.",
+  "fakeCallNameRequired": "Inserisci il nome del chiamante.",
+  "fakeCallDefaultName": "Chiamata in arrivo",
+  "fakeCallDelayInvalid": "Inserisci un ritardo da 1 a 3600 secondi.",
+  "fakeCallSaveError": "Impossibile salvare le impostazioni della chiamata su questo dispositivo.",
+  "meetingPointTitle": "Punto d’incontro",
+  "meetingPointIntro": "Imposta entrambe le posizioni di partenza e l’orario di partenza. Le stime sono approssimative e considerano solo gli spostamenti a piedi in linea retta.",
+  "meetingPointFirst": "primo posizione",
+  "meetingPointSecond": "secondo posizione",
+  "meetingPointLocationNotSet": "Nessuna posizione selezionata.",
+  "meetingPointMyLocation": "Usa la mia posizione attuale",
+  "meetingPointSelectMap": "Scegli sulla mappa",
+  "meetingPointCodeLabel": "Codice posizione da condividere",
+  "meetingPointCodeHint": "Inserisci il codice condiviso dall’altra persona",
+  "meetingPointCodeApply": "Usa codice",
+  "meetingPointCodeShare": "Condividi il codice della posizione selezionata",
+  "meetingPointCodeCopied": "Codice della posizione copiato.",
+  "meetingPointCodeInvalid": "Questo codice della posizione non è valido. Controllalo e riprova.",
+  "meetingPointMissingFirst": "Scegli la prima posizione per continuare.",
+  "meetingPointMissingBoth": "Scegli entrambe le posizioni prima di calcolare i suggerimenti.",
+  "meetingPointDeparture": "partenza ora",
+  "meetingPointChooseDeparture": "cambio partenza ora",
+  "meetingPointFind": "Trova i punti d’incontro migliori",
+  "meetingPointNoStations": "Vicino a queste posizioni non ci sono stazioni con coordinate verificate, quindi non è possibile calcolare suggerimenti.",
+  "meetingPointStationsUnavailable": "Impossibile caricare le stazioni per il punto d’incontro.",
+  "meetingPointApproximate": "approssimativo straight-linea a piedi stima",
+  "meetingPointWalkOnly": "I dati dei percorsi non includono gli orari di arrivo dei mezzi; vengono mostrati solo tempi approssimativi a piedi.",
+  "meetingPointMapFirst": "primo posizione",
+  "meetingPointMapSecond": "secondo posizione",
+  "meetingPointMapStation": "incontro stazione",
+  "meetingPointArrivalFirst": "Arrivo della prima persona: {time}",
+  "@meetingPointArrivalFirst": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingPointArrivalSecond": "Arrivo della seconda persona: {time}",
+  "@meetingPointArrivalSecond": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingPointWaiting": "Differenza stimata nell’attesa: {minutes} min",
+  "@meetingPointWaiting": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingPointLatest": "Ultimo arrivo previsto: {time}",
+  "@meetingPointLatest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingPointShareSuggestion": "Condividi il suggerimento su WhatsApp",
+  "meetingPointCopySuggestion": "Copia messaggio",
+  "meetingPointWhatsAppUnavailable": "Impossibile aprire WhatsApp. Puoi copiare e condividere il messaggio manualmente.",
+  "meetingPointCopySuccess": "Messaggio copiato.",
+  "meetingPointCopyFailure": "Impossibile copiare il messaggio.",
+  "meetingPointShareText": "Punto d’incontro suggerito: {station}\nArrivo previsto: {arrival}\nÈ una stima approssimativa basata solo sugli spostamenti a piedi.",
+  "@meetingPointShareText": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "arrival": {
+        "type": "String"
+      }
+    }
+  },
+  "safeTripMode": "Ordina i percorsi in base alla sicurezza stimata",
+  "safeTripModeHint": "Classifica approssimativa basata sugli spostamenti a piedi, sull’orario di partenza e sulla fonte dei dati della stazione; non garantisce la sicurezza.",
+  "safetyScoreLabel": "Sicurezza stimata: {score}/100",
+  "@safetyScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "safetyConfidenceHigh": "Affidabilità alta",
+  "safetyConfidenceMedium": "Affidabilità media",
+  "safetyConfidenceLow": "Affidabilità bassa",
+  "safetyDisclaimer": "È una stima basata sui dati disponibili, non una garanzia di sicurezza.",
+  "safetyUnavailableDetails": "Senza dati verificati dal server non sono disponibili le valutazioni dei conducenti e le informazioni in tempo reale sull’illuminazione.",
+  "safetyFactorWalking": "cammina a più vicino stazione",
+  "safetyFactorTime": "partenza ora",
+  "safetyFactorStation": "selezionato stazione dati fonte",
+  "safetyFactorLighting": "Illuminazione della stazione selezionata",
+  "safetyUnknown": "Sconosciuto",
+  "safetyWalkingDistance": "{meters} m",
+  "@safetyWalkingDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "safetyDaytime": "Di giorno",
+  "safetyNight": "Di notte",
+  "safetyLit": "Nei dati risulta illuminata",
+  "safetyUnlit": "Nei dati risulta non illuminata",
+  "safetyStationSources": "Fonti dei dati delle stazioni",
+  "feedbackTitle": "Valuta un viaggio recente",
+  "feedbackMenuTitle": "Commenti",
+  "feedbackOpenForm": "Valuta un viaggio",
+  "feedbackLatestTrip": "Ultimo viaggio",
+  "feedbackAdminTitle": "Feedback dei passeggeri",
+  "feedbackIntro": "Il feedback viene inviato tutti’amministratore.",
+  "feedbackChooseTrip": "Scegli un viaggio dalla cronologia",
+  "feedbackNoRecentTrips": "Non ci sono viaggi recenti da valutare.",
+  "feedbackTripUnavailable": "I dati delle stazioni per questo viaggio non sono disponibili.",
+  "feedbackRating": "Valuta il viaggio da una a cinque stelle",
+  "feedbackRatingLabel": "Valutazione: {rating} su 5",
+  "@feedbackRatingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackDriverQuestion": "Il conducente si è comportato bene?",
+  "feedbackDriverGood": "Sì",
+  "feedbackDriverNo": "No",
+  "feedbackDriverNotApplicable": "Non applicabile",
+  "feedbackIssueQuestion": "Hai riscontrato un problema?",
+  "feedbackIssueCrowded": "affollamento",
+  "feedbackIssueReckless": "Guida pericolosa",
+  "feedbackIssueAirConditioning": "Aria condizionata",
+  "feedbackIssueDarkStation": "Stazione buia",
+  "feedbackIssueNewRoute": "Suggerisci un nuovo percorso",
+  "feedbackAffectedStation": "Stazione a cui si riferisce il feedback",
+  "feedbackLineOptional": "Linea (facoltativa)",
+  "feedbackLineUnknown": "Non specificato",
+  "feedbackNote": "Nota breve (facoltativa)",
+  "feedbackNoteHint": "Aggiungi una breve descrizione senza informazioni personali.",
+  "feedbackSubmit": "Salva il feedback",
+  "feedbackLocalNotice": "Se l’invio non riesce, il feedback resta su questo dispositivo e verrà inviato al ripristino della connessione.",
+  "feedbackSavedWaiting": "Il feedback è stato salvato e verrà inviato quando il servizio sarà disponibile.",
+  "feedbackSaveFailure": "Impossibile salvare il feedback su questo dispositivo.",
+  "feedbackSubmitFailure": "Il feedback è salvato su questo dispositivo, ma non è stato possibile inviarlo tutti’amministratore.",
+  "feedbackSubmitted": "Il feedback è stato inviato correttamente.",
+  "adminRatingsTitle": "viaggio valutazioni",
+  "adminPassengerRatingsTitle": "valutazioni",
+  "adminRatingsEmpty": "Non è stata ancora inviata alcuna valutazione.",
+  "adminRatingTripLabel": "viaggio",
+  "adminRatingDateLabel": "Data di invio",
+  "adminRatingUserLabel": "passeggero",
+  "feedbackUserLabel": "utente ID",
+  "feedbackFilters": "Filtra i feedback",
+  "feedbackFilterAll": "Tutti",
+  "feedbackFilterIssue": "Problema",
+  "feedbackFilterRegion": "Regione",
+  "feedbackFilterLine": "Linea",
+  "feedbackNoMatches": "Nessun feedback corrisponde a questi filtri.",
+  "feedbackNoMapCoordinates": "Non sono disponibili coordinate verificate delle stazioni per visualizzare questo feedback sulla mappa.",
+  "feedbackAlertTitle": "{issue} segnalato {count} volte",
+  "@feedbackAlertTitle": {
+    "placeholders": {
+      "issue": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackAlertGroup": "Regione: {region} · Linea: {line}",
+  "@feedbackAlertGroup": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "trustedContactsTitle": "Contatti fidati",
+  "trustedContactsLocalNotice": "Nomi e numeri sono salvati solo su questo dispositivo e non vengono inviati a un server.",
+  "trustedContactsConsentNeeded": "Prima di aggiungere un contatto è necessario fornire il consenso esplicito.",
+  "trustedContactsConsentGranted": "Il consenso è attivo; i dati dei contatti restano su questo dispositivo.",
+  "trustedContactsConsentTitle": "Consenso al salvataggio dei contatti",
+  "trustedContactsConsentDescription": "Se acconsenti, nomi e numeri verranno salvati su questo dispositivo per aprire WhatsApp. Non verrà inviato automaticamente alcun messaggio. Puoi revocare il consenso ed eliminare i dati salvati.",
+  "trustedContactsConsentAgree": "Acconsento",
+  "trustedContactsAdd": "Aggiungi contatto",
+  "trustedContactsEmpty": "Nessun contatto.",
+  "trustedContactsRevoke": "Revoca il consenso ed elimina i dati",
+  "trustedContactsRevokeTitle": "Revocare il consenso?",
+  "trustedContactsRevokeConfirmation": "Tutti i contatti fidati salvati su questo dispositivo verranno eliminati.",
+  "trustedContactsName": "Nome",
+  "trustedContactsPhone": "Numero di telefono",
+  "trustedContactsNameRequired": "inserisci a nome.",
+  "trustedContactsPhoneInvalid": "inserisci an internazionale telefono numero con 8 a 15 cifre.",
+  "trustedContactsDuplicate": "questo numero è già salvato.",
+  "trustedContactsEdit": "Modifica",
+  "trustedContactsDelete": "Elimina",
+  "trustedContactsDeleteTitle": "Eliminare il contatto?",
+  "trustedContactsDeleteConfirmation": "Il nome e il numero salvati verranno rimossi da questo dispositivo.",
+  "trustedContactsSave": "Salva",
+  "trustedContactsSaveError": "Impossibile salvare i contatti su questo dispositivo.",
+  "safeTripTitle": "Conferma di arrivo sicuro",
+  "safeTripLocalLocationNotice": "La posizione viene verificata su questo dispositivo solo mentre questa schermata è aperta.",
+  "safeTripManualSendNotice": "WhatsApp apre un messaggio già pronto. Il passeggero deve premere «Invia»; non viene inviato nulla automaticamente.",
+  "safeTripDestinationUnavailable": "Nei dati delle stazioni non sono disponibili coordinate affidabili della destinazione.",
+  "safeTripStartTracking": "Avvia la conferma di arrivo",
+  "safeTripStopTracking": "Interrompi la conferma",
+  "safeTripTracking": "Verifica di arrivo avviata. Durata prevista: {minutes} minuti; l’avviso comparirà dopo altri 15 minuti di tolleranza.",
+  "@safeTripTracking": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "safeTripArrived": "Hai raggiunto {destination}. Puoi aprire un messaggio per avvisare qualcuno.",
+  "@safeTripArrived": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "safeTripLatePrompt": "È trascorso il tempo previsto più 15 minuti. Vuoi aprire un messaggio?",
+  "safeTripRecipient": "messaggio destinatario",
+  "safeTripNoNumber": "Scegli un destinatario su WhatsApp",
+  "safeTripOpenWhatsApp": "Apri WhatsApp",
+  "safeTripWhatsAppUnavailable": "Impossibile aprire WhatsApp. Puoi copiare il messaggio e inviarlo manualmente.",
+  "safeTripCopyMessage": "Copia messaggio",
+  "safeTripMessageCopied": "Messaggio copiato.",
+  "safeTripCopyFailure": "Impossibile copiare il messaggio.",
+  "safeTripLocationUnavailable": "Posizione non disponibile. Controlla l’autorizzazione e il servizio di localizzazione, quindi riprova.",
+  "safeTripArrivalMessage": "Sono arrivato/a sano/a e salvo/a ✅",
+  "safeTripLateMessage": "Sono ancora in viaggio, ma va tutto bene.",
+  "adminStationsLabel": "Stazioni",
+  "adminUsersLabel": "Utenti",
+  "adminSettingsTitle": "Impostazioni amministratore",
+  "adminCairoMetroStations": "Cairo metropolitana stazioni",
+  "adminAddRealStation": "Aggiungi stazione reale",
+  "adminEditStation": "Modifica stazione",
+  "adminDeleteStationTitle": "Eliminare la stazione?",
+  "adminRealStationName": "Nome reale della stazione",
+  "adminEnterStationName": "Inserisci il nome di una stazione",
+  "adminMetroLine": "Linea della metropolitana",
+  "adminNoStations": "Nessuna stazione.",
+  "adminRealStationsLabel": "Stazioni reali",
+  "adminMetroLinesLabel": "Linee della metropolitana",
+  "adminNoUsers": "Non ci sono ancora utenti. Gli account compariranno dopo aver collegato il backend.",
+  "adminServerAdminToken": "Token di accesso amministratore al server",
+  "adminServerAdminTokenHelp": "Inserisci il token configurato sul server come TRANSITSYNC_ADMIN_TOKEN.",
+  "adminInvalidCredentials": "Credenziali amministratore non valide",
+  "adminFirebaseInitializing": "Inizializzazione di Firebase...",
+  "adminFirebaseInitializationFailed": "Impossibile inizializzare Firebase. Controlla le impostazioni Firebase per il Web e ricarica la pagina.",
+  "adminServerUnavailable": "Impossibile raggiungere il server di amministrazione. Controlla la connessione e riprova.",
+  "homeUrbanTransitButton": "metropolitana e elettrico trasporto linee",
+  "stationDetailsTitle": "Dettagli della stazione",
+  "stationNoConfirmedDetails": "Non sono disponibili dettagli confermati per questa stazione.",
+  "stationCoordinatePending": "Coordinate in fase di verifica",
+  "stationOpenMap": "Apri sulla mappa",
+  "stationOfficialSchedules": "fisso orari da il ufficiale orario",
+  "stationUnverifiedSchedule": "orario non verificato da an ufficiale fonte",
+  "stationDetailsLoadError": "Impossibile caricare i dati della stazione al momento.",
+  "stationAddress": "Indirizzo",
+  "stationAreaCity": "Zona / città",
+  "stationNearbyLandmark": "Punto di riferimento nelle vicinanze",
+  "stationUnavailableData": "Non disponibile nei dati attuali",
+  "stationCoordinates": "Coordinate",
+  "stationSchedulesTitle": "Orari dei treni",
+  "stationTrainNumber": "Treno {number}",
+  "@stationTrainNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "stationNoSchedules": "Al momento non sono disponibili orari verificati per questa stazione.",
+  "stationSchedulesLoadError": "Impossibile caricare gli orari dei treni.",
+  "stationCountryName": "Egitto",
+  "currencyEgpShort": "EGP",
+  "weekdaySunday": "Domenica",
+  "weekdayMonday": "Lunedì",
+  "weekdayTuesday": "Martedì",
+  "weekdayWednesday": "Mercoledì",
+  "weekdayThursday": "Giovedì",
+  "weekdayFriday": "Venerdì",
+  "weekdaySaturday": "Sabato",
+  "listSeparator": ", ",
+  "urbanTransitTitle": "metropolitana e elettrico trasporto",
+  "urbanTransitLoadError": "Impossibile caricare i dati delle linee.",
+  "urbanTransitLine": "Linea",
+  "fromStation": "Stazione di partenza",
+  "toStation": "Stazione di arrivo",
+  "nearbyStationDetails": "Dettagli della stazione",
+  "stationPickerFoundCount": "Trovate {count} stazioni",
+  "@stationPickerFoundCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "navigationBack": "Indietro",
+  "urbanTransitChooseRoute": "Scegli una modalità, una linea e due stazioni",
+  "urbanTransitNoLines": "Nessuna linea disponibile",
+  "urbanTransitStationCount": "Numero di stazioni",
+  "urbanTransitNoVerifiedData": "Non sono disponibili dati verificati per questa modalità.",
+  "urbanTransitChooseDifferentStations": "Scegli due stazioni diverse",
+  "urbanTransitCoordinates": "Coordinate",
+  "urbanTransitFare": "Tariffa",
+  "urbanTransitPounds": "EGP",
+  "urbanTransitFirstTrip": "Prima corsa",
+  "urbanTransitLastTrip": "Ultima corsa",
+  "urbanTransitPeakFrequency": "punta frequenza",
+  "urbanTransitOffPeakFrequency": "Frequenza fuori punta",
+  "urbanTransitEveryMinutes": "ogni {count} minuti",
+  "@urbanTransitEveryMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "urbanTransitStationCountValue": "{count} stazioni",
+  "@urbanTransitStationCountValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOverviewLoading": "caricamento pannello dati...",
+  "adminStationSaved": "{name} è stato salvato correttamente.",
+  "@adminStationSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStationSaveError": "Impossibile salvare la stazione.",
+  "adminAddStationTitle": "Aggiungi stazione",
+  "adminLatitudeOptional": "Latitudine (facoltativa)",
+  "adminLongitudeOptional": "Longitudine (facoltativa)",
+  "adminSaving": "Salvataggio...",
+  "adminFareSaved": "tariffa salvato correttamente",
+  "adminFareSaveError": "Impossibile salvare la tariffa.",
+  "adminAddTrainFareTitle": "Aggiungi tariffa del treno",
+  "adminLoadingStations": "caricamento stazioni...",
+  "adminFarePriceLabel": "Prezzo in EGP",
+  "adminFareDateLabel": "dati",
+  "adminDateFormatHint": "YYYY-MM-DD",
+  "adminSaveFare": "Salva tariffa",
+  "adminMissingCoordsTitle": "Coordinate mancanti",
+  "adminMissingCoordsProgress": "{completed} / {total} completati",
+  "@adminMissingCoordsProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMissingCoordsEmpty": "Non ci sono altre stazioni senza coordinate.",
+  "adminAddCoordinate": "Aggiungi coordinate",
+  "adminStationNameRequired": "stazione nome è obbligatorio",
+  "adminTransportModeInvalid": "Modalità di trasporto non valida",
+  "adminCityInvalid": "Città non valida",
+  "adminSourceInvalid": "Fonte non valida",
+  "adminLatitudeInvalid": "latitudine deve essere entro Egypt (22–32)",
+  "adminLongitudeInvalid": "longitudine deve essere entro Egypt (24–36)",
+  "adminCoordinatesBothRequired": "inserisci entrambi latitudine e longitudine",
+  "adminFareSelectStations": "seleziona entrambi partenza e arrivo stazioni",
+  "adminFareDifferentStations": "Le stazioni di partenza e arrivo devono essere diverse.",
+  "adminFarePriceRange": "Il prezzo deve essere maggiore di 0 e non superiore a 1000.",
+  "adminFareDateInvalid": "Formato data non valido (AAAA-MM-GG)",
+  "adminCityMinya": "Minya",
+  "adminCityCairo": "Cairo",
+  "adminCityGiza": "Giza",
+  "adminCityAlexandria": "Alexandria",
+  "adminCityAssiut": "Assiut",
+  "adminCitySohag": "Sohag",
+  "adminCityQena": "Qena",
+  "adminCityLuxor": "Luxor",
+  "adminCityAswan": "Aswan",
+  "adminCityBeniSuef": "Beni Suef",
+  "adminCityFaiyum": "Faiyum",
+  "adminRegionGreaterCairo": "Regione del Grande Cairo",
+  "adminRegionAlexandria": "Alexandria regione",
+  "adminRegionDelta": "Delta regione",
+  "adminRegionCanalSinai": "Canal e Sinai regione",
+  "adminRegionNorthUpperEgypt": "Northern Upper Egypt regione",
+  "adminRegionSouthUpperEgyptRedSea": "Southern Upper Egypt e Red Sea regione",
+  "adminRegionMatrouh": "Matrouh regione",
+  "governorateCairo": "Cairo",
+  "governorateGiza": "Giza",
+  "governorateQalyubia": "Qalyubia",
+  "governorateAlexandria": "Alexandria",
+  "governorateAlexandriaDemo": "Alessandria (dimostrazione - dati stimati)",
+  "governorateBeheira": "Beheira",
+  "governorateMatrouh": "Matrouh",
+  "governorateDakahlia": "Dakahlia",
+  "governorateSharqia": "Sharqia",
+  "governorateGharbia": "Gharbia",
+  "governorateMonufia": "Monufia",
+  "governorateKafrElSheikh": "Kafr El-Sheikh",
+  "governorateDamietta": "Damietta",
+  "governoratePortSaid": "Port Said",
+  "governorateIsmailia": "Ismailia",
+  "governorateSuez": "Suez",
+  "governorateNorthSinai": "North Sinai",
+  "governorateSouthSinai": "South Sinai",
+  "governorateRedSea": "Red Sea",
+  "governorateFayoum": "Faiyum",
+  "governorateBeniSuef": "Beni Suef",
+  "governorateMinya": "Minya",
+  "governorateAssiut": "Assiut",
+  "governorateSohag": "Sohag",
+  "governorateQena": "Qena",
+  "governorateLuxor": "Luxor",
+  "governorateAswan": "Aswan",
+  "governorateNewValley": "Nuova Valle",
+  "adminLinesAdd": "Aggiungi linea",
+  "adminLinesEdit": "Modifica linea",
+  "adminLinesDelete": "Elimina linea",
+  "adminLinesEmpty": "Nessuna linea",
+  "adminLineName": "Nome della linea",
+  "adminLineColor": "Colore",
+  "adminLineActive": "Attiva",
+  "adminOperationFailed": "Impossibile completare l’operazione. Controlla la connessione e riprova.",
+  "adminRegion": "Regione",
+  "adminGovernorate": "governatorato",
+  "adminLatitude": "Latitudine",
+  "adminLongitude": "Longitudine",
+  "adminOrder": "Ordine",
+  "adminCoordinatesUnverifiedEstimate": "non verificato — stimato",
+  "adminNoMatchingStations": "nessun corrispondente stazioni",
+  "adminOpenDuplicates": "Stazioni duplicato",
+  "adminExactCoordinatesRequired": "Inserisci le coordinate precise della stazione",
+  "adminTrainDeleteRouteTitle": "Elimina percorso del treno",
+  "adminTrainDeleteRouteConfirm": "Eliminare il treno numero {number}?",
+  "@adminTrainDeleteRouteConfirm": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTrainAddRoute": "Aggiungi percorso",
+  "adminTrainSearchNumber": "Cerca per numero del treno",
+  "adminTrainNoMatches": "nessun percorsi corrisponde il attuale filtri.",
+  "adminTrainRouteColumn": "da → a",
+  "adminTrainNumberColumn": "Numero del treno",
+  "adminTrainTypeColumn": "Tipo",
+  "adminTrainClassColumn": "Classe",
+  "adminTrainDepartureColumn": "Partenza",
+  "adminTrainArrivalColumn": "Arrivo",
+  "adminTrainDurationColumn": "Durata",
+  "adminTrainFareColumn": "Tariffa",
+  "adminTrainStopsColumn": "Fermate",
+  "adminTrainAcColumn": "Con aria condizionata",
+  "adminTrainStatusColumn": "Stato",
+  "adminTrainActionsColumn": "Azioni",
+  "adminTrainDataLoadError": "Impossibile caricare i dati dei treni.",
+  "adminTrainFirebaseUnavailable": "Firebase non è configurato; non è stata eseguita alcuna operazione.",
+  "adminTrainSaveError": "Impossibile salvare il percorso. Controlla la connessione.",
+  "adminTrainDeleteError": "Impossibile eliminare il percorso. Controlla la connessione.",
+  "adminTrainSaved": "Percorso del treno salvato.",
+  "adminTrainEstimated": "Stimato",
+  "adminTrainVerifiedViaEnr": "Verificato tramite ENR",
+  "adminTrainActive": "Attiva",
+  "adminTrainInactive": "Sospeso",
+  "adminTrainEdit": "Modifica",
+  "adminTrainDraftHidden": "Bozza - nascosta",
+  "adminTrainAcYes": "Sì",
+  "adminTrainAcNo": "No",
+  "adminTrainFormAddTitle": "Aggiungi percorso del treno",
+  "adminTrainFormEditTitle": "Modifica percorso del treno",
+  "adminTrainFromStationId": "ID della stazione di partenza",
+  "adminTrainToStationId": "ID della stazione di arrivo",
+  "adminTrainTypeLabel": "Tipo di treno",
+  "adminTrainClassLabel": "Classe",
+  "adminTrainPriceOptional": "prezzo in EGP - facoltativo fino verificato",
+  "adminTrainFirstClassPrice": "Tariffa di prima classe",
+  "adminTrainSecondClassPrice": "Tariffa di seconda classe",
+  "adminTrainDepartureTime": "Ora di partenza (formato 24 ore)",
+  "adminTrainArrivalTime": "Ora di arrivo (formato 24 ore)",
+  "adminTrainDurationLabel": "durata (esempio: 2h 30m)",
+  "adminTrainSourceUrl": "URL della fonte ufficiale (HTTPS)",
+  "adminTrainVerifiedTitle": "dati verificato da fonte",
+  "adminTrainVerifiedHelp": "Il percorso resterà una bozza nascosta finché tutti i dati non saranno verificati da una fonte ufficiale.",
+  "adminTrainStopsOrder": "fermate in order",
+  "adminTrainAddStop": "aggiungi fermata",
+  "adminTrainDeleteStop": "elimina fermata",
+  "adminTrainStopField": "Fermata {number}",
+  "@adminTrainStopField": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTrainStopsStatus": "fermata verification stato",
+  "adminTrainStopsVerified": "Verificato ufficialmente",
+  "adminTrainStopsPending": "In attesa di verifica",
+  "adminTrainServiceStatus": "servizio stato",
+  "adminTrainInvalidRouteData": "I dati del percorso del treno non sono validi.",
+  "adminTrainLengthLimit": "Massimo {count} caratteri",
+  "@adminTrainLengthLimit": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTrainNumberValidation": "Inserisci un numero di treno oppure lascialo come bozza",
+  "adminTrainTimeValidation": "Inserisci l’orario nel formato 24 ore HH:MM",
+  "adminTrainPriceValidation": "Inserisci una tariffa valida",
+  "adminTrainDurationValidation": "Inserisci la durata, ad esempio 2h 30m",
+  "adminTrainSourceValidation": "Inserisci un URL HTTPS ufficiale di enr.gov.eg",
+  "adminScheduleSectionTitle": "Orari fissi dei treni",
+  "adminScheduleAdd": "Aggiungi orario del treno",
+  "adminScheduleVerificationNotice": "solo orari verificato con an ufficiale railway authority fonte sono described come fisso ufficiale orari.",
+  "adminScheduleEmpty": "Al momento non sono disponibili orari dei treni verificati.",
+  "adminScheduleDays": "Giorni di servizio",
+  "adminScheduleNotVerified": "Non verificato",
+  "adminScheduleDayRequired": "Seleziona almeno un giorno di servizio.",
+  "adminScheduleWaitForStations": "Attendi il caricamento delle stazioni prima di modificare gli orari.",
+  "adminScheduleSaveError": "Impossibile salvare l’orario.",
+  "adminScheduleDeleteError": "Impossibile eliminare l’orario.",
+  "adminScheduleLoadError": "Impossibile caricare gli orari dei treni.",
+  "adminPendingCoordinatesInstructions": "Inserisci un link completo di Google Maps per la posizione precisa di ciascuna stazione.",
+  "adminPendingCoordinatesEmpty": "Nessuna stazione è contrassegnata come priva di coordinate.",
+  "adminPendingCoordinatesCount": "Stazioni: {count}",
+  "@adminPendingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGoogleMapsLink": "Link di Google Maps",
+  "adminSaveCoordinates": "Salva coordinate",
+  "adminCoordinatesUrlError": "Impossibile ricavare le coordinate. Inserisci un link completo di Google Maps.",
+  "adminCoordinatesSaved": "Coordinate salvate per {name}",
+  "@adminCoordinatesSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCoordinatesSaveError": "Impossibile salvare le coordinate.",
+  "adminScheduleEdit": "Modifica orario del treno",
+  "adminSchedulePriceValidation": "inserisci a tariffa da 0 a 10,000 EGP",
+  "adminUrbanNetworksTitle": "Linee della metropolitana e dei trasporti moderni",
+  "adminUrbanNetworksLoadError": "Impossibile caricare i dati della rete.",
+  "adminUrbanNoLines": "Non ci sono linee per questa modalità.",
+  "adminUrbanDraftHidden": "Bozza - nascosta",
+  "adminUrbanModeLabel": "trasporto modalità",
+  "adminUrbanSchedulesAndFares": "Orari e tariffe",
+  "adminUrbanMetroPreview": "Anteprima della metropolitana",
+  "adminUrbanStationAlreadyExists": "Questa stazione è già presente su questa linea.",
+  "adminUrbanStationsSaved": "stazioni salvato.",
+  "adminUrbanStationsSaveError": "Impossibile salvare le stazioni su Firestore.",
+  "adminUrbanServiceSaved": "orari e tariffe salvato.",
+  "adminUrbanServiceSaveError": "Impossibile salvare orari e tariffe su Firestore.",
+  "adminUrbanMoveUp": "Sposta in alto",
+  "adminUrbanMoveDown": "Sposta in basso",
+  "adminUrbanMapHelp": "Tocca la mappa per scegliere la posizione della stazione e inserire le coordinate.",
+  "adminUrbanStationNameTooLong": "il massimo length è 120 characters",
+  "adminUrbanFirstTrip": "Prima corsa",
+  "adminUrbanLastTrip": "Ultima corsa",
+  "adminUrbanPeakFrequency": "punta frequenza in minuti",
+  "adminUrbanOffPeakFrequency": "Frequenza fuori punta in minuti",
+  "adminUrbanFrequencyValidation": "inserisci a numero da 1 a 180",
+  "adminUrbanStationBandOneOrMore": "{count} o più stazioni",
+  "adminUrbanStationBandRange": "Da {min} a {max} stazioni",
+  "adminUrbanDeleteStationConfirm": "Rimuovere «{name}» da questa linea?",
+  "adminUrbanLatitudeOptional": "Latitudine (facoltativa)",
+  "adminUrbanLongitudeOptional": "Longitudine (facoltativa)",
+  "adminUrbanTimeFormat": "14:30",
+  "adminDemoLoginLabel": "Amministratore dimostrativo - nessun accesso richiesto",
+  "adminMetroPreviewLoadError": "Impossibile caricare i dati della fonte unificata.",
+  "adminMetroPreviewTitle": "Anteprima dei dati della metropolitana",
+  "adminPreviewOnly": "Solo anteprima",
+  "adminMetroPreviewNotice": "I dati della metropolitana sono solo un’anteprima amministrativa. Le stazioni non sono verificate e non vengono mostrate ai passeggeri. Orari e tariffe sono stime, non dati operativi in tempo reale.",
+  "adminMetroPositionCount": "Posizioni totali delle stazioni: {count}",
+  "adminMetroUniqueStationCount": "Stazioni uniche contando una sola volta quelle di interscambio: {count}",
+  "adminMetroLineStationCount": "Linea {line}: {count} stazioni",
+  "adminMetroPlannerTitle": "Plan il shortest percorso",
+  "adminMetroFromStation": "Stazione di partenza",
+  "adminMetroToStation": "Stazione di arrivo",
+  "adminMetroFareCategory": "biglietto category",
+  "adminMetroFareStandard": "Standard",
+  "adminMetroFareSeniorMilitaryPolice": "Anziani 60+ / militari / polizia",
+  "adminMetroFareAccessibility": "Accessibilità",
+  "adminMetroTransferAt": "Cambio a {station}",
+  "adminMetroExamples": "Esempi di convalida",
+  "adminMetroOperatingHours": "Orari di servizio stimati",
+  "adminMetroFirstTripEstimate": "stimato primo viaggio: 05:15 AM",
+  "adminMetroLastTripEstimate": "stimato ultimo viaggio: 12:30 AM",
+  "adminMetroPeakFrequencyEstimate": "stimato punta frequenza: 4-6 minuti",
+  "adminMetroNightFrequencyEstimate": "stimato nighttime frequenza: 8-10 minuti",
+  "adminMetroJourneyDurationEstimate": "Durata stimata del percorso completo sulla linea {line}: circa {minutes} minuti",
+  "adminMetroEstimatedFares": "Tariffe stimate per l’anteprima",
+  "adminMetroFareBandEstimate": "Da {min} a {max} stazioni: {standard} EGP, tariffa ridotta {discounted} EGP (stima)",
+  "adminMetroAccessibilityFareEstimate": "Tariffa accessibile: 5 EGP per qualsiasi numero di stazioni (stima)",
+  "adminMetroMonthlyPassEstimate": "Abbonamento mensile - 60 viaggi (stima)",
+  "adminMetroFareEstimate": "{price} EGP (stima)",
+  "adminMetroStationGovernorate": "Governatorato: {name}",
+  "adminMetroStationType": "Tipo: {type}",
+  "adminMetroStationLine": "Linea: {line}",
+  "adminMetroStationTransfer": "Interscambio: {transfer}",
+  "adminMetroStationVerified": "Verificato",
+  "adminMetroStationUnverifiedEstimate": "non verificato - stimato",
+  "adminMetroLineOneRoute": "Linea 1 - Helwan - New Marg",
+  "adminMetroLineTwoRoute": "Linea 2 - Shubra El-Kheima - El-Mounib",
+  "adminMetroLineThreeRoute": "Linea 3 - Adly Mansour - Università del Cairo / Kit Kat",
+  "adminMetroLineTitle": "{route} ({count} stazioni)",
+  "adminMetroLineThreeBranches": "Rod El-Farag branch: Kit Kat, Sudan, Imbaba, El Bohy, Arab El Qawmia, Ring strada, Rod El-Farag.\nCairo University branch: Kit Kat, Tewfikeya, Wadi El Nile, League di Arab States, Bolak El Dakrour, Cairo University.",
+  "adminMetroJourneySummary": "Da {from} a {to} = {count} stazioni = {fare}",
+  "adminMetroEstimatedLabel": "Stimato",
+  "adminMetroFareBandFare": "{price} EGP",
+  "adminMetroYes": "Sì",
+  "adminMetroNo": "No",
+  "adminDuplicateReportTitle": "Rapporto sulle stazioni duplicato",
+  "adminDuplicateReportDescription": "L’unione automatica è limitata alle stazioni della fonte unificata con nomi identici e distanti meno di 100 metri. Viene nascosto solo il record alias; nessun record viene eliminato. Tutti gli altri casi richiedono una verifica manuale.",
+  "adminDuplicateSeedLoadError": "Impossibile caricare l’elenco unificato delle stazioni.",
+  "adminDuplicateCloudLoadError": "Impossibile caricare le stazioni da Firestore.",
+  "adminDuplicateAllRecords": "Tutti i record delle stazioni",
+  "adminDuplicateAutoCandidates": "Candidati tutti’unione automatica",
+  "adminDuplicateManualPairs": "Coppie da verificare manualmente",
+  "adminDuplicateBackToStations": "Torna alle stazioni",
+  "adminDuplicateMergeInProgress": "Unione sicura in corso...",
+  "adminDuplicateMergeAll": "Esegui l’unione multipla in sicurezza",
+  "adminDuplicateSuggestedMerges": "Unioni automatiche suggerite",
+  "adminDuplicateCanonicalExplanation": "La stazione canonica viene scelta in base alla precisione delle coordinate dichiarata, se disponibile, quindi alla priorità della fonte e al tipo di nodo OSM. In caso di parità, un ID stabile garantisce un risultato deterministico.",
+  "adminDuplicateNeedsReview": "Richiede una revisione manuale",
+  "adminDuplicateNoReviewPairs": "Non ci sono coppie da verificare manualmente.",
+  "adminDuplicateDistance": "{distance} m",
+  "adminDuplicateCanonicalId": "Stazione canonica: {id}",
+  "adminDuplicateAliasId": "Verrà nascosta come alias: {id}",
+  "adminDuplicateCanonicalCoordinates": "Coordinate canoniche: {lat}, {lng}",
+  "adminDuplicateNameUnavailable": "Nome non disponibile",
+  "adminDuplicateGovernorate": "Governatorato: {name}",
+  "adminDuplicateGovernorateUnknown": "Non specificato",
+  "adminDuplicateCoordinates": "Coordinate: {lat}, {lng}",
+  "adminDuplicateId": "ID: {id}",
+  "adminDuplicateFromSource": "da unified fonte",
+  "adminDuplicateOtherRecord": "Altro record",
+  "adminDuplicateOutsideSource": "Un record non appartiene alla fonte unificata",
+  "adminDuplicateDistanceReview": "La distanza è compresa tra 100 e 500 metri.",
+  "adminDuplicateNamesDiffer": "I nomi non corrispondono esattamente",
+  "adminDuplicateSpatialOverlap": "La sovrapposizione spaziale impedisce di raggruppare automaticamente i record",
+  "adminDuplicateLastMergeResult": "Risultato dell’ultima unione multipla",
+  "adminDuplicateMergedCount": "Coppie unite e alias nascosti: {count}",
+  "adminDuplicateRemainingCount": "Coppie da verificare manualmente: {count}",
+  "adminDuplicateFailedCount": "Operazioni non riuscite: {count}",
+  "adminDuplicateConfirmTitle": "Conferma l’unione multipla sicura",
+  "adminDuplicateConfirmMessage": "Verranno nascosti solo {mergeCount} record alias e i relativi collegamenti alle stazioni canoniche saranno salvati nel registro delle verifiche. Nessun documento verrà eliminato. {reviewCount} coppie resteranno da verificare manualmente.",
+  "adminDuplicateGoBack": "Indietro",
+  "adminDuplicateExecute": "Esegui l’unione",
+  "adminDuplicateAdminRequired": "Accedi come amministratore per eseguire l’unione.",
+  "adminDuplicateMergeSuccess": "Nascosti {count} alias senza eliminare record.",
+  "adminDuplicateMergePartial": "Nascosti {count} alias; {failedCount} operazioni non riuscite. Consulta la segnalazione per i dettagli.",
+  "adminDuplicateMergeError": "Unione non riuscita.",
+  "adminReportedDelayRoute": "Ritardo segnalato: {from} → {to}",
+  "mapApproximateLocationPending": "approssimativo posizione - verification in sospeso",
+  "notificationsChannelName": "viaggio alerts",
+  "notificationsChannelDescription": "Promemoria programmati e avvisi locali per i viaggi preferiti",
+  "notificationsFavoriteTripTitle": "Promemoria per il tuo viaggio preferito",
+  "notificationsFavoriteTripBody": "È programmato un viaggio verso {destination} alle {time}. L’orario di oggi potrebbe essere diverso.",
+  "notificationsCrowdTitle": "Segnalazioni di affollamento su una linea preferita",
+  "notificationsCrowdBody": "Sono state ricevute {count} segnalazioni locali di affollamento per la linea {line}.",
+  "adminTrainEstimatedData": "stimato dati",
+  "adminTrainExtraStops": "+ {count} fermate",
+  "@adminTrainExtraStops": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTrainFirstClassFare": "primo classe",
+  "adminTrainSecondClassFare": "secondo classe",
+  "adminTrainCurrency": "EGP",
+  "adminOverviewLoadError": "Impossibile caricare i dati del pannello.",
+  "adminOverviewTitle": "Pannello di controllo dei trasporti in Egitto",
+  "adminOverviewStations": "Stazioni totali",
+  "adminOverviewTrainPairs": "Coppie di treni",
+  "adminOverviewVerifiedFares": "Tariffe verificate",
+  "adminOverviewVerifiedCoordinates": "Coordinate verificate",
+  "adminOverviewManualReview": "Da verificare manualmente",
+  "adminOverviewTransportModes": "Supported trasporto modalità",
+  "adminOverviewModeCount": "{count} modalità",
+  "@adminOverviewModeCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOverviewAddStation": "Aggiungi stazione",
+  "adminOverviewAddFare": "aggiungi tariffa",
+  "adminOverviewTotalTrips": "totale viaggi",
+  "adminOverviewLoadingTrips": "caricamento viaggio totale...",
+  "adminOverviewTripsLoadError": "Impossibile caricare il numero totale di viaggi.",
+  "adminOverviewLoadingReports": "caricamento segnalazioni...",
+  "adminOverviewLoadingRatings": "caricamento valutazioni...",
+  "adminLiveEventsTitle": "Aggiornamenti in tempo reale",
+  "adminLiveFeedUnavailable": "Aggiornamenti in tempo reale non disponibili. Controlla il token del server e la connessione.",
+  "adminLiveUpdatesDisabled": "Gli aggiornamenti in tempo reale sono al momento disattivati.",
+  "adminLiveFeedEmpty": "Nessun aggiornamento recente.",
+  "adminNewEventBadge": "NUOVO",
+  "adminAiReportsTitle": "Segnalazioni di viaggi e ritardi",
+  "adminAiReportDelay": "Ritardo segnalato",
+  "adminAiReportArrival": "Arrivo effettivo",
+  "adminAiReportNoNote": "Nessuna nota",
+  "adminMinuteSingular": "minuto",
+  "adminMinuteDual": "minuti",
+  "adminMinutePlural": "minuti",
+  "adminEventNewRating": "Nuova valutazione",
+  "adminEventNewTripReport": "Nuova segnalazione di viaggio",
+  "adminEventNewCrowdReport": "Nuova segnalazione di affollamento",
+  "adminEventNewJourney": "Nuovo viaggio",
+  "adminEventNewUpdate": "Nuovo aggiornamento",
+  "adminCouldNotLoadStations": "Impossibile caricare le stazioni; riprova.",
+  "adminCouldNotLoadStationData": "Impossibile caricare i dati delle stazioni; riprova.",
+  "adminCairoMetroThreeLines": "Cairo metropolitana · 3 linee",
+  "adminStationCount": "{count} stazioni",
+  "@adminStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRealStationCount": "{count} stazioni reali",
+  "@adminRealStationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminLineOne": "linea 1",
+  "adminLineTwo": "linea 2",
+  "adminLineThree": "linea 3",
+  "homeDelayCarbonEstimate": "ritardo & carbonio stima",
+  "homeConsultVerifiedTrip": "controlla a verificato viaggio",
+  "homeCanCatchTrainYes": "Sì, dovresti riuscire ad arrivare in tempo.",
+  "homeCanCatchTrainNo": "No, potresti perderlo.",
+  "homeNextTrainAlternative": "Alternativa: il prossimo treno parte alle {time}.",
+  "@homeNextTrainAlternative": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAddDistanceToEstimate": "aggiungi distanza a stima",
+  "homeEstimateSource": "fonte: DEFRA 2024, IPCC",
+  "homeShowDetails": "Mostra dettagli",
+  "homeHideDetails": "Nascondi dettagli",
+  "mapNeedInternet": "La mappa richiede una connessione a Internet.",
+  "mapMyLocation": "mio posizione",
+  "mapLineLabel": "Linea: {line}",
+  "@mapLineLabel": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "mapNearestTripSearching": "Ricerca del viaggio registrato più vicino...",
+  "mapScheduleUnavailable": "Gli orari dei percorsi non sono al momento disponibili.",
+  "mapNoNearbyTrip": "Al momento non è disponibile alcun viaggio registrato nelle vicinanze.",
+  "mapStartHere": "avvia qui",
+  "mapGoThere": "Vai lì",
+  "mapOpenSearchFailure": "Impossibile aprire la ricerca di questa stazione al momento.",
+  "mapOpenExternalMapsFailure": "Impossibile aprire l’app delle mappe al momento.",
+  "mapPartialRouteUnavailable": "Part di questo percorso è mancante da il attuale stazione dati.",
+  "mapNearestTripInfo": "Viaggio registrato più vicino: {time} verso {destination}",
+  "@mapNearestTripInfo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "mapTimeUnspecified": "ora non specified",
+  "historicalScheduleNotice": "Questi orari provengono da programmazioni storiche e potrebbero differire da quelli di oggi.",
+  "aiChatStartRequired": "Seleziona partenza e destinazione.",
+  "aiChatTitle": "Assistente di viaggio",
+  "aiChatFromHint": "partenza città",
+  "aiChatToHint": "destinazione città",
+  "aiChatRouteButton": "mostra viaggio percorso",
+  "aiChatQuestionHint": "Ask a question circa tuo viaggio",
+  "aiChatSendQuestion": "invia question",
+  "aiChatStationsCount": "Stazioni: {count}",
+  "@aiChatStationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatDurationLabel": "Durata: {minutes} min",
+  "@aiChatDurationLabel": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatTransfersLabel": "Cambi: {count}",
+  "@aiChatTransfersLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatLineLabel": "Linea {line}",
+  "@aiChatLineLabel": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatRouteLeg": "Da {from} a {to}",
+  "@aiChatRouteLeg": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatStationsOnLeg": "{count} stazioni",
+  "@aiChatStationsOnLeg": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsSettingsTitle": "Notifiche di viaggio",
+  "notificationsEnabled": "Attiva le notifiche",
+  "notificationsEnabledSubtitle": "Promemoria giornalieri sul dispositivo, basati sugli orari di partenza salvati. Possono essere attivi anche con l’app chiusa.",
+  "notificationReminderBeforeTrip": "Promemoria prima del viaggio",
+  "notificationReminderMinutes": "{minutes} minuti",
+  "@notificationReminderMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationSettingsUpdateFailed": "Impossibile aggiornare le impostazioni delle notifiche al momento.",
+  "notificationReminderSaveFailed": "Impossibile salvare l’orario del promemoria al momento.",
+  "notificationScheduleDisclaimer": "Gli orari salvati sono storici e potrebbero differire da quelli di oggi. Gli avvisi di affollamento vengono inviati solo dopo ripetute segnalazioni locali su una linea preferita. Al momento non esiste una fonte affidabile per ritardi, variazioni di linea o affollamento in tempo reale, quindi non vengono inviati avvisi speculativi. Sui telefoni Xiaomi potrebbe essere necessario attivare l’avvio automatico ed escludere l’app dall’ottimizzazione della batteria.",
+  "meetingPointShareAction": "condividi posizione",
+  "meetingPointLinkCopied": "Link del punto d’incontro copiato.",
+  "searchNearestMetroFailure": "Impossibile caricare la stazione della metropolitana più vicina al momento.",
+  "searchSharedTransportChooseTwo": "Non c’è un servizio diretto tra queste stazioni. Prova a scegliere due stazioni servite dallo stesso mezzo.",
+  "searchMetroStationCodesFailure": "Impossibile preparare i dettagli delle stazioni per questo viaggio al momento.",
+  "settingsNotificationsTitle": "Notifiche di viaggio",
+  "settingsNotificationsSubtitle": "Gestisci i promemoria dei viaggi preferiti",
+  "settingsAiAssistantTitle": "Assistente di viaggio",
+  "settingsMeetingPointTitle": "Punto d’incontro",
+  "settingsGreenImpactTitle": "Il mio impatto ecologico",
+  "tripFavoriteAdd": "Aggiungi ai preferiti",
+  "tripFavoriteRemove": "Rimuovi dai preferiti",
+  "tripDepartureTime": "Orario di partenza: {time}",
+  "@tripDepartureTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripShowOnMap": "Mostra sulla mappa",
+  "resultsSchedulesAdmin": "Gli orari saranno aggiunti dall’amministratore.",
+  "resultsOsmStations": "OSM stazioni",
+  "approximateTrainRoute": "Viaggio in treno approssimativo",
+  "approximateDirectTrainRoute": "Viaggio diretto approssimativo",
+  "approximateOneTransferTrainRoute": "Viaggio approssimativo con un cambio",
+  "noDirectTrainRoute": "Non è disponibile un percorso diretto.",
+  "approximateFromStation": "Da: {station}",
+  "@approximateFromStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "approximateToStation": "A: {station}",
+  "@approximateToStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "approximateScheduleWarning": "Orari approssimativi - verifica in stazione.",
+  "approximateDurationUnavailable": "Durata stimata non disponibile: mancano le coordinate delle stazioni.",
+  "approximateDurationLabel": "Durata stimata: {duration}",
+  "@approximateDurationLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "approximateTransferAt": "Cambio a {station}",
+  "@approximateTransferAt": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "approximateLegLabel": "Tratta {index}: da {from} a {to}",
+  "@approximateLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOperationalPressureUnavailable": "Le previsioni non saranno disponibili finché non ci saranno orari verificati e segnalazioni recenti.",
+  "homeDelayScenarioTitle": "E se il treno avesse 15 minuti di ritardo?",
+  "homeDelayLeaveAt": "Se il treno ha {minutes} minuti di ritardo, parti da casa alle {time}.",
+  "@homeDelayLeaveAt": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCarbonEstimateTitle": "Stima delle emissioni di CO₂",
+  "homeCarbonEstimateDescription": "Stima basata sui fattori DEFRA",
+  "homeOsmCoverageTitle": "Il 7,4% dei governatorati ha meno di 5 stazioni su OpenStreetMap",
+  "homeOsmCoverageDescription": "per questo usiamo le segnalazioni dei passeggeri e i dati locali, non solo le mappe.",
+  "resultsNoStations": "Nessuna stazione disponibile.",
+  "aiChatServerResponseUnreadable": "Impossibile interpretare la risposta del server. Riprova.",
+  "aiChatShowRouteOnMap": "Mostra il percorso sulla mappa",
+  "exploreStations": "Esplora le stazioni",
+  "notificationPermissionNotice": "consenti app notifiche e preciso alerts a attiva reminders.",
+  "adminAiDashboardDisclosure": "Usa la media dei ritardi effettivi segnalati dagli utenti negli ultimi 7 giorni. Non mostra previsioni finché non sono disponibili orari verificati e segnalazioni recenti per il percorso.",
+  "adminPricesTitle": "Prezzi dei biglietti",
+  "adminTransportSettingsTitle": "Aggiorna prezzi e orari",
+  "adminTransportSettingsDescription": "Le impostazioni di ciascun mezzo vengono salvate e applicate alle relative stazioni.",
+  "adminTransportSettingsSaved": "Impostazioni aggiornate per {count} stazioni",
+  "@adminTransportSettingsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "transportLastUpdated": "ultimo aggiornato: {date}",
+  "@transportLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transportPricesUpdated": "Prezzi aggiornati il {date}",
+  "@transportPricesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transportModePriceLabel": "{mode}: {price} EGP",
+  "@transportModePriceLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "transportPricesUnavailable": "Impossibile caricare i prezzi attuali.",
+  "adminAddPrice": "Aggiungi prezzo",
+  "adminEditPrice": "Modifica prezzo",
+  "adminFrom": "Da",
+  "adminTo": "A",
+  "adminTransportMode": "trasporto modalità",
+  "adminGrade": "classe / tipo",
+  "adminPrice": "Prezzo",
+  "adminFareDate": "tariffa effective dati",
+  "adminPriceSource": "ufficiale prezzo fonte (URL)",
+  "adminConfirmCurrentOfficialPrice": "I confirm questo è a attuale tariffa da an ufficiale fonte",
+  "adminNoPrices": "Non è stato aggiunto alcun prezzo.",
+  "adminDeletePrice": "Elimina prezzo",
+  "adminDeletePriceConfirm": "Eliminare questo prezzo?",
+  "adminArabicName": "Nome in arabo",
+  "adminEnglishName": "Nome in inglese",
+  "adminCity": "Città",
+  "adminSelectGovernorate": "Seleziona un governatorato",
+  "adminTransportTypes": "Mezzi di trasporto",
+  "adminSelectTransportType": "Seleziona almeno un mezzo di trasporto",
+  "adminHideStation": "Nascondi stazione",
+  "adminHideStationConfirm": "Questa stazione verrà nascosta ai passeggeri. Vuoi continuare?",
+  "adminRequiredField": "Questo campo è obbligatorio",
+  "adminFareInvalid": "controlla il prezzo, dati, ufficiale fonte URL, e attuale-tariffa confirmation.",
+  "adminFareSameGovernorate": "Scegli due governatorati diversi.",
+  "adminPriceUpdatedLive": "Aggiornato in tempo reale",
+  "adminFaresLabel": "Tariffe",
+  "adminSchedulesLabel": "Orari",
+  "adminMinStations": "Numero minimo di stazioni",
+  "adminMaxStations": "Numero massimo di stazioni",
+  "adminSource": "Fonte",
+  "adminFirstTrip": "Prima corsa",
+  "adminLastTrip": "Ultima corsa",
+  "adminPeakFrequency": "punta frequenza (min)",
+  "adminOffpeakFrequency": "Frequenza fuori punta (min)",
+  "adminNotes": "nota",
+  "adminLineLabel": "Linea",
+  "adminTransferStation": "Stazione di cambio",
+  "adminStationArabicName": "Arabic stazione nome",
+  "adminStationEnglishName": "English stazione nome",
+  "adminNoSchedules": "Non è stato aggiunto alcun orario.",
+  "adminAddSchedule": "Aggiungi orario",
+  "adminEditSchedule": "Modifica orario",
+  "adminDeleteSchedule": "Elimina orario",
+  "adminDeleteScheduleConfirm": "Eliminare questo orario?",
+  "adminBackendTokenRequired": "Accedi con il token di amministrazione del backend per modificare questi dati.",
+  "modeMonorail": "Monorotaia",
+  "modeElectricTrain": "Treno elettrico",
+  "modeBrt": "Autobus rapido",
+  "offlinePlanTrainJourney": "Pianifica un viaggio in treno",
+  "offlineBundledDataDescription": "La ricerca usa offline i dati definitivi inclusi nell’app.",
+  "offlineTotalLabel": "TOTALE",
+  "offlineLegLabel": "Tratta {index} · Treno",
+  "offlineVerifiedStationLocations": "Posizioni verificate delle stazioni",
+  "offlineCoordinatePlotSummary": "Mappa offline delle coordinate · {count} posizioni verificate",
+  "offlineVerifiedCoordinatesCount": "Stazioni con coordinate verificate ({count})",
+  "offlineMissingCoordinatesCount": "Posizioni da aggiungere manualmente ({count})",
+  "offlineLocationPending": "Posizione da aggiungere manualmente",
+  "offlineDemoTitle": "Dimostrazione Minya–Alessandria",
+  "offlineDemoButton": "Dimostrazione: Minya → Alessandria",
+  "offlineDemoLoadError": "Impossibile caricare la demo: {error}",
+  "offlineDemoTotalRoute": "TOTALE = Minya–Il Cairo + Il Cairo–Alessandria",
+  "offlineLoadError": "Impossibile caricare l’archivio principale dei trasporti offline: {message}",
+  "@offlineLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "@offlineCoordinatePlotSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@offlineVerifiedCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@offlineMissingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@offlineDemoLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@offlineLoadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
+}

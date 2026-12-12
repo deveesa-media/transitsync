@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/localized_text.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../admin_strings.dart';
 import '../admin_transit_catalog.dart';
 import '../firestore_admin_provider.dart';
@@ -32,6 +34,16 @@ class MissingCoordsScreen extends ConsumerWidget {
       data: (data) {
         final pending = data.missingCoordinates
             .where((station) => !savedCoordinates.contains(station.id))
+            .where(
+              (station) =>
+                  transportModeLabel(station.mode, context.l10n).isNotEmpty,
+            )
+            .where(
+              (station) =>
+                  LocalizedText({'ar': station.nameAr, 'en': station.nameEn})
+                      .of(context.langCode)
+                      .isNotEmpty,
+            )
             .toList(growable: false);
         final completed = data.metrics.verifiedCoordinateCount;
         final total = data.metrics.coordinateTarget;
@@ -66,10 +78,13 @@ class MissingCoordsScreen extends ConsumerWidget {
                 Card(
                   child: ListTile(
                     title: Text(
-                      station.nameAr.isEmpty ? station.nameEn : station.nameAr,
+                      LocalizedText({
+                        'ar': station.nameAr,
+                        'en': station.nameEn,
+                      }).of(context.langCode),
                     ),
                     subtitle: Text(
-                      '${_modeName(context, station.mode)} - '
+                      '${transportModeLabel(station.mode, l10n)} - '
                       '${AdminStrings.of(context).cityName(station.city)}\n'
                       '${l10n.stationCoordinatePending}',
                     ),
@@ -87,13 +102,3 @@ class MissingCoordsScreen extends ConsumerWidget {
     );
   }
 }
-
-String _modeName(BuildContext context, String mode) => switch (mode) {
-  'train' => context.l10n.modeTrain,
-  'metro' => context.l10n.modeMetro,
-  'monorail' => context.l10n.modeMonorail,
-  'lrt' => context.l10n.modeElectricTrain,
-  'brt' => context.l10n.modeBrt,
-  'tram' => context.l10n.modeTram,
-  _ => mode,
-};

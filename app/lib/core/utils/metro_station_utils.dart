@@ -96,14 +96,15 @@ List<Station> metroStationsOnly(
           (existing) =>
               existing.hasCoordinates &&
               _sameMetroStop(
-            firstName: existing.name.values['ar'] ?? existing.name.of('ar'),
-            firstLatitude: existing.latitude,
-            firstLongitude: existing.longitude,
-            secondName: station.name.values['ar'] ?? station.name.of('ar'),
-            secondLatitude: station.latitude,
-            secondLongitude: station.longitude,
-            sameLocationGroup: existing.governorateId == station.governorateId,
-          ),
+                firstName: existing.name.values['ar'] ?? existing.name.of('ar'),
+                firstLatitude: existing.latitude,
+                firstLongitude: existing.longitude,
+                secondName: station.name.values['ar'] ?? station.name.of('ar'),
+                secondLatitude: station.latitude,
+                secondLongitude: station.longitude,
+                sameLocationGroup:
+                    existing.governorateId == station.governorateId,
+              ),
         )) {
       continue;
     }
@@ -140,14 +141,14 @@ List<TransitStation> metroTransitStationsOnly(
           existing.hasCoordinates &&
           station.hasCoordinates &&
           _sameMetroStop(
-        firstName: existing.nameAr,
-        firstLatitude: existing.lat,
-        firstLongitude: existing.lng,
-        secondName: station.nameAr,
-        secondLatitude: station.lat,
-        secondLongitude: station.lng,
-        sameLocationGroup: existing.country == station.country,
-      ),
+            firstName: existing.nameAr,
+            firstLatitude: existing.lat,
+            firstLongitude: existing.lng,
+            secondName: station.nameAr,
+            secondLatitude: station.lat,
+            secondLongitude: station.lng,
+            sameLocationGroup: existing.country == station.country,
+          ),
     )) {
       continue;
     }

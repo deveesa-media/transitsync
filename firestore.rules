@@ -6,6 +6,9 @@ service cloud.firestore {
     // trip_feedback/{feedbackId}: trip identifiers/names, station and issue
     //   details, 1-5 rating, optional note/email, auth UID/name, createdAt
     //   (timestamp) and server-set submittedAt (timestamp); creates only.
+    // reports/{reportId}: delay/arrival report, schedule ID, submitting UID,
+    //   server-set timestamp and optional bounded note; create-only by riders,
+    //   readable only by admins.
     // stations/{id}: name/lineId (string), order (int), isActive (bool),
     //   updatedAt (timestamp); optional coordinates, transport types and IDs.
     // lines/{id}: name/mode/transport_type/color (string), isActive (bool),
@@ -67,6 +70,39 @@ service cloud.firestore {
       return signedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function validTransitReport(data, reportId) {
+      return data.keys().hasOnly([
+          'report_type', 'schedule_id', 'reporter_uid', 'submitted_at',
+          'delay_minutes', 'actual_arrival_at', 'note'
+        ])
+        && data.keys().hasAll([
+          'report_type', 'schedule_id', 'reporter_uid', 'submitted_at'
+        ])
+        && reportId is string
+        && reportId.size() > 0
+        && reportId.size() <= 200
+        && data.report_type in ['delay', 'arrival']
+        && data.schedule_id is string
+        && data.schedule_id.size() > 0
+        && data.schedule_id.size() <= 80
+        && data.reporter_uid == request.auth.uid
+        && data.submitted_at is timestamp
+        && data.submitted_at == request.time
+        && (!('note' in data)
+          || (data.note is string && data.note.size() <= 280))
+        && ((data.report_type == 'delay'
+            && 'delay_minutes' in data
+            && !('actual_arrival_at' in data)
+            && data.delay_minutes is int
+            && data.delay_minutes >= 1
+            && data.delay_minutes <= 1440)
+          || (data.report_type == 'arrival'
+            && 'actual_arrival_at' in data
+            && !('delay_minutes' in data)
+            && data.actual_arrival_at is timestamp
+            && data.actual_arrival_at <= request.time));
     }
 
     function validTripFeedback(data, feedbackId) {
@@ -945,8 +981,15 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /reports/{reportId} {
+      allow get, list: if isAdmin();
+      allow create: if isAuthenticated()
+        && validTransitReport(request.resource.data, reportId);
+      allow update, delete: if false;
+    }
+
     match /stations/{stationId} {
-      allow read: if signedIn();
+      allow read: if true;
       allow create: if (isAdmin() || isTransitSeedWriter())
         && validStation(request.resource.data)
         && (!('source' in request.resource.data)
@@ -1086,7 +1129,7 @@ service cloud.firestore {
     }
 
     match /prices/{priceId} {
-      allow read: if signedIn();
+      allow read: if true;
       allow create, update: if isAdmin()
         && request.resource.data.keys().hasAll([
           'from_governorate_id', 'to_governorate_id', 'from_name_ar',

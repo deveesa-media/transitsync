@@ -42,19 +42,11 @@ class _StationDuplicatesScreenState
             data: (protectedIds) => _buildReport(items, protectedIds),
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, stackTrace) {
-              debugPrint(
-                'Loading unified stations for duplicate report failed: '
-                '$error\n$stackTrace',
-              );
               return _errorMessage(context.l10n.adminDuplicateSeedLoadError);
             },
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint(
-              'Loading Firestore stations for duplicate report failed: '
-              '$error\n$stackTrace',
-            );
             return _errorMessage(context.l10n.adminDuplicateCloudLoadError);
           },
         ),
@@ -374,8 +366,7 @@ class _StationDuplicatesScreenState
             );
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
-    } on Object catch (error, stackTrace) {
-      debugPrint('Station duplicate merge failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (!mounted) return;
       setState(() => _merging = false);
       ScaffoldMessenger.of(context).showSnackBar(

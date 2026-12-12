@@ -42,10 +42,7 @@ class _AppMotionScopeState extends State<AppMotionScope> {
 }
 
 class TapScale extends StatelessWidget {
-  const TapScale({
-    super.key,
-    required this.child,
-  });
+  const TapScale({super.key, required this.child});
 
   final Widget child;
 

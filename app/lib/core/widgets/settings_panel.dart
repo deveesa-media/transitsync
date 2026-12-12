@@ -179,28 +179,6 @@ class SettingsPanel extends ConsumerWidget {
           icon: const Icon(Icons.tune),
           label: Text(l10n.resetOnboarding),
         ),
-        OutlinedButton.icon(
-          key: const ValueKey('debug-reset-onboarding-logs'),
-          onPressed: () async {
-            final languageCode = context.langCode;
-            debugPrint(
-              '[TransitSync] entryPoint=lib/main_passenger.dart; '
-              'AppLocalizations=lib/l10n/generated/app_localizations_'
-              '$languageCode.dart; source=lib/l10n/app_$languageCode.arb; '
-              'locale=${settings.locale.languageCode}; '
-              'onboardingKey=isOnboardingDone_v2; '
-              'onboardingDone=${settings.onboardingDone}',
-            );
-            await notifier.resetOnboardingForDebug();
-            debugPrint(
-              '[TransitSync] onboarding and saved locale preferences reset; '
-              'other saved settings preserved.',
-            );
-            if (context.mounted) context.go('/onboarding');
-          },
-          icon: const Icon(Icons.restart_alt),
-          label: Text(l10n.debugResetOnboardingShowLogs),
-        ),
       ],
     );
   }

@@ -39,10 +39,7 @@ class _SkeletonBlock extends StatelessWidget {
     decoration: BoxDecoration(
       color: context.colors.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(AppSizes.radius),
-      border: Border.all(
-        color: context.colors.outline,
-        width: AppSizes.border,
-      ),
+      border: Border.all(color: context.colors.outline, width: AppSizes.border),
     ),
   );
 }

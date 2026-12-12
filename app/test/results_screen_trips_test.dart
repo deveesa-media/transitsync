@@ -1,5 +1,7 @@
+import 'package:app/core/data/firestore_transit_service.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/models/transit_data.dart';
+import 'package:app/core/providers/firestore_fares_provider.dart';
 import 'package:app/core/providers/journey_planner_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/core/services/journey_planner.dart';
@@ -19,6 +21,58 @@ void main() {
 
   late JourneyPlanner planner;
   late SharedPreferences preferences;
+
+  List<TransitFare> testFares({
+    double? firstClass,
+    double? secondClass,
+    double? standard,
+  }) => [
+    if (firstClass != null)
+      TransitFare(
+        id: 'fare-first',
+        fromGovernorateId: 'cairo',
+        toGovernorateId: 'cairo',
+        fromNameAr: 'القاهرة',
+        toNameAr: 'القاهرة',
+        mode: 'train',
+        grade: 'first',
+        price: firstClass,
+        fareDate: DateTime(2026),
+        sourceUrl: '',
+        updatedBy: 'test',
+        updatedAt: DateTime(2026),
+      ),
+    if (secondClass != null)
+      TransitFare(
+        id: 'fare-second',
+        fromGovernorateId: 'cairo',
+        toGovernorateId: 'cairo',
+        fromNameAr: 'القاهرة',
+        toNameAr: 'القاهرة',
+        mode: 'train',
+        grade: 'second',
+        price: secondClass,
+        fareDate: DateTime(2026),
+        sourceUrl: '',
+        updatedBy: 'test',
+        updatedAt: DateTime(2026),
+      ),
+    if (standard != null)
+      TransitFare(
+        id: 'fare-standard',
+        fromGovernorateId: 'cairo',
+        toGovernorateId: 'cairo',
+        fromNameAr: 'القاهرة',
+        toNameAr: 'القاهرة',
+        mode: 'train',
+        grade: 'standard',
+        price: standard,
+        fareDate: DateTime(2026),
+        sourceUrl: '',
+        updatedBy: 'test',
+        updatedAt: DateTime(2026),
+      ),
+  ];
 
   test('formats journey durations in hours and minutes', () {
     expect(formatDuration(20), '20m');
@@ -87,6 +141,7 @@ void main() {
               nameAr: id,
               nameEn: id,
               city: 'Cairo',
+              governorate: 'cairo',
               country: 'EG',
               lat: null,
               lng: null,
@@ -100,7 +155,7 @@ void main() {
     );
   });
 
-  testWidgets('renders fare guidance when an indirect fare is unresolved', (
+  testWidgets('renders fare guidance using live Firestore fares', (
     tester,
   ) async {
     const query = TripQuery(
@@ -112,6 +167,9 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(preferences),
+          passengerTransitFaresProvider.overrideWith(
+            (ref) => Stream.value(testFares(firstClass: 230, secondClass: 170)),
+          ),
           journeyPlannerProvider.overrideWith((ref) async => planner),
         ],
         child: MaterialApp(
@@ -132,9 +190,9 @@ void main() {
     expect(find.text(l10n.journeyFareGuidanceOnly), findsOneWidget);
     expect(find.text('First class: 230 EGP'), findsOneWidget);
     expect(find.text('Second class: 170 EGP'), findsOneWidget);
-    expect(find.textContaining(l10n.priceNotAvailable), findsNWidgets(2));
-    expect(find.text(l10n.journeyFareFirstTotalUnknown), findsOneWidget);
-    expect(find.text(l10n.journeyFareSecondTotalUnknown), findsOneWidget);
+    expect(find.textContaining(l10n.priceNotAvailable), findsNothing);
+    expect(find.text(l10n.journeyFareFirstTotal('230')), findsOneWidget);
+    expect(find.text(l10n.journeyFareSecondTotal('170')), findsOneWidget);
     expect(find.byIcon(Icons.directions_bus_outlined), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -225,6 +283,9 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(preferences),
+          passengerTransitFaresProvider.overrideWith(
+            (ref) => Stream.value(testFares(standard: 15)),
+          ),
           journeyPlannerProvider.overrideWith((ref) async => routePlanner),
         ],
         child: MaterialApp(
@@ -240,8 +301,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(ResultsScreen)),
+    );
     expect(find.text('Train 1110'), findsOneWidget);
-    expect(find.textContaining('15 EGP'), findsOneWidget);
+    expect(find.textContaining('15 ${l10n.currencyEgpShort}'), findsOneWidget);
     expect(find.text('20m'), findsWidgets);
 
     final journeyLegCard = find
@@ -426,10 +490,10 @@ void main() {
     );
     expect(find.textContaining('Total price:'), findsNWidgets(5));
     expect(find.text('3h 0m'), findsWidgets);
-    expect(
-      find.text('Predicted: 48 min (based on your history)'),
-      findsNWidgets(5),
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(ResultsScreen)),
     );
+    expect(find.text(l10n.resultsPredictedEta('48')), findsNWidgets(5));
 
     await tester.tap(find.widgetWithText(FilterChip, 'Cheapest'));
     await tester.pumpAndSettle();

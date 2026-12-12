@@ -39,8 +39,7 @@ class TrainScheduleAdminSection extends ConsumerWidget {
         await service.update(value, changedBy: changedBy);
       }
       ref.invalidate(trainSchedulesProvider);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Saving train schedule failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (context.mounted) {
         _showMessage(context, context.l10n.adminScheduleSaveError);
       }
@@ -76,8 +75,7 @@ class TrainScheduleAdminSection extends ConsumerWidget {
     try {
       await ref.read(trainScheduleServiceProvider).delete(schedule.id);
       ref.invalidate(trainSchedulesProvider);
-    } on Object catch (error, stackTrace) {
-      debugPrint('Deleting train schedule failed: $error\n$stackTrace');
+    } on Object catch (_) {
       if (context.mounted) {
         _showMessage(context, context.l10n.adminScheduleDeleteError);
       }
@@ -196,9 +194,6 @@ class TrainScheduleAdminSection extends ConsumerWidget {
                     ),
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stackTrace) {
-                debugPrint(
-                  'Loading train schedules failed: $error\n$stackTrace',
-                );
                 return Text(l10n.adminScheduleLoadError);
               },
             ),
@@ -422,7 +417,7 @@ class _TrainScheduleDialogState extends State<_TrainScheduleDialog> {
                         controller: _departure,
                         decoration: InputDecoration(
                           labelText: context.l10n.adminTrainDepartureTime,
-                          hintText: 'HH:MM',
+                          hintText: context.l10n.adminUrbanTimeFormat,
                         ),
                         validator: _validateTime,
                       ),
@@ -433,7 +428,7 @@ class _TrainScheduleDialogState extends State<_TrainScheduleDialog> {
                         controller: _arrival,
                         decoration: InputDecoration(
                           labelText: context.l10n.adminTrainArrivalTime,
-                          hintText: 'HH:MM',
+                          hintText: context.l10n.adminUrbanTimeFormat,
                         ),
                         validator: _validateTime,
                       ),

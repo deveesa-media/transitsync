@@ -322,8 +322,7 @@ class PreferencesService {
         throw FormatException('$key must contain an object.');
       }
       return PreferredPlace.fromJson(value);
-    } on FormatException catch (error, stackTrace) {
-      debugPrint('Ignoring invalid saved preference $key: $error\n$stackTrace');
+    } on FormatException catch (_) {
       return null;
     }
   }
@@ -346,14 +345,14 @@ String? _savedLanguage(SharedPreferences preferences) =>
 String? _readString(SharedPreferences preferences, String key) {
   final value = preferences.get(key);
   if (value == null || value is String) return value as String?;
-  debugPrint('Ignoring non-string saved preference $key.');
+
   return null;
 }
 
 int? _readInt(SharedPreferences preferences, String key) {
   final value = preferences.get(key);
   if (value == null || value is int) return value as int?;
-  debugPrint('Ignoring non-integer saved preference $key.');
+
   return null;
 }
 
@@ -361,13 +360,13 @@ double? _readDouble(SharedPreferences preferences, String key) {
   final value = preferences.get(key);
   if (value == null) return null;
   if (value is num) return value.toDouble();
-  debugPrint('Ignoring non-numeric saved preference $key.');
+
   return null;
 }
 
 bool? _readBool(SharedPreferences preferences, String key) {
   final value = preferences.get(key);
   if (value == null || value is bool) return value as bool?;
-  debugPrint('Ignoring non-boolean saved preference $key.');
+
   return null;
 }

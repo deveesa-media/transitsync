@@ -129,7 +129,7 @@ class JsonTransitRepository implements TransitRepository {
       case 'brt':
         return TransitMode.brt;
       case 'cta':
-        return TransitMode.bus;
+        return TransitMode.tram;
       case 'train':
       case 'rail':
       case 'railway':
@@ -137,7 +137,7 @@ class JsonTransitRepository implements TransitRepository {
       case 'tram':
         return TransitMode.tram;
       case 'bus':
-        return TransitMode.bus;
+        return TransitMode.metro;
       case 'ferry':
         return TransitMode.ferry;
       default:

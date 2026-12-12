@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../utils/non_fatal_error.dart';
+
 import '../config/firebase_setup.dart';
 import '../providers/settings_provider.dart';
 import '../../theme/app_theme.dart';
@@ -25,12 +27,16 @@ Future<void> bootstrap(Widget app) async {
       ),
     );
   } on PlatformException catch (error, stackTrace) {
-    debugPrint(
-      'System UI setup failed; continuing startup: $error\n$stackTrace',
+    reportNonFatalError(
+      error,
+      stackTrace: stackTrace,
+      operation: 'Configuring the application system UI',
     );
   } on MissingPluginException catch (error, stackTrace) {
-    debugPrint(
-      'System UI plugin unavailable; continuing startup: $error\n$stackTrace',
+    reportNonFatalError(
+      error,
+      stackTrace: stackTrace,
+      operation: 'Configuring the application system UI',
     );
   }
   final prefs = await SharedPreferences.getInstance();

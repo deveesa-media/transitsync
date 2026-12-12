@@ -8,10 +8,9 @@ import 'mode_ui.dart';
 const _defaultTransportFilterModes = <TransitMode>[
   TransitMode.train,
   TransitMode.metro,
-  TransitMode.brt,
   TransitMode.monorail,
+  TransitMode.brt,
   TransitMode.electricTrain,
-  TransitMode.tram,
 ];
 
 class TransportModeFilterChips extends StatelessWidget {
@@ -46,11 +45,7 @@ class TransportModeFilterChips extends StatelessWidget {
         _buildChip(
           context,
           mode: mode,
-          label: switch (mode) {
-            TransitMode.electricTrain => l10n.modeElectricTrain,
-            TransitMode.tram => l10n.mapFilterTram,
-            _ => mode.label(l10n),
-          },
+          label: mode.label(l10n),
           selected: selectedMode == mode,
         ),
     ];

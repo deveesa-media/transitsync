@@ -22,6 +22,7 @@ import '../../core/utils/formatters.dart';
 import '../../core/widgets/async_view.dart';
 import '../../core/widgets/bordered_card.dart';
 import '../../core/widgets/content_width.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../../core/widgets/mode_ui.dart';
 
@@ -125,7 +126,7 @@ class ResultsScreen extends ConsumerWidget {
                     spacing: AppSpacing.md,
                     children: [
                       Text(
-                        error.toString(),
+                        l10n.errorBody,
                         textAlign: TextAlign.center,
                         style: context.text.bodyMedium,
                       ),
@@ -192,7 +193,7 @@ class _NoJourneyResults extends ConsumerWidget {
               error: (error, stackTrace) => Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.md),
                 child: Text(
-                  error.toString(),
+                  context.l10n.errorBody,
                   style: context.text.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -216,7 +217,7 @@ class _JourneyFareGuidanceCard extends StatelessWidget {
     final numberFormat = NumberFormat.decimalPattern(context.langCode);
     String formatFare(double? fare) => fare == null
         ? l10n.priceNotAvailable
-        : '${numberFormat.format(fare)} EGP';
+        : '${numberFormat.format(fare)} ${l10n.currencyEgpShort}';
 
     return BorderedCard(
       child: DefaultTextStyle.merge(
@@ -303,13 +304,26 @@ class _JourneyParetoResults extends ConsumerStatefulWidget {
 class _JourneyParetoResultsState extends ConsumerState<_JourneyParetoResults> {
   _JourneyParetoFilter? _selectedFilter;
 
-  List<JourneyParetoOption> _rankedOptions() {
+  List<JourneyParetoOption> _rankedOptions(BuildContext context) {
+    final supportedOptions = widget.options
+        .where(
+          (option) => option.plan.legs.every((leg) {
+            if (_journeyTransitMode(leg.route.mode) == null) return false;
+            return isUsableStationName(
+                  _journeyStationName(context, leg.fromStation),
+                ) &&
+                isUsableStationName(
+                  _journeyStationName(context, leg.toStation),
+                );
+          }),
+        )
+        .toList(growable: false);
     final preferredCategory = ref
         .read(onDeviceTransitAiProvider)
         .preferredCategory;
-    if (preferredCategory == null) return widget.options;
+    if (preferredCategory == null) return supportedOptions;
 
-    final ranked = widget.options.indexed.toList()
+    final ranked = supportedOptions.indexed.toList()
       ..sort((first, second) {
         final firstRank = first.$2.category == preferredCategory ? 0 : 1;
         final secondRank = second.$2.category == preferredCategory ? 0 : 1;
@@ -388,10 +402,7 @@ class _JourneyParetoResultsState extends ConsumerState<_JourneyParetoResults> {
   Future<void> _recordPreference(JourneyParetoCategory category) async {
     try {
       await ref.read(onDeviceTransitAiProvider).recordRouteChoice(category);
-    } on Exception catch (error, stackTrace) {
-      debugPrint(
-        'Saving the local route preference failed: $error\n$stackTrace',
-      );
+    } on Exception catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.errorBody)));
@@ -400,7 +411,15 @@ class _JourneyParetoResultsState extends ConsumerState<_JourneyParetoResults> {
 
   @override
   Widget build(BuildContext context) {
-    final options = _filteredOptions(_rankedOptions());
+    final options = _filteredOptions(_rankedOptions(context));
+    if (options.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Text(context.l10n.noTrips),
+        ),
+      );
+    }
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -477,13 +496,9 @@ class _JourneyParetoOptionCard extends ConsumerWidget {
         ),
     ];
     final effectivePrices = [
-      for (final (index, state) in priceStates.indexed)
+      for (final state in priceStates)
         state.asData?.value ??
-            (
-              price: plan.legs[index].route.priceEgp,
-              isOverride: false,
-              isOffline: false,
-            ),
+            (price: null, isOverride: false, isOffline: false),
     ];
     final totalPrice = effectivePrices.every((price) => price.price != null)
         ? effectivePrices.fold<double>(
@@ -613,10 +628,7 @@ class _JourneyParetoOptionCard extends ConsumerWidget {
                               plannedMinutes: plan.totalMinutes,
                               category: option.category,
                             );
-                      } on Exception catch (error, stackTrace) {
-                        debugPrint(
-                          'Saving local route history failed: $error\n$stackTrace',
-                        );
+                      } on Exception catch (_) {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(context.l10n.errorBody)),
@@ -655,31 +667,18 @@ String _routeResultSemanticsLabel(
   BuildContext context,
   JourneyParetoOption option,
 ) {
-  final prefix = switch (context.langCode) {
-    'ar' => 'نتيجة المسار',
-    'fr' => 'Résultat du trajet',
-    'de' => 'Routenergebnis',
-    _ => 'Route result',
-  };
   final minutes = NumberFormat.decimalPattern(context.langCode)
       .format(option.plan.totalMinutes);
-  final duration = switch (context.langCode) {
-    'ar' => '$minutes دقيقة',
-    'de' => '$minutes Minuten',
-    _ => '$minutes minutes',
-  };
-  return '$prefix, ${_paretoCategoryLabel(context, option.category)}, $duration';
+  return context.l10n.resultsRouteSemantics(
+    _paretoCategoryLabel(context, option.category),
+    context.l10n.resultsRouteDuration(minutes),
+  );
 }
 
 String _predictedEtaLabel(BuildContext context, int minutes) {
   final formattedMinutes = NumberFormat.decimalPattern(context.langCode)
       .format(minutes);
-  return switch (context.langCode) {
-    'ar' => 'متوقع: $formattedMinutes دقيقة (بناءً على سجل رحلاتك)',
-    'fr' => 'Prévision : $formattedMinutes min (selon votre historique)',
-    'de' => 'Prognose: $formattedMinutes Min. (basierend auf Ihrem Verlauf)',
-    _ => 'Predicted: $formattedMinutes min (based on your history)',
-  };
+  return context.l10n.resultsPredictedEta(formattedMinutes);
 }
 
 enum _ExpectedCrowding { light, moderate, busy }
@@ -812,10 +811,10 @@ class _JourneyLegCard extends StatelessWidget {
     final mode = _journeyModeLabel(context, leg.route.mode);
     final from = _journeyStationName(context, leg.fromStation);
     final to = _journeyStationName(context, leg.toStation);
-    final fare = effectivePrice?.price ?? leg.route.priceEgp;
+    final fare = effectivePrice?.price;
     final fareText = fare == null
         ? context.l10n.priceNotAvailable
-        : '${numberFormat.format(fare)} EGP';
+        : '${numberFormat.format(fare)} ${context.l10n.currencyEgpShort}';
     final hasOverride = effectivePrice?.isOverride ?? false;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardTextColor = isDark
@@ -905,7 +904,7 @@ class _JourneyLegCard extends StatelessWidget {
               if (hasOverride) ...[
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Updated price',
+                  context.l10n.journeyPriceUpdated,
                   style: context.text.bodySmall?.copyWith(
                     color: isDark
                         ? AppColors.mutedOnCardDark
@@ -931,20 +930,18 @@ class _JourneyLegCard extends StatelessWidget {
 
 TransitMode? _journeyTransitMode(String mode) => switch (mode) {
   'train' => TransitMode.train,
-  'metro' => TransitMode.metro,
+  'metro' || 'bus' => TransitMode.metro,
   'monorail_lrt' => TransitMode.monorail,
   'bus_brt' => TransitMode.brt,
-  'tram_ferry' => TransitMode.ferry,
   _ => null,
 };
 
 String _journeyModeLabel(BuildContext context, String mode) => switch (mode) {
   'train' => context.l10n.modeTrain,
-  'metro' => context.l10n.modeMetro,
+  'metro' || 'bus' => context.l10n.modeMetro,
   'monorail_lrt' => context.l10n.modeElectricTrain,
-  'bus_brt' => context.l10n.modeBus,
-  'tram_ferry' => '${context.l10n.modeTram} / ${context.l10n.modeFerry}',
-  _ => mode,
+  'bus_brt' => context.l10n.modeBrt,
+  _ => '',
 };
 
 String _journeyStationName(BuildContext context, TransitStation station) {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../config.dart';
 import '../../core/data/egypt_governorates.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/governorate.dart';
@@ -238,33 +237,49 @@ class _AllFinalStationsStep extends ConsumerWidget {
             onRetry: () => ref.invalidate(planTripStationsProvider),
             errorBuilder: (context, error, stackTrace) =>
                 _StationsConnectionError(
-                  url: getBaseUrl(),
                   onRetry: () => ref.invalidate(planTripStationsProvider),
                 ),
             builder: (allStations) {
-              final stations =
-                  allStations.where((station) {
-                    if (allowedStationIds != null &&
-                        !allowedStationIds!.contains(station.id)) {
-                      return false;
-                    }
-                    if (normalizedQuery.isEmpty) return true;
-                    final governorate = egyptGovernorates
-                        .where((item) => item.id == station.governorateId)
-                        .firstOrNull;
-                    return _matchesNormalizedQuery([
+              final stations = <({Station station, Governorate governorate})>[];
+              final stationKeys = <String>{};
+              for (final station in allStations) {
+                if (allowedStationIds != null &&
+                    !allowedStationIds!.contains(station.id)) {
+                  continue;
+                }
+                final governorate = egyptGovernorates
+                    .where((item) => item.id == station.governorateId)
+                    .firstOrNull;
+                if (governorate == null) {
+                  continue;
+                }
+                final displayName = stationDisplayName(
+                  context,
+                  station.name.of(context.langCode),
+                  fallbackName: station.name.of('en'),
+                );
+                if (!isUsableStationName(displayName)) continue;
+                if (normalizedQuery.isNotEmpty &&
+                    !_matchesNormalizedQuery([
                       ...station.name.values.values,
                       station.name.of('ar'),
                       station.name.of('en'),
                       station.governorateId,
-                      if (governorate != null)
-                        ...governorate.name.values.values,
-                    ], normalizedQuery);
-                  }).toList()..sort(
-                    (first, second) =>
-                        normalizeArabic(first.name.of('ar'))
-                            .compareTo(normalizeArabic(second.name.of('ar'))),
-                  );
+                      ...governorate.name.values.values,
+                    ], normalizedQuery)) {
+                  continue;
+                }
+                if (!stationKeys.add(
+                  stationNameGovernorateKey(displayName, governorate.id),
+                )) {
+                  continue;
+                }
+                stations.add((station: station, governorate: governorate));
+              }
+              stations.sort(
+                (first, second) => normalizeArabic(first.station.name.of('ar'))
+                    .compareTo(normalizeArabic(second.station.name.of('ar'))),
+              );
 
               return Column(
                 children: [
@@ -292,17 +307,8 @@ class _AllFinalStationsStep extends ConsumerWidget {
                             separatorBuilder: (context, index) =>
                                 const SizedBox(height: AppSpacing.sm),
                             itemBuilder: (context, index) {
-                              final station = stations[index];
-                              final governorate = egyptGovernorates
-                                  .where(
-                                    (item) => item.id == station.governorateId,
-                                  )
-                                  .firstOrNull;
-                              if (governorate == null) {
-                                throw StateError(
-                                  'FINAL station ${station.id} has no governorate mapping.',
-                                );
-                              }
+                              final station = stations[index].station;
+                              final governorate = stations[index].governorate;
                               return AppListRow(
                                 title: stationDisplayName(
                                   context,
@@ -361,7 +367,7 @@ class _GovernorateStep extends ConsumerWidget {
       value: ref.watch(governoratesProvider),
       onRetry: retryStations,
       errorBuilder: (context, error, stackTrace) =>
-          _StationsConnectionError(url: getBaseUrl(), onRetry: retryStations),
+          _StationsConnectionError(onRetry: retryStations),
       builder: (availableGovernorates) {
         final governorateChoices = [
           ...availableGovernorates.where((item) => item.id == 'minya'),
@@ -566,14 +572,12 @@ class _StationStep extends ConsumerWidget {
             value: stationsValue,
             onRetry: retryStations,
             errorBuilder: (context, error, stackTrace) =>
-                _StationsConnectionError(
-                  url: getBaseUrl(),
-                  onRetry: retryStations,
-                ),
+                _StationsConnectionError(onRetry: retryStations),
             builder: (all) {
               final showMetroNames =
                   metroOnly ||
                   (selectedModes?.contains(TransitMode.metro) ?? false);
+              final stationKeys = <String>{};
               final candidates = all.where((station) {
                 final inRegion = region == null
                     ? station.governorateId == governorate.id
@@ -582,6 +586,18 @@ class _StationStep extends ConsumerWidget {
                     ? station.isMetro
                     : selectedModes == null ||
                           station.modes.any(selectedModes!.contains);
+                final displayName = showMetroNames
+                    ? metroStationDisplayName(
+                        context,
+                        station.name.of(lang),
+                        fallbackName: station.name.of('en'),
+                      )
+                    : stationDisplayName(
+                        context,
+                        station.name.of(lang),
+                        fallbackName: station.name.of('en'),
+                      );
+                if (!isUsableStationName(displayName)) return false;
                 final names = <String>[
                   ...station.name.values.values,
                   station.name.of('ar'),
@@ -591,7 +607,15 @@ class _StationStep extends ConsumerWidget {
                       cleanMetroStationName(name),
                 ];
                 final matchesQuery = _matchesNormalizedQuery(names, normalized);
-                return inRegion && matchesMode && matchesQuery;
+                return inRegion &&
+                    matchesMode &&
+                    matchesQuery &&
+                    stationKeys.add(
+                      stationNameGovernorateKey(
+                        displayName,
+                        station.governorateId,
+                      ),
+                    );
               }).toList();
               candidates.sort((a, b) {
                 final firstName = showMetroNames
@@ -719,9 +743,8 @@ bool _matchesNormalizedQuery(Iterable<String> names, String query) =>
     query.isEmpty || names.any((name) => normalizeArabic(name).contains(query));
 
 class _StationsConnectionError extends StatelessWidget {
-  const _StationsConnectionError({required this.url, required this.onRetry});
+  const _StationsConnectionError({required this.onRetry});
 
-  final String url;
   final VoidCallback onRetry;
 
   @override
@@ -734,7 +757,7 @@ class _StationsConnectionError extends StatelessWidget {
         children: [
           Icon(Icons.wifi_off_rounded, size: 48, color: context.colors.error),
           Text(
-            context.l10n.stationsConnectionFailed(url),
+            context.l10n.errorBody,
             style: context.text.bodyLarge,
             textAlign: TextAlign.center,
           ),

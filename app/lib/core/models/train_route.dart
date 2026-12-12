@@ -164,7 +164,8 @@ class TrainRoute {
     final sourceUri = verificationSource is String
         ? Uri.tryParse(verificationSource)
         : null;
-    final sourceIsValid = source == null ||
+    final sourceIsValid =
+        source == null ||
         (source is Map<String, dynamic> &&
             source['source_url'] is String &&
             (source['source_url'] as String).trim().isNotEmpty &&

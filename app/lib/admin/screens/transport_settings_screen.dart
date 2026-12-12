@@ -18,7 +18,6 @@ const _editableTransportModes = [
   TransportType.brt,
   TransportType.monorail,
   TransportType.lrt,
-  TransportType.cta,
 ];
 
 class TransportSettingsScreen extends ConsumerWidget {
@@ -50,9 +49,6 @@ class TransportSettingsScreen extends ConsumerWidget {
           },
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint(
-              'Loading transport settings failed: $error\n$stackTrace',
-            );
             return Text(l10n.adminCouldNotLoadStationData);
           },
         ),
@@ -155,15 +151,13 @@ class _TransportSettingsEditorState
           ),
         );
       }
-    } on FirebaseException catch (error, stackTrace) {
-      debugPrint('Saving transport settings failed: $error\n$stackTrace');
+    } on FirebaseException catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.adminCouldNotLoadStationData)),
         );
       }
-    } on FormatException catch (error, stackTrace) {
-      debugPrint('Invalid transport settings: $error\n$stackTrace');
+    } on FormatException catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -215,7 +209,7 @@ class _TransportSettingsEditorState
                     keyboardType: TextInputType.datetime,
                     decoration: InputDecoration(
                       labelText: l10n.adminFirstTrip,
-                      hintText: 'HH:MM',
+                      hintText: l10n.adminUrbanTimeFormat,
                     ),
                     validator: _optionalTime,
                   ),
@@ -230,7 +224,7 @@ class _TransportSettingsEditorState
                     keyboardType: TextInputType.datetime,
                     decoration: InputDecoration(
                       labelText: l10n.adminLastTrip,
-                      hintText: 'HH:MM',
+                      hintText: l10n.adminUrbanTimeFormat,
                     ),
                     validator: _optionalTime,
                   ),
@@ -338,8 +332,7 @@ String _modeLabel(BuildContext context, TransportType mode) {
     TransportType.metro => l10n.modeMetro,
     TransportType.brt => l10n.mapFilterBrt,
     TransportType.monorail => l10n.mapFilterMonorail,
-    TransportType.lrt => 'LRT',
-    TransportType.cta => 'CTA',
+    TransportType.lrt || TransportType.electricTrain => l10n.modeElectricTrain,
     _ => mode.json,
   };
 }

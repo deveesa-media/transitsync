@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 
 import '../models/transit_data.dart';
 import '../services/api_service.dart';
@@ -48,9 +47,8 @@ class AllTransitDataSeeder {
     );
     if (currentMarker.data()?['status'] == 'complete') return false;
 
-    final dataset = await AssetTransitDataSource(
-      path: ApiConfig.assetPath,
-    ).load();
+    final dataset = await AssetTransitDataSource(path: ApiConfig.assetPath)
+        .load();
     await _writeMissingLines(dataset.lines);
     await _writeMissingStations(dataset);
     await marker.set({
@@ -58,10 +56,7 @@ class AllTransitDataSeeder {
       'status': 'complete',
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    debugPrint(
-      'Bundled transit seed complete: '
-      '${dataset.stations.length} stations, ${dataset.lines.length} lines.',
-    );
+
     return true;
   }
 
@@ -79,9 +74,6 @@ class AllTransitDataSeeder {
           .limit(1)
           .get(const GetOptions(source: Source.server));
       if (snapshot.docs.isNotEmpty) {
-        debugPrint(
-          'Bundled transit seed skipped: Firestore "$name" is not empty.',
-        );
         return true;
       }
     }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:app/core/data/plan_trip_regions.dart';
+import 'package:app/core/data/firestore_transit_service.dart';
 import 'package:app/core/models/trip.dart';
 import 'package:app/core/models/transit_data.dart';
 import 'package:app/core/providers/journey_planner_provider.dart';
@@ -68,6 +69,31 @@ void main() {
     expect(quote, isNotNull);
     expect(quote!.legs.single.priceFirstEgp, 130);
     expect(quote.legs.single.priceSecondEgp, 110);
+  });
+
+  test('journey display prices require a matching Firestore fare', () {
+    final route = planner.routes.first;
+    final noPublishedFare = planner.priceFromFares(route.id, const []);
+    expect(noPublishedFare.price, isNull);
+
+    final now = DateTime.utc(2026, 12, 1);
+    final liveFare = TransitFare(
+      id: route.id,
+      fromGovernorateId: 'minya',
+      toGovernorateId: 'cairo',
+      fromNameAr: 'المنيا',
+      toNameAr: 'القاهرة',
+      mode: 'train',
+      grade: 'First',
+      price: 37,
+      fareDate: now,
+      sourceUrl: 'https://example.com/fare',
+      updatedBy: 'admin',
+      updatedAt: now,
+    );
+    final currentPrice = planner.priceFromFares(route.id, [liveFare]);
+    expect(currentPrice.price, 37);
+    expect(currentPrice.isOverride, isTrue);
   });
 
   test('direct journey price matches its train fare in FINAL', () {

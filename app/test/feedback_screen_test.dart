@@ -19,10 +19,10 @@ void main() {
     await tester.pumpWidget(const _FeedbackHarness(trips: []));
     await tester.pumpAndSettle();
 
-    expect(find.text('Feedback is sent to admin.'), findsOneWidget);
     expect(find.text('There are no recent trips to rate.'), findsOneWidget);
-    expect(find.byIcon(Icons.star_border), findsNWidgets(5));
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('Try rating a demo trip'), findsNothing);
+    expect(find.byIcon(Icons.star_border), findsNothing);
+    expect(find.byType(TextField), findsNothing);
     final scaffoldContext = tester.element(find.byType(Scaffold).first);
     expect(
       Theme.of(scaffoldContext).scaffoldBackgroundColor,
@@ -36,10 +36,7 @@ void main() {
       AppColors.textOnCard,
     );
 
-    final saveButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Save feedback'),
-    );
-    expect(saveButton.onPressed, isNull);
+    expect(find.text('Save feedback'), findsNothing);
   });
 
   testWidgets('selects the latest real trip in the trip dropdown', (
@@ -142,28 +139,14 @@ void main() {
         l10n.feedbackIntro,
         l10n.feedbackChooseTrip,
         l10n.feedbackNoRecentTrips,
-        l10n.feedbackRating,
-        l10n.feedbackLocalNotice,
       ];
       for (final label in labels) {
         final element = tester.element(find.text(label).first);
         final color = _resolvedTextColor(element);
-        debugPrint('Feedback text "$label" resolves to $color');
         expect(color, AppTheme.darkTheme.colorScheme.onSurface, reason: label);
         expect(color!.computeLuminance(), greaterThan(0.75), reason: label);
       }
 
-      for (final element in tester.elementList(
-        find.descendant(
-          of: find.byType(FeedbackScreen),
-          matching: find.byType(Text),
-        ),
-      )) {
-        final text = element.widget as Text;
-        debugPrint(
-          'Feedback Text "${text.data}" resolves to ${_resolvedTextColor(element)}',
-        );
-      }
       expect(tester.takeException(), isNull);
     },
   );

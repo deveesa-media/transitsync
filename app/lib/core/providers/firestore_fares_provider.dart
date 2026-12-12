@@ -1,6 +1,9 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/fare_migration.dart';
 import '../data/firestore_transit_service.dart';
+import '../services/api_service.dart';
 import 'transit_data_provider.dart';
 
 class FareRoute {
@@ -23,14 +26,18 @@ class FareRoute {
 }
 
 final adminFaresProvider = StreamProvider<List<TransitFare>>(
-  (ref) => ref.watch(firestoreTransitServiceProvider).watchFares(),
+  (ref) => logTransitFareStream(
+    ref.watch(firestoreTransitServiceProvider).watchFares(),
+  ),
+);
+
+final passengerTransitFaresProvider = StreamProvider<List<TransitFare>>(
+  (ref) => _passengerFareStream(ref.watch(firestoreTransitServiceProvider)),
 );
 
 final passengerFaresProvider =
     StreamProvider.family<List<TransitFare>, FareRoute>((ref, route) {
-      return ref
-          .watch(firestoreTransitServiceProvider)
-          .watchFares()
+      return _passengerFareStream(ref.watch(firestoreTransitServiceProvider))
           .map(
             (fares) => fares
                 .where(
@@ -41,3 +48,54 @@ final passengerFaresProvider =
                 .toList(growable: false),
           );
     });
+
+Stream<List<TransitFare>> _passengerFareStream(
+  TransitFirestoreSource service,
+) async* {
+  try {
+    await for (final snapshot in service.watchFareSnapshots()) {
+      if (snapshot.isFromCache && snapshot.fares.isEmpty) {
+        yield await _loadBundledFares();
+      } else {
+        yield snapshot.fares;
+      }
+    }
+  } on FirebaseException catch (error) {
+    if (!const {
+      'unavailable',
+      'deadline-exceeded',
+      'network-request-failed',
+    }.contains(error.code)) {
+      rethrow;
+    }
+    yield await _loadBundledFares();
+  }
+}
+
+Future<List<TransitFare>> _loadBundledFares() async {
+  final source = await FinalAssetTransitDataSource().load();
+  final plan = buildFareMigrationPlan(source);
+  if (plan.skippedTrips.isNotEmpty) {
+    throw StateError(
+      'Bundled fares contain ${plan.skippedTrips.length} unmappable trips: '
+      '${plan.skippedTrips.first}',
+    );
+  }
+  return plan.documents.entries
+      .map(
+        (entry) => TransitFare.fromFirestore(
+          entry.key,
+          Map<String, dynamic>.from(entry.value),
+          isFromCache: true,
+        ),
+      )
+      .toList(growable: false);
+}
+
+Stream<T> logTransitFareStream<T>(Stream<T> stream) async* {
+  try {
+    yield* stream;
+  } on Object catch (_) {
+    rethrow;
+  }
+}

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,35 +40,24 @@ class TripsApiService {
 
   Future<List<TransitStation>> getStations() async {
     final uri = Uri.parse(stationsUrl);
-    debugPrint('Loading stations from $uri');
 
     final http.Response response;
     try {
       response = await _client
           .get(uri, headers: const {'Accept': 'application/json'})
           .timeout(stationsTimeout);
-    } on TimeoutException catch (error, stackTrace) {
-      debugPrint(
-        'Loading stations from $uri timed out after '
-        '${stationsTimeout.inSeconds}s: $error\n$stackTrace',
-      );
+    } on TimeoutException catch (_) {
       throw ApiException(
         'The station server at $uri took longer than '
         '${stationsTimeout.inSeconds} seconds to answer',
       );
-    } on SocketException catch (error, stackTrace) {
-      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+    } on SocketException catch (_) {
       throw ApiException('Could not reach the station server at $uri');
-    } on http.ClientException catch (error, stackTrace) {
-      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+    } on http.ClientException catch (_) {
       throw ApiException('The station request to $uri failed');
     }
 
     if (response.statusCode != 200) {
-      debugPrint(
-        'Loading stations from $uri failed with HTTP '
-        '${response.statusCode}: ${response.body}',
-      );
       throw ApiException(
         'The station server at $uri returned HTTP ${response.statusCode}',
         statusCode: response.statusCode,
@@ -97,16 +85,14 @@ class TripsApiService {
         station['name_ar'] ??= name;
         final parsed = TransitStation.fromJson(station);
         if (stationsById.containsKey(parsed.id)) {
-          debugPrint('Ignoring duplicate station id "${parsed.id}" from $uri');
           continue;
         }
         stationsById[parsed.id] = parsed;
       }
       final stations = stationsById.values.toList(growable: false);
-      debugPrint('Loaded ${stations.length} stations from $uri');
+
       return stations;
-    } on Object catch (error, stackTrace) {
-      debugPrint('Loading stations from $uri failed: $error\n$stackTrace');
+    } on Object catch (_) {
       rethrow;
     }
   }
@@ -123,29 +109,21 @@ class TripsApiService {
       response = await _client
           .get(uri, headers: const {'Accept': 'application/json'})
           .timeout(_timeout);
-    } on TimeoutException catch (error, stackTrace) {
-      debugPrint(
-        'GET $uri timed out after ${_timeout.inSeconds}s: $error\n$stackTrace',
-      );
+    } on TimeoutException catch (_) {
       final cached = await _readCachedTrips(fromCode, toCode);
       if (cached != null) return cached;
       throw const ApiException('The trips server took too long to answer');
-    } on SocketException catch (error, stackTrace) {
-      debugPrint('GET $uri could not reach the server: $error\n$stackTrace');
+    } on SocketException catch (_) {
       final cached = await _readCachedTrips(fromCode, toCode);
       if (cached != null) return cached;
       throw const ApiException('Could not reach the trips server');
-    } on http.ClientException catch (error, stackTrace) {
-      debugPrint('GET $uri failed: $error\n$stackTrace');
+    } on http.ClientException catch (_) {
       final cached = await _readCachedTrips(fromCode, toCode);
       if (cached != null) return cached;
       throw const ApiException('The trips request failed');
     }
 
     if (response.statusCode != 200) {
-      debugPrint(
-        'GET $uri returned HTTP ${response.statusCode}: ${response.body}',
-      );
       final error = ApiException(
         'Unexpected answer from the trips server',
         statusCode: response.statusCode,

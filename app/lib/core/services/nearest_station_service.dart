@@ -86,7 +86,8 @@ class NearestStationService {
             maxDistanceMeters == null ||
             result.distanceMeters <= maxDistanceMeters,
       );
-      final enoughInsideRadius = ranked
+      final enoughInsideRadius =
+          ranked
               .where((result) => result.distanceMeters <= searchRadius)
               .length >=
           limit;
@@ -94,10 +95,7 @@ class NearestStationService {
           searchRadius >= (maxDistanceMeters ?? _maximumRadiusMeters)) {
         return withinRadius.take(limit).toList();
       }
-      radius = math.min(
-        radius * 2,
-        maxDistanceMeters ?? _maximumRadiusMeters,
-      );
+      radius = math.min(radius * 2, maxDistanceMeters ?? _maximumRadiusMeters);
     }
   }
 

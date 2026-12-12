@@ -113,8 +113,7 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
       if (!opened && mounted) {
         _showMessage(context.l10n.locationDenied);
       }
-    } on PlatformException catch (error, stackTrace) {
-      debugPrint('Opening location settings failed: $error\n$stackTrace');
+    } on PlatformException catch (_) {
       if (mounted) _showMessage(context.l10n.locationDenied);
     }
   }
@@ -610,10 +609,10 @@ class _MeetingPointScreenState extends ConsumerState<MeetingPointScreen> {
     final l10n = context.l10n;
     return stations.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) => Column(
+      error: (_, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(error.toString(), style: context.text.bodyMedium),
+          Text(l10n.errorBody, style: context.text.bodyMedium),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(

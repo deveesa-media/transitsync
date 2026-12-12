@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 const _egyptTransitSeedChunkSize = 300;
-const _egyptTransitModes = {'train', 'metro', 'tram', 'bus'};
+const _egyptTransitModes = {'train', 'metro', 'monorail', 'lrt', 'brt'};
 const estimatedScheduleTemplates = <String, String>{
   'train': 'قطار كل ساعة تقريباً (تقديري، غير حي)',
   'metro': 'كل 4 دقائق تقريباً من 05:00 إلى 01:00 (تقديري، غير حي)',

@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 
 import '../core/utils/arabic_normalize.dart';
 
@@ -308,7 +307,6 @@ class FirestoreAdminService {
   }
 
   String? _normalizeStationId(String stationId, {required String operation}) {
-    debugPrint('Station ID input for $operation: $stationId');
     final trimmed = stationId.trim();
     final normalized = trimmed.replaceFirst(RegExp(r'^[./]+'), '');
     if (normalized.isEmpty ||
@@ -316,15 +314,10 @@ class FirestoreAdminService {
         normalized.contains('/') ||
         normalized.contains(RegExp(r'\s')) ||
         normalized.startsWith('.')) {
-      debugPrint(
-        'Skipping $operation for invalid station ID: ${stationId.trim()}.',
-      );
       return null;
     }
 
-    if (normalized != stationId) {
-      debugPrint('Normalized station ID for $operation.');
-    }
+    if (normalized != stationId) {}
     return normalized;
   }
 
@@ -337,8 +330,7 @@ class FirestoreAdminService {
         for (final document in snapshot.docs) {
           try {
             stations.add(AdminStationRecord.fromDocument(document));
-          } on Object catch (error) {
-            debugPrint('Skipping malformed stations/${document.id}: $error');
+          } on Object catch (_) {
             continue;
           }
         }
@@ -474,17 +466,14 @@ class FirestoreAdminService {
     final reference = stationId == null
         ? stations.doc()
         : stations.doc(stationId);
-    debugPrint(
-      'saveStation Firestore document ID: ${reference.id}; '
-      'incoming ID: ${existingId ?? '(generated)'}.',
-    );
+
     await reference.set(station.toFirestore(), SetOptions(merge: true));
   }
 
   Future<void> deleteStation(String id) async {
     final stationId = _normalizeStationId(id, operation: 'delete');
     if (stationId == null) return;
-    debugPrint('deleteStation Firestore document ID: $stationId.');
+
     await _firestore.collection('stations').doc(stationId).delete();
   }
 

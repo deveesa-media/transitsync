@@ -243,8 +243,7 @@ class NotificationService {
 
   static AppLocalizations _localizations(SharedPreferences preferences) {
     final languageCode = preferences.getString(_languagePreferenceKey);
-    final supportedLanguage =
-        const {'ar', 'en', 'fr', 'de'}.contains(languageCode)
+    final supportedLanguage = const {'ar', 'en'}.contains(languageCode)
         ? languageCode!
         : 'ar';
     return lookupAppLocalizations(Locale(supportedLanguage));
@@ -304,8 +303,7 @@ void notificationTaskDispatcher() {
       );
       await NotificationService.checkLocalFeedbackAlerts(preferences);
       return true;
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Background transit alerts failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       return false;
     }
   });

@@ -11,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('map picker shows a station name in the active locale', (
+  testWidgets('map picker hides a station name unavailable in the locale', (
     tester,
   ) async {
     const station = Station(
@@ -37,11 +37,12 @@ void main() {
     );
     await tester.pump();
 
-    await tester.enterText(find.byType(TextField), 'القاهرة');
+    await tester.enterText(find.byType(TextField), 'Cairo');
     await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cairo'), findsOneWidget);
+    expect(find.text('القاهرة'), findsNothing);
+    expect(find.text('Place not found.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

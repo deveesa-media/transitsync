@@ -25,6 +25,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -476,6 +477,58 @@ void main() {
     expect(service.savedFare?['changedBy'], 'test-admin');
   });
 
+  testWidgets('demo mode displays Firestore prices without edit controls', (
+    tester,
+  ) async {
+    final fare = TransitFare(
+      id: 'fare-demo',
+      fromGovernorateId: 'minya',
+      toGovernorateId: 'cairo',
+      fromNameAr: 'المنيا',
+      toNameAr: 'القاهرة',
+      mode: 'train',
+      grade: 'First',
+      price: 42,
+      fareDate: DateTime.utc(2026, 12, 1),
+      sourceUrl: 'https://example.com/fare',
+      updatedBy: 'admin',
+      updatedAt: DateTime.utc(2026, 12, 1),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        firestoreTransitServiceProvider.overrideWithValue(
+          _FakeTransitFirestoreSource(fare),
+        ),
+        adminFaresProvider.overrideWith((ref) => Stream.value([fare])),
+      ],
+    );
+    container.read(adminDemoModeProvider.notifier).enterDemoMode();
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: appSupportedLocales,
+          home: Scaffold(body: PricesScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('42.00'), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('admin_add_price')), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('admin_price_inline_fare-demo')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('admin_price_edit_fare-demo')),
+      findsNothing,
+    );
+  });
+
   testWidgets('fares screen creates a fare and refreshes from backend', (
     tester,
   ) async {
@@ -666,6 +719,51 @@ void main() {
     expect(find.byKey(const Key('admin_login_email')), findsOneWidget);
     expect(find.byKey(const Key('admin_login_password')), findsOneWidget);
     expect(find.byKey(const Key('admin_login_api_token')), findsNothing);
+  });
+
+  testWidgets('demo admin replaces the login route without changing auth', (
+    tester,
+  ) async {
+    final router = GoRouter(
+      initialLocation: '/login',
+      routes: [
+        GoRoute(
+          path: '/login',
+          builder: (context, state) => const LoginScreen(),
+        ),
+        GoRoute(
+          path: '/overview',
+          builder: (context, state) =>
+              const Scaffold(body: Text('Demo destination')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    final container = ProviderContainer(
+      overrides: [
+        adminFirebaseInitializationProvider.overrideWithValue(
+          const AsyncData<void>(null),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('admin_login_email')), findsOneWidget);
+    expect(find.byKey(const Key('admin_login_password')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('admin_demo_login')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Demo destination'), findsOneWidget);
+    expect(container.read(adminDemoModeProvider), isTrue);
+    expect(container.read(adminAuthProvider), isFalse);
   });
 
   testWidgets('admin login waits for Firebase initialization', (tester) async {

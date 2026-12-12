@@ -67,7 +67,7 @@ void main() {
     });
     final service = TripsApiService(
       client: client,
-      baseUrl: 'http://192.168.1.8:8000',
+      baseUrl: 'http://127.0.0.1:8000',
     );
 
     final stations = await service.getStations();
@@ -90,7 +90,7 @@ void main() {
     });
     final service = TripsApiService(
       client: client,
-      baseUrl: 'http://192.168.1.8:8000',
+      baseUrl: 'http://127.0.0.1:8000',
       stationsTimeout: const Duration(milliseconds: 1),
     );
 
@@ -100,7 +100,7 @@ void main() {
         isA<ApiException>().having(
           (ApiException error) => error.message,
           'message',
-          contains('http://192.168.1.8:8000/stations'),
+          contains('http://127.0.0.1:8000/stations'),
         ),
       ),
     );

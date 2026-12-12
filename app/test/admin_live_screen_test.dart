@@ -6,11 +6,15 @@ import 'package:app/admin/screens/admin_shell.dart';
 import 'package:app/admin/screens/overview_screen.dart';
 import 'package:app/admin/screens/reports_screen.dart';
 import 'package:app/admin/widgets/admin_page.dart';
+import 'package:app/core/models/admin_transit_report.dart';
 import 'package:app/core/models/admin_trip_feedback.dart';
+import 'package:app/core/models/passenger_rating.dart';
 import 'package:app/core/models/rating_record.dart';
 import 'package:app/core/providers/admin_live_provider.dart';
 import 'package:app/core/providers/admin_ratings_provider.dart';
+import 'package:app/core/providers/firestore_transit_reports_provider.dart';
 import 'package:app/core/providers/firestore_trip_feedback_provider.dart';
+import 'package:app/core/providers/passenger_rating_provider.dart';
 import 'package:app/core/providers/settings_provider.dart';
 import 'package:app/admin/firestore_admin_provider.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
@@ -34,6 +38,59 @@ void main() {
     stations: [],
     missingCoordinates: [],
   );
+
+  testWidgets('Admin reports screen receives new Firestore reports live', (
+    tester,
+  ) async {
+    final reports = StreamController<List<AdminTransitReport>>();
+    addTearDown(reports.close);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          firestoreTransitReportsProvider.overrideWith((ref) => reports.stream),
+        ],
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ReportsScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final now = DateTime.utc(2026, 12, 1, 10);
+    reports.add([
+      AdminTransitReport(
+        id: 'report-1',
+        reportType: 'delay',
+        scheduleId: 'schedule-1',
+        delayMinutes: 10,
+        submittedAt: now,
+      ),
+    ]);
+    await tester.pump();
+    expect(find.text('schedule-1'), findsOneWidget);
+
+    reports.add([
+      AdminTransitReport(
+        id: 'report-1',
+        reportType: 'delay',
+        scheduleId: 'schedule-1',
+        delayMinutes: 10,
+        submittedAt: now,
+      ),
+      AdminTransitReport(
+        id: 'report-2',
+        reportType: 'arrival',
+        scheduleId: 'schedule-2',
+        submittedAt: now,
+      ),
+    ]);
+    await tester.pump();
+    expect(find.text('schedule-2'), findsOneWidget);
+  });
 
   testWidgets('shows live report updates with a red new badge and note', (
     tester,
@@ -203,12 +260,57 @@ void main() {
     );
   });
 
+  testWidgets('Passenger Firestore rating appears in the Admin ratings list', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final rating = PassengerRating(
+      id: 'passenger-demo-rating',
+      from: 'Minya',
+      to: 'Cairo',
+      stars: 5,
+      note: 'Test rating',
+      createdAt: DateTime.utc(2026, 11, 30, 12),
+      userId: 'demo',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          adminTransitCatalogProvider.overrideWith((ref) async => catalog),
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          adminLiveServerConfiguredProvider.overrideWith((ref) => false),
+          adminPassengerRatingsProvider.overrideWith(
+            (ref) => Stream.value([rating]),
+          ),
+          firestoreTripFeedbackProvider.overrideWith(
+            (ref) => Stream.value(<AdminTripFeedback>[]),
+          ),
+        ],
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: OverviewScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ratings'), findsOneWidget);
+    expect(find.text('Minya → Cairo'), findsOneWidget);
+    expect(find.text('Test rating'), findsOneWidget);
+    expect(find.text('Passenger: demo'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('unconfigured live server shows a neutral disabled notice', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    const disabledMessage = 'التحديثات الحية غير مفعّلة حاليا.';
 
     await tester.pumpWidget(
       ProviderScope(
@@ -227,6 +329,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final disabledMessage = AppLocalizations.of(
+      tester.element(find.byType(OverviewScreen)),
+    ).adminLiveUpdatesDisabled;
     final overviewNotices = find.text(disabledMessage);
     expect(overviewNotices, findsNWidgets(2));
     for (var index = 0; index < 2; index++) {
@@ -251,7 +356,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text(disabledMessage), findsOneWidget);
+    final reportsUnavailableMessage = AppLocalizations.of(
+      tester.element(find.byType(ReportsScreen)),
+    ).adminLiveFeedUnavailable;
+    expect(find.text(reportsUnavailableMessage), findsOneWidget);
   });
 
   testWidgets('admin scroll viewport spans the screen and uses a thin thumb', (

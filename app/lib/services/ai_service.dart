@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../config.dart';
+import '../core/data/transit_report_store.dart';
 import '../core/models/transit_data.dart';
 import '../core/services/location_service.dart';
 import '../core/services/nearest_station_service.dart';
@@ -270,22 +271,26 @@ class AiService {
     this.timeout = const Duration(seconds: 15),
     Future<LatLng> Function()? currentLocation,
     Future<TransitDataset> Function()? loadTransitDataset,
+    TransitReportStore? reportStore,
   }) : _client = client ?? http.Client(),
        _tripsBaseUri = tripsBaseUri ?? Uri.parse(getBaseUrl()),
        _currentLocation = currentLocation ?? LocationService().currentLocation,
-       _loadTransitDataset = loadTransitDataset ?? StationService().load;
+       _loadTransitDataset = loadTransitDataset ?? StationService().load,
+       _reportStore = reportStore ?? FirebaseTransitReportStore();
 
   final http.Client _client;
   final Uri _tripsBaseUri;
   final Duration timeout;
   final Future<LatLng> Function() _currentLocation;
   final Future<TransitDataset> Function() _loadTransitDataset;
+  final TransitReportStore _reportStore;
 
   Future<void> reportActualArrival({
     required String scheduleId,
     DateTime? actualArrivalAt,
   }) async {
     await _submitReport(scheduleId, {
+      'report_type': 'arrival',
       'actual_arrival_at': (actualArrivalAt ?? DateTime.now())
           .toUtc()
           .toIso8601String(),
@@ -322,37 +327,21 @@ class AiService {
       throw ArgumentError.value(scheduleId, 'scheduleId', 'must not be empty');
     }
 
-    final uri = _tripsBaseUri.resolve('/api/ai/report');
-    final http.Response response;
     try {
-      response = await _client
-          .post(
-            uri,
-            headers: const {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: jsonEncode({'schedule_id': scheduleId, ...report}),
-          )
-          .timeout(timeout);
-    } on TimeoutException {
-      throw const AiServiceException(
-        'The report could not be sent because the server timed out.',
+      final actualArrival = report['actual_arrival_at'];
+      await _reportStore.submit(
+        scheduleId: scheduleId,
+        reportType: report['report_type'] as String,
+        delayMinutes: report['delay_minutes'] as int?,
+        actualArrivalAt: actualArrival is String
+            ? DateTime.parse(actualArrival)
+            : null,
+        note: report['note'] as String?,
       );
-    } on http.ClientException {
-      throw const AiServiceException(
-        'The report could not be sent while offline.',
-      );
-    }
-
-    if (response.statusCode != 201) {
+    } on TransitReportSubmissionException catch (error) {
       throw AiServiceException(
-        'AI report API returned ${response.statusCode}: ${response.body}',
+        'Firestore report submission failed: ${error.code}',
       );
-    }
-    final decoded = jsonDecode(response.body);
-    if (decoded is! Map<String, dynamic> || decoded['status'] != 'stored') {
-      throw const FormatException('Invalid arrival report response');
     }
   }
 
@@ -478,6 +467,16 @@ class AiService {
     final originStation = from;
     final destinationStation = to;
 
+    if (!_tripsBaseUri.hasAuthority) {
+      return _unavailableRoute(
+        originStation,
+        destinationStation,
+        isEnglish
+            ? 'Live schedules are unavailable without an online transit service.'
+            : 'المواعيد المباشرة غير متاحة دون خدمة نقل متصلة.',
+      );
+    }
+
     try {
       final queryParameters = <String, String>{
         'from': originStation,
@@ -506,10 +505,7 @@ class AiService {
       String? recommendationReason;
       if (recommendation != null) {
         if (recommendation is! Map<String, dynamic> ||
-            !{
-              'train',
-              'bus',
-            }.contains(recommendation['transport_type']) ||
+            !{'train', 'bus'}.contains(recommendation['transport_type']) ||
             recommendation['reason'] is! String) {
           throw const FormatException('Invalid transport recommendation');
         }

@@ -47,7 +47,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportTrain => 'Train';
 
   @override
-  String get transportBus => 'Bus';
+  String get transportMetro => 'Metro';
 
   @override
   String transportCompareFare(String amount, String currency) {
@@ -73,12 +73,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get transportCompareReason =>
       'Lowest verified fare with a verified schedule';
-
-  @override
-  String get stationBusName => 'Bus station';
-
-  @override
-  String get stationTramName => 'Tram station';
 
   @override
   String get stationMetroName => 'Metro station';
@@ -175,9 +169,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mapFilterTram => 'Tram';
-
-  @override
   String mapNoStationsForType(String mode, String city) {
     return 'No $mode stations in $city.';
   }
@@ -207,8 +198,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorTitle => 'Something went wrong';
 
   @override
-  String get errorBody =>
-      'Please check your internet connection and try again.';
+  String get errorBody => 'Could not load this data. Please try again.';
 
   @override
   String get tripsServerUnavailable =>
@@ -223,11 +213,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retryStations => 'Try again';
-
-  @override
-  String stationsConnectionFailed(String url) {
-    return 'Can\'t reach the server at $url. Make sure your computer and phone are on the same Wi-Fi and the backend is running.';
-  }
 
   @override
   String stationsLoadedCount(int count) {
@@ -372,6 +357,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paretoGreenest => 'Greenest';
 
   @override
+  String get paretoFastAndCheap => 'Fast and cheap';
+
+  @override
+  String aiChatPreferenceLabel(String preference) {
+    return 'Preference: $preference';
+  }
+
+  @override
+  String resultsRouteSemantics(String category, String duration) {
+    return 'Route result, $category, $duration';
+  }
+
+  @override
+  String resultsRouteDuration(String minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String resultsPredictedEta(String minutes) {
+    return 'Predicted: $minutes minutes based on your trip history';
+  }
+
+  @override
   String get paretoFewestTransfers => 'Fewest transfers';
 
   @override
@@ -387,6 +395,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String journeyTotalPrice(String price) {
     return 'Total price: EGP $price';
   }
+
+  @override
+  String get journeyPriceUpdated => 'Price updated';
 
   @override
   String get journeyOfflinePrice => 'Offline FINAL price';
@@ -531,9 +542,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeMetro => 'Metro';
 
   @override
-  String get modeBus => 'Bus';
-
-  @override
   String get modeWalk => 'Walk';
 
   @override
@@ -574,6 +582,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSystem => 'Phone language';
+
+  @override
+  String get languageOptionArabic => 'Arabic';
+
+  @override
+  String get languageOptionEnglish => 'English';
+
+  @override
+  String get languageOptionFrench => 'French';
+
+  @override
+  String get languageOptionGerman => 'German';
+
+  @override
+  String get languageOptionItalian => 'Italian';
 
   @override
   String get largeText => 'Large text';
@@ -1052,12 +1075,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No verified timetable data is available yet, so trip results cannot be displayed.';
 
   @override
-  String get modeTram => 'Tram';
-
-  @override
-  String get modeFerry => 'Ferry';
-
-  @override
   String get onboardingTitle => 'Set up TransitSync';
 
   @override
@@ -1189,9 +1206,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'Run setup again';
-
-  @override
-  String get debugResetOnboardingShowLogs => 'Reset Onboarding + Show Logs';
 
   @override
   String get offlineBannerText => 'You’re offline. Using saved transit data.';
@@ -2242,6 +2256,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminRatingsTitle => 'Trip ratings';
+
+  @override
+  String get adminPassengerRatingsTitle => 'Ratings';
 
   @override
   String get adminRatingsEmpty => 'No trip ratings have been submitted yet.';
@@ -3309,7 +3326,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminUrbanLongitudeOptional => 'Longitude (optional)';
 
   @override
-  String get adminUrbanTimeFormat => 'HH:MM';
+  String get adminUrbanTimeFormat => '14:30';
+
+  @override
+  String get adminDemoLoginLabel => 'Demo Admin - No Login Needed';
 
   @override
   String get adminMetroPreviewLoadError =>
@@ -3445,14 +3465,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminMetroStationUnverifiedEstimate => 'Unverified - estimated';
 
   @override
-  String get adminMetroLineOneRoute => 'Line 1 - حلوان - المرج الجديدة';
+  String get adminMetroLineOneRoute => 'Line 1 - Helwan - New Marg';
 
   @override
-  String get adminMetroLineTwoRoute => 'Line 2 - شبرا الخيمة - المنيب';
+  String get adminMetroLineTwoRoute => 'Line 2 - Shubra El-Kheima - El-Mounib';
 
   @override
   String get adminMetroLineThreeRoute =>
-      'Line 3 - عدلي منصور - جامعة القاهرة / الكيت كات';
+      'Line 3 - Adly Mansour - Cairo University / Kit Kat';
 
   @override
   String adminMetroLineTitle(Object count, Object route) {
@@ -3461,7 +3481,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminMetroLineThreeBranches =>
-      'Rod El-Farag branch: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nCairo University branch: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.';
+      'Rod El-Farag branch: Kit Kat, Sudan, Imbaba, El Bohy, Arab El Qawmia, Ring Road, Rod El-Farag.\nCairo University branch: Kit Kat, Tewfikeya, Wadi El Nile, League of Arab States, Bolak El Dakrour, Cairo University.';
 
   @override
   String adminMetroJourneySummary(
@@ -3910,7 +3930,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'These times come from historical schedules and may differ from today\'s timetable.';
 
   @override
-  String get aiChatStartRequired => 'Enter the starting city and destination.';
+  String get aiChatStartRequired => 'Please select From and To';
 
   @override
   String get aiChatTitle => 'Trip assistant';
@@ -4318,5 +4338,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeElectricTrain => 'Electric train';
 
   @override
-  String get modeBrt => 'Bus rapid transit';
+  String get modeBrt => 'BRT';
+
+  @override
+  String get offlinePlanTrainJourney => 'Plan a train journey';
+
+  @override
+  String get offlineBundledDataDescription =>
+      'Search uses the bundled FINAL dataset offline.';
+
+  @override
+  String get offlineTotalLabel => 'TOTAL';
+
+  @override
+  String offlineLegLabel(int index) {
+    return 'Leg $index · Train';
+  }
+
+  @override
+  String get offlineVerifiedStationLocations => 'Verified station locations';
+
+  @override
+  String offlineCoordinatePlotSummary(int count) {
+    return 'Offline coordinate plot · $count verified locations';
+  }
+
+  @override
+  String offlineVerifiedCoordinatesCount(int count) {
+    return 'Stations with verified coordinates ($count)';
+  }
+
+  @override
+  String offlineMissingCoordinatesCount(int count) {
+    return 'Locations to add manually ($count)';
+  }
+
+  @override
+  String get offlineLocationPending => 'Location to be added manually';
+
+  @override
+  String get offlineDemoTitle => 'Minya–Alexandria demo';
+
+  @override
+  String get offlineDemoButton => 'Demo: Minya → Alexandria';
+
+  @override
+  String offlineDemoLoadError(String error) {
+    return 'Could not load the demo: $error';
+  }
+
+  @override
+  String get offlineDemoTotalRoute => 'TOTAL = Minya–Cairo + Cairo–Alexandria';
+
+  @override
+  String offlineLoadError(String message) {
+    return 'Unable to load the offline transit master: $message';
+  }
 }

@@ -8,6 +8,7 @@ import '../../core/theme/app_button.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/app_map.dart';
 import '../../core/widgets/app_field_shadow.dart';
+import '../../core/widgets/station_name_label.dart';
 import '../../core/widgets/transit_app_bar.dart';
 import '../../theme/app_theme.dart';
 
@@ -50,20 +51,21 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
     try {
       final stations = await ref.read(localNearbyStationsProvider.future);
       if (!mounted) return;
-      final station = stations
-          .where(
-            (station) =>
-                station.hasCoordinates &&
-                station.latitude >= 22 &&
-                station.latitude <= 31.5 &&
-                station.longitude >= 24 &&
-                station.longitude <= 36 &&
-                (station.name.values.values.any(
-                      (name) => name.toLowerCase().contains(query),
-                    ) ||
-                    station.governorateId.toLowerCase().contains(query)),
-          )
-          .firstOrNull;
+      final station = stations.where((station) {
+        final name = stationDisplayName(
+          context,
+          station.name.of(context.langCode),
+          fallbackName: station.name.of('en'),
+        );
+        return station.hasCoordinates &&
+            station.latitude >= 22 &&
+            station.latitude <= 31.5 &&
+            station.longitude >= 24 &&
+            station.longitude <= 36 &&
+            isUsableStationName(name) &&
+            (name.toLowerCase().contains(query) ||
+                station.governorateId.toLowerCase().contains(query));
+      }).firstOrNull;
       if (station == null) {
         if (mounted) {
           ScaffoldMessenger.of(
@@ -73,17 +75,21 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
         return;
       }
       final point = LatLng(station.latitude, station.longitude);
+      final name = stationDisplayName(
+        context,
+        station.name.of(context.langCode),
+        fallbackName: station.name.of('en'),
+      );
       setState(() {
         _center = point;
-        _address = station.name.of(context.langCode);
+        _address = name;
       });
       await AppMapControllerStore.instance.moveTo(
         latitude: point.latitude,
         longitude: point.longitude,
         zoom: 15,
       );
-    } on Exception catch (error, stackTrace) {
-      debugPrint('Searching FINAL stations failed: $error\n$stackTrace');
+    } on Exception catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.mapPickerSearchFailure)),

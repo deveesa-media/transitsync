@@ -73,14 +73,11 @@ class StationRatingService {
       response = await _client
           .get(uri, headers: const {'Accept': 'application/json'})
           .timeout(timeout);
-    } on TimeoutException catch (error, stackTrace) {
-      debugPrint('Station ratings request timed out: $error\n$stackTrace');
+    } on TimeoutException catch (_) {
       rethrow;
-    } on SocketException catch (error, stackTrace) {
-      debugPrint('Station ratings API is unreachable: $error\n$stackTrace');
+    } on SocketException catch (_) {
       rethrow;
-    } on http.ClientException catch (error, stackTrace) {
-      debugPrint('Station ratings request failed: $error\n$stackTrace');
+    } on http.ClientException catch (_) {
       rethrow;
     }
     if (response.statusCode != 200) {

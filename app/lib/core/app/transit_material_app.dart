@@ -79,7 +79,7 @@ class TransitMaterialApp extends ConsumerWidget {
       scaffoldBackgroundColor: AppColors.scaffoldDark,
     );
     return MaterialApp.router(
-      title: 'TransitSync',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       theme: lightTheme,
@@ -130,9 +130,7 @@ class TransitMaterialApp extends ConsumerWidget {
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: overlayStyle,
-          child: showSplashOverlay
-              ? SplashOverlay(child: content)
-              : content,
+          child: showSplashOverlay ? SplashOverlay(child: content) : content,
         );
       },
     );

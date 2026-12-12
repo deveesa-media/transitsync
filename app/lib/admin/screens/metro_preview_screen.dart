@@ -42,10 +42,6 @@ class _MetroPreviewScreenState extends State<MetroPreviewScreen> {
     future: _sourceDataset,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        debugPrint(
-          'Loading the transit master for metro preview failed: '
-          '${snapshot.error}\n${snapshot.stackTrace}',
-        );
         return Scaffold(
           body: Center(child: Text(context.l10n.adminMetroPreviewLoadError)),
         );

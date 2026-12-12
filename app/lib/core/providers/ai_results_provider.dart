@@ -21,10 +21,9 @@ final transparencyServiceProvider = Provider<TransparencyService>(
   (ref) => TransparencyService(),
 );
 
-final sourceRecordCountsProvider = Provider<AsyncValue<List<SourceRecordCount>>>(
-  (ref) {
-    final dataset = ref.watch(transitDatasetProvider);
-    final service = ref.watch(transparencyServiceProvider);
-    return dataset.whenData(service.countTransitRecords);
-  },
-);
+final sourceRecordCountsProvider =
+    Provider<AsyncValue<List<SourceRecordCount>>>((ref) {
+      final dataset = ref.watch(transitDatasetProvider);
+      final service = ref.watch(transparencyServiceProvider);
+      return dataset.whenData(service.countTransitRecords);
+    });

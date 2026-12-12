@@ -59,9 +59,7 @@ void main() {
     return SharedPreferences.getInstance();
   }
 
-  testWidgets('map defaults to Egypt without a top banner', (
-    tester,
-  ) async {
+  testWidgets('map defaults to Egypt without a top banner', (tester) async {
     final preferences = await setupPreferences(
       initialValues: {'map.lastRegion': 'EG|unknown'},
     );
@@ -125,7 +123,9 @@ void main() {
     expect(
       tester.getRect(find.byKey(const ValueKey('map-frame'))).top,
       greaterThan(
-        tester.getRect(find.byKey(const ValueKey('map-station-card-frame'))).bottom,
+        tester
+            .getRect(find.byKey(const ValueKey('map-station-card-frame')))
+            .bottom,
       ),
     );
     expect(find.text(l10n.mapMeetingPointButton), findsOneWidget);
@@ -196,15 +196,11 @@ void main() {
     final map = tester.widget<AppMap>(find.byType(AppMap));
     expect(
       map.routes.any(
-        (route) =>
-            route.mode == 'meeting' && route.coordinates.length == 2,
+        (route) => route.mode == 'meeting' && route.coordinates.length == 2,
       ),
       isTrue,
     );
-    expect(
-      find.text(l10n.mapCompareDistance(distanceLabel)),
-      findsOneWidget,
-    );
+    expect(find.text(l10n.mapCompareDistance(distanceLabel)), findsOneWidget);
     expect(
       find.text(l10n.mapCompareWalkingTime(walkingMinutes)),
       findsOneWidget,
@@ -216,7 +212,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('map always offers all seven transport filters', (tester) async {
+  testWidgets('map offers only the five real transport filters', (
+    tester,
+  ) async {
     final preferences = await setupPreferences();
     await tester.pumpWidget(
       ProviderScope(
@@ -244,10 +242,11 @@ void main() {
       l10n.mapFilterMonorail,
       l10n.mapFilterBrt,
       l10n.mapFilterElectricTrain,
-      l10n.mapFilterTram,
     ]) {
       expect(find.text(label).evaluate(), isNotEmpty);
     }
+    expect(find.textContaining('tram'), findsNothing);
+    expect(find.textContaining('ترام'), findsNothing);
     final trainX = tester
         .getCenter(find.byKey(const ValueKey('map-filter-train')))
         .dx;

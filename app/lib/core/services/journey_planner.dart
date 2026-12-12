@@ -1,12 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../data/egypt_governorates.dart';
+import '../data/firestore_transit_service.dart' show TransitFare;
 import '../models/trip.dart';
 import '../models/transit_data.dart';
 import '../utils/arabic_normalize.dart';
@@ -63,6 +62,21 @@ int? _journeyMinuteOfDay(String value) {
   if (!_isJourneyClock(value)) return null;
   final parts = value.split(':');
   return int.parse(parts[0]) * 60 + int.parse(parts[1]);
+}
+
+String? _governorateId(String? value) {
+  if (value == null) return null;
+  final normalized = value.trim().toLowerCase();
+  return egyptGovernorates
+      .where(
+        (governorate) =>
+            governorate.id.toLowerCase() == normalized ||
+            governorate.name.of('en').toLowerCase() == normalized ||
+            normalizeArabic(governorate.name.of('ar')) ==
+                normalizeArabic(value),
+      )
+      .firstOrNull
+      ?.id;
 }
 
 class JourneyRoute {
@@ -346,121 +360,203 @@ class JourneyPlanner {
       _fareMatrix?.quote(query.fromId, query.toId) ??
       _finalTripFareQuotes['${query.fromId}|${query.toId}'];
 
+  EffectiveJourneyPrice priceFromFares(
+    String routeId,
+    Iterable<TransitFare> fares,
+  ) {
+    final activeFares = fares.toList(growable: false);
+    final directFare = activeFares
+        .where((fare) => fare.id == routeId)
+        .firstOrNull;
+    if (directFare != null) {
+      return (
+        price: directFare.price,
+        isOverride: true,
+        isOffline: directFare.isFromCache,
+      );
+    }
+
+    final route = routes.where((item) => item.id == routeId).firstOrNull;
+    if (route == null) {
+      return (price: null, isOverride: false, isOffline: false);
+    }
+    final from = dataset.station(route.fromStationId);
+    final to = dataset.station(route.toStationId);
+    final fromGovernorateId = _governorateId(from?.governorate);
+    final toGovernorateId = _governorateId(to?.governorate);
+    if (fromGovernorateId == null || toGovernorateId == null) {
+      return (price: null, isOverride: false, isOffline: false);
+    }
+
+    final supportedModes = switch (route.mode) {
+      'monorail_lrt' => {'monorail', 'lrt', 'monorail_lrt'},
+      'bus_brt' => {'bus', 'brt', 'bus_brt'},
+      'tram_ferry' => {'tram', 'ferry', 'tram_ferry'},
+      _ => {route.mode},
+    };
+    final matchingFares = activeFares.where(
+      (fare) =>
+          fare.fromGovernorateId == fromGovernorateId &&
+          fare.toGovernorateId == toGovernorateId &&
+          supportedModes.contains(fare.mode),
+    );
+    final fare = matchingFares.isEmpty
+        ? null
+        : matchingFares.reduce(
+            (first, second) => first.price <= second.price ? first : second,
+          );
+    return (
+      price: fare?.price,
+      isOverride: fare != null,
+      isOffline: fare?.isFromCache ?? false,
+    );
+  }
+
+  JourneyFareQuote? fareQuoteFromFares(
+    TripQuery query,
+    Iterable<TransitFare> fares,
+  ) {
+    final from = dataset.station(query.fromId);
+    final to = dataset.station(query.toId);
+    final fromGovernorateId = _governorateId(from?.governorate);
+    final toGovernorateId = _governorateId(to?.governorate);
+    if (from == null ||
+        to == null ||
+        fromGovernorateId == null ||
+        toGovernorateId == null) {
+      return null;
+    }
+
+    double? firstClass;
+    double? secondClass;
+    for (final fare in fares) {
+      if (fare.fromGovernorateId != fromGovernorateId ||
+          fare.toGovernorateId != toGovernorateId ||
+          fare.mode != 'train') {
+        continue;
+      }
+      final grade = fare.grade.trim().toLowerCase();
+      if (grade.contains('first') || grade == 'ac1') {
+        firstClass = fare.price;
+      } else if (grade.contains('second') || grade == 'ac2') {
+        secondClass = fare.price;
+      }
+    }
+    if (firstClass == null && secondClass == null) return null;
+
+    return JourneyFareQuote(
+      legs: [
+        JourneyFareLeg(
+          fromStationId: from.id,
+          toStationId: to.id,
+          fromNameAr: from.nameAr,
+          fromNameEn: from.nameEn,
+          toNameAr: to.nameAr,
+          toNameEn: to.nameEn,
+          priceFirstEgp: firstClass,
+          priceSecondEgp: secondClass,
+          reason: 'Firestore fare record',
+        ),
+      ],
+      noDirectTrain: true,
+      reason: 'Firestore fare record',
+    );
+  }
+
   Future<EffectiveJourneyPrice> getEffectivePrice(
     String tripId,
     double? finalPrice, {
     @visibleForTesting FirebaseFirestore? firestore,
-    @visibleForTesting bool? isOnline,
   }) async {
     double? overridePrice;
     var isOffline = firestore == null && Firebase.apps.isEmpty;
 
     if (firestore != null || Firebase.apps.isNotEmpty) {
       try {
-        final online =
-            isOnline ??
-            (await Connectivity().checkConnectivity()).any(
-              (result) => result != ConnectivityResult.none,
-            );
-        if (!online) isOffline = true;
-        if (online) {
-          if (firestore == null) {
-            final auth = FirebaseAuth.instance;
-            if (auth.currentUser == null) {
-              await auth.signInAnonymously().timeout(
-                const Duration(seconds: 5),
-              );
-            }
-          }
+        final prices = (firestore ?? FirebaseFirestore.instance).collection(
+          'prices',
+        );
+        final tripDocument = await prices
+            .doc(tripId)
+            .get(const GetOptions(source: Source.serverAndCache))
+            .timeout(const Duration(seconds: 5));
+        isOffline = tripDocument.metadata.isFromCache;
+        final tripData = tripDocument.data();
+        final tripPrice = tripData?['price'];
+        if (tripDocument.exists &&
+            tripData?['is_deleted'] != true &&
+            tripPrice is num &&
+            tripPrice.isFinite &&
+            tripPrice >= 0) {
+          overridePrice = tripPrice.toDouble();
+        }
 
-          final prices = (firestore ?? FirebaseFirestore.instance).collection(
-            'prices',
-          );
-          final tripDocument = await prices
-              .doc(tripId)
-              .get(const GetOptions(source: Source.server))
-              .timeout(const Duration(seconds: 5));
-          final tripData = tripDocument.data();
-          final tripPrice = tripData?['price'];
-          if (tripDocument.exists &&
-              tripData?['is_deleted'] != true &&
-              tripPrice is num &&
-              tripPrice.isFinite &&
-              tripPrice >= 0) {
-            overridePrice = tripPrice.toDouble();
-          }
+        if (overridePrice == null) {
+          final route = routes.where((item) => item.id == tripId).firstOrNull;
+          final fromStation = route == null
+              ? null
+              : dataset.station(route.fromStationId);
+          final toStation = route == null
+              ? null
+              : dataset.station(route.toStationId);
+          final governorateIds = [fromStation, toStation].map((station) {
+            if (station == null) return null;
+            final name = station.governorate.trim();
+            return egyptGovernorates
+                .where(
+                  (governorate) =>
+                      governorate.id.toLowerCase() == name.toLowerCase() ||
+                      governorate.name.of('en').toLowerCase() ==
+                          name.toLowerCase() ||
+                      normalizeArabic(governorate.name.of('ar')) ==
+                          normalizeArabic(name),
+                )
+                .firstOrNull
+                ?.id;
+          }).toList();
 
-          if (overridePrice == null) {
-            final route = routes.where((item) => item.id == tripId).firstOrNull;
-            final fromStation = route == null
-                ? null
-                : dataset.station(route.fromStationId);
-            final toStation = route == null
-                ? null
-                : dataset.station(route.toStationId);
-            final governorateIds = [fromStation, toStation].map((station) {
-              if (station == null) return null;
-              final name = station.governorate.trim();
-              return egyptGovernorates
-                  .where(
-                    (governorate) =>
-                        governorate.id.toLowerCase() == name.toLowerCase() ||
-                        governorate.name.of('en').toLowerCase() ==
-                            name.toLowerCase() ||
-                        normalizeArabic(governorate.name.of('ar')) ==
-                            normalizeArabic(name),
-                  )
-                  .firstOrNull
-                  ?.id;
-            }).toList();
-
-            if (route != null &&
-                governorateIds.length == 2 &&
-                governorateIds[0] != null &&
-                governorateIds[1] != null) {
-              final matchingFares = await prices
-                  .where('from_governorate_id', isEqualTo: governorateIds[0])
-                  .where('to_governorate_id', isEqualTo: governorateIds[1])
-                  .get(const GetOptions(source: Source.server))
-                  .timeout(const Duration(seconds: 5));
-              final supportedModes = switch (route.mode) {
-                'monorail_lrt' => {'monorail', 'lrt', 'monorail_lrt'},
-                'bus_brt' => {'bus', 'brt', 'bus_brt'},
-                'tram_ferry' => {'tram', 'ferry', 'tram_ferry'},
-                _ => {route.mode},
-              };
-              for (final document in matchingFares.docs) {
-                final data = document.data();
-                final price = data['price'];
-                if (data['is_deleted'] == true ||
-                    !supportedModes.contains(data['mode']) ||
-                    price is! num ||
-                    !price.isFinite ||
-                    price < 0) {
-                  continue;
-                }
-                final fare = price.toDouble();
-                if (overridePrice == null || fare < overridePrice) {
-                  overridePrice = fare;
-                }
+          if (route != null &&
+              governorateIds.length == 2 &&
+              governorateIds[0] != null &&
+              governorateIds[1] != null) {
+            final matchingFares = await prices
+                .where('from_governorate_id', isEqualTo: governorateIds[0])
+                .where('to_governorate_id', isEqualTo: governorateIds[1])
+                .get(const GetOptions(source: Source.serverAndCache))
+                .timeout(const Duration(seconds: 5));
+            isOffline = matchingFares.metadata.isFromCache;
+            final supportedModes = switch (route.mode) {
+              'monorail_lrt' => {'monorail', 'lrt', 'monorail_lrt'},
+              'bus_brt' => {'bus', 'brt', 'bus_brt'},
+              'tram_ferry' => {'tram', 'ferry', 'tram_ferry'},
+              _ => {route.mode},
+            };
+            for (final document in matchingFares.docs) {
+              final data = document.data();
+              final price = data['price'];
+              if (data['is_deleted'] == true ||
+                  !supportedModes.contains(data['mode']) ||
+                  price is! num ||
+                  !price.isFinite ||
+                  price < 0) {
+                continue;
+              }
+              final fare = price.toDouble();
+              if (overridePrice == null || fare < overridePrice) {
+                overridePrice = fare;
               }
             }
           }
         }
-      } on Object catch (error, stackTrace) {
+      } on Object catch (_) {
         isOffline = true;
-        debugPrint('Firestore price lookup failed; using FINAL price: $error');
-        debugPrintStack(stackTrace: stackTrace);
       }
     }
 
     if (overridePrice != null) {
-      // ignore: avoid_print
-      print('Price source: Firestore override');
-      return (price: overridePrice, isOverride: true, isOffline: false);
+      return (price: overridePrice, isOverride: true, isOffline: isOffline);
     }
-    // ignore: avoid_print
-    print('Price source: FINAL fallback');
+
     return (price: finalPrice, isOverride: false, isOffline: isOffline);
   }
 
@@ -822,41 +918,6 @@ class JourneyPlanner {
       aStarAverageMilliseconds: aStarElapsedMilliseconds / iterations,
       sameOptimalCost: sameOptimalCost,
     );
-    final nodeImprovement = result.dijkstraMeanExpandedNodes == 0
-        ? null
-        : (result.dijkstraMeanExpandedNodes - result.aStarMeanExpandedNodes) /
-              result.dijkstraMeanExpandedNodes *
-              100;
-    final timeImprovement = result.dijkstraAverageMilliseconds == 0
-        ? null
-        : (result.dijkstraAverageMilliseconds -
-                  result.aStarAverageMilliseconds) /
-              result.dijkstraAverageMilliseconds *
-              100;
-    final nodeImprovementText = nodeImprovement == null
-        ? 'n/a'
-        : '${nodeImprovement.toStringAsFixed(2)}%';
-    final timeImprovementText = timeImprovement == null
-        ? 'n/a'
-        : '${timeImprovement.toStringAsFixed(2)}%';
-    // ignore: avoid_print
-    print('Algorithm | Mean nodes expanded | Mean time (ms)');
-    // ignore: avoid_print
-    print(
-      'Dijkstra | ${result.dijkstraMeanExpandedNodes.toStringAsFixed(2)} | '
-      '${result.dijkstraAverageMilliseconds.toStringAsFixed(3)}',
-    );
-    // ignore: avoid_print
-    print(
-      'A_ | ${result.aStarMeanExpandedNodes.toStringAsFixed(2)} | '
-      '${result.aStarAverageMilliseconds.toStringAsFixed(3)}',
-    );
-    // ignore: avoid_print
-    print(
-      'Improvement | nodes: $nodeImprovementText | time: $timeImprovementText',
-    );
-    // ignore: avoid_print
-    print('Optimal cost: ${result.sameOptimalCost ? 'PASS' : 'FAIL'}');
     if (!result.sameOptimalCost) {
       throw StateError('A* optimal cost does not match Dijkstra.');
     }
@@ -871,8 +932,6 @@ class JourneyPlanner {
       (station) => station.nameAr == 'المنيا',
     );
     final result = benchmarkAStarVsDijkstra(origin.id, destination.id, '09:00');
-    // ignore: avoid_print
-    print('Benchmark needs real device, emulator numbers not reliable');
     return result;
   }
 
@@ -1826,9 +1885,6 @@ List<JourneyRoute> _firestoreJourneyRoutes(
     final first = stations[from];
     final second = stations[to];
     if (first == null || second == null) {
-      debugPrint(
-        'Ignoring Firestore route with unknown station IDs: $from -> $to',
-      );
       continue;
     }
     final rawPrice = document['price_egp'] ?? document['price'];
@@ -1868,10 +1924,6 @@ List<JourneyRoute> _firestoreJourneyRoutes(
         sourceUri == null ||
         sourceUri.scheme != 'https' ||
         !sourceUri.hasAuthority) {
-      debugPrint(
-        'Ignoring incomplete or unverified Firestore route: '
-        '${document['document_id'] ?? document['id'] ?? 'unknown'}',
-      );
       continue;
     }
     result.add(
@@ -1898,7 +1950,8 @@ String? _journeyMode(Object? value) => switch (value) {
   'train' || 'rail' => 'train',
   'metro' || 'subway' => 'metro',
   'lrt' || 'electric_train' || 'monorail' => 'monorail_lrt',
-  'brt' || 'bus' || 'cta' => 'bus_brt',
-  'tram' || 'ferry' => 'tram_ferry',
+  'brt' => 'bus_brt',
+  'bus' => 'metro',
+  'cta' || 'tram' || 'ferry' || 'tram_ferry' => null,
   _ => null,
 };

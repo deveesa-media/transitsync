@@ -155,13 +155,13 @@ void main() {
             (ref) async => homeDataset.stations.take(5).toList(),
           ),
           passengerTransportModeSettingsProvider.overrideWith(
-            (ref) async => [
+            (ref) => Stream.value([
               TransportModeSettings(
                 transportType: TransportType.train,
                 priceEgp: 15,
                 lastUpdated: DateTime(2026, 12, 3),
               ),
-            ],
+            ]),
           ),
         ],
         child: MaterialApp(
@@ -236,13 +236,13 @@ void main() {
             (ref) async => homeDataset.stations.take(5).toList(),
           ),
           passengerTransportModeSettingsProvider.overrideWith(
-            (ref) async => [
+            (ref) => Stream.value([
               TransportModeSettings(
                 transportType: TransportType.train,
                 priceEgp: 15,
                 lastUpdated: DateTime(2026, 12, 3),
               ),
-            ],
+            ]),
           ),
         ],
         child: MaterialApp(
@@ -363,13 +363,13 @@ void main() {
             (ref) async => homeDataset.stations.take(5).toList(),
           ),
           passengerTransportModeSettingsProvider.overrideWith(
-            (ref) async => [
+            (ref) => Stream.value([
               TransportModeSettings(
                 transportType: TransportType.train,
                 priceEgp: 15,
                 lastUpdated: DateTime(2026, 12, 3),
               ),
-            ],
+            ]),
           ),
         ],
         child: MaterialApp(

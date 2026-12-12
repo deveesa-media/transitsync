@@ -1,37 +1,14 @@
-import 'package:flutter/foundation.dart' show debugPrint;
 
-/// Build-time configuration. No secrets live here: values come from
-/// `--dart-define` flags, for example:
-/// `flutter run --dart-define=API_BASE_URL=https://api.example.com`
-/// `--dart-define=BACKEND_LAN_HOST=192.168.1.8`
+/// Optional API overrides. Passenger prices, stations, and reports use Firebase.
 abstract final class AppConfig {
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: '',
   );
-  static const String tripsApiBaseUrlOverride = String.fromEnvironment(
+  static const String tripsApiBaseUrl = String.fromEnvironment(
     'TRIPS_API_BASE_URL',
     defaultValue: '',
   );
-  static const String backendLanHost = String.fromEnvironment(
-    'BACKEND_LAN_HOST',
-    defaultValue: '192.168.1.8',
-  );
-  static const String aiBaseUrl = String.fromEnvironment(
-    'AI_BASE_URL',
-    defaultValue: 'http://$backendLanHost:8001',
-  );
-  static const String tripsApiBaseUrl = String.fromEnvironment(
-    'TRIPS_API_BASE_URL',
-    defaultValue: 'http://$backendLanHost:8000',
-  );
-
-  static void debugPrintConfiguration() {
-    debugPrint(
-      'TransitSync config: tripsApiBaseUrl=$tripsApiBaseUrl, '
-      'backendLanHost=$backendLanHost',
-    );
-  }
 
   static const int nearestStationLimit = 20;
   static const int nearbyStationCoverageWarningMeters = 10000;

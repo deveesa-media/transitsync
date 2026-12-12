@@ -38,6 +38,7 @@ class _AdminLayoutState extends ConsumerState<AdminLayout> {
     final strings = AdminStrings.of(context);
     final theme = Theme.of(context);
     final signedIn = ref.watch(adminAuthProvider);
+    final isDemoMode = ref.watch(adminDemoModeProvider);
     final adminName = signedIn
         ? ref.read(adminAuthProvider.notifier).currentAdminLabel
         : strings.title;
@@ -58,6 +59,7 @@ class _AdminLayoutState extends ConsumerState<AdminLayout> {
                     adminName,
                     isCompact: isCompact,
                     signedIn: signedIn,
+                    isDemoMode: isDemoMode,
                   ),
                   Expanded(
                     child: Row(
@@ -83,6 +85,7 @@ class _AdminLayoutState extends ConsumerState<AdminLayout> {
     String adminName, {
     required bool isCompact,
     required bool signedIn,
+    required bool isDemoMode,
   }) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -99,11 +102,11 @@ class _AdminLayoutState extends ConsumerState<AdminLayout> {
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: isCompact ? 96 : 240),
             child: Text(
-              strings.title,
+              AdminStrings.of(context).title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleLarge?.copyWith(
-                color: colors.onSurface,
+                color: isDemoMode ? const Color(0xFF16803C) : colors.onSurface,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),

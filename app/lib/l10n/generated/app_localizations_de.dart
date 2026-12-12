@@ -48,7 +48,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get transportTrain => 'Zug';
 
   @override
-  String get transportBus => 'Bus';
+  String get transportMetro => 'U-Bahn';
 
   @override
   String transportCompareFare(String amount, String currency) {
@@ -68,18 +68,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String transportCompareRecommendation(String mode, String reason) {
-    return '[AI] Empfehlung: $mode — $reason';
+    return '[KI] Empfehlung: $mode — $reason';
   }
 
   @override
   String get transportCompareReason =>
       'Niedrigster bestätigter Preis mit bestätigtem Fahrplan';
-
-  @override
-  String get stationBusName => 'Bushaltestelle';
-
-  @override
-  String get stationTramName => 'Straßenbahnhaltestelle';
 
   @override
   String get stationMetroName => 'U-Bahn-Station';
@@ -153,7 +147,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapRegionEgypt => 'Ägypten';
 
   @override
-  String get mapFilterMetro => 'Metro';
+  String get mapFilterMetro => 'U-Bahn';
 
   @override
   String get mapFilterTrain => 'Zug';
@@ -165,7 +159,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapFilterElectricTrain => 'Leichte Elektro-Bahn';
 
   @override
-  String get mapFilterBrt => 'BRT';
+  String get mapFilterBrt => 'Bus-Schnellverkehr';
 
   @override
   String get greaterCairo => 'Großraum Kairo';
@@ -174,9 +168,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String mapPartialStationsNotice(int count) {
     return '$count Stationen verfügbar — weitere folgen bald.';
   }
-
-  @override
-  String get mapFilterTram => 'Tram';
 
   @override
   String mapNoStationsForType(String mode, String city) {
@@ -224,11 +215,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get retryStations => 'Erneut versuchen';
-
-  @override
-  String stationsConnectionFailed(String url) {
-    return 'Der Server unter $url ist nicht erreichbar. Stelle sicher, dass Computer und Smartphone dasselbe WLAN verwenden und der Backend-Server läuft.';
-  }
 
   @override
   String stationsLoadedCount(int count) {
@@ -376,6 +362,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paretoGreenest => 'Umweltfreundlichste';
 
   @override
+  String get paretoFastAndCheap => 'Schnell und günstig';
+
+  @override
+  String aiChatPreferenceLabel(String preference) {
+    return 'Präferenz: $preference';
+  }
+
+  @override
+  String resultsRouteSemantics(String category, String duration) {
+    return 'Routenergebnis, $category, $duration';
+  }
+
+  @override
+  String resultsRouteDuration(String minutes) {
+    return '$minutes Minuten';
+  }
+
+  @override
+  String resultsPredictedEta(String minutes) {
+    return 'Prognose: $minutes Minuten basierend auf Ihrem Fahrtverlauf';
+  }
+
+  @override
   String get paretoFewestTransfers => 'Wenigste Umstiege';
 
   @override
@@ -392,6 +401,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String journeyTotalPrice(String price) {
     return 'Gesamtpreis: EGP $price';
   }
+
+  @override
+  String get journeyPriceUpdated => 'Preis aktualisiert';
 
   @override
   String get journeyOfflinePrice => 'FINAL-Preis offline';
@@ -533,10 +545,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get modeMetro => 'Metro';
-
-  @override
-  String get modeBus => 'Bus';
+  String get modeMetro => 'U-Bahn';
 
   @override
   String get modeWalk => 'Zu Fuß';
@@ -579,6 +588,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get languageSystem => 'Sprache des Geräts';
+
+  @override
+  String get languageOptionArabic => 'Arabisch';
+
+  @override
+  String get languageOptionEnglish => 'Englisch';
+
+  @override
+  String get languageOptionFrench => 'Französisch';
+
+  @override
+  String get languageOptionGerman => 'Deutsch';
+
+  @override
+  String get languageOptionItalian => 'Italienisch';
 
   @override
   String get largeText => 'Großer Text';
@@ -1062,12 +1086,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es sind noch keine überprüften Fahrplandaten verfügbar, daher können keine Fahrt-Ergebnisse angezeigt werden.';
 
   @override
-  String get modeTram => 'Straßenbahn';
-
-  @override
-  String get modeFerry => 'Fähre';
-
-  @override
   String get onboardingTitle => 'TransitSync einrichten';
 
   @override
@@ -1200,10 +1218,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resetOnboarding => 'Einrichtung erneut starten';
-
-  @override
-  String get debugResetOnboardingShowLogs =>
-      'Einrichtung zurücksetzen + Protokolle anzeigen';
 
   @override
   String get offlineBannerText =>
@@ -2165,7 +2179,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get feedbackTitle => 'Kürzliche Fahrt bewerten';
 
   @override
-  String get feedbackMenuTitle => 'Feedback';
+  String get feedbackMenuTitle => 'Rückmeldungen';
 
   @override
   String get feedbackOpenForm => 'Eine Fahrt bewerten';
@@ -2268,6 +2282,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get adminRatingsTitle => 'Fahrtbewertungen';
+
+  @override
+  String get adminPassengerRatingsTitle => 'Bewertungen';
 
   @override
   String get adminRatingsEmpty =>
@@ -3363,6 +3380,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminUrbanTimeFormat => 'HH:MM';
 
   @override
+  String get adminDemoLoginLabel => 'Demo-Admin – keine Anmeldung erforderlich';
+
+  @override
   String get adminMetroPreviewLoadError =>
       'Die vereinheitlichten Quelldaten konnten nicht geladen werden.';
 
@@ -3498,14 +3518,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nicht verifiziert - geschätzt';
 
   @override
-  String get adminMetroLineOneRoute => 'Linie 1 - حلوان - المرج الجديدة';
+  String get adminMetroLineOneRoute => 'Linie 1 — Helwan — Neu-El-Marg';
 
   @override
-  String get adminMetroLineTwoRoute => 'Linie 2 - شبرا الخيمة - المنيب';
+  String get adminMetroLineTwoRoute => 'Linie 2 — Shubra El-Kheima — El Mounib';
 
   @override
   String get adminMetroLineThreeRoute =>
-      'Linie 3 - عدلي منصور - جامعة القاهرة / الكيت كات';
+      'Linie 3 — Adly Mansour — Universität Kairo / Ket Kat';
 
   @override
   String adminMetroLineTitle(Object count, Object route) {
@@ -3514,7 +3534,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get adminMetroLineThreeBranches =>
-      'Zweig Rod El-Farag: الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nZweig Universität Kairo: الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.';
+      'Zweig Rod El-Farag: Ket Kat, Sudan, Imbaba, El Bohy, El Qawmia, Ringstraße, Rod El-Farag.\nZweig Universität Kairo: Ket Kat, Tawfiqia, Wadi El-Nil, Arabische Liga, Bolak El-Dakrour, Universität Kairo.';
 
   @override
   String adminMetroJourneySummary(
@@ -3972,7 +3992,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Zeiten stammen aus historischen Fahrplänen und können vom heutigen Fahrplan abweichen.';
 
   @override
-  String get aiChatStartRequired => 'Gib Startstadt und Ziel ein.';
+  String get aiChatStartRequired => 'Bitte Start und Ziel auswählen.';
 
   @override
   String get aiChatTitle => 'Fahrtenassistent';
@@ -4386,5 +4406,62 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modeElectricTrain => 'Elektrozug';
 
   @override
-  String get modeBrt => 'Bus-Rapid-Transit';
+  String get modeBrt => 'Bus-Schnellverkehr';
+
+  @override
+  String get offlinePlanTrainJourney => 'Zugfahrt planen';
+
+  @override
+  String get offlineBundledDataDescription =>
+      'Die Suche verwendet offline den eingebetteten endgültigen Datensatz.';
+
+  @override
+  String get offlineTotalLabel => 'GESAMT';
+
+  @override
+  String offlineLegLabel(int index) {
+    return 'Teilstrecke $index · Zug';
+  }
+
+  @override
+  String get offlineVerifiedStationLocations =>
+      'Verifizierte Stationsstandorte';
+
+  @override
+  String offlineCoordinatePlotSummary(int count) {
+    return 'Offline-Koordinatenkarte · $count verifizierte Standorte';
+  }
+
+  @override
+  String offlineVerifiedCoordinatesCount(int count) {
+    return 'Stationen mit verifizierten Koordinaten ($count)';
+  }
+
+  @override
+  String offlineMissingCoordinatesCount(int count) {
+    return 'Standorte zum manuellen Hinzufügen ($count)';
+  }
+
+  @override
+  String get offlineLocationPending =>
+      'Standort muss manuell hinzugefügt werden';
+
+  @override
+  String get offlineDemoTitle => 'Demo Minya–Alexandria';
+
+  @override
+  String get offlineDemoButton => 'Demo: Minya → Alexandria';
+
+  @override
+  String offlineDemoLoadError(String error) {
+    return 'Demo konnte nicht geladen werden: $error';
+  }
+
+  @override
+  String get offlineDemoTotalRoute => 'GESAMT = Minya–Kairo + Kairo–Alexandria';
+
+  @override
+  String offlineLoadError(String message) {
+    return 'Offline-Verkehrsdaten konnten nicht geladen werden: $message';
+  }
 }

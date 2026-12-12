@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../core/widgets/bordered_card.dart';
+import '../../core/widgets/mode_ui.dart';
 import '../admin_data_error.dart';
 import '../admin_data_provider.dart';
 import '../admin_data_service.dart';
@@ -117,16 +118,19 @@ class FaresScreen extends ConsumerWidget {
                         DataColumn(label: Text(l10n.adminDeletePrice)),
                       ],
                       rows: [
-                        for (final fare in items)
+                        for (final fare in items.where(
+                          (fare) =>
+                              transportModeLabel(fare.mode, l10n).isNotEmpty,
+                        ))
                           DataRow(
                             key: ValueKey<String>('admin_fare_${fare.id}'),
                             cells: [
-                              DataCell(Text(fare.mode)),
+                              DataCell(
+                                Text(transportModeLabel(fare.mode, l10n)),
+                              ),
                               DataCell(Text('${fare.minStations}')),
                               DataCell(Text('${fare.maxStations}')),
-                              DataCell(
-                                Text(fare.priceEgp.toStringAsFixed(0)),
-                              ),
+                              DataCell(Text(fare.priceEgp.toStringAsFixed(0))),
                               DataCell(
                                 ConstrainedBox(
                                   constraints: const BoxConstraints(
@@ -168,7 +172,6 @@ class FaresScreen extends ConsumerWidget {
                 ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stackTrace) {
-            debugPrint('Loading backend fares failed: $error\n$stackTrace');
             return Text(adminDataErrorMessage(context, error));
           },
         ),
@@ -291,9 +294,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
                   controller: _minController,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(
-                    labelText: l10n.adminMinStations,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.adminMinStations),
                   validator: _positiveInteger,
                 ),
                 TextFormField(
@@ -301,9 +302,7 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
                   controller: _maxController,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(
-                    labelText: l10n.adminMaxStations,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.adminMaxStations),
                   validator: (value) {
                     final error = _positiveInteger(value);
                     if (error != null) return error;
@@ -356,16 +355,13 @@ class _FareEditorDialogState extends State<_FareEditorDialog> {
     );
   }
 
-  String? _required(String? value) =>
-      value == null || value.trim().isEmpty
+  String? _required(String? value) => value == null || value.trim().isEmpty
       ? context.l10n.adminRequiredField
       : null;
 
   String? _positiveInteger(String? value) {
     final number = int.tryParse(value ?? '');
-    return number != null && number > 0
-        ? null
-        : context.l10n.adminFareInvalid;
+    return number != null && number > 0 ? null : context.l10n.adminFareInvalid;
   }
 }
 

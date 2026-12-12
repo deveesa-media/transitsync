@@ -27,7 +27,6 @@
   "crowdNoBetterStation": "C’est la meilleure station disponible.",
   "transportCompareTitle": "Comparer les transports",
   "transportTrain": "Train",
-  "transportBus": "Bus",
   "transportCompareFare": "Tarif vérifié : {amount} {currency}",
   "@transportCompareFare": {
     "placeholders": {
@@ -49,7 +48,7 @@
     }
   },
   "transportCompareNoSchedule": "Aucun horaire vérifié",
-  "transportCompareRecommendation": "[AI] Recommandation : {mode} — {reason}",
+  "transportCompareRecommendation": "[IA] Recommandation : {mode} — {reason}",
   "@transportCompareRecommendation": {
     "placeholders": {
       "mode": {
@@ -61,8 +60,6 @@
     }
   },
   "transportCompareReason": "Tarif vérifié le plus bas avec horaire vérifié",
-  "stationBusName": "Arrêt de bus",
-  "stationTramName": "Arrêt de tramway",
   "stationMetroName": "Station de métro",
   "optionTileMissingTitle": "Titre manquant",
   "@@locale": "fr",
@@ -110,7 +107,7 @@
   "mapFilterTrain": "Train",
   "mapFilterMonorail": "Monorail",
   "mapFilterElectricTrain": "Train électrique léger",
-  "mapFilterBrt": "BRT",
+  "mapFilterBrt": "Bus express",
   "greaterCairo": "Grand Caire",
   "mapPartialStationsNotice": "{count} stations disponibles — d’autres stations bientôt.",
   "@mapPartialStationsNotice": {
@@ -120,7 +117,6 @@
       }
     }
   },
-  "mapFilterTram": "Tramway",
   "mapNoStationsForType": "Aucune station {mode} à {city}.",
   "@mapNoStationsForType": {
     "placeholders": {
@@ -238,7 +234,6 @@
   "tripTitle": "Votre trajet",
   "stepNumber": "Étape {n}",
   "modeMetro": "Métro",
-  "modeBus": "Bus",
   "modeWalk": "Marche",
   "legInstruction": "Prenez le {mode} {line} de {origin} à {destination}",
   "walkInstruction": "Marchez jusqu’à {destination}",
@@ -463,8 +458,6 @@
   "mapSourceOsm": "OpenStreetMap · communauté",
   "mapSourceGoogleMaps": "Google Maps",
   "noSchedulesAvailable": "Aucun horaire vérifié n’est encore disponible ; les résultats de trajet ne peuvent pas être affichés.",
-  "modeTram": "Tramway",
-  "modeFerry": "Ferry",
   "onboardingTitle": "Configurer TransitSync",
   "onboardingIntro": "Choisissez les options qui facilitent vos trajets. Vous pourrez les modifier dans les paramètres.",
   "onboardingLanguageTitle": "Choisir la langue",
@@ -512,7 +505,6 @@
   "adminTextScaleExtraLarge": "Très grand",
   "settingsWalking": "Préférences de marche",
   "resetOnboarding": "Recommencer la configuration",
-  "debugResetOnboardingShowLogs": "Réinitialiser la configuration + afficher les journaux",
   "offlineBannerText": "Vous êtes hors ligne. Les données enregistrées sont utilisées.",
   "offlineBannerUpdated": "Hors ligne - dernière mise à jour : {time}",
   "@offlineBannerUpdated": {
@@ -1641,11 +1633,11 @@
   "adminMetroStationTransfer": "Correspondance : {transfer}",
   "adminMetroStationVerified": "Vérifiée",
   "adminMetroStationUnverifiedEstimate": "Non vérifiée - estimation",
-  "adminMetroLineOneRoute": "Ligne 1 - حلوان - المرج الجديدة",
-  "adminMetroLineTwoRoute": "Ligne 2 - شبرا الخيمة - المنيب",
-  "adminMetroLineThreeRoute": "Ligne 3 - عدلي منصور - جامعة القاهرة / الكيت كات",
+  "adminMetroLineOneRoute": "Ligne 1 — Helwan — New El Marg",
+  "adminMetroLineTwoRoute": "Ligne 2 — Shubra El Kheima — El Mounib",
+  "adminMetroLineThreeRoute": "Ligne 3 — Adly Mansour — Université du Caire / Ket Kat",
   "adminMetroLineTitle": "{route} ({count} stations)",
-  "adminMetroLineThreeBranches": "Branche Rod El-Farag : الكيت كات، السودان، إمبابة، البوهي، القومية العربية، الطريق الدائري، روض الفرج.\nBranche Université du Caire : الكيت كات، التوفيقية، وادي النيل، جامعة الدول، بولاق الدكرور، جامعة القاهرة.",
+  "adminMetroLineThreeBranches": "Branche Rod El-Farag : Ket Kat, Soudan, Imbaba, El Bohy, El Qawmia, rocade, Rod El-Farag.\nBranche Université du Caire : Ket Kat, Tawfiqia, Wadi El-Nil, Ligue des États arabes, Bolak El-Dakrour, Université du Caire.",
   "adminMetroJourneySummary": "De {from} à {to} = {count} stations = {fare}",
   "adminMetroEstimatedLabel": "Estimé",
   "adminMetroFareBandFare": "{price} EGP",
@@ -1809,7 +1801,7 @@
   },
   "mapTimeUnspecified": "Heure non précisée",
   "historicalScheduleNotice": "Ces horaires sont historiques et peuvent différer de ceux du jour.",
-  "aiChatStartRequired": "Saisissez la ville de départ et la destination.",
+  "aiChatStartRequired": "Veuillez sélectionner un départ et une arrivée.",
   "aiChatTitle": "Assistant de trajet",
   "aiChatFromHint": "Ville de départ",
   "aiChatToHint": "Ville de destination",
@@ -2030,7 +2022,6 @@
   "modeElectricTrain": "Train électrique",
   "modeBrt": "Bus à haut niveau de service",
   "retryStations": "Réessayer",
-  "stationsConnectionFailed": "Impossible de joindre le serveur à l’adresse {url}. Vérifiez que votre ordinateur et votre téléphone sont connectés au même Wi-Fi et que le serveur fonctionne.",
   "stationsLoadedCount": "{count} stations chargées",
   "journeyNoRoute": "Aucun itinéraire n’est disponible pour ce trajet.",
   "journeyTotalPrice": "Prix total : EGP {price}",
@@ -2090,5 +2081,307 @@
   "transportLastUpdated": "Dernière mise à jour : {date}",
   "transportPricesUpdated": "Tarifs mis à jour le {date}",
   "transportModePriceLabel": "{mode} : EGP {price}",
-  "transportPricesUnavailable": "Impossible de charger les tarifs actuels."
+  "transportPricesUnavailable": "Impossible de charger les tarifs actuels.",
+  "transportMetro": "Métro",
+  "paretoFastAndCheap": "Rapide et économique",
+  "aiChatPreferenceLabel": "Préférence : {preference}",
+  "@aiChatPreferenceLabel": {
+    "placeholders": {
+      "preference": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteSemantics": "Résultat d’itinéraire, {category}, {duration}",
+  "@resultsRouteSemantics": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsRouteDuration": "{minutes} minutes",
+  "@resultsRouteDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsPredictedEta": "Prévision : {minutes} minutes selon votre historique de trajets",
+  "@resultsPredictedEta": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyPriceUpdated": "Prix mis à jour",
+  "languageOptionArabic": "Arabe",
+  "languageOptionEnglish": "Anglais",
+  "adminPassengerRatingsTitle": "Avis",
+  "adminDemoLoginLabel": "Administrateur démo — sans connexion requise",
+  "languageOptionFrench": "Français",
+  "languageOptionGerman": "Allemand",
+  "languageOptionItalian": "Italien",
+  "offlinePlanTrainJourney": "Planifier un trajet en train",
+  "offlineBundledDataDescription": "La recherche utilise hors ligne les données finales intégrées.",
+  "offlineTotalLabel": "TOTAL",
+  "offlineLegLabel": "Étape {index} · Train",
+  "@offlineLegLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedStationLocations": "Emplacements vérifiés des stations",
+  "offlineCoordinatePlotSummary": "Carte de coordonnées hors ligne · {count} emplacements vérifiés",
+  "@offlineCoordinatePlotSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVerifiedCoordinatesCount": "Stations avec coordonnées vérifiées ({count})",
+  "@offlineVerifiedCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineMissingCoordinatesCount": "Emplacements à ajouter manuellement ({count})",
+  "@offlineMissingCoordinatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineLocationPending": "Emplacement à ajouter manuellement",
+  "offlineDemoTitle": "Démo Minya–Alexandrie",
+  "offlineDemoButton": "Démo : Minya → Alexandrie",
+  "offlineDemoLoadError": "Impossible de charger la démo : {error}",
+  "@offlineDemoLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDemoTotalRoute": "TOTAL = Minya–Caire + Caire–Alexandrie",
+  "offlineLoadError": "Impossible de charger les données hors ligne : {message}",
+  "@offlineLoadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@stationsLoadedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@journeyTotalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyTotalDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareFirstClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareSecondClass": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareFirstTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@journeyFareSecondTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@durationShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@waitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@transfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@departsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@arriveAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@legInstruction": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@walkInstruction": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@peakHourLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@loadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@vehiclesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@fleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@improvedBy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@placesIn": {
+    "placeholders": {
+      "governorate": {
+        "type": "String"
+      }
+    }
+  },
+  "@fakeCallCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@fakeCallDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminTransportSettingsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportPricesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@transportModePriceLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

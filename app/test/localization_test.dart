@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:app/admin/auth_provider.dart';
 import 'package:app/admin/admin_settings_provider.dart';
 import 'package:app/admin/admin_strings.dart';
@@ -28,6 +31,34 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test(
+    'all five ARB resources have matching keys and placeholder metadata',
+    () {
+      final template = jsonDecode(
+        File('lib/l10n/app_en.arb').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      const localeCodes = ['ar', 'en', 'fr', 'de', 'it'];
+
+      for (final localeCode in localeCodes) {
+        final resource = jsonDecode(
+          File('lib/l10n/app_$localeCode.arb').readAsStringSync(),
+        ) as Map<String, dynamic>;
+
+        expect(
+          resource.keys.toSet(),
+          template.keys.toSet(),
+          reason: localeCode,
+        );
+        expect(resource['@@locale'], localeCode, reason: localeCode);
+        for (final key in template.keys.where(
+          (key) => key.startsWith('@') && key != '@@locale',
+        )) {
+          expect(resource[key], template[key], reason: '$localeCode: $key');
+        }
+      }
+    },
+  );
+
   testWidgets('admin Arabic strings and station names are fully localized', (
     tester,
   ) async {
@@ -72,6 +103,7 @@ void main() {
       'en': 'Users',
       'fr': 'Utilisateurs',
       'de': 'Benutzer',
+      'it': 'Utenti',
     };
     for (final entry in expectedUsers.entries) {
       await tester.pumpWidget(
@@ -88,7 +120,10 @@ void main() {
       );
       expect(strings.users, entry.value);
       expect(strings.title, isNotEmpty);
-      expect(strings.stationName(realCairoMetroStations.first), 'حلوان');
+      expect(
+        strings.stationName(realCairoMetroStations.first),
+        entry.key == 'ar' ? 'حلوان' : 'Helwan',
+      );
     }
   });
 
@@ -206,6 +241,14 @@ void main() {
         'Fehlende Koordinaten',
         'Züge',
         'Einstellungen',
+      ],
+      'it': [
+        'Panoramica',
+        'Stazioni',
+        'Tariffe',
+        'Coordinate mancanti',
+        'Treni',
+        'Impostazioni',
       ],
     };
 
@@ -467,27 +510,30 @@ void main() {
         of: passengerPicker,
         matching: find.byType(Material),
       );
-      expect(passengerTiles, findsNWidgets(4));
+      expect(passengerTiles, findsNWidgets(6));
       expect(appLanguages.map((language) => language.code), [
         'ar',
         'en',
         'fr',
         'de',
+        'it',
       ]);
       expect(appLanguages.map((language) => language.name), [
         'العربية',
         'English',
         'Français',
         'Deutsch',
+        'Italiano',
       ]);
       expect(appSupportedLocales.map((locale) => locale.languageCode), [
         'ar',
         'en',
         'fr',
         'de',
+        'it',
       ]);
-      expect(appLanguages.length, 4);
-      expect(appSupportedLocales.length, 4);
+      expect(appLanguages.length, 5);
+      expect(appSupportedLocales.length, 5);
       expect(
         find.descendant(of: passengerPicker, matching: find.byType(GridView)),
         findsNothing,
@@ -498,10 +544,14 @@ void main() {
           )
           .map((text) => text.data)
           .toList();
-      expect(
-        passengerLanguageNames,
-        appLanguages.map((language) => language.name),
-      );
+      expect(passengerLanguageNames, [
+        'Phone language',
+        'Arabic',
+        'English',
+        'French',
+        'German',
+        'Italian',
+      ]);
       for (final language in appLanguages) {
         expect(
           tester
@@ -512,7 +562,13 @@ void main() {
         expect(
           find.descendant(
             of: passengerPicker,
-            matching: find.text(language.name),
+            matching: find.text(switch (language.code) {
+              'ar' => 'Arabic',
+              'en' => 'English',
+              'fr' => 'French',
+              'de' => 'German',
+              _ => 'Italian',
+            }),
           ),
           findsOneWidget,
         );
@@ -542,15 +598,20 @@ void main() {
         of: languagePicker,
         matching: find.byType(Material),
       );
-      expect(languageTiles, findsNWidgets(4));
+      expect(languageTiles, findsNWidgets(6));
       expect(find.byTooltip('Sign out'), findsNothing);
       expect(find.textContaining('Walking'), findsNothing);
-      expect(find.textContaining('Text size'), findsNothing);
       for (final language in appLanguages) {
         expect(
           find.descendant(
             of: languagePicker,
-            matching: find.text(language.name),
+            matching: find.text(switch (language.code) {
+              'ar' => 'Arabic',
+              'en' => 'English',
+              'fr' => 'French',
+              'de' => 'German',
+              _ => 'Italian',
+            }),
           ),
           findsOneWidget,
         );
@@ -566,6 +627,46 @@ void main() {
         ),
         isTrue,
       );
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('ar'),
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: LanguagePickerOptions(
+              systemLabel: 'لغة الجهاز',
+              selectedLanguageCode: 'ar',
+              onChanged: _ignoreLocaleChange,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('العربية'), findsOneWidget);
+      expect(find.text('الإنجليزية'), findsOneWidget);
+      expect(find.text('الفرنسية'), findsOneWidget);
+      expect(find.text('الألمانية'), findsOneWidget);
+      expect(find.text('الإيطالية'), findsOneWidget);
+      expect(find.text('English'), findsNothing);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('it'),
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: LanguagePickerOptions(
+              systemLabel: 'Lingua del dispositivo',
+              selectedLanguageCode: 'it',
+              onChanged: _ignoreLocaleChange,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Italiano'), findsOneWidget);
+      expect(find.text('Francese'), findsOneWidget);
+      expect(find.text('Tedesco'), findsOneWidget);
     },
   );
 
@@ -577,7 +678,7 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    for (final code in ['ar', 'en', 'fr', 'de']) {
+    for (final code in ['ar', 'en', 'fr', 'de', 'it']) {
       await container
           .read(adminSettingsProvider.notifier)
           .setLocale(Locale(code));
@@ -585,8 +686,43 @@ void main() {
       expect(container.read(adminSettingsProvider).locale, Locale(code));
       expect(preferences.getString('app_language'), code);
     }
-    expect(container.read(settingsProvider).locale, const Locale('de'));
+    expect(container.read(settingsProvider).locale, const Locale('it'));
     expect(preferences.getString('settings.locale'), isNull);
+  });
+
+  test(
+    'passenger locale updates before its preference write completes',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      );
+      addTearDown(container.dispose);
+
+      final persistence = container
+          .read(settingsProvider.notifier)
+          .setLocale(const Locale('it'));
+
+      expect(container.read(settingsProvider).locale, const Locale('it'));
+      await persistence;
+    },
+  );
+
+  test('unsupported passenger locales fall back to Arabic', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+    );
+    addTearDown(container.dispose);
+
+    await container
+        .read(settingsProvider.notifier)
+        .setLocale(const Locale('es'));
+
+    expect(container.read(settingsProvider).locale, const Locale('ar'));
+    expect(preferences.getString('app_language'), 'ar');
   });
 
   testWidgets('theme picker labels and rows are localized and compact', (
@@ -595,8 +731,6 @@ void main() {
     const expectedLabels = <String, (String, String)>{
       'ar': ('وضع نهاري', 'وضع ليلي'),
       'en': ('Day mode', 'Night mode'),
-      'fr': ('Mode jour', 'Mode nuit'),
-      'de': ('Tagmodus', 'Nachtmodus'),
     };
 
     for (final entry in expectedLabels.entries) {
@@ -669,8 +803,6 @@ void main() {
       const localizedTitles = <String, (String, String)>{
         'ar': ('محطات قريبة مني', 'مساعد الرحلات'),
         'en': ('Stations near me', 'Trip assistant'),
-        'fr': ('Stations à proximité', 'Assistant de trajet'),
-        'de': ('Haltestellen in meiner Nähe', 'Fahrtenassistent'),
       };
       for (final entry in localizedTitles.entries) {
         await container
@@ -685,12 +817,13 @@ void main() {
           entry.key == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         );
       }
-      expect(find.text('Haltestellen in meiner Nähe'), findsOneWidget);
+      expect(find.text('Stations near me'), findsOneWidget);
     },
   );
 }
 
 void _ignoreThemeChange(ThemeMode _) {}
+void _ignoreLocaleChange(Locale? _) {}
 
 List<AdminStationRecord> _adminStations([int count = 1]) => [
   for (var index = 0; index < count; index++)

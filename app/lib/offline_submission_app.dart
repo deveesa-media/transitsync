@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/localization/app_languages.dart';
 import 'core/motion/splash_overlay.dart';
+import 'core/utils/context_extensions.dart';
+import 'core/widgets/station_name_label.dart';
 
 const _finalAsset = 'assets/data/egypt_transit_FINAL.json';
 
@@ -359,7 +362,9 @@ class OfflineSubmissionApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Egypt Transit',
+    onGenerateTitle: (context) => context.l10n.appName,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: appSupportedLocales,
     builder: (context, child) => TickerMode(
       enabled: true,
       child: SplashOverlay(child: child ?? const SizedBox.shrink()),
@@ -387,10 +392,10 @@ class _OfflineHomeScreenState extends State<OfflineHomeScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('Egypt Transit'),
+      title: Text(context.l10n.appName),
       actions: [
         IconButton(
-          tooltip: 'Map',
+          tooltip: context.l10n.navigationMap,
           onPressed: () async {
             final data = await _data;
             if (!context.mounted) return;
@@ -408,7 +413,7 @@ class _OfflineHomeScreenState extends State<OfflineHomeScreen> {
       future: _data,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _LoadError(message: snapshot.error.toString());
+          return const _LoadError();
         }
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
@@ -421,23 +426,31 @@ class _OfflineHomeScreenState extends State<OfflineHomeScreen> {
               padding: const EdgeInsets.all(24),
               children: [
                 Text(
-                  'Plan a train journey',
+                  context.l10n.offlinePlanTrainJourney,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 8),
-                const Text('Search uses the bundled FINAL dataset offline.'),
+                Text(context.l10n.offlineBundledDataDescription),
                 const SizedBox(height: 24),
                 DropdownButtonFormField<String>(
                   initialValue: _fromId,
-                  decoration: const InputDecoration(
-                    labelText: 'From',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.fromLabel,
+                    border: const OutlineInputBorder(),
                   ),
                   items: data.journeyStations
+                      .where(
+                        (station) => stationDisplayName(
+                          context,
+                          station.name,
+                        ).isNotEmpty,
+                      )
                       .map(
                         (station) => DropdownMenuItem(
                           value: station.id,
-                          child: Text(station.label),
+                          child: Text(
+                            stationDisplayName(context, station.name),
+                          ),
                         ),
                       )
                       .toList(),
@@ -446,15 +459,23 @@ class _OfflineHomeScreenState extends State<OfflineHomeScreen> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   initialValue: _toId,
-                  decoration: const InputDecoration(
-                    labelText: 'To',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.toLabel,
+                    border: const OutlineInputBorder(),
                   ),
                   items: data.journeyStations
+                      .where(
+                        (station) => stationDisplayName(
+                          context,
+                          station.name,
+                        ).isNotEmpty,
+                      )
                       .map(
                         (station) => DropdownMenuItem(
                           value: station.id,
-                          child: Text(station.label),
+                          child: Text(
+                            stationDisplayName(context, station.name),
+                          ),
                         ),
                       )
                       .toList(),
@@ -474,7 +495,7 @@ class _OfflineHomeScreenState extends State<OfflineHomeScreen> {
                           ),
                         ),
                   icon: const Icon(Icons.search),
-                  label: const Text('Find Route'),
+                  label: Text(context.l10n.startJourney),
                 ),
               ],
             ),
@@ -501,24 +522,24 @@ class OfflineResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final journey = data.journey(fromId, toId);
     return Scaffold(
-      appBar: AppBar(title: const Text('Journey result')),
+      appBar: AppBar(title: Text(context.l10n.resultsTitle)),
       body: journey == null
-          ? const Center(
+          ? Center(
               child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('No train route is recorded for this pair.'),
+                padding: const EdgeInsets.all(24),
+                child: Text(context.l10n.journeyNoRoute),
               ),
             )
           : ListView(
               padding: const EdgeInsets.all(24),
               children: [
                 if (journey.noDirectTrain)
-                  const Card(
+                  Card(
                     child: Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       child: Text(
-                        'No direct train. Change at Cairo Ramses.',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        context.l10n.noDirectTrainRoute,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -533,23 +554,24 @@ class OfflineResultScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'TOTAL',
+                          context.l10n.offlineTotalLabel,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'First class: ${_fareText(journey.firstClassTotal)}',
+                          context.l10n.journeyFareFirstTotal(
+                            _fareText(context, journey.firstClassTotal),
+                          ),
                         ),
                         Text(
-                          'Second class: ${_fareText(journey.secondClassTotal)}',
+                          context.l10n.journeyFareSecondTotal(
+                            _fareText(context, journey.secondClassTotal),
+                          ),
                         ),
                         if (journey.firstClassTotal == null ||
                             journey.secondClassTotal == null) ...[
                           const SizedBox(height: 8),
-                          const Text(
-                            'Total = fare for each listed leg; check the official '
-                            'booking site for unresolved fares.',
-                          ),
+                          Text(context.l10n.journeyFareGuidanceOnly),
                         ],
                       ],
                     ),
@@ -575,22 +597,34 @@ class _FareLegCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Leg $index · Train',
+            context.l10n.offlineLegLabel(index),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
-          Text('${leg.from.name} → ${leg.to.name}'),
+          Text(
+            '${stationDisplayName(context, leg.from.name)} → '
+            '${stationDisplayName(context, leg.to.name)}',
+          ),
           const SizedBox(height: 8),
-          Text('First class: ${_fareText(leg.firstClassEgp)}'),
-          Text('Second class: ${_fareText(leg.secondClassEgp)}'),
+          Text(
+            context.l10n.journeyFareFirstClass(
+              _fareText(context, leg.firstClassEgp),
+            ),
+          ),
+          Text(
+            context.l10n.journeyFareSecondClass(
+              _fareText(context, leg.secondClassEgp),
+            ),
+          ),
         ],
       ),
     ),
   );
 }
 
-String _fareText(num? fare) =>
-    fare == null ? 'Fare via official booking — TODO_MANUAL' : '$fare EGP';
+String _fareText(BuildContext context, num? fare) => fare == null
+    ? context.l10n.transportCompareNoFare
+    : '$fare ${context.l10n.currencyEgpShort}';
 
 class OfflineMapScreen extends StatelessWidget {
   const OfflineMapScreen({super.key, required this.data});
@@ -599,15 +633,23 @@ class OfflineMapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final located = data.verifiedMapStations;
-    final unlocated = data.stationsWithoutVerifiedCoordinates;
+    final located = data.verifiedMapStations
+        .where(
+          (station) => stationDisplayName(context, station.name).isNotEmpty,
+        )
+        .toList(growable: false);
+    final unlocated = data.stationsWithoutVerifiedCoordinates
+        .where(
+          (station) => stationDisplayName(context, station.name).isNotEmpty,
+        )
+        .toList(growable: false);
     return Scaffold(
-      appBar: AppBar(title: const Text('Verified station locations')),
+      appBar: AppBar(title: Text(context.l10n.offlineVerifiedStationLocations)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Offline coordinate plot · ${located.length} verified locations',
+            context.l10n.offlineCoordinatePlotSummary(located.length),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 12),
@@ -626,14 +668,14 @@ class OfflineMapScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Stations with verified coordinates (${located.length})',
+            context.l10n.offlineVerifiedCoordinatesCount(located.length),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           for (final station in located)
             ListTile(
               dense: true,
               leading: const Icon(Icons.location_on_outlined),
-              title: Text(station.label),
+              title: Text(stationDisplayName(context, station.name)),
               subtitle: Text(
                 '${station.latitude!.toStringAsFixed(5)}, '
                 '${station.longitude!.toStringAsFixed(5)}',
@@ -641,14 +683,14 @@ class OfflineMapScreen extends StatelessWidget {
             ),
           const Divider(),
           Text(
-            'Location to be added manually (${unlocated.length})',
+            context.l10n.offlineMissingCoordinatesCount(unlocated.length),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           for (final station in unlocated)
             ListTile(
               dense: true,
-              title: Text(station.name),
-              subtitle: const Text('Location to be added manually'),
+              title: Text(stationDisplayName(context, station.name)),
+              subtitle: Text(context.l10n.offlineLocationPending),
             ),
         ],
       ),
@@ -699,7 +741,9 @@ class OfflineDemoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'TransitSync Demo',
+    onGenerateTitle: (context) => context.l10n.appName,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: appSupportedLocales,
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff087e8b)),
       useMaterial3: true,
@@ -752,7 +796,7 @@ class _OfflineDemoScreenState extends State<OfflineDemoScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Minya–Alexandria demo')),
+    appBar: AppBar(title: Text(context.l10n.offlineDemoTitle)),
     body: Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -762,16 +806,16 @@ class _OfflineDemoScreenState extends State<OfflineDemoScreen> {
           children: [
             FilledButton(
               onPressed: _showDemo,
-              child: const Text('Demo: Minya -> Alexandria'),
+              child: Text(context.l10n.offlineDemoButton),
             ),
             if (_error != null) ...[
               const SizedBox(height: 16),
-              Text('Could not load the demo: $_error'),
+              Text(context.l10n.offlineDemoLoadError(context.l10n.errorBody)),
             ],
             if (_journey != null) ...[
               const SizedBox(height: 20),
               Text(
-                'No direct train. Change at Cairo Ramses.',
+                context.l10n.noDirectTrainRoute,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
@@ -779,16 +823,15 @@ class _OfflineDemoScreenState extends State<OfflineDemoScreen> {
                 _FareLegCard(index: index + 1, leg: _journey!.legs[index]),
               const SizedBox(height: 12),
               Text(
-                'TOTAL = Minya–Cairo + Cairo–Alexandria',
+                context.l10n.offlineDemoTotalRoute,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              Text(
-                'First-class total: ${_fareText(_journey!.firstClassTotal)}. '
-                'Check the official booking site for the unresolved '
-                'Cairo–Alexandria fare.',
-              ),
+              Text(context.l10n.journeyFareFirstTotalUnknown),
               if (_minya != null && _alexandria != null)
-                Text('${_minya!.name} → ${_alexandria!.name}'),
+                Text(
+                  '${stationDisplayName(context, _minya!.name)} → '
+                  '${stationDisplayName(context, _alexandria!.name)}',
+                ),
             ],
           ],
         ),
@@ -798,15 +841,13 @@ class _OfflineDemoScreenState extends State<OfflineDemoScreen> {
 }
 
 class _LoadError extends StatelessWidget {
-  const _LoadError({required this.message});
-
-  final String message;
+  const _LoadError();
 
   @override
   Widget build(BuildContext context) => Center(
     child: Padding(
       padding: const EdgeInsets.all(24),
-      child: Text('Unable to load the offline transit master: $message'),
+      child: Text(context.l10n.errorBody),
     ),
   );
 }

@@ -357,7 +357,7 @@ void main() {
   });
 
   testWidgets(
-    'debug reset clears onboarding and locale then shows onboarding',
+    'settings does not expose the debug onboarding reset action',
     (tester) async {
       SharedPreferences.setMockInitialValues({
         'isOnboardingDone_v2': true,
@@ -388,17 +388,13 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 600));
 
-      final resetButton = find.byKey(
-        const ValueKey('debug-reset-onboarding-logs'),
+      expect(
+        find.byKey(const ValueKey('debug-reset-onboarding-logs')),
+        findsNothing,
       );
-      await tester.ensureVisible(resetButton);
-      await tester.tap(resetButton);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 600));
-
-      expect(find.byType(OnboardingScreen), findsOneWidget);
-      expect(preferences.getBool('isOnboardingDone_v2'), isNull);
-      expect(preferences.getString('settings.locale'), isNull);
+      expect(find.byType(OnboardingScreen), findsNothing);
+      expect(preferences.getBool('isOnboardingDone_v2'), isTrue);
+      expect(preferences.getString('settings.locale'), 'en');
       expect(preferences.getDouble('settings.textScale'), 1.15);
       expect(tester.takeException(), isNull);
     },

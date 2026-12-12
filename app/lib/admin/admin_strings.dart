@@ -115,7 +115,7 @@ class AdminStrings {
     'الأقصر' => l10n.governorateLuxor,
     'أسوان' => l10n.governorateAswan,
     'الوادي الجديد' => l10n.governorateNewValley,
-    _ => city,
+    _ => '',
   };
 
   String regionName(String region) => switch (region) {
@@ -126,7 +126,7 @@ class AdminStrings {
     'إقليم شمال الصعيد' => l10n.adminRegionNorthUpperEgypt,
     'إقليم جنوب الصعيد والبحر الأحمر' => l10n.adminRegionSouthUpperEgyptRedSea,
     'إقليم مطروح' => l10n.adminRegionMatrouh,
-    _ => region,
+    _ => languageCode == 'ar' ? region : '',
   };
 
   String governorateName(String governorate) => switch (governorate) {
@@ -157,7 +157,7 @@ class AdminStrings {
     'الأقصر' => l10n.governorateLuxor,
     'أسوان' => l10n.governorateAswan,
     'الوادي الجديد' => l10n.governorateNewValley,
-    _ => governorate,
+    _ => '',
   };
 
   String lineName(String lineId) => switch (lineId) {
@@ -168,7 +168,7 @@ class AdminStrings {
   };
 
   String stationName(RealMetroStation station) =>
-      arabicStationNames[station.name] ?? station.name;
+      isArabic ? arabicStationNames[station.name] ?? '' : station.name;
 }
 
 const arabicStationNames = <String, String>{

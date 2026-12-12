@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/preferred_place.dart';
 import '../services/preferences_service.dart';
+import '../localization/app_languages.dart';
 
 /// Overridden in `bootstrap()` with the real instance, so reading settings
 /// stays synchronous and the first frame already has the right theme/language.
@@ -87,9 +88,13 @@ class SettingsNotifier extends Notifier<AppSettings> {
   }
 
   Future<void> setLocale(Locale? locale) async {
-    final selectedLocale = locale ?? const Locale('ar');
-    await _service.setLocale(selectedLocale);
+    final requestedLocale = locale ?? const Locale('ar');
+    final selectedLocale = appSupportedLocales.firstWhere(
+      (supported) => supported.languageCode == requestedLocale.languageCode,
+      orElse: () => const Locale('ar'),
+    );
     state = state.copyWith(locale: selectedLocale);
+    await _service.setLocale(selectedLocale);
   }
 
   Future<void> setTextScale(double value) async {

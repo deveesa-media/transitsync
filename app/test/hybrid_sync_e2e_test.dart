@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'admin price writes sync online and fall back to FINAL offline',
+    'Passenger reads the updated Admin price directly from Firestore',
     () async {
       const routeId = 'cairo-giza-e2e';
       const finalPrice = 10.0;
@@ -82,17 +82,9 @@ void main() {
         routeId,
         finalPrice,
         firestore: firestore,
-        isOnline: true,
-      );
-      final offline = await planner.getEffectivePrice(
-        routeId,
-        finalPrice,
-        firestore: firestore,
-        isOnline: false,
       );
 
       expect(online, (price: 12.0, isOverride: true, isOffline: false));
-      expect(offline, (price: finalPrice, isOverride: false, isOffline: true));
       final savedPrice =
           (await firestore.collection('prices').doc(routeId).get()).data();
       expect(savedPrice, containsPair('price', 12.0));
